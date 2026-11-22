@@ -336,6 +336,14 @@
             "fill-it-all": {
                 "name": "Fill it All",
                 "description": "Slide to the wall and paint the entire grid. Fewer moves than expected, the tiles double."
+            },
+            "traffic-jam": {
+                "name": "TraJfic jam",
+                "description": "Slide the vehicles to free the red car, level after level."
+            },
+            "horizon": {
+                "name": "Horizon",
+                "description": "Launch the plane, maintain speed, and go as far as possible on an endless runway."
             }
         },
         "badges": {
@@ -408,7 +416,8 @@
             "sports": "🏆 Sports",
             "2d": "📏 2D",
             "music": "🎵 Music",
-            "cards": "🃏 Cards"
+            "cards": "🃏 Cards",
+            "infinite": "♾️ Endless"
         }
     },
     "about": {

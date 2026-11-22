@@ -1,4 +1,4 @@
-import { database, auth, getRef, getGet, getSet, getRunTransaction, getOnValue, firebaseReady, getUpdate, getRemove } from "./config/firebase-config.js";
+import { database, auth, getRef, getGet, getSet, getRunTransaction, getOnValue, firebaseReady, getUpdate, getRemove, getGoOffline, getGoOnline } from "./config/firebase-config.js";
 import { checkRealConnection } from "./network.js";
 import { checkAndUnlockBadges } from "./utils/badges.js";
 
@@ -488,3 +488,24 @@ export async function importUID(uid) {
     }
 }
 
+/*================ CONNEXION ET RECONNEXION à LA BASE DE DONNÉES ================*/
+// Déconnexion
+export async function disconnectFirebase() {
+    await waitForFirebase();
+    const _goOffline = getGoOffline();
+    if (database && _goOffline) {
+        await _push(); // Sauvegarde une dernière fois avant de couper
+        _goOffline(database);
+        console.log("🔌 Firebase déconnecté (onglet en arrière-plan)");
+    }
+}
+
+// Reconnexion
+export async function reconnectFirebase() {
+    await waitForFirebase();
+    const _goOnline = getGoOnline();
+    if (database && _goOnline) {
+        _goOnline(database);
+        console.log("⚡ Firebase reconnecté");
+    }
+}

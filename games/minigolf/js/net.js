@@ -49,15 +49,53 @@
     if (!c || !F.uid) return;
     try { Promise.resolve(F.fb.updateRoom(gameIdOf(c), { [`players/${F.uid}/lastSeen`]: ts() })).catch(() => { }); } catch (e) { /* ignore */ }
   }
+  const PUB_PATH = 'rooms/minigolf_public';
+  async function setPublic(c, info) {
+    if (!c) return false;
+    if (!F.uid && !(await initFb())) return false;
+    if (!F.cfg || !F.cfg.getRef || !F.cfg.getUpdate || !F.cfg.database) return false;
+    try {
+      await F.cfg.getUpdate()(F.cfg.getRef()(F.cfg.database, PUB_PATH), {
+        [c]: info ? { ...info, code: c, t: serverNow() } : null
+      });
+      return true;
+    } catch (e) {
+      console.warn('setPublic error:', e);
+      return false;
+    }
+  }
+  function watchPublic(cb) {
+    if (!F.cfg || !F.cfg.getOnValue || !F.cfg.getRef || !F.cfg.database) return () => {};
+    try {
+      return F.cfg.getOnValue()(F.cfg.getRef()(F.cfg.database, PUB_PATH), (s) => {
+        const v = s.val() || {}, t = serverNow();
+        const list = Object.values(v).filter((r) => r && r.code && t - (r.t || 0) < 90000).sort((a, b) => (b.t || 0) - (a.t || 0));
+        cb(list);
+      }, (e) => {
+        console.warn('watchPublic error:', e);
+        cb([]);
+      });
+    } catch (e) {
+      console.warn(e);
+      return () => {};
+    }
+  }
+
   /** Départ volontaire. Dernier humain (non « away ») : room supprimée. En partie : le siège reste (away) pour la reconnexion. */
   async function leaveRoom(c, inGame) {
     const id = gameIdOf(c), d = await F.fb.getRoom(id);
     if (!d) return;
     const others = Object.entries(d.players || {}).filter(([u, p]) => u !== F.uid && !p.away);
-    if (!others.length) { await F.fb.deleteRoom(id); return; }
+    if (!others.length) {
+      await Promise.all([F.fb.deleteRoom(id), setPublic(c, null)]);
+      return;
+    }
     const u = {};
     if (inGame) u[`players/${F.uid}/away`] = true; else u[`players/${F.uid}`] = null;
-    if (d.leaderId === F.uid) u.leaderId = others[0][0];
+    if (d.leaderId === F.uid) {
+      u.leaderId = others[0][0];
+      setPublic(c, null);
+    }
     await F.fb.updateRoom(id, u);
   }
 
@@ -68,6 +106,7 @@
     genCode() { let s = ''; for (let i = 0; i < 6; i++) s += AL[Math.floor(Math.random() * AL.length)]; return s; },
     validCode: (s) => /^[A-Z0-9]{6}$/.test(s),
     gameIdOf, serverNow, ts, isPresent, isDead, order, hostOf, readSavedRoom, saveRoom, clearSavedRoom, initFb, watch, beat, leaveRoom,
+    setPublic, watchPublic,
   };
 
   // ── Défilement tactile fluide pour mobile (notamment en affichage pivoté à 90°) ──

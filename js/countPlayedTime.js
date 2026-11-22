@@ -101,11 +101,23 @@ function stopCounter() {
 }
 
 // ─── VISIBILITÉ ───────────────────────────────────────────────────────────────
+let idleDisconnectTimer = null;
+
 document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
         stopCounter();
+        // On coupe Firebase après 10s d'inactivité pour libérer une place
+        idleDisconnectTimer = setTimeout(async () => {
+            const { disconnectFirebase } = await import("./firebaseWrk.js");
+            disconnectFirebase();
+        }, 10000);
     } else {
+        clearTimeout(idleDisconnectTimer);
         startCounter();
+        // On rouvre la connexion dès que le joueur revient
+        import("./firebaseWrk.js").then(({ reconnectFirebase }) => {
+            reconnectFirebase();
+        });
     }
 });
 

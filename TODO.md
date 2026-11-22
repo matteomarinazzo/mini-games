@@ -110,10 +110,7 @@
 
 
 
-* Ajouter des maps. idées ? 
-
-  * \-> mur arrondi / même pas de mur -> on tire trop fort, on sort.
-  * \-> plusieurs niveaux : commence a un étage, trou / entonoir/ pente nous fait descendre d un niveau etc. tremplin / pente pour nous faire remonté à des endroit (mur autour de chaque etage supérieur s'il faut viser un trou pour descendre ! puis suite soit en face, a gauche ou a droite)
+* Ajouter des maps. idées ?
 * Ajouter une boutique ? (-> balles / putt) -> moins de friction, plus legere, plus de force etc ? mais putt pas visible..
 * &#x20;
 
@@ -123,7 +120,5 @@
 
 
 
-* Room : faire comme little turismo : room publique / privée
-
-
+* 
 

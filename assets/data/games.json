@@ -277,11 +277,11 @@
       "rating": "0",
       "stars": "☆☆☆☆☆"
     },
-    "ball-sort": {
-      "path": "./games/ball-sort/index.html",
-      "name": "Ball Sort",
+    "traffic-jam": {
+      "path": "./games/traffic-jam/index.html",
+      "name": "Embouteillage",
       "emoji": "🧪",
-      "description": "Trie les boules colorées dans les flacons. Calme en apparence, mais terriblement addictif.",
+      "description": "Fais glisser les véhicules pour libérer la voiture rouge, niveau après niveau.",
       "tags": [
         "logic",
         "puzzle",
@@ -345,6 +345,22 @@
       "name": "Sudoku",
       "emoji": "🔢",
       "description": "Remplis la grille sans répéter de chiffres dans une ligne, une colonne ou un bloc. Quatre niveaux de difficulté t’attendent !",
+      "tags": [
+        "logic",
+        "puzzle",
+        "reflexion",
+        "solo"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    },
+    "ball-sort": {
+      "path": "./games/ball-sort/index.html",
+      "name": "Ball Sort",
+      "emoji": "🧪",
+      "description": "Trie les boules colorées dans les flacons. Calme en apparence, mais terriblement addictif.",
       "tags": [
         "logic",
         "puzzle",

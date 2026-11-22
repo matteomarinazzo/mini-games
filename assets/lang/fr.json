@@ -335,6 +335,10 @@
             "fill-it-all": {
                 "name": "Fill it All",
                 "description": "Glisse jusqu'au mur et peins toute la grille. Moins de coups que prévu, les pièces doublent."
+            },
+            "traffic-jam": {
+                "name": "Embouteillage",
+                "description": "Fais glisser les véhicules pour libérer la voiture rouge, niveau après niveau."
             }
         },
         "badges": {

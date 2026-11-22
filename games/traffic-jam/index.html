@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Embouteillage – Fais sortir la voiture rouge | Mini‑Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="./css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <meta name="description"
+        content="Jouez gratuitement à Embouteillage sur Mini‑Games. Faites glisser les véhicules pour libérer la voiture rouge, niveau après niveau, avec le moins de coups possible.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/traffic-jam/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Embouteillage – Fais sortir la voiture rouge | Mini‑Games">
+    <meta property="og:description"
+        content="Faites glisser les véhicules pour libérer la voiture rouge, niveau après niveau, avec le moins de coups possible.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/traffic-jam/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/traffic-jam.webp">
+    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Embouteillage – Fais sortir la voiture rouge | Mini‑Games">
+    <meta name="twitter:description"
+        content="Faites glisser les véhicules pour libérer la voiture rouge, niveau après niveau, avec le moins de coups possible.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/traffic-jam.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Embouteillage",
+      "url": "https://mini-games.ch/games/traffic-jam/",
+      "description": "Jeu de logique : faites glisser les véhicules pour libérer la voiture rouge, niveau après niveau.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Puzzle Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+    }
+    </script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+
+    <div class="overlay open" id="startOverlay">
+        <div class="modal start-modal">
+            <div class="gameover-emoji">🚗</div>
+            <h2 class="start-title">Embouteillage</h2>
+            <p class="start-text"><strong>Fais glisser</strong> les véhicules pour libérer la <strong>voiture
+                    rouge</strong>.<br>
+                Chaque glissement coûte <strong>1 coup</strong>.</p>
+            <p class="start-keys">Glisse au doigt ou à la souris · Échap pour la pause</p>
+            <button class="btn-sky" id="playBtn">Jouer</button>
+            <br><br>
+            <button class="btn-sky secondary" id="startRulesBtn">📖 Règles du jeu</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="rulesOverlay">
+        <div class="modal">
+            <button class="modal-close" id="rulesClose">✕</button>
+            <h2>📖 Règles d'Embouteillage</h2>
+            <section>
+                <h3>🎯 Objectif</h3>
+                <ul>
+                    <li>Libère le chemin de la <strong>voiture rouge</strong> jusqu'à la <strong>flèche de
+                            sortie</strong>.</li>
+                    <li>Chaque niveau te donne un nombre de <strong>coups</strong> limité.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🚗 Déplacer</h3>
+                <ul>
+                    <li>Un véhicule ne glisse que <strong>dans son sens</strong> et ne peut pas passer à travers un
+                        autre.</li>
+                    <li>Chaque glissement, quelle que soit sa longueur, coûte <strong>1 coup</strong>.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>⭐ Score</h3>
+                <ul>
+                    <li>Les <strong>coups restants</strong> à la sortie s'ajoutent à ton score.</li>
+                    <li>Plus tu avances, plus les niveaux sont <strong>difficiles</strong>.</li>
+                    <li>La partie s'arrête quand tu n'as <strong>plus de coups</strong>.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🏆 Records</h3>
+                <ul>
+                    <li>Classement selon le <strong>score</strong>, puis la <strong>durée la plus courte</strong> à
+                        score égal.</li>
+                    <li>Le chrono ne compte pas le temps en <strong>pause</strong>.</li>
+                    <li>Ta partie est <strong>sauvegardée</strong> : tu peux recharger la page. Le jeu fonctionne aussi
+                        <strong>hors ligne</strong>.
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h3>⌨️ Commandes</h3>
+                <ul>
+                    <li><strong>Glisser</strong> (doigt ou souris) – Déplacer un véhicule</li>
+                    <li><strong>Flèches</strong> – Déplacer le véhicule sélectionné</li>
+                    <li><strong>Échap</strong> – Pause</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+    <div class="overlay" id="pauseOverlay">
+        <div class="modal">
+            <h2>Pause</h2>
+            <div class="pause-menu">
+                <button class="btn-sky" id="resumeBtn">Reprendre</button>
+                <button class="btn-sky secondary" id="restartPauseBtn">Recommencer</button>
+                <button class="btn-sky secondary" id="menuPauseBtn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="gameoverOverlay">
+        <div class="modal">
+            <div class="gameover-emoji" id="goEmoji">🚧</div>
+            <div class="gameover-title" id="goTitle">Plus de coups !</div>
+            <div class="final-stats">
+                <div class="stat-row"><span>Score</span><span class="stat-val" id="goScore">0</span></div>
+                <div class="stat-row"><span>Niveau atteint</span><span class="stat-val" id="goLevel">1</span></div>
+                <div class="stat-row"><span>Durée</span><span class="stat-val" id="goDuration">0:00,0</span></div>
+                <div class="stat-row"><span>Record</span><span class="stat-val" id="goBest">—</span></div>
+            </div>
+            <div class="connection-status go-world" id="goWorldStatus"></div>
+            <button class="btn-sky" id="goRestartBtn">Rejouer</button>
+            <br><br>
+            <button class="btn-sky secondary" id="goMenuBtn">Menu</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="recordsOverlay">
+        <div class="modal records-modal">
+            <button class="modal-close" id="recordsClose">✕</button>
+            <h2 class="records-title">🏆 Records</h2>
+
+            <section class="records-section">
+                <h3>👤 Mon Record</h3>
+                <div class="record-grid">
+                    <div class="record-card">
+                        <span class="rc-label">Score</span>
+                        <span class="rc-value" id="recPersonalScore">—</span>
+                        <span class="rc-label">Temps</span>
+                        <span class="rc-value" id="recPersonalTime">—</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="records-section">
+                <h3>🌍 Record Mondial</h3>
+                <div class="record-grid">
+                    <div class="record-card global" id="recGlobalCard">
+                        <span class="rc-label">Score</span>
+                        <span class="rc-value" id="recGlobalScore">—</span>
+                        <span class="rc-label">Temps</span>
+                        <span class="rc-value" id="recGlobalTime">—</span>
+                    </div>
+                </div>
+                <div class="connection-status" id="recStatus">Synchronisation...</div>
+            </section>
+        </div>
+    </div>
+
+    <div class="hud">
+        <div class="hud-left">
+            <a href="../../index.html" class="icon-btn" title="Retour au menu" aria-label="Retour au menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </a>
+            <button class="icon-btn" id="rulesBtn" title="Règles du jeu" aria-label="Règles du jeu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+            </button>
+        </div>
+        <div class="hud-center">
+            <div class="hud-stat"><span class="score-label">Score</span><span class="score-value"
+                    id="scoreValue">0</span></div>
+            <div class="hud-stat"><span class="score-label">Durée</span><span class="score-value time"
+                    id="timeValue">0:00</span></div>
+        </div>
+        <div class="hud-right">
+            <button class="icon-btn" id="recordsBtn" title="Records" aria-label="Records">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+            </button>
+            <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <main class="play" id="play">
+        <h1 class="sr">Embouteillage</h1>
+        <div class="stat-bar">
+            <div class="stat-chip"><span class="chip-label">Niveau</span><span class="chip-value" id="lvlVal">1</span>
+            </div>
+            <div class="stat-chip"><span class="chip-label">Coups</span><span class="chip-value" id="movesVal">– /
+                    –</span></div>
+            <div class="stat-chip"><span class="chip-label">Record mondial</span><span class="chip-value"
+                    id="worldVal">—</span></div>
+        </div>
+        <div class="wrap">
+            <div class="board" id="board" role="application" aria-label="Plateau de jeu">
+                <div class="cells">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="exit" id="exit" aria-label="Sortie" role="button"><span></span></div>
+            </div>
+        </div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+    </main>
+
+    <div class="overlay" id="recordMessagePopup">
+        <div class="modal">
+            <h2>🏆 Nouveau Record !</h2>
+            <p>Tu as battu le record mondial. Laisse un message pour l'histoire :</p>
+            <div class="message-input-wrapper">
+                <input type="text" id="recordMsgInput" placeholder="Ton message..." maxlength="50" autocomplete="off">
+                <div class="char-counter" id="recordCharCounter">0/50</div>
+            </div>
+            <button class="btn-sky" id="saveRecordMsgBtn">Sauvegarder</button>
+        </div>
+    </div>
+
+    <script type="module" src="./js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

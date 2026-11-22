@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.66.2026-11-22";
+const CACHE_NAME = "mini-games-cache-v1.67.2026-11-22.1";
 
 const ASSETS_TO_CACHE = [
     '',
@@ -123,6 +123,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/netwalk.webp',
     'assets/logos/minigolf.webp',
     'assets/logos/fill-it-all.webp',
+    'assets/logos/traffic-jam.webp',
 
     // About
     'about/about.html',
@@ -784,6 +785,17 @@ const ASSETS_TO_CACHE = [
     'games/fill-it-all/js/core/shop.js',
     'games/fill-it-all/js/core/state.js',
     'games/fill-it-all/js/core/storage.js',
+
+    // Game: Traffic jam
+    'games/traffic-jam/index.html',
+    'games/traffic-jam/css/game.css',
+    'games/traffic-jam/js/game.js',
+    'games/traffic-jam/js/core/art.js',
+    'games/traffic-jam/js/core/generate.js',
+    'games/traffic-jam/js/core/records.js',
+    'games/traffic-jam/js/core/rules.js',
+    'games/traffic-jam/js/core/slover.js',
+    'games/traffic-jam/js/core/storage.js',
 ];
 
 // ─── 1. Installation ──────────────────────────────────────────────────────────

@@ -336,6 +336,10 @@
             "fill-it-all": {
                 "name": "Fill it All",
                 "descrition": "Schiebe dich bis zur Wand und male das gesamte Raster aus. Weniger Schritte als erwartet, die Kacheln verdoppeln sich."
+            },
+            "traffic-jam": {
+                "name": "Verkehrsstau",
+                "description": "Verschiebe die Fahrzeuge, um das rote Auto Level für Level freizubekommen."
             }
         },
         "badges": {

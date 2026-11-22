@@ -336,6 +336,10 @@
             "fill-it-all": {
                 "name": "Fill it All",
                 "description": "Slide to the wall and paint the entire grid. Fewer moves than expected, the tiles double."
+            },
+            "traffic-jam": {
+                "name": "TraJfic jam",
+                "description": "Slide the vehicles to free the red car, level after level."
             }
         },
         "badges": {

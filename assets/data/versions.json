@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.65.2026-11-20",
-    "lastUpdate": "2026-11-20",
+    "currentVersion": "1.66.2026-11-22",
+    "lastUpdate": "2026-11-22",
     "history": [
+        {
+            "version": "1.66.2026-11-22",
+            "date": "2026-11-22",
+            "changes": [
+                "Ajout du jeu Fill it All"
+            ]
+        },
         {
             "version": "1.65.2026-11-20",
             "date": "2026-11-20",

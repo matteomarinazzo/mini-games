@@ -677,7 +677,7 @@
       "path": "./games/minigolf/index.html",
       "name": "Minigolf 3D",
       "emoji": "⛳",
-      "description": "Minigolf en 3D : 12 maps variées. Seul, contre des IA ou en ligne jusqu'à 8 joueurs.",
+      "description": "Minigolf en 3D : 14 maps variées. Seul, contre des IA ou en ligne jusqu'à 8 joueurs.",
       "tags": [
         "sports",
         "physics",
@@ -930,6 +930,23 @@
       ],
       "badge": "action",
       "badgeText": "Action",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    },
+    "fill-it-all": {
+      "path": "./games/fill-it-all/index.html",
+      "name": "Fill it All",
+      "emoji": "🧊",
+      "description": "Glisse jusqu'au mur et peins toute la grille. Moins de coups que prévu, les pièces doublent.",
+      "tags": [
+        "arcade",
+        "logic",
+        "puzzle",
+        "reflexion",
+        "solo"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
       "rating": "0",
       "stars": "☆☆☆☆☆"
     },

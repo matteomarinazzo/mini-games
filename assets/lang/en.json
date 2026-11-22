@@ -331,7 +331,11 @@
             },
             "minigolf": {
                 "name": "Minigolf 3D",
-                "description": "3D Minigolf: 12 varied maps. Play alone, against AI, or online with up to 8 players."
+                "description": "3D Minigolf: 14 varied maps. Play alone, against AI, or online with up to 8 players."
+            },
+            "fill-it-all": {
+                "name": "Fill it All",
+                "description": "Slide to the wall and paint the entire grid. Fewer moves than expected, the tiles double."
             }
         },
         "badges": {

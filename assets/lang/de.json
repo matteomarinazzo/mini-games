@@ -331,7 +331,11 @@
             },
             "minigolf": {
                 "name": "Minigolf 3D",
-                "description": "3D-Minigolf: 12 abwechslungsreiche Karten. Spiele allein, gegen die KI oder online mit bis zu 8 Spielern."
+                "description": "3D-Minigolf: 14 abwechslungsreiche Karten. Spiele allein, gegen die KI oder online mit bis zu 8 Spielern."
+            },
+            "fill-it-all": {
+                "name": "Fill it All",
+                "descrition": "Schiebe dich bis zur Wand und male das gesamte Raster aus. Weniger Schritte als erwartet, die Kacheln verdoppeln sich."
             }
         },
         "badges": {

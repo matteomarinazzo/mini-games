@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.66.2026-11-20.4";
+const CACHE_NAME = "mini-games-cache-v1.66.2026-11-22";
 
 const ASSETS_TO_CACHE = [
     '',
@@ -122,6 +122,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/path.webp',
     'assets/logos/netwalk.webp',
     'assets/logos/minigolf.webp',
+    'assets/logos/fill-it-all.webp',
 
     // About
     'about/about.html',
@@ -771,6 +772,18 @@ const ASSETS_TO_CACHE = [
     'games/minigolf/js/core/maps.js',
     'games/minigolf/js/core/physics.js',
     'games/minigolf/js/core/render.js',
+
+    // Game: Fill it All
+    'games/fill-it-all/index.html',
+    'games/fill-it-all/css/game.css',
+    'games/fill-it-all/js/game.js',
+    'games/fill-it-all/js/core/art.js',
+    'games/fill-it-all/js/core/fx.js',
+    'games/fill-it-all/js/core/maps.js',
+    'games/fill-it-all/js/core/level.js',
+    'games/fill-it-all/js/core/shop.js',
+    'games/fill-it-all/js/core/state.js',
+    'games/fill-it-all/js/core/storage.js',
 ];
 
 // ─── 1. Installation ──────────────────────────────────────────────────────────

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fill it All – Jeu de puzzle glissant en ligne | Mini‑Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="index, follow">
+
+    <meta name="description"
+        content="Joue à Fill it All gratuitement : glisse jusqu'au mur et peins toute la grille. Moins de coups que prévu, les pièces doublent. Jouable sur mobile et ordinateur.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/fill-it-all/index.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Fill it All – Jeu de puzzle glissant en ligne | Mini‑Games">
+    <meta property="og:description"
+        content="Glisse jusqu'au mur, peins chaque case libre et bats le nombre de coups prévu pour doubler tes pièces.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/fill-it-all/index.html">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/fill-it-all.webp">
+    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fill it All – Jeu de puzzle glissant en ligne | Mini‑Games">
+    <meta name="twitter:description"
+        content="Glisse jusqu'au mur et peins toute la grille. Moins de coups que prévu, les pièces doublent.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/fill-it-all.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Fill it All",
+      "url": "https://mini-games.ch/games/fill-it-all/index.html",
+      "description": "Jeu de puzzle : glisse jusqu'au mur, peins toutes les cases libres de la grille et réussis en moins de coups que prévu pour doubler tes pièces.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Arcade Game", "Puzzle Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mini‑Games"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="./css/game.css">
+    <link rel="modulepreload" href="js/core/storage.js">
+    <link rel="modulepreload" href="js/core/level.js">
+    <link rel="modulepreload" href="js/core/state.js">
+    <link rel="modulepreload" href="js/core/shop.js">
+    <link rel="modulepreload" href="js/core/art.js">
+    <link rel="modulepreload" href="js/core/fx.js">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+
+    <div id="app" class="boot">
+
+        <header class="hud">
+            <div class="hud-left">
+                <a href="../../index.html" class="icon-btn" id="hubBtn" title="Retour au menu"
+                    aria-label="Retour au menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                </a>
+                <button class="icon-btn" id="rulesBtn" title="Règles du jeu" aria-label="Règles du jeu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="hud-center">
+                <span class="score-label" id="hudLabel">Fill it All</span>
+                <span class="score-value" id="hudTime" hidden>0:00</span>
+            </div>
+            <div class="hud-right">
+                <div class="coins" aria-live="polite">🪙 <span id="coins">0</span></div>
+                <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause" hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="4" width="4" height="16" />
+                        <rect x="14" y="4" width="4" height="16" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="play" id="play" hidden>
+            <div class="stage" id="stage">
+                <div class="board" id="board" role="img" aria-label="Grille de Fill it All"></div>
+            </div>
+        </main>
+
+        <div class="overlay open" id="startOverlay">
+            <div class="modal start-modal">
+                <div class="gameover-emoji">🧊</div>
+                <h1 class="start-title">Fill it All</h1>
+                <p class="start-text">Glisse jusqu'au <strong>mur</strong> et <strong>peins</strong> toute la grille.
+                    Moins de coups que prévu, les <strong>pièces doublent</strong>.</p>
+                <p class="start-keys">Glisse le doigt ou la souris dans une direction.<br>Chaque grille a une taille
+                    aléatoire.</p>
+                <div class="pause-menu">
+                    <button class="btn-sky" id="playBtn">Jouer</button>
+                    <button class="btn-sky btn-resume" id="continueBtn" hidden>Reprendre la partie</button>
+                    <button class="btn-sky secondary" id="shopBtn">🛒 Boutique</button>
+                </div>
+                <p class="start-keys menu-msg" id="menuMsg" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+
+        <div class="overlay" id="shopOverlay">
+            <div class="modal start-modal shop-modal">
+                <button class="modal-close" id="shopClose" aria-label="Fermer">✕</button>
+                <div class="gameover-emoji">🛒</div>
+                <h2 class="start-title">Boutique</h2>
+                <p class="start-text">Solde : 🪙 <strong id="shopCoins">0</strong></p>
+                <div class="tabs" id="shopTabs">
+                    <button class="tab on" data-tab="skins">Couleurs</button>
+                    <button class="tab" data-tab="gear">Accessoires</button>
+                    <button class="tab" data-tab="effects">Effets</button>
+                </div>
+                <div class="shop-grid" id="shopGrid"></div>
+                <p class="start-keys menu-msg" id="shopMsg" role="status" aria-live="polite"></p>
+                <div class="pause-menu">
+                    <button class="btn-sky secondary" id="shopBack">Retour au menu</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="pauseOverlay">
+            <div class="modal">
+                <h2>Pause</h2>
+                <div class="pause-menu">
+                    <button class="btn-sky" id="resumeBtn">Reprendre</button>
+                    <button class="btn-sky secondary danger" id="abandonBtn">Abandonner</button>
+                    <button class="btn-sky secondary" id="menuPauseBtn">Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="winOverlay">
+            <div class="modal win-modal" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+                <div class="gameover-emoji">🏆</div>
+                <div class="gameover-title" id="ovTitle">Grille peinte !</div>
+                <div class="win-record" id="ovRecord" hidden>⭐ Nouveau record !</div>
+                <div class="final-stats">
+                    <div class="stat-row"><span>Grille</span><span class="stat-val" id="ovSize">–</span></div>
+                    <div class="stat-row"><span>Coups</span><span class="stat-val" id="ovMoves">–</span></div>
+                    <div class="stat-row"><span>Temps</span><span class="stat-val" id="ovTime">–</span></div>
+                    <div class="stat-row total"><span>Pièces gagnées</span><span class="stat-val"><span class="x2"
+                                id="ovDouble" hidden>x2</span> <span id="ovCoins">–</span></span></div>
+                    <div class="stat-row total"><span>Nouveau solde</span><span class="stat-val" id="ovBalance">–</span>
+                    </div>
+                </div>
+                <div class="pause-menu">
+                    <button class="btn-sky" id="winAgain">Nouvelle grille</button>
+                    <button class="btn-sky secondary" id="winShop">🛒 Boutique</button>
+                    <button class="btn-sky secondary" id="winMenu">Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="rulesOverlay">
+            <div class="modal">
+                <button class="modal-close" id="rulesClose" aria-label="Fermer">✕</button>
+                <h2>📖 Règles de Fill it All</h2>
+                <section>
+                    <h3>🎯 Objectif</h3>
+                    <ul>
+                        <li>Peins <strong>toutes les cases libres</strong> de la grille.</li>
+                        <li>Les cases grises sont des <strong>murs</strong> : tu ne peux pas y entrer.</li>
+                        <li>Pas de vies, pas d'échec : tu peux jouer aussi longtemps que tu veux.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>🧊 Les glissades</h3>
+                    <ul>
+                        <li>Un coup = une glisse en ligne droite <strong>jusqu'au mur</strong> ou au bord.</li>
+                        <li>Tout le chemin, case de départ comprise, est peint.</li>
+                        <li>La peinture n'est pas un mur : tu peux <strong>repasser</strong> dessus.</li>
+                        <li>Un coup est définitif : il n'y a pas d'annulation.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>🖱️ Commandes</h3>
+                    <ul>
+                        <li><strong>Glisser</strong> (doigt ou souris) dans une direction pour lancer la glisse.</li>
+                        <li><strong>Flèches</strong>, <strong>WASD</strong> ou <strong>ZQSD</strong> au clavier.</li>
+                        <li><strong>Échap</strong> – Pause</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>🪙 Pièces</h3>
+                    <ul>
+                        <li>Chaque grille a un <strong>par</strong> : le nombre de coups de référence.</li>
+                        <li>Au par : <strong>30 pièces</strong>. Chaque tranche de 2 % de coups en plus retire 1 pièce
+                            (0 à +60 %).</li>
+                        <li>Finir en <strong>moins de coups que le par</strong> double les pièces.</li>
+                        <li>La taille de la grille est aléatoire, de 9×9 à 13×13.</li>
+                        <li>Abandonner ne rapporte aucune pièce.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="./js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

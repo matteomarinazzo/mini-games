@@ -2,21 +2,21 @@ RECUP TOKENS CLAUDE
 
 
 
-claude 1 -> 
+claude 1 ->
 
-claude 2 -> 
+claude 2 ->
 
-claude 3 -> 
+claude 3 ->
 
-claude 4 -> 
+claude 4 ->
 
-claude 5 -> 
+claude 5 -> 1640
 
-claude 6 -> 
+claude 6 ->
 
-claude 7 -> 
+claude 7 ->
 
-claude 8 -> 
+claude 8 ->
 
 
 
@@ -34,7 +34,7 @@ antigr 05 -> gemini : 27.11 0930 00% | claude : 27.11 0900 00%
 
 antigr 06 -> gemini : 27.11 2230 00% | claude : 27.11 2230 00%
 
-antigr 07 -> gemini : 24.11 1000 79% | claude : 27.11 2300 00%
+antigr 07 -> gemini : --.11 1000 100% | claude : 27.11 2300 00%
 
 antigr 08 -> gemini : 27.11 1300 85% | claude : 27.11 1300 00%
 

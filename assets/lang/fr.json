@@ -330,7 +330,11 @@
             },
             "minigolf": {
                 "name": "Minigolf 3D",
-                "description": "Minigolf en 3D : 12 maps variées. Seul, contre des IA ou en ligne jusqu'à 8 joueurs."
+                "description": "Minigolf en 3D : 14 maps variées. Seul, contre des IA ou en ligne jusqu'à 8 joueurs."
+            },
+            "fill-it-all": {
+                "name": "Fill it All",
+                "description": "Glisse jusqu'au mur et peins toute la grille. Moins de coups que prévu, les pièces doublent."
             }
         },
         "badges": {

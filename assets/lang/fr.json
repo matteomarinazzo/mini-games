@@ -339,6 +339,10 @@
             "traffic-jam": {
                 "name": "Embouteillage",
                 "description": "Fais glisser les véhicules pour libérer la voiture rouge, niveau après niveau."
+            },
+            "horizon": {
+                "name": "Horizon",
+                "description": "Lance l’avion, garde de la vitesse et va le plus loin possible sur une piste sans fin."
             }
         },
         "badges": {
@@ -411,7 +415,8 @@
             "sports": "🏆 Sports",
             "2d": "📏 2D",
             "music": "🎵 Musique",
-            "cards": "🃏 Cartes"
+            "cards": "🃏 Cartes",
+            "infinite": "♾️ Infini"
         }
     },
     "about": {

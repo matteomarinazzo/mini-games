@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.67.2026-11-22.1";
+const CACHE_NAME = "mini-games-cache-v1.67.2026-11-22.5";
 
 const ASSETS_TO_CACHE = [
     '',
@@ -124,6 +124,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/minigolf.webp',
     'assets/logos/fill-it-all.webp',
     'assets/logos/traffic-jam.webp',
+    'assets/logos/horizon.webp',
 
     // About
     'about/about.html',
@@ -796,6 +797,23 @@ const ASSETS_TO_CACHE = [
     'games/traffic-jam/js/core/rules.js',
     'games/traffic-jam/js/core/slover.js',
     'games/traffic-jam/js/core/storage.js',
+
+    // Game: Horizon
+    'games/horizon/index.html',
+    'games/horizon/css/game.css',
+    'games/horizon/js/game.js',
+    'games/horizon/js/core/gl.js',
+    'games/horizon/js/core/mesh.js',
+    'games/horizon/js/core/offline.js',
+    'games/horizon/js/core/physics.js',
+    'games/horizon/js/core/plane.js',
+    'games/horizon/js/core/records.js',
+    'games/horizon/js/core/render.js',
+    'games/horizon/js/core/shop.js',
+    'games/horizon/js/core/storage.js',
+    'games/horizon/js/core/storage.js',
+    'games/horizon/js/core/upgrades.js',
+    'games/horizon/js/core/world.js',
 ];
 
 // ─── 1. Installation ──────────────────────────────────────────────────────────

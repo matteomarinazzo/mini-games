@@ -340,6 +340,10 @@
             "traffic-jam": {
                 "name": "Verkehrsstau",
                 "description": "Verschiebe die Fahrzeuge, um das rote Auto Level für Level freizubekommen."
+            },
+            "horizon": {
+                "name": "Horizon",
+                "description": "Starten Sie das Flugzeug, halten Sie die Geschwindigkeit und fliegen Sie auf einer endlosen Startbahn so weit wie möglich."
             }
         },
         "badges": {
@@ -412,7 +416,8 @@
             "sports": "🏆 Sports",
             "2d": "📏 2D",
             "music": "🎵 Musik",
-            "cards": "🃏 Karten"
+            "cards": "🃏 Karten",
+            "infinite": "♾️ Endlos"
         }
     },
     "about": {

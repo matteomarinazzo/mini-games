@@ -6,13 +6,12 @@
 
 
 
-1. Embouteillage
-2. jeu avion lancé + amélioration (plane evolution mais infini)
-3. Copier jeu du rois dans almanac
-4. echec ?
-5. uno
-6. (Entre les lignes)
-7. (Mindplay : Ordre : Mémorise plusieurs éléments, puis remets-les dans l’ordre où ils sont apparus. (ordre, mais quoi ?))
+1. jeu avion lancé + amélioration (plane evolution mais infini)
+2. Copier jeu du rois dans almanac
+3. echec ?
+4. uno
+5. (Entre les lignes)
+6. (Mindplay : Ordre : Mémorise plusieurs éléments, puis remets-les dans l’ordre où ils sont apparus. (ordre, mais quoi ?))
 
 
 
@@ -34,15 +33,7 @@ essayé, mais echec. lent, bug, pas beau, pas pratique, trop facile -> retenter 
 
 
 
-3\. (Embouteillage
-
-Des véhicules sont bloqués sur une grille. Il faut les déplacer dans le bon ordre pour libérer la sortie, avec un nombre de mouvements limité. Une variante originale du puzzle de logique, avec des niveaux faits à la main.) -> aucune version exploitable. projet abandonné. partir sur des niveaux prédéfinis et testés ?
-
-nouvelle methode : comme génération fill it all (voit "jeux a ajouter" mammouth)
-
-
-
-4\. golf 3 d avec voiturette et parcours complet
+3\. golf 3 d avec voiturette et parcours complet
 
 
 

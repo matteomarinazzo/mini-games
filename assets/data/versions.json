@@ -6,7 +6,9 @@
             "version": "1.67.2026-11-22",
             "date": "2026-11-22",
             "changes": [
+                "Ajout du jeu Horizon",
                 "Ajout du jeu Embouteillage",
+                "Gestion de connexion et déconnexion Firebase quand onglet inactif",
                 "Minigolf 3D : rooms publiques multijoueur avec pagination, liste scrollable compacte et synchronisation Firebase en temps réel"
             ]
         },

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Horizon – Lance l’avion en papier le plus loin possible | Mini‑Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a1c13">
+
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <meta name="description"
+        content="Jouez gratuitement à Horizon sur Mini‑Games. Lancez l’avion en papier, gardez de la vitesse, allez le plus loin possible sur une piste sans fin.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/horizon/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Horizon – Lance l’avion en papier le plus loin possible | Mini‑Games">
+    <meta property="og:description"
+        content="Lancez l’avion en papier, gardez de la vitesse, allez le plus loin possible sur une piste sans fin.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/horizon/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/horizon.webp">
+    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Horizon – Lance l’avion en papier le plus loin possible | Mini‑Games">
+    <meta name="twitter:description"
+        content="Lancez l’avion en papier, gardez de la vitesse, allez le plus loin possible sur une piste sans fin.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/horizon.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Horizon",
+      "url": "https://mini-games.ch/games/horizon/",
+      "description": "Jeu d’arcade : lancez l’avion en papier et allez le plus loin possible sur une piste sans fin.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Arcade Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+    }
+    </script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body data-phase="base">
+
+    <div class="stage" id="stage">
+        <canvas id="cv" role="img" aria-label="Piste de lancement de l’avion en papier, vue de derrière"></canvas>
+        <header class="intro" id="intro">
+            <h1>Horizon</h1>
+            <p>Lance l’avion, garde de la vitesse, va le plus loin possible.</p>
+        </header>
+        <div class="call" id="call"><span>Cliquer pour jouer</span></div>
+        <div class="ups" id="ups">
+            <button class="up" type="button" data-i="0"><b>Puissance</b><span class="lv"></span><span
+                    class="co"></span></button>
+            <button class="up" type="button" data-i="1"><b>Réservoir</b><span class="lv"></span><span
+                    class="co"></span></button>
+            <button class="up" type="button" data-i="2"><b>Revenu</b><span class="lv"></span><span
+                    class="co"></span></button>
+            <button class="up" type="button" data-i="3"><b>Hors ligne</b><span class="lv"></span><span
+                    class="co"></span></button>
+        </div>
+    </div>
+    <div class="coin-chip">🪙 <span id="coins">0</span></div>
+    <div class="gauge" id="gauge"><i id="gaugeFill"></i></div>
+
+    <div class="overlay" id="endOverlay">
+        <div class="modal win-modal">
+            <div class="gameover-title win-title">🛩️ Vol terminé</div>
+            <div class="win-record" id="eRecord" hidden>🏆 Nouveau record !</div>
+            <div class="win-note" id="eNote" hidden></div>
+            <div class="final-stats">
+                <div class="stat-row"><span>Distance parcourue</span><span class="stat-val" id="eDist">0 m</span></div>
+                <div class="stat-row"><span>Rapport</span><span class="stat-val" id="eRate">1 pièce/m</span></div>
+                <div class="stat-row"><span>Pièces gagnées</span><span class="stat-val" id="eEarn">+0</span></div>
+            </div>
+            <div class="wr-box" id="wrBox" hidden>
+                <p class="sub" id="wrText">Tu as battu le record mondial. Laisse un message pour l’histoire :</p>
+                <div class="message-input-wrapper">
+                    <input type="text" id="recordMsgInput" placeholder="Ton message..." maxlength="50"
+                        autocomplete="off">
+                    <div class="char-counter" id="recordCharCounter">0/50</div>
+                </div>
+                <button class="btn-sky" id="saveRecordMsgBtn" type="button">Sauvegarder</button>
+            </div>
+            <div class="pause-menu">
+                <button class="btn-sky" id="closeBtn" type="button">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="offOverlay">
+        <div class="modal win-modal">
+            <div class="gameover-emoji">🌙</div>
+            <div class="gameover-title win-title">De retour !</div>
+            <div class="final-stats">
+                <div class="stat-row"><span>Temps absent</span><span class="stat-val" id="oAway">–</span></div>
+                <div class="stat-row"><span>Maximum comptabilisé</span><span class="stat-val" id="oMax">12 h</span>
+                </div>
+                <div class="stat-row"><span>Pièces par minute</span><span class="stat-val" id="oRate">–</span></div>
+                <div class="stat-row"><span>Pièces gagnées</span><span class="stat-val" id="oCoins">–</span></div>
+            </div>
+            <div class="pause-menu">
+                <button class="btn-sky" id="offClose" type="button">Continuer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="shopOverlay">
+        <div class="modal start-modal shop-modal">
+            <button class="modal-close" id="shopClose" aria-label="Fermer">✕</button>
+            <div class="gameover-emoji">🛒</div>
+            <h2 class="start-title">Boutique</h2>
+            <p class="start-text">Solde : 🪙 <strong id="shopCoins">0</strong></p>
+            <div class="tabs" id="shopTabs">
+                <button class="tab on" data-tab="planes" type="button">Avions</button>
+                <button class="tab" data-tab="liveries" type="button">Couleurs</button>
+            </div>
+            <div class="shop-grid" id="shopGrid"></div>
+            <p class="start-keys menu-msg" id="shopMsg" role="status" aria-live="polite"></p>
+            <div class="pause-menu">
+                <button class="btn-sky secondary" id="shopBack" type="button">Retour</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="rankOverlay">
+        <div class="modal records-modal">
+            <button class="modal-close" id="rankClose" aria-label="Fermer">✕</button>
+            <h2 class="records-title">🏆 Classement</h2>
+            <section class="records-section">
+                <h3>🌍 Top 10 mondial</h3>
+                <div class="rank-list" id="rankList"></div>
+                <div class="rank-sep" id="rankSep"></div>
+                <div class="rank-list" id="rankMe"></div>
+                <div class="connection-status" id="rankStatus">Synchronisation...</div>
+            </section>
+        </div>
+    </div>
+
+    <div class="overlay" id="rulesOverlay">
+        <div class="modal">
+            <button class="modal-close" id="rulesClose" aria-label="Fermer">✕</button>
+            <h2>📖 Règles d'Horizon</h2>
+            <section>
+                <h3>🎯 Objectif</h3>
+                <ul>
+                    <li>Lance l'avion en papier et va le <strong>plus loin possible</strong> sur la piste sans fin.</li>
+                    <li>Chaque mètre rapporte des <strong>pièces</strong> pour acheter des améliorations.</li>
+                    <li>Le monde est le même pour tous : plus tu vas loin, plus tu changes de paysage.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🚀 Le lancer</h3>
+                <ul>
+                    <li><strong>Toucher</strong> l'écran (hors boutons) arme le lancer : les boutons s'effacent.</li>
+                    <li><strong>Tirer vers le bas</strong> – Plus tu tires, plus l'avion part vite.</li>
+                    <li><strong>Relâcher</strong> – Lance l'avion. Une traction trop faible annule le lancer.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>✈️ Le vol</h3>
+                <ul>
+                    <li>L'avion avance seul. <strong>Maintenir</strong> (doigt, clic ou Espace) brûle de l'essence et le
+                        pousse.</li>
+                    <li>Relâcher ne consomme rien : il plane et perd doucement vitesse et altitude, comme un vrai
+                        planeur.</li>
+                    <li>Plus il va vite, plus il monte ; trop lent, il décroche, pique du nez et se pose.</li>
+                    <li>Au sol il <strong>glisse</strong> jusqu'à l'arrêt : la glisse compte dans la distance.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🛠️ Améliorations</h3>
+                <ul>
+                    <li><strong>Puissance</strong> – Vitesse de lancement.</li>
+                    <li><strong>Réservoir</strong> – Plus d'essence.</li>
+                    <li><strong>Revenu</strong> – Plus de pièces par mètre.</li>
+                    <li><strong>Hors ligne</strong> – Pièces gagnées par minute d'absence (12 h maximum).</li>
+                    <li>Les achats se font hors vol. Les niveaux sont illimités.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🛒 Boutique</h3>
+                <ul>
+                    <li>Achète d'autres <strong>avions</strong> et d'autres <strong>couleurs</strong> avec tes pièces.
+                    </li>
+                    <li>C'est purement esthétique : les performances ne changent pas.</li>
+                    <li>La boutique est accessible hors vol.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🏆 Classement</h3>
+                <ul>
+                    <li>Un classement mondial des 10 plus longues distances.</li>
+                    <li>Ta meilleure distance est toujours affichée, même hors ligne.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+    <div class="hud">
+        <div class="hud-left">
+            <a href="../../index.html" class="icon-btn" title="Retour au menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </a>
+            <button class="icon-btn" id="rulesBtn" title="Règles du jeu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+            </button>
+        </div>
+        <div class="hud-center">
+            <span class="score-label" id="hudLabel">Meilleure distance</span>
+            <span class="score-value" id="hudValue">0 m</span>
+        </div>
+        <div class="hud-right">
+            <button class="icon-btn" id="shopBtn" title="Boutique">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1" />
+                    <circle cx="20" cy="21" r="1" />
+                    <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                </svg>
+            </button>
+            <button class="icon-btn" id="rankBtn" title="Classement mondial">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="5" width="6" height="16" />
+                    <rect x="2" y="11" width="7" height="10" />
+                    <rect x="15" y="14" width="7" height="7" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

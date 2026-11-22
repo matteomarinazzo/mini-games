@@ -101,3 +101,6 @@ export const getOnValue = () => dbFunctions.onValue;
 export const getUpdate = () => dbFunctions.update;
 export const getRemove = () => dbFunctions.remove;
 export const getServerTimestamp = () => dbFunctions.serverTimestamp;
+// Gestion de déconnexion et reconnexion automatique
+export const getGoOffline = () => dbFunctions.goOffline;
+export const getGoOnline = () => dbFunctions.goOnline;

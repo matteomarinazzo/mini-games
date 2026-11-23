@@ -348,6 +348,10 @@
             "kings": {
                 "name": "Könige",
                 "description": "Setze in jeder Zeile, jeder Spalte und jeder Farbe genau einen König, ohne dass sich zwei Könige berühren. Genau eine Lösung pro Raster, von 5×5 bis 8×8."
+            },
+            "molecule": {
+                "name": "Molekül",
+                "description": "Verbinde die Atome: Jede Zahl gibt an, wie viele Bindungen das Atom hat, und alle zusammen müssen ein einziges Molekül bilden. Einfach- oder Doppelbindungen, von 6×6 bis 10×10."
             }
         },
         "badges": {

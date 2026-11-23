@@ -348,6 +348,10 @@
             "kings": {
                 "name": "Kings",
                 "description": "Place one king in each row, column and color, with no two kings touching. One solution per grid, from 5×5 to 8×8."
+            },
+            "molecule": {
+                "name": "Molecule",
+                "description": "Connect the atoms: each number is its count of bonds, and everything must form a single molecule. Single or double bonds, from 6×6 to 10×10."
             }
         },
         "badges": {

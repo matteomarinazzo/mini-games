@@ -23,9 +23,10 @@ async function initFirebase() {
     const fbApp = await import("https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js");
     const fbDb = await import("https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js");
     const fbAuth = await import("https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js");
+    // Détection de l'environnement : local/test vs production
+    const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname) || window.location.hostname.endsWith('.local');
 
-    // PROD
-    const firebaseConfig = {
+    const configProd = {
       apiKey: "AIzaSyBatdWjY9IrFlYm9wAiAsAXqGkhxwCu5NI",
       authDomain: "mini-games-plateform-prod.firebaseapp.com",
       databaseURL: "https://mini-games-plateform-prod-default-rtdb.europe-west1.firebasedatabase.app",
@@ -35,19 +36,18 @@ async function initFirebase() {
       appId: "1:258352713120:web:5bcf389180ee44fb1ca8c5"
     };
 
-    /*
-    // DEV
-    const firebaseConfig = {
+    const configDev = {
       apiKey: "AIzaSyAxrG6G0Lkx2NdE6nDivnJAf2ypyB3CBjc",
       authDomain: "mini-games-plateform.firebaseapp.com",
       databaseURL: "https://mini-games-plateform-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "mini-games-plateform",
       storageBucket: "mini-games-plateform.firebasestorage.app",
       messagingSenderId: "1067265936234",
-      appId: "1:1067265936234:web:147fed257ea5c9409df313",
-      runTransaction: fbDb.runTransaction,
+      appId: "1:1067265936234:web:147fed257ea5c9409df313"
     };
-    */
+
+    const firebaseConfig = isLocal ? configDev : configProd;
+    console.log(`🔥 Firebase initialisé en mode : ${isLocal ? 'DEV (Local)' : 'PROD'}`);
 
     app = fbApp.initializeApp(firebaseConfig);
     database = fbDb.getDatabase(app);

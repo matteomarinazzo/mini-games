@@ -6,7 +6,7 @@
             "version": "1.67.2026-11-23",
             "date": "2026-11-23",
             "changes": [
-                "Modification du gitignore",
+                "Modification du firebase-config.js afin de changer dynamiquement de config en fonction de l'url",
                 "Passage à l'hébergement Cloudflare Page"
             ]
         },

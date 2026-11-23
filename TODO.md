@@ -112,13 +112,4 @@
 
 * Ajouter des maps. idées ?
 * Ajouter une boutique ? (-> balles / putt) -> moins de friction, plus legere, plus de force etc ? mais putt pas visible..
-* &#x20;
-
-
-
-#### Multijoueur
-
-
-
-* 
 

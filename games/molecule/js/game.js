@@ -249,9 +249,74 @@ function hit(e) {
     const i = c >= 0 && r >= 0 && c < g.n && r < g.n ? r * g.n + c : -1;
     return { fx, fy, i, atom: i >= 0 ? g.at[i] : -1 };
 }
+function aimLine(aIdx, fx, fy) {
+    if (!g || aIdx < 0 || aIdx >= g.atoms.length) return { x: fx, y: fy, target: -1, reached: false };
+    const a = g.atoms[aIdx];
+    const ax = a.c + 0.5, ay = a.r + 0.5;
+    const dx = fx - ax, dy = fy - ay;
+
+    if (Math.hypot(dx, dy) < 0.05) {
+        return { x: ax, y: ay, target: -1, reached: false };
+    }
+
+    // 1) 4 directions : alignement sur l'angle de 90° le plus proche
+    let dr = 0, dc = 0, dist = 0;
+    if (Math.abs(dx) >= Math.abs(dy)) {
+        dc = dx >= 0 ? 1 : -1;
+        dist = Math.abs(dx);
+    } else {
+        dr = dy >= 0 ? 1 : -1;
+        dist = Math.abs(dy);
+    }
+
+    // Trouver la première molécule dans cette direction
+    let target = -1;
+    let r = a.r + dr, c = a.c + dc;
+    while (r >= 0 && r < g.n && c >= 0 && c < g.n) {
+        const idx = r * g.n + c;
+        if (g.at[idx] >= 0) {
+            target = g.at[idx];
+            break;
+        }
+        r += dr;
+        c += dc;
+    }
+
+    let x = ax, y = ay, reached = false;
+    if (target >= 0) {
+        const b = g.atoms[target];
+        const bx = b.c + 0.5, by = b.r + 0.5;
+        const distToB = Math.abs(bx - ax) + Math.abs(by - ay);
+
+        // 2) Bloquer le trait à la molécule dès qu'elle est atteinte ou dépassée
+        if (dist >= distToB - 0.4) {
+            x = bx;
+            y = by;
+            reached = true;
+        } else {
+            x = ax + dc * dist;
+            y = ay + dr * dist;
+        }
+    } else {
+        // Pas de molécule dans cette direction : borner aux bords de la grille
+        const maxDist = dc > 0 ? (g.n - 0.5 - ax) : dc < 0 ? (ax - 0.5) : dr > 0 ? (g.n - 0.5 - ay) : (ay - 0.5);
+        const clamped = Math.max(0, Math.min(dist, Math.max(0, maxDist)));
+        x = ax + dc * clamped;
+        y = ay + dr * clamped;
+    }
+
+    return { x, y, target, reached };
+}
+
 function ghost(x, y) {
+    if (!g || !g.sel) return;
     const a = g.atoms[g.sel.a], gh = boardEl.querySelector('.gh');
-    if (gh) gh.innerHTML = offsets(g.sel.n).map((o) => bondLine(a.c + .5, a.r + .5, x, y, o)).join('');
+    if (!gh || !a) return;
+    if (Math.hypot(x - (a.c + .5), y - (a.r + .5)) < 0.05) {
+        gh.innerHTML = '';
+        return;
+    }
+    gh.innerHTML = offsets(g.sel.n).map((o) => bondLine(a.c + .5, a.r + .5, x, y, o)).join('');
 }
 function link(a, b) {
     const sel = g.sel;
@@ -293,15 +358,23 @@ boardEl.addEventListener('pointermove', (e) => {
         if (!g.sel || g.sel.a !== drag.a) g.sel = { a: drag.a, n: 1, t: 0 };
         redraw();
     }
-    if (drag.moved) { const [x, y] = pos(e); ghost(x, y); }
+    if (drag.moved && drag.a >= 0) {
+        const [fx, fy] = pos(e);
+        const aim = aimLine(drag.a, fx, fy);
+        ghost(aim.x, aim.y);
+    }
 });
 boardEl.addEventListener('pointerup', (e) => {
     const d = drag;
     drag = null;
     if (!d || state !== 'play') return;
     const p = hit(e);
-    if (d.moved) {
-        if (g.sel && p.atom >= 0 && p.atom !== g.sel.a) link(g.sel.a, p.atom); else g.sel = null;
+    if (d.moved && d.a >= 0) {
+        const [fx, fy] = pos(e);
+        const aim = aimLine(d.a, fx, fy);
+        const target = (aim.reached && aim.target >= 0) ? aim.target : (p.atom >= 0 ? p.atom : -1);
+        if (g.sel && target >= 0 && target !== g.sel.a) link(g.sel.a, target);
+        else g.sel = null;
     } else tap(p);
     afterMove();
 });

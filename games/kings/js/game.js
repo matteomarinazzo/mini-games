@@ -189,12 +189,36 @@ async function generate(n, token) {
     }
 }
 
+const DOUBLE_CLICK_MS = 500;
+let lastClickTime = 0, lastClickIndex = -1;
+
 boardEl.addEventListener('click', (e) => {
     const el = e.target.closest('.cell');
     if (state !== 'play' || !el) return;
     const i = Number(el.dataset.i);
     g.started = true;
-    g.cells[i] = g.cells[i] === 0 && blocked(g.n, g.zone, g.cells).has(i) ? 2 : (g.cells[i] + 1) % 3;
+    const now = performance.now();
+    const isDoubleClick = (lastClickIndex === i && (now - lastClickTime) < DOUBLE_CLICK_MS);
+
+    if (isDoubleClick) {
+        g.cells[i] = 2;
+        lastClickIndex = -1;
+        lastClickTime = 0;
+    } else {
+        if (g.cells[i] === 2) {
+            g.cells[i] = 0;
+            lastClickIndex = -1;
+            lastClickTime = 0;
+        } else if (g.cells[i] === 1) {
+            g.cells[i] = 0;
+            lastClickIndex = i;
+            lastClickTime = now;
+        } else {
+            g.cells[i] = 1;
+            lastClickIndex = i;
+            lastClickTime = now;
+        }
+    }
     redraw(); save();
     if (isWon(g)) win();
 });
@@ -217,6 +241,7 @@ function showBoard() {
 
 async function startGame() {
     closeOverlays();
+    lastClickIndex = -1; lastClickTime = 0;
     resumeAfterInfo = false; pendingWorld = null;
     state = 'gen';
     const token = ++genToken;

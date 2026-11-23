@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Coquilles de partie : pas des pages de contenu
+Disallow: /*/game.html
+Disallow: /*/standard3x3.html
+Disallow: /*/big5x5.html
+Disallow: /*/ultimate.html
+
+Sitemap: https://mini-games.ch/sitemap.xml

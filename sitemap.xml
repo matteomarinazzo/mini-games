@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Page d'accueil -->
+  <url>
+    <loc>https://mini-games.ch/</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- About -->
+  <url>
+    <loc>https://mini-games.ch/about/about.html</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <!-- Privacy -->
+  <url>
+    <loc>https://mini-games.ch/privacy</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Morpion -->
+  <url>
+    <loc>https://mini-games.ch/games/morpion/</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Snow Digger -->
+  <url>
+    <loc>https://mini-games.ch/games/snow-digger/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Casse-briques -->
+  <url>
+    <loc>https://mini-games.ch/games/casse-briques/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Ball Sort -->
+  <url>
+    <loc>https://mini-games.ch/games/ball-sort/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Pong -->
+  <url>
+    <loc>https://mini-games.ch/games/pong/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Casino -->
+  <url>
+    <loc>https://mini-games.ch/games/casino/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Funfair -->
+  <url>
+    <loc>https://mini-games.ch/games/funfair/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Lost Below -->
+  <url>
+    <loc>https://mini-games.ch/games/lostBelow/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Block Puzzle -->
+  <url>
+    <loc>https://mini-games.ch/games/block-puzzle/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Battleship -->
+  <url>
+    <loc>https://mini-games.ch/games/battleship/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Layer Pile -->
+  <url>
+    <loc>https://mini-games.ch/games/layer-pile/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Draw and Guess -->
+  <url>
+    <loc>https://mini-games.ch/games/draw-guess/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Falling Blocks -->
+  <url>
+    <loc>https://mini-games.ch/games/falling-blocks/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Lights Out Reflex -->
+  <url>
+    <loc>https://mini-games.ch/games/lights-out-reflex/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- GeoQuiz -->
+  <url>
+    <loc>https://mini-games.ch/games/geoquiz/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Where Am I -->
+  <url>
+    <loc>https://mini-games.ch/games/where-am-i/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Punch Reflex -->
+  <url>
+    <loc>https://mini-games.ch/games/punch-reflex/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Rocketeer -->
+  <url>
+    <loc>https://mini-games.ch/games/rocketeer/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Race Manager -->
+  <url>
+    <loc>https://mini-games.ch/games/race-manager/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Sudoku -->
+  <url>
+    <loc>https://mini-games.ch/games/sudoku/</loc>
+    <lastmod>2026-10-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Rush Highway -->
+  <url>
+    <loc>https://mini-games.ch/games/rush-highway/</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Wiki Challenge -->
+  <url>
+    <loc>https://mini-games.ch/games/wiki-challenge/</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Minesweeper -->
+  <url>
+    <loc>https://mini-games.ch/games/minesweeper/</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- At your own risk -->
+  <url>
+    <loc>https://mini-games.ch/games/at-your-own-risk/</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Letter by Letter -->
+  <url>
+    <loc>https://mini-games.ch/games/letter-by-letter/</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Ball Rush -->
+  <url>
+    <loc>https://mini-games.ch/games/ball-rush/</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Crossword -->
+  <url>
+    <loc>https://mini-games.ch/games/corssword/</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Snake -->
+  <url>
+    <loc>https://mini-games.ch/games/snake/</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Maze 3D -->
+  <url>
+    <loc>https://mini-games.ch/games/maze/</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Color Rush -->
+  <url>
+    <loc>https://mini-games.ch/games/color-rush/</loc>
+    <lastmod>2026-10-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mindplay: Lights -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-lights/</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mindplay: Sequence -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-sequence/</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mindplay: Pairs -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-pairs/</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mindplay: Words -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-words/</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mindplay: Numbers -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-numbers/</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mindplay: Differences -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-differences/</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mindplay: Shapes -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-shapes/</loc>
+    <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- CultureQuiz -->
+  <url>
+    <loc>https://mini-games.ch/games/culturequiz/</loc>
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Billard -->
+  <url>
+    <loc>https://mini-games.ch/games/billard/</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mystery Page -->
+  <url>
+    <loc>https://mini-games.ch/games/mystery-page/</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Tap to Fly -->
+  <url>
+    <loc>https://mini-games.ch/games/tap-to-fly/</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- 2048 -->
+  <url>
+    <loc>https://mini-games.ch/games/2048/</loc>
+    <lastmod>2026-10-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Connected -->
+  <url>
+    <loc>https://mini-games.ch/games/connected/</loc>
+    <lastmod>2026-10-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+    
+  <!-- Nonogram -->
+  <url>
+    <loc>https://mini-games.ch/games/nonogram/</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mindplay: Trail -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-trail/</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Fruit-Cutter -->
+  <url>
+    <loc>https://mini-games.ch/games/fruit-cutter/</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Hangman -->
+  <url>
+    <loc>https://mini-games.ch/games/hangman/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Beatfall -->
+  <url>
+    <loc>https://mini-games.ch/games/beatfall/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Orbit -->
+  <url>
+    <loc>https://mini-games.ch/games/orbit/</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Skyjo -->
+  <url>
+    <loc>https://mini-games.ch/games/skyjo/</loc>
+    <lastmod>2026-10-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Endless Hall -->
+  <url>
+    <loc>https://mini-games.ch/games/endless-hall/</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Balloon Rise -->
+  <url>
+    <loc>https://mini-games.ch/games/balloon-rise/</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Little Turismo -->
+  <url>
+    <loc>https://mini-games.ch/games/little-turismo/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Anagram -->
+  <url>
+    <loc>https://mini-games.ch/games/anagram/</loc>
+    <lastmod>2026-10-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Four in a row -->
+  <url>
+    <loc>https://mini-games.ch/games/four-in-a-row/</loc>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Target Count -->
+  <url>
+    <loc>https://mini-games.ch/games/target-count/</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Escape Game -->
+  <url>
+    <loc>https://mini-games.ch/games/escape-game/</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Aires -->
+  <url>
+    <loc>https://mini-games.ch/games/aires/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Path -->
+  <url>
+    <loc>https://mini-games.ch/games/path/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Netwalk -->
+  <url>
+    <loc>https://mini-games.ch/games/netwalk/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Minigolf 3D -->
+  <url>
+    <loc>https://mini-games.ch/games/minigolf/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+   <!-- Fill it All -->
+  <url>
+    <loc>https://mini-games.ch/games/fill-it-all/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Traffic jam -->
+  <url>
+    <loc>https://mini-games.ch/games/traffic-jam/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Horizon -->
+  <url>
+    <loc>https://mini-games.ch/games/horizon/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Kings -->
+  <url>
+    <loc>https://mini-games.ch/games/kings/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Molecule -->
+  <url>
+    <loc>https://mini-games.ch/games/molecule/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

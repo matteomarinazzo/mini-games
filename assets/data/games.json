@@ -453,6 +453,22 @@
       "rating": "0",
       "stars": "☆☆☆☆☆"
     },
+    "molecule": {
+      "path": "./games/molecule/index.html",
+      "name": "Molécule",
+      "emoji": "⚛️",
+      "description": "Relie les atomes : chaque chiffre est son nombre de liens, et tout doit former une seule molécule. Liens simples ou doubles, de 6×6 à 10×10.",
+      "tags": [
+        "logic",
+        "puzzle",
+        "reflexion",
+        "solo"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    },
     "nonogram": {
       "path": "./games/nonogram/index.html",
       "name": "Nonogram",

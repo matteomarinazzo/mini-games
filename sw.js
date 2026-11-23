@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.68.2026-11-23.0";
+const CACHE_NAME = "mini-games-cache-v1.68.2026-11-23.2";
 
 const ASSETS_TO_CACHE = [
     '',
@@ -126,6 +126,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/traffic-jam.webp',
     'assets/logos/horizon.webp',
     'assets/logos/kings.webp',
+    'assets/logos/molecule.webp',
 
     // About
     'about/about.html',
@@ -820,6 +821,11 @@ const ASSETS_TO_CACHE = [
     'games/kings/index.html',
     'games/kings/css/game.css',
     'games/kings/js/game.js',
+
+    // Game: Molecule
+    'games/molecule/index.html',
+    'games/molecule/css/game.css',
+    'games/molecule/js/game.js',
 ];
 
 // ─── 1. Installation ──────────────────────────────────────────────────────────

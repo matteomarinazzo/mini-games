@@ -1045,5 +1045,23 @@
       "rating": "0",
       "stars": "☆☆☆☆☆"
     }
+  },
+  "test": {
+    "test-cloudflare": {
+      "path": "./games/cloudlare/index.html",
+      "name": "Cloudflare",
+      "emoji": "🎡",
+      "description": "Gagne des tickets et remporte tous les prix de la fête foraine ! Choisis ton budget et tente ta chance.",
+      "tags": [
+        "tickets",
+        "skill",
+        "games",
+        "solo"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    }
   }
 }

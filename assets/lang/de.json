@@ -344,6 +344,10 @@
             "horizon": {
                 "name": "Horizon",
                 "description": "Starten Sie das Flugzeug, halten Sie die Geschwindigkeit und fliegen Sie auf einer endlosen Startbahn so weit wie möglich."
+            },
+            "kings": {
+                "name": "Könige",
+                "description": "Setze in jeder Zeile, jeder Spalte und jeder Farbe genau einen König, ohne dass sich zwei Könige berühren. Genau eine Lösung pro Raster, von 5×5 bis 8×8."
             }
         },
         "badges": {

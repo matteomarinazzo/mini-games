@@ -344,6 +344,10 @@
             "horizon": {
                 "name": "Horizon",
                 "description": "Launch the plane, maintain speed, and go as far as possible on an endless runway."
+            },
+            "kings": {
+                "name": "Kings",
+                "description": "Place one king in each row, column and color, with no two kings touching. One solution per grid, from 5×5 to 8×8."
             }
         },
         "badges": {

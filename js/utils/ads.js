@@ -91,13 +91,13 @@ export function handleSmartLink(gameId) {
     clickCount++;
     sessionStorage.setItem('mg_ad_click_count', clickCount.toString());
 
-    if (clickCount >= 10) {
-        sessionStorage.setItem('mg_ad_click_count', '0');
-        sessionStorage.setItem('mg_pending_game_launch', gameId);
-
-        window.open(SMART_LINK_URL, "_blank");
-        return true;
-    }
+    //if (clickCount >= 10) {
+    //    sessionStorage.setItem('mg_ad_click_count', '0');
+    //    sessionStorage.setItem('mg_pending_game_launch', gameId);
+    //
+    //    window.open(SMART_LINK_URL, "_blank");
+    //    return true;
+    //}
 
     return false;
 }

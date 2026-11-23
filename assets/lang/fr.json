@@ -343,6 +343,10 @@
             "horizon": {
                 "name": "Horizon",
                 "description": "Lance l’avion, garde de la vitesse et va le plus loin possible sur une piste sans fin."
+            },
+            "kings": {
+                "name": "Rois",
+                "description": "Place un roi par ligne, par colonne et par couleur, sans que deux rois se touchent. Une seule solution par grille, de 5×5 à 8×8."
             }
         },
         "badges": {

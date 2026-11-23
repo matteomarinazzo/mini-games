@@ -23,7 +23,7 @@ async function initFirebase() {
     const fbApp = await import("https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js");
     const fbDb = await import("https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js");
     const fbAuth = await import("https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js");
-    /*
+
     // PROD
     const firebaseConfig = {
       apiKey: "AIzaSyBatdWjY9IrFlYm9wAiAsAXqGkhxwCu5NI",
@@ -34,8 +34,8 @@ async function initFirebase() {
       messagingSenderId: "258352713120",
       appId: "1:258352713120:web:5bcf389180ee44fb1ca8c5"
     };
-    */
 
+    /*
     // DEV
     const firebaseConfig = {
       apiKey: "AIzaSyAxrG6G0Lkx2NdE6nDivnJAf2ypyB3CBjc",
@@ -47,6 +47,7 @@ async function initFirebase() {
       appId: "1:1067265936234:web:147fed257ea5c9409df313",
       runTransaction: fbDb.runTransaction,
     };
+    */
 
     app = fbApp.initializeApp(firebaseConfig);
     database = fbDb.getDatabase(app);

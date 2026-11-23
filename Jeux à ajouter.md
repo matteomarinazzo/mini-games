@@ -6,12 +6,11 @@
 
 
 
-1. jeu avion lancé + amélioration (plane evolution mais infini)
-2. Copier jeu du rois dans almanac
-3. echec ?
-4. uno
-5. (Entre les lignes)
-6. (Mindplay : Ordre : Mémorise plusieurs éléments, puis remets-les dans l’ordre où ils sont apparus. (ordre, mais quoi ?))
+1. Copier jeu du rois dans almanac
+2. echec ?
+3. uno
+4. (Entre les lignes)
+5. (Mindplay : Ordre : Mémorise plusieurs éléments, puis remets-les dans l’ordre où ils sont apparus. (ordre, mais quoi ?))
 
 
 
@@ -34,6 +33,4 @@ essayé, mais echec. lent, bug, pas beau, pas pratique, trop facile -> retenter 
 
 
 3\. golf 3 d avec voiturette et parcours complet
-
-
 

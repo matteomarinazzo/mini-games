@@ -63,7 +63,8 @@ html, body{height: 100%;overflow: hidden;overscroll-behavior: none;font-family: 
 .modal p.sub{font-size: 14px;line-height: 1.5;color: var(--ui-pale);margin-bottom: 16px}
 .stage{position: fixed;inset: 0;touch-action: none}
 #cv{display: block;width: 100%;height: 100%}
-.coin-chip{position: fixed;z-index: 90;top: 60px;left: 12px;padding: 5px 10px;border-radius: 10px;background: rgba(91, 200, 245, .12);border: 1px solid var(--ui-border);font-weight: 700;font-size: 15px;color: #ffd86b;font-variant-numeric: tabular-nums;pointer-events: none}
+.coin-chip{display: flex;align-items: center;gap: 5px;height: 36px;padding: 0 10px;border-radius: 10px;background: rgba(91, 200, 245, .12);border: 1px solid var(--ui-border);font-weight: 700;font-size: 15px;color: #ffd86b;font-variant-numeric: tabular-nums;flex-shrink: 0;cursor: pointer;transition: var(--transition)}
+.coin-chip:hover{background: rgba(91, 200, 245, .25)}
 .gauge{position: fixed;z-index: 90;top: 100px;left: 50%;width: min(56vw, 240px);height: 12px;margin-left: calc(min(56vw, 240px) / -2);border: 1px solid var(--ui-border);border-radius: 8px;background: rgba(2, 10, 24, .6);overflow: hidden;opacity: 0;transition: opacity .25s;pointer-events: none}
 .gauge i{display: block;height: 100%;background: linear-gradient(90deg, #ffb347, #ffe27a);transform-origin: left}
 body[data-phase="traction"] .gauge, body[data-phase="vol"] .gauge, body[data-phase="glisse"] .gauge{opacity: 1}
@@ -109,3 +110,4 @@ body:not([data-phase="base"]) .call, body:not([data-phase="base"]) .intro{opacit
 .pvc{width:104px;height:72px}
 .menu-msg{min-height:18px;margin:8px 0 12px}
 body:not([data-phase="base"]) #shopBtn{display:none}
+@media (max-width: 420px){.hud{padding:0 8px}.hud-left, .hud-right{gap:6px;min-width:auto}.coin-chip{padding:0 7px;font-size:13px;gap:3px}.score-value{font-size:22px}.score-label{font-size:9px}}

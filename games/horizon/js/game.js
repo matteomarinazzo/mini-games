@@ -241,6 +241,7 @@ function openShop() {
 }
 
 $('shopBtn').addEventListener('click', openShop);
+$('coinChip')?.addEventListener('click', openShop);
 $('shopClose').addEventListener('click', closeInfo);
 $('shopBack').addEventListener('click', closeInfo);
 $('shopTabs').addEventListener('click', (e) => {

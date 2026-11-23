@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.67.2026-11-23.3";
+const CACHE_NAME = "mini-games-cache-v1.68.2026-11-23.0";
 
 const ASSETS_TO_CACHE = [
     '',
@@ -125,6 +125,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/fill-it-all.webp',
     'assets/logos/traffic-jam.webp',
     'assets/logos/horizon.webp',
+    'assets/logos/kings.webp',
 
     // About
     'about/about.html',
@@ -814,6 +815,11 @@ const ASSETS_TO_CACHE = [
     'games/horizon/js/core/storage.js',
     'games/horizon/js/core/upgrades.js',
     'games/horizon/js/core/world.js',
+
+    // Game: Kings
+    'games/kings/index.html',
+    'games/kings/css/game.css',
+    'games/kings/js/game.js',
 ];
 
 // ─── 1. Installation ──────────────────────────────────────────────────────────

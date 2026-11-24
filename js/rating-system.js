@@ -1,5 +1,4 @@
 import { listenToRatingChanges, getRating, saveRating, saveUserRating, getUserRating, calculateAverage, updateRatingDisplay } from "./firebaseWrk.js";
-import { playGameSound } from "./utils/audio.js";
 
 const subscribedRatings = new Set();
 
@@ -209,7 +208,6 @@ function setupModalListeners(modal, gameId, ratingData, currentUserRating, score
         radio.checked = true;
         submitBtn.disabled = false;
         updateSentiment(star);
-        if (playGameSound) playGameSound('menu_hover');
       }
     }
     if (e.key === "Enter" && !submitBtn.disabled) {
@@ -254,7 +252,6 @@ function setupModalListeners(modal, gameId, ratingData, currentUserRating, score
       const starVal = parseInt(input.value);
       updateSentiment(starVal);
 
-      if (playGameSound) playGameSound('menu_hover');
       if (navigator.vibrate) navigator.vibrate(25);
     });
   });
@@ -293,7 +290,6 @@ function setupModalListeners(modal, gameId, ratingData, currentUserRating, score
         </div>
       `;
 
-      if (playGameSound) playGameSound('menu_hover');
       if (navigator.vibrate) navigator.vibrate([40, 60, 80]);
       setTimeout(closeModal, 1800);
     } else {

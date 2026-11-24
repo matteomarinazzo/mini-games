@@ -1,14 +1,6 @@
 import { initRatingSystem } from "./rating-system.js";
 import { checkRealConnection } from './network.js';
 import { showBMC, hideBMC } from './BuyMeACoffee.js';
-import {
-  playGameSound,
-  startMenuMusic,
-  toggleMenuMusic,
-  toggleSound,
-  getMusicEnabled,
-  getSoundEnabled
-} from './utils/audio.js';
 import { notifyGameLaunch, notifyBackToHome, notifyAboutVisit } from './utils/webhooks.js';
 import { initProfilePanel, updateStreak, updateProfileLanguage, checkPremiumReturn, openPanel } from './profilePanel.js';
 import { reportGamePlayed, reportRandomUsed, checkAndUnlockBadges, checkPendingBadges } from './utils/badges.js';
@@ -470,7 +462,6 @@ function initDailyBoostGame() {
       if (!alreadyClaimed) {
         addXP(50);
         localStorage.setItem(claimKey, 'true');
-        if (playGameSound) playGameSound('gq_sound_success');
       }
       launchGame(featuredId);
     });
@@ -585,7 +576,6 @@ function initArcadeRoulette() {
     setTimeout(() => {
       wheel.style.transition = 'transform 3.2s cubic-bezier(0.12, 0.8, 0.2, 1)';
       wheel.style.transform = `translateX(${offset}px)`;
-      if (playGameSound) playGameSound('gq_ui_click');
     }, 50);
 
     setTimeout(() => {
@@ -604,7 +594,6 @@ function initArcadeRoulette() {
       playBtn.classList.remove("hidden");
       respinBtn.classList.remove("hidden");
 
-      if (playGameSound) playGameSound('menu_hover');
       if (navigator.vibrate) navigator.vibrate([40, 60, 80]);
     }, 3400);
   };
@@ -1014,10 +1003,7 @@ function initGameCards() {
       });
     }
 
-    // Garder l'animation/son au survol de la carte entière (optionnel)
-    card.addEventListener("mouseenter", () => {
-      playHoverSound();
-    });
+
   });
 }
 
@@ -1090,10 +1076,6 @@ function addScrollAnimations() {
   });
 }
 
-// Son au survol (utilisant le moteur central)
-function playHoverSound() {
-  playGameSound('menu_hover');
-}
 
 // Statistiques de jeu (à afficher si souhaité)
 function getGamesStats() {
@@ -1252,97 +1234,6 @@ document.addEventListener("input", (e) => {
   }
 });
 
-/*============================
-== GESTION AUDIO MENU ==
-============================*/
-// Initialisation de la musique au premier clic
-let musicStarted = false;
-const startInitialMusic = () => {
-  if (!musicStarted) {
-    musicStarted = true;
-    startMenuMusic();
-    // Optionnel : masquer les avertissements AudioContext
-    document.removeEventListener('mousedown', startInitialMusic);
-    document.removeEventListener('keydown', startInitialMusic);
-    document.removeEventListener('touchstart', startInitialMusic);
-  }
-};
-document.addEventListener('mousedown', startInitialMusic);
-document.addEventListener('keydown', startInitialMusic);
-document.addEventListener('touchstart', startInitialMusic);
-
-// Gestion du bouton flottant (visibilité temporaire et extension)
-const floatingContainer = document.getElementById('floating-menu-settings');
-const musicBtn = document.getElementById('mainMusicToggle');
-const soundBtn = document.getElementById('mainSoundToggle');
-let visibilityTimeout = null;
-
-const showFloatingBtn = () => {
-  if (!floatingContainer) return;
-  floatingContainer.classList.remove('hidden');
-
-  if (visibilityTimeout) clearTimeout(visibilityTimeout);
-  visibilityTimeout = setTimeout(() => {
-    floatingContainer.classList.add('hidden');
-  }, 10000); // 10 secondes
-};
-
-// Événements d'activité
-document.addEventListener('mousemove', showFloatingBtn);
-document.addEventListener('mousedown', showFloatingBtn);
-document.addEventListener('keydown', showFloatingBtn);
-document.addEventListener('touchstart', showFloatingBtn);
-
-// Logique d'extension au survol et couleurs du bouton param
-if (floatingContainer) {
-  const iconCog = musicBtn.querySelector('.icon-cog');
-  const iconMusic = musicBtn.querySelector('.icon-music');
-
-  const updateParamBtnState = () => {
-    if (!musicBtn) return;
-    const isHovered = floatingContainer.matches(':hover');
-    if (isHovered) {
-      musicBtn.classList.toggle('active', getMusicEnabled());
-    } else {
-      musicBtn.classList.toggle('active', getMusicEnabled() || getSoundEnabled());
-    }
-  };
-
-  floatingContainer.addEventListener('mouseenter', () => {
-    if (iconCog) iconCog.style.display = 'none';
-    if (iconMusic) iconMusic.style.display = 'flex';
-    updateParamBtnState();
-  });
-
-  floatingContainer.addEventListener('mouseleave', () => {
-    if (iconCog) iconCog.style.display = 'flex';
-    if (iconMusic) iconMusic.style.display = 'none';
-    updateParamBtnState();
-  });
-
-  // État initial
-  updateParamBtnState();
-
-  // Toggle musique
-  if (musicBtn) {
-    musicBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleMenuMusic();
-      updateParamBtnState();
-    });
-  }
-
-  // Toggle son
-  if (soundBtn) {
-    soundBtn.classList.toggle('active', getSoundEnabled());
-    soundBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const enabled = toggleSound();
-      soundBtn.classList.toggle('active', enabled);
-      updateParamBtnState();
-    });
-  }
-}
 
 // ─── WEBHOOKS NAVIGATION ──────────────────────────────────────────────────────
 // Notification : arrivée sur la page d'accueil
@@ -1378,7 +1269,6 @@ function toggleLikeGame(gameId) {
   } else {
     liked.push(gameId);
     isNowLiked = true;
-    if (playGameSound) playGameSound('gq_ui_click'); // Petit son de feedback
   }
 
   localStorage.setItem("likedGames", JSON.stringify(liked));

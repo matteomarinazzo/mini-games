@@ -1,1059 +1,1087 @@
 {
-    "menu": {
-        "subtitle": "A collection of addictive games for everyone!",
-        "play": "Play",
-        "search_placeholder": "Search a game...",
-        "search_clear": "Clear search",
-        "empty_search_title": "No games match your search 🔍",
-        "empty_search_desc": "Try another keyword or reset the filters.",
-        "empty_search_reset": "Reset filters",
-        "recent_games_title": "🕹️ Continue playing",
-        "recent_games_resume": "Resume",
-        "daily_boost_badge": "⭐ FEATURED GAME",
-        "daily_boost_title": "Game of the Day",
-        "daily_boost_desc": "Play this game today to claim an exclusive XP bonus!",
-        "daily_boost_bonus": "+50 XP Bonus",
-        "daily_boost_claim": "Daily Boost completed! +50 XP earned ⭐",
-        "roulette_title": "🎰 Arcade Roulette",
-        "roulette_desc": "Spin the arcade wheel to discover your next challenge!",
-        "roulette_spin": "Spinning...",
-        "roulette_result": "Your selected challenge:",
-        "roulette_play": "Let's Play! 🚀",
-        "roulette_respin": "Spin again 🎲",
-        "sort_label": "Sort by:",
-        "sort_default": "Recommended",
-        "sort_rating": "Highest rated ⭐",
-        "sort_popular": "Most played 🎮",
-        "sort_new": "Newest 🚀",
-        "games_available": "Games available",
-        "hours_fun": "Hours of fun",
-        "free": "Free",
-        "online": "Online",
-        "offline": "Offline",
-        "favorites": "❤️ Favorites",
-        "new_games": "✨ New Games",
-        "all": "All",
-        "random_title": "Random Game",
-        "random_desc": "Let fate pick your next challenge from all our games!",
-        "random_btn": "Take a challenge!",
-        "random_drawing": "🎲 Drawing...",
-        "random_challenge": "CHALLENGE",
-        "random_question": "🎯 Try me?",
-        "footer_about": "About",
-        "footer_contact": "Contact",
-        "settings": "Settings",
-        "music": "Music",
-        "sound": "Sound",
-        "about": "About",
-        "contact": "Contact",
-        "ads_support": "Support Mini Games",
-        "ads_message": "A small ad helps us keep the platform free!",
-        "rating": {
-            "title": "Rate this game",
-            "subtitle_default": "Your feedback helps the community!",
-            "subtitle_rated": "You have already rated this game. You can update your score.",
-            "average": "Average rating",
-            "votes": "Total votes",
-            "your_rating": "Your current score",
-            "btn_cancel": "Cancel",
-            "btn_submit": "Submit rating",
-            "btn_modify": "Update rating",
-            "saving": "Saving score...",
-            "success_title": "Thanks for rating!",
-            "success_desc": "Your rating has been saved successfully.",
-            "success_sub": "🌍 Instantly visible to all players worldwide!",
-            "info_shared": "🌍 Ratings are synchronized in real-time across all players",
-            "score_1": "Poor 😕",
-            "score_2": "Fair 😐",
-            "score_3": "Good 🙂",
-            "score_4": "Great! 😄",
-            "score_5": "Masterpiece! 🤩"
-        },
-        "daily_challenge": {
-            "btn_label": "Daily challenge",
-            "modal_title": "DAILY CHALLENGE",
-            "modal_game": "GAME",
-            "modal_reward": "{xp} XP if successful",
-            "modal_button": "PLAY NOW",
-            "modal_not_ready": "Not now",
-            "success": "Daily challenge completed!",
-            "offline_title": "Network required",
-            "offline_message": "The daily challenge requires an internet connection."
-        },
-        "games": {
-            "battleship": {
-                "name": "Battleship",
-                "description": "Find and sink the enemy fleet before yours goes under. Strategy and intuition in multiplayer!"
-            },
-            "lostBelow": {
-                "name": "Lost Below",
-                "description": "Survive the depths: explore the cave and find the exit before it's too late."
-            },
-            "rocketeer": {
-                "name": "Rocketeer",
-                "description": "Build your rocket piece by piece and launch it as far as possible into space!"
-            },
-            "casino": {
-                "name": "Casino",
-                "description": "Try your luck at the casino games. Win big, but watch out for losses."
-            },
-            "funfair": {
-                "name": "Funfair Frenzy",
-                "description": "Win tickets and take home all the prizes at the funfair! Pick your budget and try your luck."
-            },
-            "falling-blocks": {
-                "name": "Falling Blocks",
-                "description": "Stack pieces, complete lines and crush the score!"
-            },
-            "layer-pile": {
-                "name": "Layer Pile",
-                "description": "Stack blocks with precision. Every millimetre counts!"
-            },
-            "lights-out-reflex": {
-                "name": "Lights Out Reflex",
-                "description": "Inspired by Formula 1 starts: wait for the lights to go out and react as fast as possible to beat the record!"
-            },
-            "punch-reflex": {
-                "name": "Punch Reflex",
-                "description": "Be faster than lightning: click the targets as soon as they light up!"
-            },
-            "ball-sort": {
-                "name": "Ball Sort",
-                "description": "Sort the coloured balls into flasks. Calm on the surface, terribly addictive underneath."
-            },
-            "block-puzzle": {
-                "name": "Block Puzzle",
-                "description": "Arrange blocks to complete lines and avoid blocking the grid. A strategic and addictive puzzle!"
-            },
-            "morpion": {
-                "name": "Tic-Tac-Toe",
-                "description": "The classic game revisited! Face the AI or a friend."
-            },
-            "casse-briques": {
-                "name": "Breakout",
-                "description": "Break all the bricks and keep the ball in play. Simple and effective."
-            },
-            "pong": {
-                "name": "Pong",
-                "description": "The original Pong. Fast, intense and always fun."
-            },
-            "draw-guess": {
-                "name": "Draw and Guess",
-                "description": "Show off your artistic talent (or not) and get words guessed in real time!"
-            },
-            "geoquiz": {
-                "name": "GeoQuiz",
-                "description": "Guess flags or country outlines from around the world. Two modes, multiple difficulties, continents and languages."
-            },
-            "where-am-i": {
-                "name": "Where Am I",
-                "description": "Guess where the photo was taken on the world map. Multiplayer or solo."
-            },
-            "snow-digger": {
-                "name": "Snow Digger",
-                "description": "Clear the snow, earn money, and clear faster. Simple, fast, addictive."
-            },
-            "pancake": {
-                "name": "Pancake",
-                "description": "Flip a pancake from a pan and land it on unlikely objects!"
-            },
-            "race-manager": {
-                "name": "Race Manager",
-                "description": "Manage your own racing team. Hire drivers, develop your car and win the championships!"
-            },
-            "sudoku": {
-                "name": "Sudoku",
-                "description": "Fill in the grid without repeating numbers in a line, column or block. Four difficulty levels await you!"
-            },
-            "rush-highway": {
-                "name": "Rush Highway",
-                "description": "Evade vehicles and obstacles on an endless highway, collect bonuses and earn coins to unlock new cars!"
-            },
-            "wiki-challenge": {
-                "name": "Wiki Challenge",
-                "description": "Start from a Wikipedia article and reach the target article by clicking only on links. Solo or with friends!"
-            },
-            "minesweeper": {
-                "name": "Minesweeper",
-                "description": "Reveal cells, avoid mines and challenge an opponent in real time on the same grid."
-            },
-            "at-your-own-risk": {
-                "name": "At your own risk",
-                "description": "A simple and accessible platform game: cross each level and reach the portal to continue the adventure."
-            },
-            "letter-by-letter": {
-                "name": "Letter by Letter",
-                "description": "Guess the hidden word before you run out of attempts!"
-            },
-            "ball-rush": {
-                "name": "Ball Rush",
-                "description": "Guide your ball from platform to platform, avoid falls and hold on for as long as possible!"
-            },
-            "crossword": {
-                "name": "Crossword",
-                "description": "Find the hidden words in the grid, then discover the mystery word with the remaining letters."
-            },
-            "snake": {
-                "name": "Snake",
-                "description": "Grow your snake by eating fruits, but be careful not to bite your own tail!"
-            },
-            "maze": {
-                "name": "Maze 3D",
-                "description": "Explore a 3D maze and find the exit before you get lost!"
-            },
-            "color-rush": {
-                "name": "Color Rush",
-                "description": "A solo game against AI. Conquer as much territory as possible by coloring the map. Avoid other players and secure your areas!"
-            },
-            "mindplay-lights": {
-                "name": "Mindplay: Lights",
-                "description": "Remember the illuminated cells. How far will your memory go?"
-            },
-            "mindplay-sequence": {
-                "name": "Mindplay: Sequence",
-                "description": "Remember the color sequence and reproduce it in the right order. How far will your memory go?"
-            },
-            "mindplay-words": {
-                "name": "Mindplay: Words",
-                "description": "Remember a list of words and find them among the intruders. How far will your memory go?"
-            },
-            "mindplay-pairs": {
-                "name": "Mindplay: Pairs",
-                "description": "Remember the cards and find all the pairs. How far will your memory go?"
-            },
-            "mindplay-numbers": {
-                "name": "Mindplay: Numbers",
-                "description": "Remember the number displayed, then type it back. How far will your memory go?"
-            },
-            "mindplay-differences": {
-                "name": "Mindplay: Differences",
-                "description": "Compare the two scenes and find all the differences. How far will your memory go?"
-            },
-            "mindplay-shapes": {
-                "name": "Mindplay: Shapes",
-                "description": "Remember a composition of shapes, then recreate it. How far will your memory go?"
-            },
-            "culturequiz": {
-                "name": "CultureQuiz",
-                "description": "Test your general knowledge with varied questions. Choose your categories, accumulate points and beat your records!"
-            },
-            "billard": {
-                "name": "Billard",
-                "description": "Play 8-ball, 9-ball or 10-ball billiards against AI or a friend!"
-            },
-            "mystery-page": {
-                "name": "Mystery Page",
-                "description": "Reveal the words of a Wikipedia article and guess its title. Play solo or challenge your friends in multiplayer!"
-            },
-            "tap-to-fly": {
-                "name": "Tap to Fly",
-                "description": "Let your bird fly and avoid obstacles. How long will you last?"
-            },
-            "2048": {
-                "name": "2048",
-                "description": "Slide tiles, combine powers of 2, and aim for the highest value before the grid locks."
-            },
-            "connected": {
-                "name": "Connected",
-                "description": "Connect each pair of dots without crossing the paths and fill the entire grid. The bigger it gets, the tighter it gets."
-            },
-            "mindplay-wire": {
-                "name": "Mindplay : Wire",
-                "description": "Remember the order of the wires and cut them correctly. How far will your memory go?"
-            },
-            "nonogram": {
-                "name": "Nonogram",
-                "description": "The numbers reveal a hidden picture. Fill in the correct boxes: three mistakes, and it's over."
-            },
-            "mindplay-trail": {
-                "name": "Mindplay: Trail",
-                "description": "Remember the path on the grid, then recreate it. How far will your memory go?"
-            },
-            "fruit-cutter": {
-                "name": "Fruit-Cutter",
-                "description": "Slice fruits in one go, chain combos, and avoid bombs. Three lives, then it's over!"
-            },
-            "hangman": {
-                "name": "Hangman",
-                "description": "Guess the word letter by letter before the drawing is complete. Alone, or in turns with a friend."
-            },
-            "beatfall": {
-                "name": "Beatfall",
-                "description": "The notes fall on four columns: tap at the right moment, hold the long notes and chain the perfects. Four music tracks, three lives, and it speeds up."
-            },
-            "orbit": {
-                "name": "Orbit",
-                "description": "A point rotates around a core. Change the ring to avoid the arcs, hold on as long as possible. Three lives, and it speeds up."
-            },
-            "skyjo": {
-                "name": "Skyjo",
-                "description": "Reveal your cards, exchange them cleverly and finish with the lowest score. Classic or Crazy, alone against the AI or with up to 8 friends!"
-            },
-            "endless-hall": {
-                "name": "Endless Hall",
-                "description": "Walk a hotel corridor and spot what is wrong. If nothing is, cross the line. If something is, turn back. Eight halls, no mistakes."
-            },
-            "balloon-rise": {
-                "name": "Balloon Rise",
-                "description": "Push away spikes, bars, and marbles before they pop your balloon."
-            },
-            "little-turismo": {
-                "name": "Little Turismo",
-                "description": "3D race : 44 tracks, 26 cars, qualifications, time trial and online multiplayer with up to 20 drivers. Also create your own cars and tracks."
-            },
-            "anagram": {
-                "name": "Anagram",
-                "description": "Rearrange the tiles to find the hidden word, in French, German or English. Infinite next word, even offline."
-            },
-            "four-in-a-row": {
-                "name": "Four in a Row",
-                "description": "Line up 4 pawns before the opponent. Against AI, two on the same screen, or online."
-            },
-            "target-count": {
-                "name": "Target Count",
-                "description": "Combine the numbers drawn with operations to get exactly the target, as quickly as possible. Three modes, from the simplest to the most difficult."
-            },
-            "escape-game": {
-                "name": "Escape Game",
-                "description": "Trapped in a dark room, search every corner, decipher the clues and find the door code before running out of tries. Rooms keep coming: how far will you go?"
-            },
-            "aires": {
-                "name": "Aires",
-                "description": "Cut the grid into rectangles: each number is the area of its rectangle. Only one solution per grid, three sizes, from 7×7 to 10×10"
-            },
-            "path": {
-                "name": "Path",
-                "description": "Draw a line passing through the numbers 1 to 10 in order, and fill the entire grid. Only one solution per grid, three sizes, from 5×5 to 8×8."
-            },
-            "netwalk": {
-                "name": "Netwalk",
-                "description": "Turn cables to light up the whole network from the server, with no loops or wires going nowhere. One solution per grid, three sizes from 5×5 to 9×9, or your own grid up to 50×50."
-            },
-            "minigolf": {
-                "name": "Minigolf 3D",
-                "description": "3D Minigolf: 14 varied maps. Play alone, against AI, or online with up to 8 players."
-            },
-            "fill-it-all": {
-                "name": "Fill it All",
-                "description": "Slide to the wall and paint the entire grid. Fewer moves than expected, the tiles double."
-            },
-            "traffic-jam": {
-                "name": "TraJfic jam",
-                "description": "Slide the vehicles to free the red car, level after level."
-            },
-            "horizon": {
-                "name": "Horizon",
-                "description": "Launch the plane, maintain speed, and go as far as possible on an endless runway."
-            },
-            "kings": {
-                "name": "Kings",
-                "description": "Place one king in each row, column and color, with no two kings touching. One solution per grid, from 5×5 to 8×8."
-            },
-            "molecule": {
-                "name": "Molecule",
-                "description": "Connect the atoms: each number is its count of bonds, and everything must form a single molecule. Single or double bonds, from 6×6 to 10×10."
-            }
-        },
-        "badges": {
-            "new": "New",
-            "popular": "Popular",
-            "classic": "Classic",
-            "adventure": "Adventure",
-            "simulation": "Simulation",
-            "fun": "Fun!",
-            "brain": "Puzzle",
-            "strategy": "Strategy",
-            "action": "Action",
-            "exploration": "Exploration",
-            "memory": "Memory",
-            "random": "CHALLENGE"
-        },
-        "categories": {
-            "random": "🎲 Random",
-            "action": "⚡ Action & Reflexes",
-            "adventure": "🧭 Adventure & Exploration",
-            "puzzle": "🧩 Puzzles & Logic",
-            "multiplayer": "👥 Multiplayer & Duel",
-            "strategy": "🧠 Strategy & Management",
-            "quiz": "🌍 Quiz & Trivia",
-            "retro": "🕹️ Retro & Arcade",
-            "fun": "⚡ Fun",
-            "memory": "🧠 Memory"
-        },
-        "tags": {
-            "real-time": "⚡ Real time",
-            "strategy": "🧠 Strategy",
-            "multiplayer": "👥 Multiplayer",
-            "survival": "🔦 Survival",
-            "exploration": "🧗 Exploration",
-            "space": "🚀 Space",
-            "construction": "🔧 Construction",
-            "physics": "🧪 Physics",
-            "money": "💰 Money",
-            "random": "🎲 Random",
-            "games": "🎮 Games",
-            "solo": "👤 Solo",
-            "tickets": "🎟️ Tickets",
-            "skill": "🎯 Skill",
-            "arcade": "🕹️ Arcade",
-            "reflexes": "⚡ Reflexes",
-            "classic": "🎮 Classics",
-            "precision": "🎯 Precision",
-            "speed": "⚡ Speed",
-            "logic": "🧠 Logic",
-            "puzzle": "🧪 Puzzle",
-            "reflexion": "🧩 Reflexion",
-            "fast": "⚡ Fast",
-            "creativity": "✏️ Creativity",
-            "geography": "🌍 Geography",
-            "culture": "🎓 Culture",
-            "clicker": "🎮 Clicker",
-            "digger": "🪏 Digger",
-            "snow": "❄️ Snow",
-            "flipping": "🥞 Flipping",
-            "racing": "🚗 Racing",
-            "platformer": "🏃 Platform",
-            "traps": "🎯 Traps",
-            "vocabulary": "📖 Vocabulary",
-            "colors": "🎨 Colors",
-            "memory": "🧠 Memory",
-            "numbers": "🔢 Numbers",
-            "observation": "🔍 Observation",
-            "shapes": "🔷 Shapes",
-            "quiz": "📚 Quiz",
-            "sports": "🏆 Sports",
-            "2d": "📏 2D",
-            "music": "🎵 Music",
-            "cards": "🃏 Cards",
-            "infinite": "♾️ Endless"
-        }
+  "menu": {
+    "subtitle": "A collection of addictive games for everyone!",
+    "play": "Play",
+    "search_placeholder": "Search a game...",
+    "search_clear": "Clear search",
+    "empty_search_title": "No games match your search 🔍",
+    "empty_search_desc": "Try another keyword or reset the filters.",
+    "empty_search_reset": "Reset filters",
+    "recent_games_title": "🕹️ Continue playing",
+    "recent_games_resume": "Resume",
+    "daily_boost_badge": "⭐ FEATURED GAME",
+    "daily_boost_title": "Game of the Day",
+    "daily_boost_desc": "Play this game today to claim an exclusive XP bonus!",
+    "daily_boost_bonus": "+50 XP Bonus",
+    "daily_boost_claim": "Daily Boost completed! +50 XP earned ⭐",
+    "roulette_title": "🎰 Arcade Roulette",
+    "roulette_desc": "Spin the arcade wheel to discover your next challenge!",
+    "roulette_spin": "Spinning...",
+    "roulette_result": "Your selected challenge:",
+    "roulette_play": "Let's Play! 🚀",
+    "roulette_respin": "Spin again 🎲",
+    "sort_label": "Sort by:",
+    "sort_default": "Recommended",
+    "sort_rating": "Highest rated ⭐",
+    "sort_popular": "Most played 🎮",
+    "sort_new": "Newest 🚀",
+    "games_available": "Games available",
+    "hours_fun": "Hours of fun",
+    "free": "Free",
+    "online": "Online",
+    "offline": "Offline",
+    "favorites": "❤️ Favorites",
+    "new_games": "✨ New Games",
+    "all": "All",
+    "random_title": "Random Game",
+    "random_desc": "Let fate pick your next challenge from all our games!",
+    "random_btn": "Take a challenge!",
+    "random_drawing": "🎲 Drawing...",
+    "random_challenge": "CHALLENGE",
+    "random_question": "🎯 Try me?",
+    "footer_about": "About",
+    "footer_contact": "Contact",
+    "settings": "Settings",
+    "music": "Music",
+    "sound": "Sound",
+    "about": "About",
+    "contact": "Contact",
+    "ads_support": "Support Mini Games",
+    "ads_message": "A small ad helps us keep the platform free!",
+    "rating": {
+      "title": "Rate this game",
+      "subtitle_default": "Your feedback helps the community!",
+      "subtitle_rated": "You have already rated this game. You can update your score.",
+      "average": "Average rating",
+      "votes": "Total votes",
+      "your_rating": "Your current score",
+      "btn_cancel": "Cancel",
+      "btn_submit": "Submit rating",
+      "btn_modify": "Update rating",
+      "saving": "Saving score...",
+      "success_title": "Thanks for rating!",
+      "success_desc": "Your rating has been saved successfully.",
+      "success_sub": "🌍 Instantly visible to all players worldwide!",
+      "info_shared": "🌍 Ratings are synchronized in real-time across all players",
+      "score_1": "Poor 😕",
+      "score_2": "Fair 😐",
+      "score_3": "Good 🙂",
+      "score_4": "Great! 😄",
+      "score_5": "Masterpiece! 🤩"
     },
-    "about": {
-        "back": "Back",
-        "online": "Online",
-        "offline": "Offline",
-        "title": "About Mini Games",
-        "subtitle": "A passion for games, a platform for everyone",
-        "mission_title": "Our Mission",
-        "mission_p1": "Mini Games was born from a simple passion: <strong>creating fun and accessible games for everyone</strong>. We believe the best gaming moments are those we share, whether for a few minutes of relaxation or hours of challenge.",
-        "mission_p2": "Each game is accessible for free and without pay-to-win mechanics. To maintain our servers and keep creating new challenges, we integrate a few advertisements. We strive to balance them so that your gaming enjoyment remains our top priority.",
-        "story": "Our Story & Evolution",
-        "milestone_1_badge": "Phase 1 • Origins",
-        "milestone_1_title": "Genesis & Web Arcade",
-        "milestone_1_desc": "Launch of Mini Games with a strong promise: instant, free games with no intrusive mechanics. Introduction of our first classics like <strong>Snow Digger</strong> and <strong>Tic Tac Toe</strong>, powered by a <strong>PWA</strong> architecture that works anywhere, even 100% offline.",
-        "milestone_1_tag1": "PWA & Offline Mode",
-        "milestone_1_tag2": "Retro Arcade",
-        "milestone_1_tag3": "Zero Download",
-        "milestone_2_badge": "Phase 2 • Immersion",
-        "milestone_2_title": "Multiplayer & Soundscapes",
-        "milestone_2_desc": "A major technical leap with the launch of a <strong>real-time multiplayer room system</strong> (Lost Below, Battleship). The experience becomes multi-sensory with <strong>dynamic background music</strong> and <strong>global leaderboards</strong> to challenge the world.",
-        "milestone_2_tag1": "Real-Time Multiplayer",
-        "milestone_2_tag2": "Dynamic Soundtracks",
-        "milestone_2_tag3": "Global Leaderboards",
-        "milestone_3_badge": "Phase 3 • Community",
-        "milestone_3_title": "Progression, XP & Globalization",
-        "milestone_3_desc": "Arrival of a full community ecosystem: <strong>custom profiles</strong>, <strong>XP and level progression</strong>, <strong>daily challenges</strong>, and unlockable themes. To connect players across the globe, the platform introduced full <strong>multilingual support</strong>.",
-        "milestone_3_tag1": "Levels & XP",
-        "milestone_3_tag2": "Daily Challenges",
-        "milestone_3_tag3": "Multilingual FR / EN / DE",
-        "milestone_4_badge": "Phase 4 • Revolution",
-        "milestone_4_title": "3D Era, Simulations & 25+ Games",
-        "milestone_4_desc": "Major expansion with all-new experiences: deep simulation with <strong>The Race Manager</strong> (team management, weather, driver contracts), space physics in <strong>Rocketeer</strong>, 3D exploration with <strong>3D Maze</strong>, and revived classics (Snake, Ball Rush, Sudoku, Crosswords). The library now exceeds <strong>25 original games</strong>.",
-        "milestone_4_tag1": "25+ Mini-Games",
-        "milestone_4_tag2": "3D Engine & Simulations",
-        "milestone_4_tag3": "Hybrid Gameplay",
-        "milestone_5_badge": "Phase 5 • Golden Era",
-        "milestone_5_title": "The 50-Game Milestone & Diversification",
-        "milestone_5_desc": "A historic milestone is reached as the platform celebrates hitting <strong>50 free games</strong>! Massive genre diversification with the <strong>Mindplay</strong> brain-training collection, realistic 3D physics and multiplayer in <strong>Billiards</strong> (Snooker & Carom), trivia challenges (CultureQuiz, Mystery Page), and dynamic arcade & rhythm hits (Beatfall, Fruit Slicer, 2048, Orbit).",
-        "milestone_5_tag1": "50 Mini-Games",
-        "milestone_5_tag2": "Mindplay Suite",
-        "milestone_5_tag3": "3D Billiards & Trivia",
-        "milestone_6_badge": "Phase 6 • Vision",
-        "milestone_6_title": "Looking Ahead",
-        "milestone_6_desc": "Mini Games never stops evolving! We continue crafting fresh game concepts, refining mobile performance, and developing exciting new competitive and co-op modes. The adventure is just beginning.",
-        "milestone_6_tag1": "Upcoming Games",
-        "milestone_6_tag2": "Competitive Modes",
-        "milestone_6_tag3": "Continuous Innovation",
-        "tech_title": "Technologies",
-        "tech_intro": "All our games are built with modern web technologies to ensure optimal performance on all devices.",
-        "tech_js": "High-performance game logic",
-        "tech_canvas": "Smooth graphical rendering",
-        "tech_responsive": "Mobile & desktop compatible",
-        "tech_optimized": "Optimized",
-        "tech_optimized_p": "Ultra-fast loading",
-        "stats_title": "Statistics",
-        "stat_games": "Games available",
-        "stat_players": "Players",
-        "stat_hours": "Hours played",
-        "stat_minutes": "Minutes played",
-        "stat_free": "% Free",
-        "contact_title": "Stay connected",
-        "contact_p": "A bug to report? A suggestion? Feel free to contact us!",
-        "contact_btn": "Send an email",
-        "privacy_title": "Privacy",
-        "privacy_p": "We respect your privacy. To learn more, check our privacy policy.",
-        "footer": "Made with ❤️ in Switzerland · © 2026 Mini Games · Version :"
+    "daily_challenge": {
+      "btn_label": "Daily challenge",
+      "modal_title": "DAILY CHALLENGE",
+      "modal_game": "GAME",
+      "modal_reward": "{xp} XP if successful",
+      "modal_button": "PLAY NOW",
+      "modal_not_ready": "Not now",
+      "success": "Daily challenge completed!",
+      "offline_title": "Network required",
+      "offline_message": "The daily challenge requires an internet connection."
     },
-    "privacy": {
-        "button": "Privacy"
-    },
-    "morpion": {
-        "title": "Tic Tac Toe",
-        "win": "Victory!",
-        "draw": "Draw"
-    },
-    "rocketeer": {
-        "menu": {
-            "manual": "Manual",
-            "restart": "Restart",
-            "back_to_menu": "Menu",
-            "parts_catalog": "PARTS CATALOG",
-            "rocket_stats": "ROCKET STATS",
-            "part_info": "Part Info",
-            "select_part_hint": "Select a part to analyze specs",
-            "build_hint": "Right-click or Del to remove · Drag to move · Drag empty space to pan",
-            "drag_hint": "Drag parts here to build your rocket",
-            "drag_hint2": "← Select from the parts list",
-            "stat_cost": "Cost",
-            "stat_mass": "Mass",
-            "stat_dv": "ΔV",
-            "stat_parts": "Parts",
-            "stat_twr": "TWR",
-            "stat_thrust": "Thrust",
-            "btn_clear": "Clear",
-            "btn_remove": "Remove",
-            "btn_launch": "LAUNCH",
-            "menu_parts": "Parts",
-            "menu_stats": "Stats",
-            "menu_config": "Config",
-            "menu_build": "Build",
-            "menu_launch": "Launch",
-            "build_mode": "Build mode",
-            "tip": "Tip",
-            "pro_tip": "Pro Tip",
-            "optimize_mass_dv": "Optimize mass ↓ / ΔV ↑",
-            "tools": "Tools",
-            "select_part": "Select a part",
-            "tape_rocket": "Tap on the rocket to place it",
-            "selection_active": "Selection remains active until placed",
-            "add_title": "Missing:",
-            "add_cockpit": "Cockpit",
-            "add_engine": "Engine",
-            "add_fuel": "Fuel",
-            "ready": "✓ Ready — Budget remaining : {budget} ¢"
-        },
-        "game": {
-            "hud_altitude": "Altitude",
-            "hud_speed": "Speed",
-            "hud_dist_max": "Dist Max",
-            "hud_twr": "TWR",
-            "hud_credits": "Credits",
-            "hud_time": "Time",
-            "hud_throttle": "THR",
-            "fuel_countdown": "⚠ OUT OF FUEL — End in {count}s",
-            "fuel_empty": "⚠ FUEL DEPLETED",
-            "landing_countdown": "LANDING — Confirmed in {count}s",
-            "landing_success": "LANDING SUCCESS!",
-            "stage_activated": "STAGE {stage} ACTIVATED",
-            "time_scale": "Time scale:",
-            "btn_stage": "STAGE",
-            "btn_center": "CENTER",
-            "btn_start": "ON",
-            "btn_stop": "OFF",
-            "btn_builder": "BUILDER",
-            "paused": "PAUSED",
-            "resume": "Resume",
-            "flight_manual": "Flight Manual",
-            "back_to_builder": "Back to Builder",
-            "mission_failed": "KABOOM — Mission failed",
-            "mission_success": "Mission success",
-            "max_distance": "MAX DISTANCE",
-            "research_grant": "Research Grant",
-            "ship_recovery": "Ship Recovery",
-            "total_credits": "Total Credits",
-            "btn_retry": "Retry",
-            "btn_builder_end": "Builder",
-            "back_to_flight": "Back to Flight"
-        },
-        "modals": {
-            "restart_title": "Restart Game",
-            "restart_body": "Are you sure you want to restart the game?",
-            "restart_warning": "All current progress will be lost",
-            "btn_cancel": "✕ Cancel",
-            "btn_restart": "Restart",
-            "preflight_title": "Pre-Flight Checklist",
-            "preflight_mass": "Total Mass",
-            "preflight_thrust": "Total Thrust",
-            "preflight_twr": "TWR",
-            "preflight_dv": "Total ΔV",
-            "btn_ignition": "Ignition",
-            "modal_subtitle_default": "ROCKETEER OS",
-            "modal_dismiss": "Dismiss"
-        },
-        "warnings": {
-            "twr_too_low": "TWR < 1 — rocket won't lift off!",
-            "twr_low": "Low TWR — slow ascent",
-            "ready": "Ready to launch!",
-            "insufficient_funds": "INSUFFICIENT FUNDS: Need {amount} ¢",
-            "no_money_rd": "Not enough money for R&D! Need extra {amount} ¢",
-            "rd_failed": "R&D FAILED",
-            "overlap": "Overlap — part repositioned",
-            "need_cockpit": "Need cockpit",
-            "need_engine": "Need engine",
-            "need_fuel": "Need fuel",
-            "clear_blueprint": "CLEAR BLUEPRINT?",
-            "clear_blueprint_body": "Resetting the layout is free. All parts will be removed.",
-            "unlock_title": "UNLOCK {partName} ?",
-            "unlock_body": "{description} <br/> Research cost: {price} ¢ <br/> Build cost: {buildCost} ¢",
-            "rd_approval": "R&D APPROVAL REQUIRED",
-            "rebuild": "Not enough credits to rebuild the rocket! Need {amount} ¢ more"
-        },
-        "parts": {
-            "categories": {
-                "cockpit": "Cockpits",
-                "tank": "Fuel Tanks",
-                "engine": "Engines",
-                "decoupler": "Decouplers",
-                "fin": "Fins",
-                "nosecone": "Nose Cones",
-                "bonus": "Bonus Modules"
-            },
-            "build_cost": "Build: {amount} ¢",
-            "rd_cost": "R&D: {amount} ¢",
-            "cockpit_basic": {
-                "name": "Mk1 Cockpit",
-                "description": "Basic crew capsule with standard amenities."
-            },
-            "cockpit_advanced": {
-                "name": "Mk2 Command Pod",
-                "description": "Streamlined advanced capsule for deep space."
-            },
-            "tank_small": {
-                "name": "FL-T100 Tank",
-                "description": "Small fuel tank."
-            },
-            "tank_medium": {
-                "name": "FL-T400 Tank",
-                "description": "Medium fuel tank."
-            },
-            "tank_long": {
-                "name": "FL-T800 Tank",
-                "description": "Long vertical tank for multi-stage rockets."
-            },
-            "tank_large": {
-                "name": "Jumbo-64 Tank",
-                "description": "Large orange fuel tank."
-            },
-            "tank_wide": {
-                "name": "X200-32 Tank",
-                "description": "Wide heavy tank for high thrust stages."
-            },
-            "tank_side": {
-                "name": "Oscar-B Tank",
-                "description": "Compact side-mountable fuel tank."
-            },
-            "engine_spark": {
-                "name": "Spark Engine",
-                "description": "Small lightweight engine for upper stages."
-            },
-            "engine_vacuum": {
-                "name": "Poodle Vacuum Engine",
-                "description": "Efficient engine for space."
-            },
-            "engine_reliant": {
-                "name": "LV-T45 Reliant",
-                "description": "High thrust, no gimbal engine."
-            },
-            "engine_swivel": {
-                "name": "LV-T30 Swivel",
-                "description": "Reliable gimballed engine."
-            },
-            "engine_mainsail": {
-                "name": "RE-M3 Mainsail",
-                "description": "Massive high-thrust engine."
-            },
-            "engine_side": {
-                "name": "Thud Booster",
-                "description": "Side-mountable booster engine."
-            },
-            "booster_srb": {
-                "name": "RT-10 Solid Booster",
-                "description": "Solid rocket booster. Cannot be throttled."
-            },
-            "decoupler_small": {
-                "name": "TR-18A Decoupler",
-                "description": "Stage separator."
-            },
-            "decoupler_radial": {
-                "name": "TT-70 Radial Decoupler",
-                "description": "Detaches side-mounted parts."
-            },
-            "fin_small": {
-                "name": "Mini Stabilizer",
-                "description": "Tiny fin for fine control."
-            },
-            "fin_basic": {
-                "name": "AV-R8 Winglet",
-                "description": "Basic aerodynamic fin."
-            },
-            "fin_large": {
-                "name": "AV-T1 Heavy Fin",
-                "description": "Large stabilizing fin."
-            },
-            "nosecone_basic": {
-                "name": "AE-FF1 Fairing",
-                "description": "Aerodynamic nose cone."
-            },
-            "bonus_science": {
-                "name": "Science Bay",
-                "description": "Heavy scientific payload. Grants +25% mission reward."
-            },
-            "bonus_cargo": {
-                "name": "Cargo Bay XL",
-                "description": "Massive cargo bay. Initially heavy, but grants +25% total fuel capacity."
-            },
-            "bonus_thruster_boost": {
-                "name": "Afterburner Pack",
-                "description": "Experimental combustion enhancer. Boosts all engine thrust by 25%."
-            }
-        },
-        "part_info": {
-            "thrust": "Thrust",
-            "isp": "ISP",
-            "fuel_cap": "Fuel Cap",
-            "mass_wet": "Mass (Wet)",
-            "fuel_amt": "Fuel Amt",
-            "configuration": "CONFIGURATION",
-            "set_as_primary": "SET AS PRIMARY",
-            "primary_cockpit": "⭐ PRIMARY COCKPIT",
-            "rd_upgrades": "R&D UPGRADES (LVL {level})",
-            "current_bonus": "Current Bonus",
-            "construction": "Construction",
-            "next_upgrade": "NEXT UPGRADE:",
-            "new_bonus": "New Bonus",
-            "new_construction": "New Const.",
-            "btn_upgrade": "🚀 UPGRADE R&D ({amount} ¢)",
-            "ignite": "Ignite",
-            "detach": "Detach"
-        },
-        "staging": {
-            "title": "MANUAL STAGING",
-            "btn_add_stage": "+ Add Stage",
-            "btn_remove_stage": "Remove",
-            "stage_label": "Stage {n}",
-            "stage_empty": "Drag engines or decouplers here"
-        },
-        "manual": {
-            "page1_title": "1. Assembly",
-            "page1_content": "<p>Drag parts from the catalog. They snap to connection nodes.</p><ul><li><b>Core:</b> Every rocket needs a Cockpit, Fuel, and Engine.</li><li><b>Staging:</b> Use Decouplers to drop empty tanks and ignite the next phase.</li><li><b>TWR:</b> Thrust-to-Weight Ratio must be > 1.0 to lift off.</li></ul>",
-            "page2_title": "2. Flight Controls",
-            "page2_content": "<ul><li><span class=\"key\">Shift</span> / <span class=\"key\">Ctrl</span> Throttle Control</li><li><span class=\"key\">Space</span> Next Stage / Decouple</li><li><span class=\"key\">T</span> Cycle Time Scale (1x, 2x, 4x, 8x, 15x)</li><li><span class=\"key\">C</span> Center Camera</li><li><b>Note:</b> Manual rotation is disabled. Balancing is done via design!</li></ul>",
-            "page3_title": "3. Economy",
-            "page3_content": "<ul><li><b>Distance:</b> 1¢ per 100m reached.</li><li><b>Speed Bonus:</b> Faster missions earn up to +10% extra!</li><li><b>Milestones:</b> Massive grants for reaching 100km, 500km, etc.</li><li><b>R&D:</b> Spend credits to improve ISP, Thrust, and Science.</li></ul>",
-            "page4_title": "4. Realism & Physics",
-            "page4_content": "<ul><li><b>Torque:</b> If thrust is off-center from the Center of Mass (CoM), the rocket will tilt.</li><li><b>Aerodynamics:</b> Air density drops with altitude. Fins help stabilize in low atmosphere.</li><li><b>Heat:</b> High-speed descent in atmosphere is dangerous!</li></ul>"
-        },
-        "bonus_descriptions": {
-            "thrustBoost": "Boosts all engine thrust by {percent}%.",
-            "fuelBonus": "Grants +{percent}% total fuel capacity.",
-            "sasBoost": "Improves SAS by {percent}%.",
-            "rewardMultiplier": "Grants +{percent}% mission reward."
-        }
-    },
-    "pancake": {
-        "menu": {
-            "title": "Pancake",
-            "play": "Play",
-            "level": "Level",
-            "levels": "Levels",
-            "completed": "Completed",
-            "total_levels": "Levels",
-            "progress": "Progress",
-            "back": "Menu",
-            "description": "Flip a pancake from a pan and land it on unlikely objects!"
-        },
-        "game": {
-            "tap_to_flip": "Tap to flip!",
-            "success": "Nice one!",
-            "fail": "Missed!",
-            "next_level": "Next Level",
-            "retry": "Try Again",
-            "all_done": "Congratulations!",
-            "all_done_sub": "You completed all levels!"
-        }
-    },
-    "profile": {
-        "last_session_played": "Last session : {date}",
-        "username_placeholder": "Your name",
-        "username_edit_title": "Edit name",
-        "title_stats": "Stats",
-        "title_badges": "Badges",
-        "title_settings": "Settings",
-        "time_played": "Time played",
-        "games_tested": "Games tested",
-        "streak": "Streak",
-        "sessions": "Sessions",
-        "favorite_game": "Favorite game",
-        "daily_challenges": "Daily challenges",
-        "badges_unlocked": "Badges unlocked",
-        "theme": "Theme",
-        "theme_default": "Default",
-        "theme_sunset": "Sunset",
-        "theme_ocean": "Ocean",
-        "theme_forest": "Forest",
-        "theme_fire": "Fire",
-        "theme_dark": "Dark",
-        "theme_cyberpunk": "Cyberpunk",
-        "theme_lavender": "Lavender",
-        "theme_midnight": "Midnight",
-        "display_mode": "Game display",
-        "display_grid": "Grid",
-        "display_compact": "Compact",
-        "display_list": "List",
-        "display_showcase": "Showcase",
-        "cloud_save": "Cloud Save",
-        "cloud_id_label": "Your save ID",
-        "cloud_id_hint": "Keep this ID to restore your progress on another device.",
-        "cloud_import_placeholder": "Paste a save ID...",
-        "cloud_btn_import": "Import",
-        "level": "Level",
-        "xp_hint": "Earn XP by completing daily challenges",
-        "xp_to_next": "{xp} XP until level {level}",
-        "level_up_title": "Level Up!",
-        "eco_mode": "Eco Mode (Battery)",
-        "eco_mode_desc": "Disables heavy background animations to save battery",
-        "auto_theme": "Automatic System Theme",
-        "auto_theme_desc": "Adapts automatically to your device light/dark mode"
+    "games": {
+      "2048": {
+        "name": "2048",
+        "description": "Slide tiles, combine powers of 2, and aim for the highest value before the grid locks."
+      },
+      "battleship": {
+        "name": "Battleship",
+        "description": "Find and sink the enemy fleet before yours goes under. Strategy and intuition in multiplayer!"
+      },
+      "lostBelow": {
+        "name": "Lost Below",
+        "description": "Survive the depths: explore the cave and find the exit before it's too late."
+      },
+      "rocketeer": {
+        "name": "Rocketeer",
+        "description": "Build your rocket piece by piece and launch it as far as possible into space!"
+      },
+      "casino": {
+        "name": "Casino",
+        "description": "Try your luck at the casino games. Win big, but watch out for losses."
+      },
+      "funfair": {
+        "name": "Funfair Frenzy",
+        "description": "Win tickets and take home all the prizes at the funfair! Pick your budget and try your luck."
+      },
+      "falling-blocks": {
+        "name": "Falling Blocks",
+        "description": "Stack pieces, complete lines and crush the score!"
+      },
+      "layer-pile": {
+        "name": "Layer Pile",
+        "description": "Stack blocks with precision. Every millimetre counts!"
+      },
+      "lights-out-reflex": {
+        "name": "Lights Out Reflex",
+        "description": "Inspired by Formula 1 starts: wait for the lights to go out and react as fast as possible to beat the record!"
+      },
+      "punch-reflex": {
+        "name": "Punch Reflex",
+        "description": "Be faster than lightning: click the targets as soon as they light up!"
+      },
+      "ball-sort": {
+        "name": "Ball Sort",
+        "description": "Sort the coloured balls into flasks. Calm on the surface, terribly addictive underneath."
+      },
+      "block-puzzle": {
+        "name": "Block Puzzle",
+        "description": "Arrange blocks to complete lines and avoid blocking the grid. A strategic and addictive puzzle!"
+      },
+      "morpion": {
+        "name": "Tic-Tac-Toe",
+        "description": "The classic game revisited! Face the AI or a friend."
+      },
+      "casse-briques": {
+        "name": "Breakout",
+        "description": "Break all the bricks and keep the ball in play. Simple and effective."
+      },
+      "pong": {
+        "name": "Pong",
+        "description": "The original Pong. Fast, intense and always fun."
+      },
+      "draw-guess": {
+        "name": "Draw and Guess",
+        "description": "Show off your artistic talent (or not) and get words guessed in real time!"
+      },
+      "geoquiz": {
+        "name": "GeoQuiz",
+        "description": "Guess flags or country outlines from around the world. Two modes, multiple difficulties, continents and languages."
+      },
+      "where-am-i": {
+        "name": "Where Am I",
+        "description": "Guess where the photo was taken on the world map. Multiplayer or solo."
+      },
+      "snow-digger": {
+        "name": "Snow Digger",
+        "description": "Clear the snow, earn money, and clear faster. Simple, fast, addictive."
+      },
+      "pancake": {
+        "name": "Pancake",
+        "description": "Flip a pancake from a pan and land it on unlikely objects!"
+      },
+      "race-manager": {
+        "name": "Race Manager",
+        "description": "Manage your own racing team. Hire drivers, develop your car and win the championships!"
+      },
+      "sudoku": {
+        "name": "Sudoku",
+        "description": "Fill in the grid without repeating numbers in a line, column or block. Four difficulty levels await you!"
+      },
+      "rush-highway": {
+        "name": "Rush Highway",
+        "description": "Evade vehicles and obstacles on an endless highway, collect bonuses and earn coins to unlock new cars!"
+      },
+      "wiki-challenge": {
+        "name": "Wiki Challenge",
+        "description": "Start from a Wikipedia article and reach the target article by clicking only on links. Solo or with friends!"
+      },
+      "minesweeper": {
+        "name": "Minesweeper",
+        "description": "Reveal cells, avoid mines and challenge an opponent in real time on the same grid."
+      },
+      "at-your-own-risk": {
+        "name": "At your own risk",
+        "description": "A simple and accessible platform game: cross each level and reach the portal to continue the adventure."
+      },
+      "letter-by-letter": {
+        "name": "Letter by Letter",
+        "description": "Guess the hidden word before you run out of attempts!"
+      },
+      "ball-rush": {
+        "name": "Ball Rush",
+        "description": "Guide your ball from platform to platform, avoid falls and hold on for as long as possible!"
+      },
+      "crossword": {
+        "name": "Crossword",
+        "description": "Find the hidden words in the grid, then discover the mystery word with the remaining letters."
+      },
+      "snake": {
+        "name": "Snake",
+        "description": "Grow your snake by eating fruits, but be careful not to bite your own tail!"
+      },
+      "maze": {
+        "name": "Maze 3D",
+        "description": "Explore a 3D maze and find the exit before you get lost!"
+      },
+      "color-rush": {
+        "name": "Color Rush",
+        "description": "A solo game against AI. Conquer as much territory as possible by coloring the map. Avoid other players and secure your areas!"
+      },
+      "mindplay-lights": {
+        "name": "Mindplay: Lights",
+        "description": "Remember the illuminated cells. How far will your memory go?"
+      },
+      "mindplay-sequence": {
+        "name": "Mindplay: Sequence",
+        "description": "Remember the color sequence and reproduce it in the right order. How far will your memory go?"
+      },
+      "mindplay-words": {
+        "name": "Mindplay: Words",
+        "description": "Remember a list of words and find them among the intruders. How far will your memory go?"
+      },
+      "mindplay-pairs": {
+        "name": "Mindplay: Pairs",
+        "description": "Remember the cards and find all the pairs. How far will your memory go?"
+      },
+      "mindplay-numbers": {
+        "name": "Mindplay: Numbers",
+        "description": "Remember the number displayed, then type it back. How far will your memory go?"
+      },
+      "mindplay-differences": {
+        "name": "Mindplay: Differences",
+        "description": "Compare the two scenes and find all the differences. How far will your memory go?"
+      },
+      "mindplay-shapes": {
+        "name": "Mindplay: Shapes",
+        "description": "Remember a composition of shapes, then recreate it. How far will your memory go?"
+      },
+      "culturequiz": {
+        "name": "CultureQuiz",
+        "description": "Test your general knowledge with varied questions. Choose your categories, accumulate points and beat your records!"
+      },
+      "billard": {
+        "name": "Billard",
+        "description": "Play 8-ball, 9-ball or 10-ball billiards against AI or a friend!"
+      },
+      "mystery-page": {
+        "name": "Mystery Page",
+        "description": "Reveal the words of a Wikipedia article and guess its title. Play solo or challenge your friends in multiplayer!"
+      },
+      "tap-to-fly": {
+        "name": "Tap to Fly",
+        "description": "Let your bird fly and avoid obstacles. How long will you last?"
+      },
+      "connected": {
+        "name": "Connected",
+        "description": "Connect each pair of dots without crossing the paths and fill the entire grid. The bigger it gets, the tighter it gets."
+      },
+      "mindplay-wire": {
+        "name": "Mindplay : Wire",
+        "description": "Remember the order of the wires and cut them correctly. How far will your memory go?"
+      },
+      "nonogram": {
+        "name": "Nonogram",
+        "description": "The numbers reveal a hidden picture. Fill in the correct boxes: three mistakes, and it's over."
+      },
+      "mindplay-trail": {
+        "name": "Mindplay: Trail",
+        "description": "Remember the path on the grid, then recreate it. How far will your memory go?"
+      },
+      "fruit-cutter": {
+        "name": "Fruit-Cutter",
+        "description": "Slice fruits in one go, chain combos, and avoid bombs. Three lives, then it's over!"
+      },
+      "hangman": {
+        "name": "Hangman",
+        "description": "Guess the word letter by letter before the drawing is complete. Alone, or in turns with a friend."
+      },
+      "beatfall": {
+        "name": "Beatfall",
+        "description": "The notes fall on four columns: tap at the right moment, hold the long notes and chain the perfects. Four music tracks, three lives, and it speeds up."
+      },
+      "orbit": {
+        "name": "Orbit",
+        "description": "A point rotates around a core. Change the ring to avoid the arcs, hold on as long as possible. Three lives, and it speeds up."
+      },
+      "skyjo": {
+        "name": "Skyjo",
+        "description": "Reveal your cards, exchange them cleverly and finish with the lowest score. Classic or Crazy, alone against the AI or with up to 8 friends!"
+      },
+      "endless-hall": {
+        "name": "Endless Hall",
+        "description": "Walk a hotel corridor and spot what is wrong. If nothing is, cross the line. If something is, turn back. Eight halls, no mistakes."
+      },
+      "balloon-rise": {
+        "name": "Balloon Rise",
+        "description": "Push away spikes, bars, and marbles before they pop your balloon."
+      },
+      "little-turismo": {
+        "name": "Little Turismo",
+        "description": "3D race : 44 tracks, 26 cars, qualifications, time trial and online multiplayer with up to 20 drivers. Also create your own cars and tracks."
+      },
+      "anagram": {
+        "name": "Anagram",
+        "description": "Rearrange the tiles to find the hidden word, in French, German or English. Infinite next word, even offline."
+      },
+      "four-in-a-row": {
+        "name": "Four in a Row",
+        "description": "Line up 4 pawns before the opponent. Against AI, two on the same screen, or online."
+      },
+      "target-count": {
+        "name": "Target Count",
+        "description": "Combine the numbers drawn with operations to get exactly the target, as quickly as possible. Three modes, from the simplest to the most difficult."
+      },
+      "escape-game": {
+        "name": "Escape Game",
+        "description": "Trapped in a dark room, search every corner, decipher the clues and find the door code before running out of tries. Rooms keep coming: how far will you go?"
+      },
+      "aires": {
+        "name": "Aires",
+        "description": "Cut the grid into rectangles: each number is the area of its rectangle. Only one solution per grid, three sizes, from 7×7 to 10×10"
+      },
+      "path": {
+        "name": "Path",
+        "description": "Draw a line passing through the numbers 1 to 10 in order, and fill the entire grid. Only one solution per grid, three sizes, from 5×5 to 8×8."
+      },
+      "netwalk": {
+        "name": "Netwalk",
+        "description": "Turn cables to light up the whole network from the server, with no loops or wires going nowhere. One solution per grid, three sizes from 5×5 to 9×9, or your own grid up to 50×50."
+      },
+      "minigolf": {
+        "name": "Minigolf 3D",
+        "description": "3D Minigolf: 14 varied maps. Play alone, against AI, or online with up to 8 players."
+      },
+      "fill-it-all": {
+        "name": "Fill it All",
+        "description": "Slide to the wall and paint the entire grid. Fewer moves than expected, the tiles double."
+      },
+      "traffic-jam": {
+        "name": "TraJfic jam",
+        "description": "Slide the vehicles to free the red car, level after level."
+      },
+      "horizon": {
+        "name": "Horizon",
+        "description": "Launch the plane, maintain speed, and go as far as possible on an endless runway."
+      },
+      "kings": {
+        "name": "Kings",
+        "description": "Place one king in each row, column and color, with no two kings touching. One solution per grid, from 5×5 to 8×8."
+      },
+      "molecule": {
+        "name": "Molecule",
+        "description": "Connect the atoms: each number is its count of bonds, and everything must form a single molecule. Single or double bonds, from 6×6 to 10×10."
+      }
     },
     "badges": {
-        "unlocked_title": "Badge unlocked!"
+      "new": "New",
+      "popular": "Popular",
+      "classic": "Classic",
+      "adventure": "Adventure",
+      "simulation": "Simulation",
+      "fun": "Fun!",
+      "brain": "Puzzle",
+      "strategy": "Strategy",
+      "action": "Action",
+      "exploration": "Exploration",
+      "memory": "Memory",
+      "random": "CHALLENGE"
     },
-    "minesweeper": {
-        "meta": {
-            "title": "Minesweeper – Solo & Multiplayer | Mini‑Games",
-            "description": "Solo or real-time multiplayer Minesweeper. Reveal cells, plant flags and dominate the grid before your opponent!",
-            "og_title": "Multiplayer Minesweeper | Mini‑Games.ch",
-            "og_description": "Face an opponent in real time on the same minefield. Who will survive the longest?",
-            "game_name": "MINESWEEPER"
-        },
-        "menu": {
-            "mode_title": "Game mode",
-            "mode_solo": "Solo",
-            "mode_solo_sub": "Lone mission — beat your best time",
-            "mode_multi": "2 Players",
-            "mode_multi_sub": "Real-time showdown",
-            "config_title": "Setup",
-            "name_label": "Soldier name",
-            "name_placeholder": "E.g. Ghost",
-            "difficulty_label": "Difficulty",
-            "diff_easy": "Easy",
-            "diff_medium": "Medium",
-            "diff_hard": "Hard",
-            "diff_extreme": "Extreme",
-            "custom_btn": "Customize",
-            "custom_cols": "Columns",
-            "custom_rows": "Rows",
-            "custom_mines": "Mines",
-            "custom_hint_ok": "{mines} mines on {total} cells — density {pct}%",
-            "custom_hint_warn": "⚠ Too many mines! Maximum {max} for this grid",
-            "join_title": "Join a game",
-            "join_code_label": "Room code",
-            "join_code_placeholder": "E.g. AB3X7Z",
-            "join_btn": "Join",
-            "tab_create": "Create a room",
-            "tab_join": "Join",
-            "start_btn": "Start game",
-            "start_btn_create": "Create room",
-            "start_btn_join": "Join room",
-            "error_name": "Enter a soldier name to continue.",
-            "error_code": "Enter a valid room code (6 characters).",
-            "error_room_full": "This room is already full.",
-            "error_room_not_found": "Room not found. Check the code.",
-            "error_started": "The game has already started.",
-            "error_offline": "Multiplayer unavailable: no connection.",
-            "error_firebase": "Multiplayer unavailable (Firebase).",
-            "connecting": "Connecting, please try again in a moment.",
-            "creating_room": "Creating room…",
-            "joining_room": "Joining room…",
-            "create_error": "Error while creating the room.",
-            "join_error": "Error while joining the room.",
-            "launch_error": "Could not start the game, please retry.",
-            "need_two": "2 soldiers are needed to start.",
-            "left_room": "You left the room.",
-            "offline_tag": "OFFLINE",
-            "waiting_leader": "Waiting for the host to start…",
-            "waiting_room": "Waiting",
-            "create_room": "Create room",
-            "join_room": "Join room"
-        },
-        "room": {
-            "title": "WAITING ROOM",
-            "code_label": "ROOM CODE",
-            "copy_btn": "Copy",
-            "copied": "Copied!",
-            "share_hint": "Share this code with your opponent",
-            "players_title": "Soldiers",
-            "you": "You",
-            "waiting_player": "Waiting for the second soldier…",
-            "waiting_a_player": "Waiting for a soldier…",
-            "player_leader": "LEADER",
-            "start_btn": "START THE DUEL",
-            "leave_btn": "Leave",
-            "not_found": "Room not found.",
-            "closed": "The room has been closed."
-        },
-        "game": {
-            "status_playing": "PLAYING",
-            "status_waiting": "WAITING",
-            "status_countdown": "READY",
-            "hud_mines": "Mines",
-            "hud_score": "Cells",
-            "flag_btn": "Flag",
-            "reveal_btn": "Reveal",
-            "countdown_go": "FIRE!",
-            "result_win": "VICTORY",
-            "result_lose": "DEFEAT",
-            "result_draw": "DRAW",
-            "result_cleared": "MINEFIELD CLEARED!",
-            "result_exploded": "EXPLOSION!",
-            "opp_exploded": "Your opponent hit a mine!",
-            "opp_left": "Your opponent left the game.",
-            "revealedCells": "Cells revealed",
-            "opponentCells": "Opponent cells",
-            "time_label": "Time",
-            "best_time": "Best time",
-            "pause_title": "Pause",
-            "resume_btn": "Resume",
-            "rematch_btn": "Rematch",
-            "rematch_wait": "Waiting for the host to start a rematch…",
-            "rematch_error": "Could not start the rematch.",
-            "restart_btn": "Restart",
-            "menu_btn": "Menu",
-            "sound": "SOUND",
-            "waiting_label": "Connecting…",
-            "waiting_sub": "Waiting for the opponent",
-            "connection_lost": "Unstable connection, please retry."
-        }
+    "categories": {
+      "random": "🎲 Random",
+      "action": "⚡ Action & Reflexes",
+      "adventure": "🧭 Adventure & Exploration",
+      "puzzle": "🧩 Puzzles & Logic",
+      "multiplayer": "👥 Multiplayer & Duel",
+      "strategy": "🧠 Strategy & Management",
+      "quiz": "🌍 Quiz & Trivia",
+      "retro": "🕹️ Retro & Arcade",
+      "fun": "⚡ Fun",
+      "memory": "🧠 Memory"
     },
-    "hangman": {
-        "meta": {
-            "title": "Hangman – Guess the word | Mini‑Games",
-            "game_title": "Game in progress – Hangman | Mini‑Games",
-            "description": "Hangman game: guess the word letter by letter before the 10th mistake. Play solo offline or with a friend online on Mini‑Games."
-        },
-        "menu": {
-            "home": "Home",
-            "title": "Hangman",
-            "subtitle": "Guess the word letter by letter before the 10th mistake!",
-            "tab_solo": "Play solo",
-            "tab_multi": "Play multiplayer",
-            "rules_title": "How to play?",
-            "rule_1": "A random <strong>English word</strong> is picked: one box per letter.",
-            "rule_2": "Pick letters: <strong>10 mistakes</strong> at most before the hangman is complete.",
-            "rule_3": "Offline? Solo mode works without a connection.",
-            "solo_btn": "Play Solo",
-            "name_label": "Your nickname",
-            "name_placeholder": "Enter your nickname...",
-            "create_title": "Create a game",
-            "create_desc": "You get a code to share with a friend (2 players).",
-            "create_btn": "Create room",
-            "creating": "Creating…",
-            "or": "or",
-            "join_title": "Join a game",
-            "join_desc": "Enter the room code",
-            "code_placeholder": "Room code...",
-            "join_btn": "Join",
-            "offline_multi": "Multiplayer unavailable (connection required).",
-            "create_error": "Error while creating the room.",
-            "code_invalid": "Invalid code (6 characters)",
-            "searching": "Searching…",
-            "not_found": "❌ Room not found",
-            "room_full": "❌ Room is full",
-            "join_failed": "❌ Could not join",
-            "left_room": "You left the room.",
-            "room_closed": "The room has been closed."
-        },
-        "room": {
-            "title": "Waiting room",
-            "code_label": "Room code",
-            "copy": "📋 Copy",
-            "copied": "✅ Copied!",
-            "copy_failed": "Copy failed",
-            "hint": "The game starts as soon as the 2nd player arrives.",
-            "leave": "Leave room",
-            "you": "(you)",
-            "player": "Player"
-        },
-        "game": {
-            "menu_title": "Game menu",
-            "rules_title": "Game rules",
-            "pause_title": "Pause",
-            "gallows": "Hangman",
-            "errors": "Mistakes",
-            "loading": "Loading…",
-            "retry": "Retry",
-            "pick_title": "Pick a word",
-            "pick_title_for": "Pick a word for {other}",
-            "pick_placeholder": "Letters, spaces, hyphens",
-            "pick_aria": "Word to guess",
-            "validate": "Confirm",
-            "quit": "Quit",
-            "close": "Close",
-            "rules_heading": "Rules",
-            "rule_1": "Guess the word <strong>letter by letter</strong>: one box per letter.",
-            "rule_2": "<strong>10 mistakes</strong> at most: on the 10th, the hangman is complete and you lose.",
-            "rule_3": "Accented letters are revealed with their base letter: <strong>E</strong> also reveals é, è, ê, ë.",
-            "rule_4": "Spaces and hyphens are already shown.",
-            "rule_5": "In multiplayer, roles alternate: one player picks a word, the other guesses it.",
-            "pause": "Pause",
-            "resume": "Resume",
-            "new_game": "New game",
-            "continue": "Continue",
-            "err_chars": "Letters, spaces and hyphens only.",
-            "err_min": "At least 2 letters.",
-            "err_max": "{max} characters maximum.",
-            "err_latin": "Latin letters only.",
-            "sync_error": "Sync failed, please try again.",
-            "connecting": "Connecting to the room…",
-            "connect_failed": "Could not connect to the room.",
-            "absent": " (away)",
-            "info_wait": "Waiting for the other player… Code: {code}",
-            "info_pick_done": "{other}{off} is waiting for your next word.",
-            "info_pick": "Your turn: pick a word for {other}{off}.",
-            "info_idle": "{other}{off} is picking a word…",
-            "info_play": "You are guessing {other}{off}'s word.",
-            "info_watch_done": "{other}{off} is picking the next word…",
-            "info_watch": "{other}{off} is guessing your word.",
-            "win_solo": "🎉 You won!",
-            "lose_solo": "💀 You lost! The word was “{word}”",
-            "win_guesser": "🎉 You won! It was “{word}”",
-            "lose_guesser": "💀 You lost! It was “{word}”",
-            "win_other_found": "😕 {other} found “{word}”",
-            "win_other_failed": "🎉 {other} didn't find “{word}”"
-        }
-    },
-    "feedback": {
-        "title": "Your opinion matters to us!",
-        "subtitle": "Already {min}+ minute(s) of playtime. Share your experience to help us improve the platform!",
-        "score_default": "Choose a rating",
-        "score_1": "1/5 — Needs improvement 😕",
-        "score_2": "2/5 — Fair 😐",
-        "score_3": "3/5 — Good 🙂",
-        "score_4": "4/5 — Very good! 😄",
-        "score_5": "5/5 — Masterpiece! 🤩",
-        "label_message": "Your message or suggestion",
-        "placeholder": "Tell us what you like, your suggestions or ideas for new features...",
-        "error_required": "Please select a rating and enter your message.",
-        "btn_submit": "Send my feedback",
-        "btn_submitting": "Sending...",
-        "btn_later": "Remind me later",
-        "btn_later_title": "Reminder in {min} minute(s) of playtime",
-        "btn_never": "Don't ask again",
-        "btn_never_title": "Don't show this request again",
-        "saved": "Saved...",
-        "close_aria": "Close",
-        "star_aria": "{n} star(s)",
-        "success_title": "Thank you for your feedback!",
-        "success_desc": "Your review and suggestions have been sent. Thanks to you, the platform gets better every day!"
+    "tags": {
+      "real-time": "⚡ Real time",
+      "strategy": "🧠 Strategy",
+      "multiplayer": "👥 Multiplayer",
+      "survival": "🔦 Survival",
+      "exploration": "🧗 Exploration",
+      "space": "🚀 Space",
+      "construction": "🔧 Construction",
+      "physics": "🧪 Physics",
+      "money": "💰 Money",
+      "random": "🎲 Random",
+      "games": "🎮 Games",
+      "solo": "👤 Solo",
+      "tickets": "🎟️ Tickets",
+      "skill": "🎯 Skill",
+      "arcade": "🕹️ Arcade",
+      "reflexes": "⚡ Reflexes",
+      "classic": "🎮 Classics",
+      "precision": "🎯 Precision",
+      "speed": "⚡ Speed",
+      "logic": "🧠 Logic",
+      "puzzle": "🧪 Puzzle",
+      "reflexion": "🧩 Reflexion",
+      "fast": "⚡ Fast",
+      "creativity": "✏️ Creativity",
+      "geography": "🌍 Geography",
+      "culture": "🎓 Culture",
+      "clicker": "🎮 Clicker",
+      "digger": "🪏 Digger",
+      "snow": "❄️ Snow",
+      "flipping": "🥞 Flipping",
+      "racing": "🚗 Racing",
+      "platformer": "🏃 Platform",
+      "traps": "🎯 Traps",
+      "vocabulary": "📖 Vocabulary",
+      "colors": "🎨 Colors",
+      "memory": "🧠 Memory",
+      "numbers": "🔢 Numbers",
+      "observation": "🔍 Observation",
+      "shapes": "🔷 Shapes",
+      "quiz": "📚 Quiz",
+      "sports": "🏆 Sports",
+      "2d": "📏 2D",
+      "music": "🎵 Music",
+      "cards": "🃏 Cards",
+      "infinite": "♾️ Endless"
     }
+  },
+  "about": {
+    "back": "Back",
+    "online": "Online",
+    "offline": "Offline",
+    "title": "About Mini Games",
+    "subtitle": "A passion for games, a platform for everyone",
+    "mission_title": "Our Mission",
+    "mission_p1": "Mini Games was born from a simple passion: <strong>creating fun and accessible games for everyone</strong>. We believe the best gaming moments are those we share, whether for a few minutes of relaxation or hours of challenge.",
+    "mission_p2": "Each game is accessible for free and without pay-to-win mechanics. To maintain our servers and keep creating new challenges, we integrate a few advertisements. We strive to balance them so that your gaming enjoyment remains our top priority.",
+    "story": "Our Story & Evolution",
+    "milestone_1_badge": "Phase 1 • Origins",
+    "milestone_1_title": "Genesis & Web Arcade",
+    "milestone_1_desc": "Launch of Mini Games with a strong promise: instant, free games with no intrusive mechanics. Introduction of our first classics like <strong>Snow Digger</strong> and <strong>Tic Tac Toe</strong>, powered by a <strong>PWA</strong> architecture that works anywhere, even 100% offline.",
+    "milestone_1_tag1": "PWA & Offline Mode",
+    "milestone_1_tag2": "Retro Arcade",
+    "milestone_1_tag3": "Zero Download",
+    "milestone_2_badge": "Phase 2 • Immersion",
+    "milestone_2_title": "Multiplayer & Soundscapes",
+    "milestone_2_desc": "A major technical leap with the launch of a <strong>real-time multiplayer room system</strong> (Lost Below, Battleship). The experience becomes multi-sensory with <strong>dynamic background music</strong> and <strong>global leaderboards</strong> to challenge the world.",
+    "milestone_2_tag1": "Real-Time Multiplayer",
+    "milestone_2_tag2": "Dynamic Soundtracks",
+    "milestone_2_tag3": "Global Leaderboards",
+    "milestone_3_badge": "Phase 3 • Community",
+    "milestone_3_title": "Progression, XP & Globalization",
+    "milestone_3_desc": "Arrival of a full community ecosystem: <strong>custom profiles</strong>, <strong>XP and level progression</strong>, <strong>daily challenges</strong>, and unlockable themes. To connect players across the globe, the platform introduced full <strong>multilingual support</strong>.",
+    "milestone_3_tag1": "Levels & XP",
+    "milestone_3_tag2": "Daily Challenges",
+    "milestone_3_tag3": "Multilingual FR / EN / DE",
+    "milestone_4_badge": "Phase 4 • Revolution",
+    "milestone_4_title": "3D Era, Simulations & 25+ Games",
+    "milestone_4_desc": "Major expansion with all-new experiences: deep simulation with <strong>The Race Manager</strong> (team management, weather, driver contracts), space physics in <strong>Rocketeer</strong>, 3D exploration with <strong>3D Maze</strong>, and revived classics (Snake, Ball Rush, Sudoku, Crosswords). The library now exceeds <strong>25 original games</strong>.",
+    "milestone_4_tag1": "25+ Mini-Games",
+    "milestone_4_tag2": "3D Engine & Simulations",
+    "milestone_4_tag3": "Hybrid Gameplay",
+    "milestone_5_badge": "Phase 5 • Golden Era",
+    "milestone_5_title": "The 50-Game Milestone & Diversification",
+    "milestone_5_desc": "A historic milestone is reached as the platform celebrates hitting <strong>50 free games</strong>! Massive genre diversification with the <strong>Mindplay</strong> brain-training collection, realistic 3D physics and multiplayer in <strong>Billiards</strong> (Snooker & Carom), trivia challenges (CultureQuiz, Mystery Page), and dynamic arcade & rhythm hits (Beatfall, Fruit Slicer, 2048, Orbit).",
+    "milestone_5_tag1": "50 Mini-Games",
+    "milestone_5_tag2": "Mindplay Suite",
+    "milestone_5_tag3": "3D Billiards & Trivia",
+    "milestone_6_badge": "Phase 6 • Vision",
+    "milestone_6_title": "Looking Ahead",
+    "milestone_6_desc": "Mini Games never stops evolving! We continue crafting fresh game concepts, refining mobile performance, and developing exciting new competitive and co-op modes. The adventure is just beginning.",
+    "milestone_6_tag1": "Upcoming Games",
+    "milestone_6_tag2": "Competitive Modes",
+    "milestone_6_tag3": "Continuous Innovation",
+    "tech_title": "Technologies",
+    "tech_intro": "All our games are built with modern web technologies to ensure optimal performance on all devices.",
+    "tech_js": "High-performance game logic",
+    "tech_canvas": "Smooth graphical rendering",
+    "tech_responsive": "Mobile & desktop compatible",
+    "tech_optimized": "Optimized",
+    "tech_optimized_p": "Ultra-fast loading",
+    "stats_title": "Statistics",
+    "stat_games": "Games available",
+    "stat_players": "Players",
+    "stat_hours": "Hours played",
+    "stat_minutes": "Minutes played",
+    "stat_free": "% Free",
+    "contact_title": "Stay connected",
+    "contact_p": "A bug to report? A suggestion? Feel free to contact us!",
+    "contact_btn": "Send an email",
+    "privacy_title": "Privacy",
+    "privacy_p": "We respect your privacy. To learn more, check our privacy policy.",
+    "footer": "Made with ❤️ in Switzerland · © 2026 Mini Games · Version :"
+  },
+  "privacy": {
+    "button": "Privacy"
+  },
+  "morpion": {
+    "title": "Tic Tac Toe",
+    "win": "Victory!",
+    "draw": "Draw"
+  },
+  "rocketeer": {
+    "menu": {
+      "manual": "Manual",
+      "restart": "Restart",
+      "back_to_menu": "Menu",
+      "parts_catalog": "PARTS CATALOG",
+      "rocket_stats": "ROCKET STATS",
+      "part_info": "Part Info",
+      "select_part_hint": "Select a part to analyze specs",
+      "build_hint": "Right-click or Del to remove · Drag to move · Drag empty space to pan",
+      "drag_hint": "Drag parts here to build your rocket",
+      "drag_hint2": "← Select from the parts list",
+      "stat_cost": "Cost",
+      "stat_mass": "Mass",
+      "stat_dv": "ΔV",
+      "stat_parts": "Parts",
+      "stat_twr": "TWR",
+      "stat_thrust": "Thrust",
+      "btn_clear": "Clear",
+      "btn_remove": "Remove",
+      "btn_launch": "LAUNCH",
+      "menu_parts": "Parts",
+      "menu_stats": "Stats",
+      "menu_config": "Config",
+      "menu_build": "Build",
+      "menu_launch": "Launch",
+      "build_mode": "Build mode",
+      "tip": "Tip",
+      "pro_tip": "Pro Tip",
+      "optimize_mass_dv": "Optimize mass ↓ / ΔV ↑",
+      "tools": "Tools",
+      "select_part": "Select a part",
+      "tape_rocket": "Tap on the rocket to place it",
+      "selection_active": "Selection remains active until placed",
+      "add_title": "Missing:",
+      "add_cockpit": "Cockpit",
+      "add_engine": "Engine",
+      "add_fuel": "Fuel",
+      "ready": "✓ Ready — Budget remaining : {budget} ¢"
+    },
+    "game": {
+      "hud_altitude": "Altitude",
+      "hud_speed": "Speed",
+      "hud_dist_max": "Dist Max",
+      "hud_twr": "TWR",
+      "hud_credits": "Credits",
+      "hud_time": "Time",
+      "hud_throttle": "THR",
+      "fuel_countdown": "⚠ OUT OF FUEL — End in {count}s",
+      "fuel_empty": "⚠ FUEL DEPLETED",
+      "landing_countdown": "LANDING — Confirmed in {count}s",
+      "landing_success": "LANDING SUCCESS!",
+      "stage_activated": "STAGE {stage} ACTIVATED",
+      "time_scale": "Time scale:",
+      "btn_stage": "STAGE",
+      "btn_center": "CENTER",
+      "btn_start": "ON",
+      "btn_stop": "OFF",
+      "btn_builder": "BUILDER",
+      "paused": "PAUSED",
+      "resume": "Resume",
+      "flight_manual": "Flight Manual",
+      "back_to_builder": "Back to Builder",
+      "mission_failed": "KABOOM — Mission failed",
+      "mission_success": "Mission success",
+      "max_distance": "MAX DISTANCE",
+      "research_grant": "Research Grant",
+      "ship_recovery": "Ship Recovery",
+      "total_credits": "Total Credits",
+      "btn_retry": "Retry",
+      "btn_builder_end": "Builder",
+      "back_to_flight": "Back to Flight"
+    },
+    "modals": {
+      "restart_title": "Restart Game",
+      "restart_body": "Are you sure you want to restart the game?",
+      "restart_warning": "All current progress will be lost",
+      "btn_cancel": "✕ Cancel",
+      "btn_restart": "Restart",
+      "preflight_title": "Pre-Flight Checklist",
+      "preflight_mass": "Total Mass",
+      "preflight_thrust": "Total Thrust",
+      "preflight_twr": "TWR",
+      "preflight_dv": "Total ΔV",
+      "btn_ignition": "Ignition",
+      "modal_subtitle_default": "ROCKETEER OS",
+      "modal_dismiss": "Dismiss"
+    },
+    "warnings": {
+      "twr_too_low": "TWR < 1 — rocket won't lift off!",
+      "twr_low": "Low TWR — slow ascent",
+      "ready": "Ready to launch!",
+      "insufficient_funds": "INSUFFICIENT FUNDS: Need {amount} ¢",
+      "no_money_rd": "Not enough money for R&D! Need extra {amount} ¢",
+      "rd_failed": "R&D FAILED",
+      "overlap": "Overlap — part repositioned",
+      "need_cockpit": "Need cockpit",
+      "need_engine": "Need engine",
+      "need_fuel": "Need fuel",
+      "clear_blueprint": "CLEAR BLUEPRINT?",
+      "clear_blueprint_body": "Resetting the layout is free. All parts will be removed.",
+      "unlock_title": "UNLOCK {partName} ?",
+      "unlock_body": "{description} <br/> Research cost: {price} ¢ <br/> Build cost: {buildCost} ¢",
+      "rd_approval": "R&D APPROVAL REQUIRED",
+      "rebuild": "Not enough credits to rebuild the rocket! Need {amount} ¢ more"
+    },
+    "parts": {
+      "categories": {
+        "cockpit": "Cockpits",
+        "tank": "Fuel Tanks",
+        "engine": "Engines",
+        "decoupler": "Decouplers",
+        "fin": "Fins",
+        "nosecone": "Nose Cones",
+        "bonus": "Bonus Modules"
+      },
+      "build_cost": "Build: {amount} ¢",
+      "rd_cost": "R&D: {amount} ¢",
+      "cockpit_basic": {
+        "name": "Mk1 Cockpit",
+        "description": "Basic crew capsule with standard amenities."
+      },
+      "cockpit_advanced": {
+        "name": "Mk2 Command Pod",
+        "description": "Streamlined advanced capsule for deep space."
+      },
+      "tank_small": {
+        "name": "FL-T100 Tank",
+        "description": "Small fuel tank."
+      },
+      "tank_medium": {
+        "name": "FL-T400 Tank",
+        "description": "Medium fuel tank."
+      },
+      "tank_long": {
+        "name": "FL-T800 Tank",
+        "description": "Long vertical tank for multi-stage rockets."
+      },
+      "tank_large": {
+        "name": "Jumbo-64 Tank",
+        "description": "Large orange fuel tank."
+      },
+      "tank_wide": {
+        "name": "X200-32 Tank",
+        "description": "Wide heavy tank for high thrust stages."
+      },
+      "tank_side": {
+        "name": "Oscar-B Tank",
+        "description": "Compact side-mountable fuel tank."
+      },
+      "engine_spark": {
+        "name": "Spark Engine",
+        "description": "Small lightweight engine for upper stages."
+      },
+      "engine_vacuum": {
+        "name": "Poodle Vacuum Engine",
+        "description": "Efficient engine for space."
+      },
+      "engine_reliant": {
+        "name": "LV-T45 Reliant",
+        "description": "High thrust, no gimbal engine."
+      },
+      "engine_swivel": {
+        "name": "LV-T30 Swivel",
+        "description": "Reliable gimballed engine."
+      },
+      "engine_mainsail": {
+        "name": "RE-M3 Mainsail",
+        "description": "Massive high-thrust engine."
+      },
+      "engine_side": {
+        "name": "Thud Booster",
+        "description": "Side-mountable booster engine."
+      },
+      "booster_srb": {
+        "name": "RT-10 Solid Booster",
+        "description": "Solid rocket booster. Cannot be throttled."
+      },
+      "decoupler_small": {
+        "name": "TR-18A Decoupler",
+        "description": "Stage separator."
+      },
+      "decoupler_radial": {
+        "name": "TT-70 Radial Decoupler",
+        "description": "Detaches side-mounted parts."
+      },
+      "fin_small": {
+        "name": "Mini Stabilizer",
+        "description": "Tiny fin for fine control."
+      },
+      "fin_basic": {
+        "name": "AV-R8 Winglet",
+        "description": "Basic aerodynamic fin."
+      },
+      "fin_large": {
+        "name": "AV-T1 Heavy Fin",
+        "description": "Large stabilizing fin."
+      },
+      "nosecone_basic": {
+        "name": "AE-FF1 Fairing",
+        "description": "Aerodynamic nose cone."
+      },
+      "bonus_science": {
+        "name": "Science Bay",
+        "description": "Heavy scientific payload. Grants +25% mission reward."
+      },
+      "bonus_cargo": {
+        "name": "Cargo Bay XL",
+        "description": "Massive cargo bay. Initially heavy, but grants +25% total fuel capacity."
+      },
+      "bonus_thruster_boost": {
+        "name": "Afterburner Pack",
+        "description": "Experimental combustion enhancer. Boosts all engine thrust by 25%."
+      }
+    },
+    "part_info": {
+      "thrust": "Thrust",
+      "isp": "ISP",
+      "fuel_cap": "Fuel Cap",
+      "mass_wet": "Mass (Wet)",
+      "fuel_amt": "Fuel Amt",
+      "configuration": "CONFIGURATION",
+      "set_as_primary": "SET AS PRIMARY",
+      "primary_cockpit": "⭐ PRIMARY COCKPIT",
+      "rd_upgrades": "R&D UPGRADES (LVL {level})",
+      "current_bonus": "Current Bonus",
+      "construction": "Construction",
+      "next_upgrade": "NEXT UPGRADE:",
+      "new_bonus": "New Bonus",
+      "new_construction": "New Const.",
+      "btn_upgrade": "🚀 UPGRADE R&D ({amount} ¢)",
+      "ignite": "Ignite",
+      "detach": "Detach"
+    },
+    "staging": {
+      "title": "MANUAL STAGING",
+      "btn_add_stage": "+ Add Stage",
+      "btn_remove_stage": "Remove",
+      "stage_label": "Stage {n}",
+      "stage_empty": "Drag engines or decouplers here"
+    },
+    "manual": {
+      "page1_title": "1. Assembly",
+      "page1_content": "<p>Drag parts from the catalog. They snap to connection nodes.</p><ul><li><b>Core:</b> Every rocket needs a Cockpit, Fuel, and Engine.</li><li><b>Staging:</b> Use Decouplers to drop empty tanks and ignite the next phase.</li><li><b>TWR:</b> Thrust-to-Weight Ratio must be > 1.0 to lift off.</li></ul>",
+      "page2_title": "2. Flight Controls",
+      "page2_content": "<ul><li><span class=\"key\">Shift</span> / <span class=\"key\">Ctrl</span> Throttle Control</li><li><span class=\"key\">Space</span> Next Stage / Decouple</li><li><span class=\"key\">T</span> Cycle Time Scale (1x, 2x, 4x, 8x, 15x)</li><li><span class=\"key\">C</span> Center Camera</li><li><b>Note:</b> Manual rotation is disabled. Balancing is done via design!</li></ul>",
+      "page3_title": "3. Economy",
+      "page3_content": "<ul><li><b>Distance:</b> 1¢ per 100m reached.</li><li><b>Speed Bonus:</b> Faster missions earn up to +10% extra!</li><li><b>Milestones:</b> Massive grants for reaching 100km, 500km, etc.</li><li><b>R&D:</b> Spend credits to improve ISP, Thrust, and Science.</li></ul>",
+      "page4_title": "4. Realism & Physics",
+      "page4_content": "<ul><li><b>Torque:</b> If thrust is off-center from the Center of Mass (CoM), the rocket will tilt.</li><li><b>Aerodynamics:</b> Air density drops with altitude. Fins help stabilize in low atmosphere.</li><li><b>Heat:</b> High-speed descent in atmosphere is dangerous!</li></ul>"
+    },
+    "bonus_descriptions": {
+      "thrustBoost": "Boosts all engine thrust by {percent}%.",
+      "fuelBonus": "Grants +{percent}% total fuel capacity.",
+      "sasBoost": "Improves SAS by {percent}%.",
+      "rewardMultiplier": "Grants +{percent}% mission reward."
+    }
+  },
+  "pancake": {
+    "menu": {
+      "title": "Pancake",
+      "play": "Play",
+      "level": "Level",
+      "levels": "Levels",
+      "completed": "Completed",
+      "total_levels": "Levels",
+      "progress": "Progress",
+      "back": "Menu",
+      "description": "Flip a pancake from a pan and land it on unlikely objects!"
+    },
+    "game": {
+      "tap_to_flip": "Tap to flip!",
+      "success": "Nice one!",
+      "fail": "Missed!",
+      "next_level": "Next Level",
+      "retry": "Try Again",
+      "all_done": "Congratulations!",
+      "all_done_sub": "You completed all levels!"
+    }
+  },
+  "profile": {
+    "last_session_played": "Last session : {date}",
+    "username_placeholder": "Your name",
+    "username_edit_title": "Edit name",
+    "title_stats": "Stats",
+    "title_badges": "Badges",
+    "title_settings": "Settings",
+    "time_played": "Time played",
+    "games_tested": "Games tested",
+    "streak": "Streak",
+    "sessions": "Sessions",
+    "favorite_game": "Favorite game",
+    "daily_challenges": "Daily challenges",
+    "badges_unlocked": "Badges unlocked",
+    "theme": "Theme",
+    "theme_default": "Default",
+    "theme_sunset": "Sunset",
+    "theme_ocean": "Ocean",
+    "theme_forest": "Forest",
+    "theme_fire": "Fire",
+    "theme_dark": "Dark",
+    "theme_cyberpunk": "Cyberpunk",
+    "theme_lavender": "Lavender",
+    "theme_midnight": "Midnight",
+    "display_mode": "Game display",
+    "display_grid": "Grid",
+    "display_compact": "Compact",
+    "display_list": "List",
+    "display_showcase": "Showcase",
+    "cloud_save": "Cloud Save",
+    "cloud_id_label": "Your save ID",
+    "cloud_id_hint": "Keep this ID to restore your progress on another device.",
+    "cloud_import_placeholder": "Paste a save ID...",
+    "cloud_btn_import": "Import",
+    "level": "Level",
+    "xp_hint": "Earn XP by completing daily challenges",
+    "xp_to_next": "{xp} XP until level {level}",
+    "level_up_title": "Level Up!",
+    "eco_mode": "Eco Mode (Battery)",
+    "eco_mode_desc": "Disables heavy background animations to save battery",
+    "auto_theme": "Automatic System Theme",
+    "auto_theme_desc": "Adapts automatically to your device light/dark mode"
+  },
+  "badges": {
+    "unlocked_title": "Badge unlocked!"
+  },
+  "minesweeper": {
+    "meta": {
+      "title": "Minesweeper – Solo & Multiplayer | Mini‑Games",
+      "description": "Solo or real-time multiplayer Minesweeper. Reveal cells, plant flags and dominate the grid before your opponent!",
+      "og_title": "Multiplayer Minesweeper | Mini‑Games.ch",
+      "og_description": "Face an opponent in real time on the same minefield. Who will survive the longest?",
+      "game_name": "MINESWEEPER"
+    },
+    "menu": {
+      "mode_title": "Game mode",
+      "mode_solo": "Solo",
+      "mode_solo_sub": "Lone mission — beat your best time",
+      "mode_multi": "2 Players",
+      "mode_multi_sub": "Real-time showdown",
+      "config_title": "Setup",
+      "name_label": "Soldier name",
+      "name_placeholder": "E.g. Ghost",
+      "difficulty_label": "Difficulty",
+      "diff_easy": "Easy",
+      "diff_medium": "Medium",
+      "diff_hard": "Hard",
+      "diff_extreme": "Extreme",
+      "custom_btn": "Customize",
+      "custom_cols": "Columns",
+      "custom_rows": "Rows",
+      "custom_mines": "Mines",
+      "custom_hint_ok": "{mines} mines on {total} cells — density {pct}%",
+      "custom_hint_warn": "⚠ Too many mines! Maximum {max} for this grid",
+      "join_title": "Join a game",
+      "join_code_label": "Room code",
+      "join_code_placeholder": "E.g. AB3X7Z",
+      "join_btn": "Join",
+      "tab_create": "Create a room",
+      "tab_join": "Join",
+      "start_btn": "Start game",
+      "start_btn_create": "Create room",
+      "start_btn_join": "Join room",
+      "error_name": "Enter a soldier name to continue.",
+      "error_code": "Enter a valid room code (6 characters).",
+      "error_room_full": "This room is already full.",
+      "error_room_not_found": "Room not found. Check the code.",
+      "error_started": "The game has already started.",
+      "error_offline": "Multiplayer unavailable: no connection.",
+      "error_firebase": "Multiplayer unavailable (Firebase).",
+      "connecting": "Connecting, please try again in a moment.",
+      "creating_room": "Creating room…",
+      "joining_room": "Joining room…",
+      "create_error": "Error while creating the room.",
+      "join_error": "Error while joining the room.",
+      "launch_error": "Could not start the game, please retry.",
+      "need_two": "2 soldiers are needed to start.",
+      "left_room": "You left the room.",
+      "offline_tag": "OFFLINE",
+      "waiting_leader": "Waiting for the host to start…",
+      "waiting_room": "Waiting",
+      "create_room": "Create room",
+      "join_room": "Join room"
+    },
+    "room": {
+      "title": "WAITING ROOM",
+      "code_label": "ROOM CODE",
+      "copy_btn": "Copy",
+      "copied": "Copied!",
+      "share_hint": "Share this code with your opponent",
+      "players_title": "Soldiers",
+      "you": "You",
+      "waiting_player": "Waiting for the second soldier…",
+      "waiting_a_player": "Waiting for a soldier…",
+      "player_leader": "LEADER",
+      "start_btn": "START THE DUEL",
+      "leave_btn": "Leave",
+      "not_found": "Room not found.",
+      "closed": "The room has been closed."
+    },
+    "game": {
+      "status_playing": "PLAYING",
+      "status_waiting": "WAITING",
+      "status_countdown": "READY",
+      "hud_mines": "Mines",
+      "hud_score": "Cells",
+      "flag_btn": "Flag",
+      "reveal_btn": "Reveal",
+      "countdown_go": "FIRE!",
+      "result_win": "VICTORY",
+      "result_lose": "DEFEAT",
+      "result_draw": "DRAW",
+      "result_cleared": "MINEFIELD CLEARED!",
+      "result_exploded": "EXPLOSION!",
+      "opp_exploded": "Your opponent hit a mine!",
+      "opp_left": "Your opponent left the game.",
+      "revealedCells": "Cells revealed",
+      "opponentCells": "Opponent cells",
+      "time_label": "Time",
+      "best_time": "Best time",
+      "pause_title": "Pause",
+      "resume_btn": "Resume",
+      "rematch_btn": "Rematch",
+      "rematch_wait": "Waiting for the host to start a rematch…",
+      "rematch_error": "Could not start the rematch.",
+      "restart_btn": "Restart",
+      "menu_btn": "Menu",
+      "sound": "SOUND",
+      "waiting_label": "Connecting…",
+      "waiting_sub": "Waiting for the opponent",
+      "connection_lost": "Unstable connection, please retry."
+    }
+  },
+  "hangman": {
+    "meta": {
+      "title": "Hangman – Guess the word | Mini‑Games",
+      "game_title": "Game in progress – Hangman | Mini‑Games",
+      "description": "Hangman game: guess the word letter by letter before the 10th mistake. Play solo offline or with a friend online on Mini‑Games."
+    },
+    "menu": {
+      "home": "Home",
+      "title": "Hangman",
+      "subtitle": "Guess the word letter by letter before the 10th mistake!",
+      "tab_solo": "Play solo",
+      "tab_multi": "Play multiplayer",
+      "rules_title": "How to play?",
+      "rule_1": "A random <strong>English word</strong> is picked: one box per letter.",
+      "rule_2": "Pick letters: <strong>10 mistakes</strong> at most before the hangman is complete.",
+      "rule_3": "Offline? Solo mode works without a connection.",
+      "solo_btn": "Play Solo",
+      "name_label": "Your nickname",
+      "name_placeholder": "Enter your nickname...",
+      "create_title": "Create a game",
+      "create_desc": "You get a code to share with a friend (2 players).",
+      "create_btn": "Create room",
+      "creating": "Creating…",
+      "or": "or",
+      "join_title": "Join a game",
+      "join_desc": "Enter the room code",
+      "code_placeholder": "Room code...",
+      "join_btn": "Join",
+      "offline_multi": "Multiplayer unavailable (connection required).",
+      "create_error": "Error while creating the room.",
+      "code_invalid": "Invalid code (6 characters)",
+      "searching": "Searching…",
+      "not_found": "❌ Room not found",
+      "room_full": "❌ Room is full",
+      "join_failed": "❌ Could not join",
+      "left_room": "You left the room.",
+      "room_closed": "The room has been closed."
+    },
+    "room": {
+      "title": "Waiting room",
+      "code_label": "Room code",
+      "copy": "📋 Copy",
+      "copied": "✅ Copied!",
+      "copy_failed": "Copy failed",
+      "hint": "The game starts as soon as the 2nd player arrives.",
+      "leave": "Leave room",
+      "you": "(you)",
+      "player": "Player"
+    },
+    "game": {
+      "menu_title": "Game menu",
+      "rules_title": "Game rules",
+      "pause_title": "Pause",
+      "gallows": "Hangman",
+      "errors": "Mistakes",
+      "loading": "Loading…",
+      "retry": "Retry",
+      "pick_title": "Pick a word",
+      "pick_title_for": "Pick a word for {other}",
+      "pick_placeholder": "Letters, spaces, hyphens",
+      "pick_aria": "Word to guess",
+      "validate": "Confirm",
+      "quit": "Quit",
+      "close": "Close",
+      "rules_heading": "Rules",
+      "rule_1": "Guess the word <strong>letter by letter</strong>: one box per letter.",
+      "rule_2": "<strong>10 mistakes</strong> at most: on the 10th, the hangman is complete and you lose.",
+      "rule_3": "Accented letters are revealed with their base letter: <strong>E</strong> also reveals é, è, ê, ë.",
+      "rule_4": "Spaces and hyphens are already shown.",
+      "rule_5": "In multiplayer, roles alternate: one player picks a word, the other guesses it.",
+      "pause": "Pause",
+      "resume": "Resume",
+      "new_game": "New game",
+      "continue": "Continue",
+      "err_chars": "Letters, spaces and hyphens only.",
+      "err_min": "At least 2 letters.",
+      "err_max": "{max} characters maximum.",
+      "err_latin": "Latin letters only.",
+      "sync_error": "Sync failed, please try again.",
+      "connecting": "Connecting to the room…",
+      "connect_failed": "Could not connect to the room.",
+      "absent": " (away)",
+      "info_wait": "Waiting for the other player… Code: {code}",
+      "info_pick_done": "{other}{off} is waiting for your next word.",
+      "info_pick": "Your turn: pick a word for {other}{off}.",
+      "info_idle": "{other}{off} is picking a word…",
+      "info_play": "You are guessing {other}{off}'s word.",
+      "info_watch_done": "{other}{off} is picking the next word…",
+      "info_watch": "{other}{off} is guessing your word.",
+      "win_solo": "🎉 You won!",
+      "lose_solo": "💀 You lost! The word was “{word}”",
+      "win_guesser": "🎉 You won! It was “{word}”",
+      "lose_guesser": "💀 You lost! It was “{word}”",
+      "win_other_found": "😕 {other} found “{word}”",
+      "win_other_failed": "🎉 {other} didn't find “{word}”"
+    }
+  },
+  "feedback": {
+    "title": "Your opinion matters to us!",
+    "subtitle": "Already {min}+ minute(s) of playtime. Share your experience to help us improve the platform!",
+    "score_default": "Choose a rating",
+    "score_1": "1/5 — Needs improvement 😕",
+    "score_2": "2/5 — Fair 😐",
+    "score_3": "3/5 — Good 🙂",
+    "score_4": "4/5 — Very good! 😄",
+    "score_5": "5/5 — Masterpiece! 🤩",
+    "label_message": "Your message or suggestion",
+    "placeholder": "Tell us what you like, your suggestions or ideas for new features...",
+    "error_required": "Please select a rating and enter your message.",
+    "btn_submit": "Send my feedback",
+    "btn_submitting": "Sending...",
+    "btn_later": "Remind me later",
+    "btn_later_title": "Reminder in {min} minute(s) of playtime",
+    "btn_never": "Don't ask again",
+    "btn_never_title": "Don't show this request again",
+    "saved": "Saved...",
+    "close_aria": "Close",
+    "star_aria": "{n} star(s)",
+    "success_title": "Thank you for your feedback!",
+    "success_desc": "Your review and suggestions have been sent. Thanks to you, the platform gets better every day!"
+  },
+  "chat": {
+    "title": "Livechat",
+    "live": "Live",
+    "close_title": "Close chat",
+    "bubble_title": "Livechat - Live discussions",
+    "tab_general": "💬 General",
+    "tab_lfg": "👥 Challenges & Multi",
+    "input_placeholder": "Write a message...",
+    "send_title": "Send message",
+    "guideline": "Rules: Respect & courtesy.",
+    "empty_welcome_general": "Welcome to the General room!",
+    "empty_welcome_lfg": "Challenges & Multiplayer room.",
+    "empty_welcome_default": "Welcome to Livechat!<br>Chat live with other players.",
+    "empty_no_messages": "No messages yet.",
+    "challenge_join": "Join",
+    "challenge_code": "Code:",
+    "toast_cooldown": "Please wait {seconds}s before sending another message.",
+    "toast_empty": "Message cannot be empty.",
+    "toast_too_long": "Message cannot exceed 140 characters.",
+    "toast_unauthorized": "Unauthorized message.",
+    "toast_network_error": "Cannot connect to server. Offline mode?",
+    "toast_send_error": "Failed to send. Please check your connection.",
+    "toast_warning": "⚠️ Content masked. Warning {count}/5 (expires in 5d).",
+    "toast_banned": "⛔ You received 5 warnings. You are banned from chat for 7 days.",
+    "ban_placeholder": "⛔ Banned until {date}",
+    "ban_toast": "🚫 You are banned from chat until {date} (5 warnings reached).",
+    "offline_tooltip": "Offline - Livechat unavailable"
+  }
 }

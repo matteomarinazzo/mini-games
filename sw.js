@@ -1,10 +1,11 @@
-const CACHE_NAME = "mini-games-cache-v1.68.2026-11-24.2";
+const CACHE_NAME = "mini-games-cache-v1.69.2026-11-24.4";
 
 const ASSETS_TO_CACHE = [
     '',
     'index.html',
     'style.css',
     'profile-panel.css',
+    'chat-panel.css',
     'rating-modal.css',
     'manifest.json',
     'fonts.css',
@@ -22,6 +23,10 @@ const ASSETS_TO_CACHE = [
 
     // JS racine
     'js/main.js',
+    'js/chat.js',
+    'js/chat-filter.js',
+    'js/chat-moderation.js',
+    'assets/data/banned-words.json',
     'js/rating-system.js',
     'js/countPlayedTime.js',
     'js/fullScreen.js',

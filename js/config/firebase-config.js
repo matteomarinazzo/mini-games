@@ -2,7 +2,7 @@
 import { checkRealConnection } from "../network.js";
 let app = null;
 let database = null;
-let dbFunctions = { ref: null, onValue: null, get: null, set: null, goOffline: null, goOnline: null, runTransaction: null, remove: null, update: null, serverTimestamp: null };
+let dbFunctions = { ref: null, onValue: null, get: null, set: null, push: null, query: null, limitToLast: null, onChildAdded: null, goOffline: null, goOnline: null, runTransaction: null, remove: null, update: null, serverTimestamp: null };
 let auth = null;
 
 // Signal pour savoir quand Firebase est prêt
@@ -67,8 +67,12 @@ async function initFirebase() {
     // Remplissage des fonctions
     dbFunctions.ref = fbDb.ref;
     dbFunctions.onValue = fbDb.onValue;
+    dbFunctions.onChildAdded = fbDb.onChildAdded;
     dbFunctions.get = fbDb.get;
     dbFunctions.set = fbDb.set;
+    dbFunctions.push = fbDb.push;
+    dbFunctions.query = fbDb.query;
+    dbFunctions.limitToLast = fbDb.limitToLast;
     dbFunctions.goOffline = fbDb.goOffline;
     dbFunctions.goOnline = fbDb.goOnline;
     dbFunctions.runTransaction = fbDb.runTransaction;
@@ -97,6 +101,10 @@ export { app, database, auth };
 export const getRef = () => dbFunctions.ref;
 export const getGet = () => dbFunctions.get;
 export const getSet = () => dbFunctions.set;
+export const getPush = () => dbFunctions.push;
+export const getQuery = () => dbFunctions.query;
+export const getLimitToLast = () => dbFunctions.limitToLast;
+export const getOnChildAdded = () => dbFunctions.onChildAdded;
 export const getRunTransaction = () => dbFunctions.runTransaction;
 export const getOnValue = () => dbFunctions.onValue;
 export const getUpdate = () => dbFunctions.update;

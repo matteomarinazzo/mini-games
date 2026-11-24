@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.67.2026-11-24",
+    "currentVersion": "1.69.2026-11-24",
     "lastUpdate": "2026-11-24",
     "history": [
+        {
+            "version": "1.69.2026-11-24",
+            "date": "2026-11-24",
+            "changes": [
+                "Ajout de la fonctionnalité livechat avec modération automatique"
+            ]
+        },
         {
             "version": "1.68.2026-11-24",
             "date": "2026-11-24",

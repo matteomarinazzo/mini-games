@@ -469,6 +469,22 @@
       "rating": "0",
       "stars": "☆☆☆☆☆"
     },
+    "galaxies": {
+      "path": "./games/galaxies/index.html",
+      "name": "Galaxies",
+      "emoji": "🌌",
+      "description": "Découpe la grille en galaxies : chaque zone a une seule étoile, et un demi-tour autour d'elle ramène la zone sur elle-même. De 5×5 à 8×8.",
+      "tags": [
+        "logic",
+        "puzzle",
+        "reflexion",
+        "solo"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    },
     "nonogram": {
       "path": "./games/nonogram/index.html",
       "name": "Nonogram",

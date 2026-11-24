@@ -515,7 +515,8 @@ async function handleSendMessage(e) {
   e.preventDefault();
   if (!chatInput) return;
 
-  const rawText = chatInput.value;
+  const rawText = chatInput.value.trim();
+  if (!rawText) return;
 
   // 1. Cooldown anti-spam
   const now = Date.now();
@@ -526,18 +527,13 @@ async function handleSendMessage(e) {
     return;
   }
 
-  // 2. Vérification du statut de ban
-  const playerName = localStorage.getItem('mg_player_name') || 'Joueur';
-  const playerAvatar = localStorage.getItem('mg_player_avatar') || '🎮';
-  const uid = auth?.currentUser?.uid || 'anon_' + Math.random().toString(36).substring(2, 8);
-
-  const banStatus = await checkBanStatus(uid);
-  if (banStatus.isBanned) {
-    updateBanUI(banStatus);
+  // 2. Vérification rapide du statut de ban en mémoire
+  if (currentBanStatus && currentBanStatus.isBanned) {
+    updateBanUI(currentBanStatus);
     return;
   }
 
-  // 3. Validation et masquage par le filtre anti-contournement
+  // 3. Validation et masquage synchrones
   const validation = validateChatMessage(rawText);
   if (!validation.valid) {
     showWarningToast(tChat(validation.reasonKey || 'chat.toast_unauthorized', validation.reason || "Message non autorisé."));
@@ -548,38 +544,49 @@ async function handleSendMessage(e) {
   const _push = getPush();
   const _set = getSet();
 
-  if (!_ref || !_push || !_set || !database) {
+  if (!_ref || !_push || !_set || !database || !isChatOnline) {
     showWarningToast(tChat('chat.toast_network_error', "Connexion au serveur impossible. Mode hors-ligne ?"));
     return;
   }
 
-  // 4. Vider immédiatement l'input et lancer le cooldown pour une réactivité instantanée
+  // 4. RÉACTIVITÉ INSTANTANÉE (0 ms) : vider l'input et lancer le cooldown dès la frappe
   hideWarningToast();
   chatInput.value = '';
   if (chatCharCounter) chatCharCounter.textContent = '0/140';
-
   lastMessageTime = Date.now();
   startCooldownUI();
 
-  // 5. Envoi immédiat du message assaini à Firebase (priorité absolue à la fluidité utilisateur)
-  try {
-    const roomRef = _ref(database, `chat/rooms/${currentRoom}`);
-    const newMsgRef = _push(roomRef);
+  const playerName = localStorage.getItem('mg_player_name') || 'Joueur';
+  const playerAvatar = localStorage.getItem('mg_player_avatar') || '🎮';
+  const uid = auth?.currentUser?.uid || localStorage.getItem('mg_player_uid') || 'anon_' + Math.random().toString(36).substring(2, 8);
 
-    await _set(newMsgRef, {
-      uid,
-      author: playerName,
-      avatar: playerAvatar,
-      text: validation.sanitizedText,
-      timestamp: Date.now()
-    });
-  } catch (err) {
+  const roomRef = _ref(database, `chat/rooms/${currentRoom}`);
+  const newMsgRef = _push(roomRef);
+  const newMsgId = newMsgRef.key;
+
+  const msgPayload = {
+    uid,
+    author: playerName,
+    avatar: playerAvatar,
+    text: validation.sanitizedText,
+    timestamp: Date.now()
+  };
+
+  // 5. AFFICHAGE OPTIMISTE IMMÉDIAT (0 ms d'attente pour l'utilisateur)
+  const emptyState = chatMessages.querySelector('.chat-empty-state');
+  if (emptyState) emptyState.remove();
+
+  if (!roomMessages[currentRoom]) roomMessages[currentRoom] = [];
+  roomMessages[currentRoom].push({ id: newMsgId, data: msgPayload });
+  appendMessageToDOM(newMsgId, msgPayload, true);
+
+  // 6. Envoi asynchrone à Firebase en arrière-plan
+  _set(newMsgRef, msgPayload).catch(err => {
     console.error("❌ Erreur lors de l'envoi du message :", err);
     showWarningToast(tChat('chat.toast_send_error', "Échec de l'envoi. Vérifie ta connexion."));
-  }
+  });
 
-  // 6. Si le message contenait des propos masqués : modération et Webhook Discord exécutés en arrière-plan
-  //    (après l'envoi pour ne causer aucune latence pour l'utilisateur)
+  // 7. Modération et Webhook Discord en tâche de fond (si propos masqués)
   const hasInappropriate = (validation.sanitizedText !== rawText);
   if (hasInappropriate) {
     handleInappropriateMessage(uid, playerName, playerAvatar, rawText)
@@ -595,6 +602,13 @@ async function handleSendMessage(e) {
         console.warn("Erreur modération en arrière-plan :", err);
       });
   }
+
+  // 8. Rafraîchir le statut de ban en arrière-plan sans bloquer
+  checkBanStatus(uid).then(status => {
+    if (status && status.isBanned) {
+      updateBanUI(status);
+    }
+  }).catch(() => {});
 }
 
 /**

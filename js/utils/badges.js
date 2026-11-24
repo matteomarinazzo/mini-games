@@ -234,6 +234,14 @@ export async function checkAndUnlockBadges(totalGamesCount = null) {
     if (newlyUnlocked.length > 0) {
         saveUnlocked(unlocked);
 
+        // Enregistrer les timestamps d'obtention pour le suivi des nouveaux badges
+        const now = Date.now();
+        const unlockTimes = getObj('mg_badges_unlock_times');
+        newlyUnlocked.forEach(b => {
+            if (!unlockTimes[b.id]) unlockTimes[b.id] = now;
+        });
+        localStorage.setItem('mg_badges_unlock_times', JSON.stringify(unlockTimes));
+
         // Stocker pour affichage après éventuel redirect (si on quitte la page trop vite)
         sessionStorage.setItem('mg_pending_badges', JSON.stringify(newlyUnlocked));
 

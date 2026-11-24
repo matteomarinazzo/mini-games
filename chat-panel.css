@@ -72,12 +72,12 @@
   position: absolute;
   top: -4px;
   right: -4px;
-  background: #ff4757;
+  background: var(--primary, #667eea);
   color: #fff;
   border-radius: 50%;
-  min-width: 18px;
+  width: 18px;
   height: 18px;
-  padding: 0 3px;
+  min-width: 18px;
   font-size: 0.65rem;
   font-weight: 700;
   display: flex;

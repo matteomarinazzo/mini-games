@@ -5,11 +5,19 @@ export async function getSecret(key) {
         try {
             const url = new URL('../config/secrets.json', import.meta.url);
             const response = await fetch(url);
+            if (!response.ok) {
+                secretsCache = {};
+                return undefined;
+            }
+            const contentType = response.headers.get("content-type");
+            if (contentType && !contentType.includes("application/json")) {
+                secretsCache = {};
+                return undefined;
+            }
             secretsCache = await response.json();
-        } catch (e) {
-            console.error("Failed to load secrets:", e);
+        } catch {
             secretsCache = {};
         }
     }
-    return secretsCache[key];
+    return secretsCache ? secretsCache[key] : undefined;
 }

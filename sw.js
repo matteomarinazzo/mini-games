@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.69.2026-11-24.7";
+const CACHE_NAME = "mini-games-cache-v1.70.2026-11-24.0";
 
 const ASSETS_TO_CACHE = [
     '',
@@ -132,6 +132,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/horizon.webp',
     'assets/logos/kings.webp',
     'assets/logos/molecule.webp',
+    'assets/logos/galaxies.webp',
 
     // About
     'about/about.html',
@@ -831,6 +832,11 @@ const ASSETS_TO_CACHE = [
     'games/molecule/index.html',
     'games/molecule/css/game.css',
     'games/molecule/js/game.js',
+
+    // Game: Galaxies
+    'games/galaxies/index.html',
+    'games/galaxies/css/game.css',
+    'games/galaxies/js/game.js',
 ];
 
 // ─── 1. Installation ──────────────────────────────────────────────────────────

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Galaxies – Découpe la grille autour des étoiles | Mini‑Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#10131f">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <meta name="description"
+        content="Jouez gratuitement à Galaxies sur Mini‑Games. Découpe toute la grille en galaxies. Chaque zone a une seule étoile, et elle retombe sur elle-même après un demi-tour autour de cette étoile.">
+
+    <link rel="canonical" href="https://www.mini-games.ch/games/galaxies/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Galaxies – Découpe la grille autour des étoiles | Mini‑Games">
+    <meta property="og:description"
+        content="Découpe toute la grille en galaxies. Chaque zone a une seule étoile, et elle retombe sur elle-même après un demi-tour autour de cette étoile.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.mini-games.ch/games/galaxies/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/galaxies.webp">
+    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Galaxies – Découpe la grille autour des étoiles | Mini‑Games">
+    <meta name="twitter:description"
+        content="Découpe toute la grille en galaxies. Chaque zone a une seule étoile, et elle retombe sur elle-même après un demi-tour autour de cette étoile.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/galaxies.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Galaxies",
+      "url": "https://www.mini-games.ch/games/galaxies/",
+      "description": "Jeu de logique : découpez la grille en galaxies, chacune avec une seule étoile et symétrique par un demi-tour autour d’elle.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Puzzle Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+    }
+    </script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+
+    <main class="play hidden" id="play">
+        <div class="board" id="board" role="application" aria-label="Grille de jeu"></div>
+    </main>
+
+    <div class="overlay open" id="startOverlay">
+        <div class="modal start-modal">
+            <div class="gameover-emoji">🌌</div>
+            <h1 class="start-title">Galaxies</h1>
+            <p class="start-text">Découpe la grille en <strong>galaxies</strong> : une étoile par zone, et un demi-tour
+                autour d'elle ramène la zone sur elle-même.</p>
+            <p class="start-keys">Touche une étoile, puis glisse pour peindre.<br>Touche une case peinte pour la vider.
+                Échap : pause</p>
+            <button class="btn-sky" id="playBtn">Jouer</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="pauseOverlay">
+        <div class="modal">
+            <h2>Pause</h2>
+            <div class="pause-menu">
+                <button class="btn-sky" id="resumeBtn">Continuer</button>
+                <button class="btn-sky secondary" id="restartBtn">Recommencer</button>
+                <button class="btn-sky secondary danger" id="abandonBtn">Abandonner</button>
+                <button class="btn-sky secondary" id="menuPauseBtn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="winOverlay">
+        <div class="modal win-modal">
+            <div class="gameover-title win-title" id="winTitle">✨ Grille complète !</div>
+            <div class="win-record" id="winRecord" hidden>🏆 Nouveau record !</div>
+            <div class="win-note" id="winNote" hidden></div>
+
+            <div class="end-label">Solution</div>
+            <div class="board end-board" id="endBoard"></div>
+
+            <div class="final-stats">
+                <div class="stat-row" id="rowTime"><span>Temps</span><span class="stat-val" id="winTime">0:00.0</span>
+                </div>
+                <div class="stat-row"><span>Meilleur temps</span><span class="stat-val" id="winRecTime">–</span></div>
+                <div class="stat-row"><span>Record mondial</span><span class="stat-val" id="winWorld">–</span></div>
+                <div class="stat-row"><span>Taille</span><span class="stat-val" id="winMode">–</span></div>
+            </div>
+            <div class="pause-menu">
+                <button class="btn-sky" id="winAgainBtn">Rejouer</button>
+                <button class="btn-sky secondary" id="winMenuBtn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="recordsOverlay">
+        <div class="modal records-modal">
+            <button class="modal-close" id="recordsClose" aria-label="Fermer">✕</button>
+            <h2 class="records-title">🏆 Records</h2>
+            <div class="diff-row" id="recTabs" role="group" aria-label="Taille"></div>
+            <section class="records-section">
+                <h3>👤 Mon meilleur temps</h3>
+                <div class="record-grid">
+                    <div class="record-card"><span class="rc-label">Meilleur temps</span><span class="rc-value"
+                            id="recBest">–</span></div>
+                </div>
+            </section>
+            <section class="records-section">
+                <h3>🌍 Record mondial</h3>
+                <div class="record-grid">
+                    <div class="record-card global"><span class="rc-label">Record mondial</span><span class="rc-value"
+                            id="recWorld">–</span></div>
+                </div>
+                <div class="connection-status" id="recStatus">Synchronisation...</div>
+            </section>
+        </div>
+    </div>
+
+    <div class="overlay" id="rulesOverlay">
+        <div class="modal">
+            <button class="modal-close" id="rulesClose" aria-label="Fermer">✕</button>
+            <h2>📖 Règles de Galaxies</h2>
+            <section>
+                <ul>
+                    <li>Chaque <strong>étoile</strong> est le centre d'une galaxie.</li>
+                    <li>Toute la grille doit être <strong>remplie</strong>.</li>
+                    <li>Une galaxie ne contient <strong>qu'une étoile</strong>.</li>
+                    <li>Un <strong>demi-tour</strong> autour de l'étoile ramène la zone sur elle-même.</li>
+                    <li>Touche une étoile, glisse pour peindre, retouche une case pour la vider.</li>
+                </ul>
+                <svg class="rules-schema" viewBox="0 0 120 120" role="img" aria-label="Exemple 4×4 découpé en galaxies"
+                    stroke="#1b2a44" stroke-width="2.5" stroke-linejoin="round">
+                    <rect x="1" y="1" width="58" height="58" fill="#9fe0e8" />
+                    <rect x="61" y="1" width="58" height="28" fill="#f7d59c" />
+                    <rect x="61" y="31" width="58" height="28" fill="#a9d89a" />
+                    <rect x="1" y="61" width="28" height="58" fill="#c8b0ee" />
+                    <rect x="31" y="61" width="28" height="58" fill="#f2a7b3" />
+                    <rect x="61" y="61" width="58" height="58" fill="#f3e58f" />
+                    <g fill="#fff" stroke="#1b2a44" stroke-width="1.5">
+                        <path d="M30 19Q30 30 41 30Q30 30 30 41Q30 30 19 30Q30 30 30 19Z" />
+                        <circle cx="30" cy="30" r="3.2" />
+                        <path d="M90 4Q90 15 101 15Q90 15 90 26Q90 15 79 15Q90 15 90 4Z" />
+                        <circle cx="90" cy="15" r="3.2" />
+                        <path d="M90 34Q90 45 101 45Q90 45 90 56Q90 45 79 45Q90 45 90 34Z" />
+                        <circle cx="90" cy="45" r="3.2" />
+                        <path d="M15 79Q15 90 26 90Q15 90 15 101Q15 90 4 90Q15 90 15 79Z" />
+                        <circle cx="15" cy="90" r="3.2" />
+                        <path d="M45 79Q45 90 56 90Q45 90 45 101Q45 90 34 90Q45 90 45 79Z" />
+                        <circle cx="45" cy="90" r="3.2" />
+                        <path d="M90 79Q90 90 101 90Q90 90 90 101Q90 90 79 90Q90 90 90 79Z" />
+                        <circle cx="90" cy="90" r="3.2" />
+                    </g>
+                </svg>
+                <p class="rules-cap">Un 2×2 (étoile au croisement), des dominos (étoile sur l'arête).</p>
+            </section>
+        </div>
+    </div>
+
+    <div class="overlay" id="recordMessagePopup">
+        <div class="modal">
+            <h2>🏆 Record mondial !</h2>
+            <p>Tu as battu le record mondial. Laisse un message pour l'histoire :</p>
+            <div class="message-input-wrapper">
+                <input type="text" id="recordMsgInput" placeholder="Ton message..." maxlength="50" autocomplete="off">
+                <div class="char-counter" id="recordCharCounter">0/50</div>
+            </div>
+            <button class="btn-sky" id="saveRecordMsgBtn">Sauvegarder</button>
+        </div>
+    </div>
+
+    <div class="hud">
+        <div class="hud-left">
+            <a href="../../index.html" class="icon-btn" title="Retour au menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </a>
+            <button class="icon-btn" id="rulesBtn" title="Règles du jeu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+            </button>
+        </div>
+        <div class="hud-center">
+            <span class="score-label" id="modeLine">Galaxies</span>
+            <span class="score-value" id="timeValue">0:00.0</span>
+        </div>
+        <div class="hud-right">
+            <button class="icon-btn" id="recordsBtn" title="Records">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+            </button>
+            <button class="icon-btn" id="pauseBtn" title="Pause">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

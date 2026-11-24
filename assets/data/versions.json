@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.69.2026-11-24",
+    "currentVersion": "1.70.2026-11-24",
     "lastUpdate": "2026-11-24",
     "history": [
+        {
+            "version": "1.70.2026-11-24",
+            "date": "2026-11-24",
+            "changes": [
+                "Ajout du jeu Galaxies"
+            ]
+        },
         {
             "version": "1.69.2026-11-24",
             "date": "2026-11-24",

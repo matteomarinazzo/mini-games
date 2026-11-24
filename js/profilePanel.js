@@ -1069,8 +1069,11 @@ function closePanel() {
   document.body.classList.remove('no-scroll');
   setTimeout(() => panel.classList.add('hidden'), 350);
 
-  // Afficher BMC
-  showBMC();
+  // Afficher BMC (uniquement si le chat n'est pas non plus ouvert)
+  const chatPanel = document.getElementById('chatPanel');
+  if (!chatPanel || !chatPanel.classList.contains('open')) {
+    showBMC();
+  }
 }
 
 // ─── RENDER STATS ─────────────────────────────────────────────────────────────

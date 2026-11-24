@@ -190,6 +190,9 @@ function initLangSelector() {
       initCategoryFilters();
       generateGameCards();
       updateProfileLanguage();
+      if (typeof window.updateChatLanguage === 'function') {
+        window.updateChatLanguage();
+      }
       refreshStatus();
     });
   });
@@ -696,10 +699,8 @@ function generateGameCards() {
   const gamesGrid = document.querySelector("#mainGamesGrid");
   if (!gamesGrid) return;
 
-  const existingElements = document.querySelectorAll(
-    "#mainGamesGrid .game-card, #mainGamesGrid .category-header"
-  );
-  existingElements.forEach((el) => el.remove());
+  // Vider complètement la grille (supprime les jeux hardcodés du HTML initial et évite tout doublon)
+  gamesGrid.innerHTML = "";
 
   const likedList = getLikedGames();
 
@@ -1203,6 +1204,11 @@ async function refreshStatus() {
   if (!_dailyChallengeInited) {
     _dailyChallengeInited = true;
     initDailyChallenge();
+  }
+
+  // Synchroniser l'état du Livechat
+  if (typeof window.updateChatOnlineStatus === 'function') {
+    window.updateChatOnlineStatus();
   }
 }
 

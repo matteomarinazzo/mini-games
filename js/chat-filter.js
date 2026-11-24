@@ -45,6 +45,9 @@ const URL_REGEX = /(?:https?:\/\/|ftp:\/\/|www\.)[^\s]+/gi;
 const DOMAIN_TLD_REGEX = /\b[a-zA-Z0-9_-]+(?:\s*\.\s*|\s+dot\s+)(?:com|ch|fr|net|org|io|gg|me|be|de|ca|uk|us|xyz|top|site|online|link|live|app|dev|info|biz|tv|ru|it|es|eu|fun|pro)\b(?:\/[^\s]*)?/gi;
 const ISOLATED_TLD_REGEX = /(?:\.|\bdot\s+)(?:com|ch|fr|net|org|io|gg|me|be|de|ca|uk|us|xyz|top|site|online|link|live|app|dev|info|biz|tv|ru|it|es|eu|fun|pro)\b/gi;
 
+// Termes autorisés explicitement (exceptions / whitelist contre les faux positifs)
+const WHITELIST_REGEX = /\bm[\s._-]*a[\s._-]*s[\s._-]*s[\s._-]*i[\s._-]*m[\s._-]*o+[s]?\b/gi;
+
 function escapeRegexChar(char) {
   return /[.*+?^${}()|[\]\\]/.test(char) ? '\\' + char : char;
 }
@@ -64,8 +67,8 @@ function buildRegexForBannedWord(word) {
   // Forme 1 : Le mot complet avec séparateurs inter-lettres
   patterns.push(letters.join(SEP));
 
-  // Forme 2 : 1 caractère remplacé par un point ou non-lettre
-  if (len >= 3) {
+  // Forme 2 : 1 caractère remplacé par un point ou non-lettre (mots courts <= 8 lettres)
+  if (len >= 3 && len <= 8) {
     for (let i = 0; i < len; i++) {
       if (cleanWord[i] === ' ') continue;
       const copy = [...letters];
@@ -74,8 +77,8 @@ function buildRegexForBannedWord(word) {
     }
   }
 
-  // Forme 3 : 2 caractères remplacés par des points ou non-lettres
-  if (len >= 4) {
+  // Forme 3 : 2 caractères remplacés par des points ou non-lettres (mots courts <= 7 lettres)
+  if (len >= 4 && len <= 7) {
     for (let i = 0; i < len; i++) {
       if (cleanWord[i] === ' ') continue;
       for (let j = i + 1; j < len; j++) {
@@ -163,7 +166,13 @@ export async function initChatFilter() {
 export function maskBannedContent(text) {
   if (!text) return "";
 
-  let masked = text;
+  // 0. Protéger les termes autorisés (ex: "massimo") contre le masquage de "ass"
+  const preserved = [];
+  let masked = text.replace(WHITELIST_REGEX, match => {
+    const placeholder = `\uE000_${preserved.length}_\uE001`;
+    preserved.push(match);
+    return placeholder;
+  });
 
   // 1. Masquer les URLs, liens web et domaines (.ch, .com, .fr, discord.gg, etc.)
   masked = masked.replace(URL_REGEX, match => '*'.repeat(match.length));
@@ -179,6 +188,11 @@ export function maskBannedContent(text) {
   // 4. Masquer chaque terme banni ou sous-chaîne interdite
   for (const { regex } of compiledWordRegexes) {
     masked = masked.replace(regex, match => '*'.repeat(match.length));
+  }
+
+  // 5. Restaurer les termes autorisés protégés
+  for (let i = 0; i < preserved.length; i++) {
+    masked = masked.replace(`\uE000_${i}_\uE001`, preserved[i]);
   }
 
   return masked;

@@ -912,6 +912,13 @@ export function initProfilePanel(totalGamesCount = 0) {
   closeBtn?.addEventListener('click', () => closePanel());
   backdrop?.addEventListener('click', () => closePanel());
 
+  // Mettre à jour le timestamp de lecture si le joueur quitte la page avec le profil ouvert
+  window.addEventListener('beforeunload', () => {
+    if (panel.classList.contains('open')) {
+      localStorage.setItem('mg_badges_last_seen_ts', Date.now().toString());
+    }
+  });
+
   // Tabs
   document.querySelectorAll('.profile-tab').forEach(tab => {
     tab.addEventListener('click', () => {
@@ -1056,7 +1063,9 @@ export function openPanel(initialTab = null) {
   _renderStats();
   _renderThemeSettings();
   checkAndUnlockBadges(_totalGames);
-  _updateProfileBadgeCount();
+
+  // Mettre à jour le timestamp de consultation des badges et vider la pastille
+  setLastSeenBadgesTimestamp(Date.now());
 
   // Masquer BMC
   hideBMC();
@@ -1068,6 +1077,9 @@ function closePanel() {
   panel.classList.remove('open');
   document.body.classList.remove('no-scroll');
   setTimeout(() => panel.classList.add('hidden'), 350);
+
+  // Mettre à jour le timestamp de fermeture pour ne compter que les futurs badges
+  setLastSeenBadgesTimestamp(Date.now());
 
   // Afficher BMC (uniquement si le chat n'est pas non plus ouvert)
   const chatPanel = document.getElementById('chatPanel');
@@ -1322,22 +1334,38 @@ async function _renderBadges() {
   }
 }
 
-// ─── GESTION "NOUVEAUX BADGES" (pastille) ────────────────────────────────────
-const SEEN_KEY = 'mg_badges_seen';
+  // ─── GESTION "NOUVEAUX BADGES" (pastille basée sur timestamp comme le chat) ──
+const BADGES_LAST_SEEN_KEY = 'mg_badges_last_seen_ts';
+const BADGES_UNLOCK_TIMES_KEY = 'mg_badges_unlock_times';
 
-function _getSeenBadges() {
-  try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); }
-  catch { return []; }
+function getBadgesUnlockTimes() {
+  try { return JSON.parse(localStorage.getItem(BADGES_UNLOCK_TIMES_KEY) || '{}'); }
+  catch { return {}; }
 }
 
-/** Marque tous les badges actuellement débloqués comme "vus", vide la pastille. */
+function getLastSeenBadgesTimestamp() {
+  const stored = localStorage.getItem(BADGES_LAST_SEEN_KEY);
+  if (stored) {
+    const val = Number(stored);
+    if (!isNaN(val) && val > 0) return val;
+  }
+  // Première visite : on initialise au timestamp actuel pour ne pas compter l'historique ancien
+  const now = Date.now();
+  localStorage.setItem(BADGES_LAST_SEEN_KEY, now.toString());
+  return now;
+}
+
+function setLastSeenBadgesTimestamp(ts = Date.now()) {
+  localStorage.setItem(BADGES_LAST_SEEN_KEY, ts.toString());
+  _updateProfileBadgeCount();
+}
+
+/** Marque tous les badges comme consultés jusqu'à maintenant, vide la pastille. */
 function _clearNewBadges() {
-  const unlocked = getPlayerStats().unlockedBadges;
-  localStorage.setItem(SEEN_KEY, JSON.stringify(unlocked));
-  _updateProfileBadgeCount(); // met à jour la pastille à 0
+  setLastSeenBadgesTimestamp(Date.now());
 }
 
-/** Appelée par badges.js après chaque débloquage — met à jour la pastille. */
+/** Appelée par badges.js après chaque déblocage — met à jour la pastille. */
 export function refreshBadgeNotif() {
   _updateProfileBadgeCount();
   _renderThemeSettings();
@@ -1442,15 +1470,21 @@ function _restoreDisplayMode() {
   setDisplayMode(saved);
 }
 
-// ─── BADGE COUNT SUR BOUTON PROFIL ───────────────────────────────────────────
+// ─── BADGE COUNT SUR BOUTON PROFIL (TIMESTAMP IDENTIQUE AU CHAT) ─────────────
 function _updateProfileBadgeCount() {
   const unlocked = getPlayerStats().unlockedBadges;
-  const seen = _getSeenBadges();
-  // Nouveaux = débloqués mais pas encore vus dans l'onglet badges
-  const newCount = unlocked.filter(id => !seen.includes(id)).length;
+  const lastSeen = getLastSeenBadgesTimestamp();
+  const unlockTimes = getBadgesUnlockTimes();
+
+  // Nouveaux = débloqués après le dernier timestamp de consultation du profil
+  const newCount = unlocked.filter(id => {
+    const t = unlockTimes[id] || 0;
+    return t > lastSeen;
+  }).length;
+
   const countEl = document.getElementById('profileBadgeCount');
   if (countEl) {
-    countEl.textContent = newCount;
+    countEl.textContent = newCount > 99 ? '99+' : newCount;
     countEl.style.display = newCount > 0 ? 'flex' : 'none';
   }
 }

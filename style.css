@@ -2241,79 +2241,7 @@ body.no-scroll {
   border-color: rgba(255, 255, 255, 0.15);
 }
 
-/* =============================================
-   FLOATING SETTINGS
-   ============================================= */
-.floating-settings-container {
-  position: fixed;
-  bottom: 28px;
-  left: 28px;
-  z-index: 2000;
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
 
-.floating-settings-container.hidden {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
-}
-
-.settings-buttons {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.btn-floating {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: rgba(255, 255, 255, 0.9);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
-  opacity: 0.85;
-  /* Plus visible */
-}
-
-.btn-floating.secondary {
-  width: 0;
-  height: 0;
-  opacity: 0;
-  overflow: hidden;
-  margin-left: -12px;
-  pointer-events: none;
-}
-
-.floating-settings-container:hover .btn-floating.secondary {
-  width: 52px;
-  height: 52px;
-  opacity: 0.65;
-  margin-left: 0;
-  pointer-events: auto;
-}
-
-.btn-floating:hover {
-  background: rgba(255, 255, 255, 0.16);
-  transform: scale(1.1);
-  opacity: 1 !important;
-  color: white;
-}
-
-.btn-floating.active {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #7dd3fc;
-  opacity: 1 !important;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
-}
 
 .icon {
   display: flex;
@@ -2496,15 +2424,7 @@ body.no-scroll {
     gap: 12px;
   }
 
-  .floating-settings-container {
-    bottom: 20px;
-    left: 20px;
-  }
 
-  .btn-floating {
-    width: 46px;
-    height: 46px;
-  }
 
   /* Responsive nouveaux éléments */
   .header-xp-bar,

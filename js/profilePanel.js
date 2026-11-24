@@ -1057,8 +1057,6 @@ export function openPanel(initialTab = null) {
   _renderThemeSettings();
   checkAndUnlockBadges(_totalGames);
   _updateProfileBadgeCount();
-  const floatSettings = document.getElementById('floating-menu-settings');
-  if (floatSettings) floatSettings.style.display = 'none';
 
   // Masquer BMC
   hideBMC();
@@ -1070,7 +1068,6 @@ function closePanel() {
   panel.classList.remove('open');
   document.body.classList.remove('no-scroll');
   setTimeout(() => panel.classList.add('hidden'), 350);
-  document.getElementById('floating-menu-settings').style.display = 'flex';
 
   // Afficher BMC
   showBMC();

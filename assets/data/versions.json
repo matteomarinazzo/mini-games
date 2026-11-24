@@ -6,6 +6,7 @@
             "version": "1.68.2026-11-24",
             "date": "2026-11-24",
             "changes": [
+                "Ajout du secrets.json sur github pour que la Prod y ait accès",
                 "Suppression du son et musique dans le menu principal du site",
                 "Ajout du jeu Molécule",
                 "Ajout du jeu Rois",

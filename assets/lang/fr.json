@@ -355,6 +355,10 @@
             "galaxies": {
                 "name": "Galaxies",
                 "description": "Découpe la grille en galaxies : chaque zone a une seule étoile, et un demi-tour autour d'elle ramène la zone sur elle-même. De 5×5 à 8×8."
+            },
+            "petanque": {
+                "name": "Pétanque 3D",
+                "description": "Trois boules, un cochonnet et des maps à débloquer : visez, lâchez et rapprochez-vous au maximum du but."
             }
         },
         "badges": {

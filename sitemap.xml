@@ -235,7 +235,7 @@
   
   <!-- Crossword -->
   <url>
-    <loc>https://mini-games.ch/games/corssword/</loc>
+    <loc>https://mini-games.ch/games/crossword/</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -380,6 +380,14 @@
   <!-- Mindplay: Trail -->
   <url>
     <loc>https://mini-games.ch/games/mindplay-trail/</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Mindplay: Wire -->
+  <url>
+    <loc>https://mini-games.ch/games/mindplay-wire/</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -548,7 +556,23 @@
   <!-- Molecule -->
   <url>
     <loc>https://mini-games.ch/games/molecule/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Galaxies -->
+  <url>
+    <loc>https://mini-games.ch/games/galaxies/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Petanque 3D -->
+  <url>
+    <loc>https://mini-games.ch/games/petanque/</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

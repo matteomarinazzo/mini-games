@@ -356,6 +356,10 @@
             "galaxies": {
                 "name": "Galaxien",
                 "description": "Teile das Raster in Galaxien: Jedes Gebiet hat genau einen Stern, und eine halbe Drehung um ihn bildet das Gebiet auf sich selbst ab. Von 5×5 bis 8×8."
+            },
+            "petanque": {
+                "name": "Pétanque 3D",
+                "description": "Drei Kugeln, ein Schweinchen und freischaltbare Karten: zielen, loslassen und so nah wie möglich ans Ziel kommen."
             }
         },
         "badges": {

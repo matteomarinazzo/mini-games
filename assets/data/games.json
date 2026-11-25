@@ -754,6 +754,23 @@
       "rating": "0",
       "stars": "☆☆☆☆☆"
     },
+    "petanque": {
+      "path": "./games/petanque/index.html",
+      "name": "Pétanque 3D",
+      "emoji": "⚪",
+      "description": "Trois boules, un cochonnet et des maps à débloquer : visez, lâchez et rapprochez-vous au maximum du but.",
+      "tags": [
+        "sports",
+        "physics",
+        "precision",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    },
     "skyjo": {
       "path": "./games/skyjo/index.html",
       "name": "Skyjo",

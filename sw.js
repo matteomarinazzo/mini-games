@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.70.2026-11-24.1";
+const CACHE_NAME = "mini-games-cache-v1.71.2026-11-25.1";
 
 const ASSETS_TO_CACHE = [
     '',
@@ -133,6 +133,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/kings.webp',
     'assets/logos/molecule.webp',
     'assets/logos/galaxies.webp',
+    'assets/logos/petanque.webp',
 
     // About
     'about/about.html',
@@ -837,6 +838,21 @@ const ASSETS_TO_CACHE = [
     'games/galaxies/index.html',
     'games/galaxies/css/game.css',
     'games/galaxies/js/game.js',
+
+    // Game: Pétanque 3D
+    'games/petanque/index.html',
+    'games/petanque/game.html',
+    'games/petanque/css/menu.css',
+    'games/petanque/css/game.css',
+    'games/petanque/js/menu.js',
+    'games/petanque/js/game.js',
+    'games/petanque/js/net.js',
+    'games/petanque/js/versus.js',
+    'games/petanque/js/core/ai.js',
+    'games/petanque/js/core/career.js',
+    'games/petanque/js/core/maps.js',
+    'games/petanque/js/core/physics.js',
+    'games/petanque/js/core/render.js',
 ];
 
 // ─── 1. Installation ──────────────────────────────────────────────────────────

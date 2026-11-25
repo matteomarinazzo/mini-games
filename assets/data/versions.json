@@ -1,7 +1,15 @@
 {
-    "currentVersion": "1.70.2026-11-24",
-    "lastUpdate": "2026-11-24",
+    "currentVersion": "1.71.2026-11-25",
+    "lastUpdate": "2026-11-25",
     "history": [
+        {
+            "version": "1.71.2026-11-25",
+            "date": "2026-11-25",
+            "changes": [
+                "Ajout du jeu Pétanque 3D",
+                "Suppression du dossier archives photos"
+            ]
+        },
         {
             "version": "1.70.2026-11-24",
             "date": "2026-11-24",

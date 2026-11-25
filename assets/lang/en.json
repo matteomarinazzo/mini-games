@@ -356,6 +356,10 @@
             "galaxies": {
                 "name": "Galaxies",
                 "description": "Split the grid into galaxies: each region holds a single star, and a half-turn around it maps the region onto itself. From 5×5 to 8×8."
+            },
+            "petanque": {
+                "name": "Petanque 3D",
+                "description": "Three boules, one jack, and maps to unlock: aim, release, and get as close as possible to the target."
             }
         },
         "badges": {

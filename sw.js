@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.70.2026-11-24.0";
+const CACHE_NAME = "mini-games-cache-v1.70.2026-11-24.1";
 
 const ASSETS_TO_CACHE = [
     '',

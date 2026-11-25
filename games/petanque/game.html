@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+    <title>Pétanque 3D</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#18130f">
+
+    <script>(function () { var r = document.documentElement; function f() { r.style.setProperty('--vh', innerHeight + 'px'); r.style.setProperty('--vw', innerWidth + 'px') } f(); addEventListener('resize', f); addEventListener('orientationchange', f) })();</script>
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <header id="hud">
+        <div class="hud-l"><button class="icon-btn" id="bRules" title="Règles" aria-label="Règles"><svg width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg></button></div>
+        <div class="hud-c">
+            <div class="cell"><span class="lbl">Boule</span><b id="hHole">1/3</b></div>
+            <div class="cell"><span class="lbl">Map</span><b id="hStr">1/4</b></div>
+            <div class="cell score"><span class="lbl">Moyenne <i>· seuil <span id="hGoal">1,50 m</span></i></span><b
+                    id="hTot">—</b></div>
+        </div>
+        <div class="hud-r"><button class="icon-btn" id="bPause" title="Pause" aria-label="Pause"><svg width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                </svg></button></div>
+        <div class="prog" id="hProg"></div>
+    </header>
+    <div id="stage">
+        <canvas id="gl"></canvas>
+        <div id="gauge">
+            <div id="gfill"></div>
+            <div id="gtick"></div><span id="gtitle">Tire ↓</span><span id="gval">0</span>
+        </div>
+        <div id="toast"></div>
+        <div id="board"></div>
+    </div>
+    <div class="modal" id="mIntro" hidden>
+        <div class="card">
+            <div class="emoji">⚪</div>
+            <h2>Pétanque 3D</h2>
+            <ul>
+                <li>Le cochonnet est déjà posé.</li>
+                <li>Trois boules, une par une.</li>
+                <li>Flèche pour viser, jauge à droite, glisser vers le bas puis lâcher.</li>
+                <li>La moyenne des trois distances débloque la map suivante.</li>
+            </ul>
+            <button id="bStart">Commencer le lancer</button>
+        </div>
+    </div>
+    <div class="modal" id="mPause" hidden>
+        <div class="card">
+            <h2>Pause</h2><button id="bResume">Reprendre</button><button class="secondary"
+                id="bRestart">Recommencer</button><button class="secondary" id="bMenu">Menu</button>
+        </div>
+    </div>
+    <div class="modal" id="mRules" hidden>
+        <div class="card">
+            <h2>📖 Règles</h2>
+            <section>
+                <h3>🎯 Objectif</h3>
+                <ul>
+                    <li>Le <strong>cochonnet est déjà posé</strong>. Tu lances <strong>trois boules</strong>, une par
+                        une, depuis le même pas de tir.</li>
+                    <li>Chaque boule est mesurée au cochonnet, <strong>de surface à surface</strong>. La
+                        <strong>moyenne</strong> des trois distances doit être inférieure ou égale au
+                        <strong>seuil</strong> de la map pour débloquer la suivante.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🎳 Lancer</h3>
+                <ul>
+                    <li><strong>Viser</strong> : glisse sur la scène. Gauche / droite tourne la flèche, haut / bas règle
+                        l’angle, de 8° à 50°. Les flèches du clavier marchent aussi.</li>
+                    <li><strong>Force</strong> : sur la jauge à droite, pars du haut et glisse vers le bas, plus bas =
+                        plus fort, puis lâche pour lancer.</li>
+                    <li>Pas de nouveau lancer tant qu’une boule ou le cochonnet bouge. Les boules peuvent pousser le
+                        cochonnet et les autres boules.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🧱 Murs et sorties</h3>
+                <ul>
+                    <li>Le pourtour et les <strong>blocs</strong> sont de petites bordures (10 cm) : une boule qui roule
+                        ou arrive à plat <strong>rebondit</strong> dessus.</li>
+                    <li>Une cloche haute peut les survoler, mais boule qui touche le sol <strong>hors de la map</strong>
+                        ou sur un bloc : elle est retirée et compte <strong>la longueur de la map</strong>. Cochonnet
+                        sorti : il revient au point où il a franchi le bord.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🤖 Multijoueur IA</h3>
+                <ul>
+                    <li>Toi contre <strong>1 à 3 IA</strong> sur la map de ton choix : <strong>trois boules</strong>
+                        chacun par manche, <strong>trois manches</strong> en tout.</li>
+                    <li>Les joueurs lancent <strong>chacun leur tour, dans l’ordre</strong> : boule 1 pour tous, puis
+                        boule 2, puis boule 3. À la manche 1, le <strong>créateur</strong> commence ; ensuite, c’est
+                        celui qui a <strong>marqué la manche précédente</strong>.</li>
+                    <li>Une fois toutes les boules lancées, le plus proche marque <strong>un point par boule</strong>
+                        plus proche que la meilleure boule adverse.</li>
+                    <li>Égalité parfaite : pas de point. Le plus de points après trois manches gagne.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🌐 Multijoueur</h3>
+                <ul>
+                    <li>Crée une <strong>room</strong> (publique ou privée) ou rejoins-en une avec son
+                        <strong>code</strong>. Jusqu’à <strong>8 joueurs</strong>, chacun sa couleur de boule. L’hôte
+                        peut ajouter des IA.</li>
+                    <li>Mêmes règles que le multijoueur IA : trois boules, trois manches. Si tu quittes en cours de
+                        partie, tu peux reprendre depuis le menu ; absent, une IA joue à ta place.</li>
+                </ul>
+            </section>
+            <button id="bRulesClose">Fermer</button>
+        </div>
+    </div>
+    <div class="modal" id="mEnd" hidden>
+        <div class="card">
+            <div class="emoji">🎯</div>
+            <h2>Série terminée</h2>
+            <p class="tot" id="eTot"></p>
+            <p id="eSub"></p>
+            <p class="goal" id="eGoal"></p>
+            <p id="eBest"></p><button id="bNext" hidden></button><button id="bAgain">Réessayer</button><button
+                class="secondary" id="bMenu2">Menu</button>
+        </div>
+    </div>
+    <div class="modal" id="mRank" hidden>
+        <div class="card rank">
+            <h2>Classement</h2>
+            <p class="rsub" id="rMap"></p>
+            <div class="rwrap">
+                <table>
+                    <thead id="rHead"></thead>
+                    <tbody id="rBody"></tbody>
+                </table>
+            </div>
+            <div class="rinfo" id="rInfo"></div>
+            <div id="rMapPick" hidden>
+                <div class="rpick-title">Changer de map</div>
+                <div class="rank-maps" id="rankMaps"></div>
+            </div>
+            <button id="bRank">Rejouer</button><button class="secondary" id="bMenu4">Menu</button>
+        </div>
+    </div>
+    <script src="js/net.js"></script>
+    <script src="js/core/maps.js"></script>
+    <script src="js/core/career.js"></script>
+    <script src="js/core/physics.js"></script>
+    <script src="js/core/render.js"></script>
+    <script src="js/core/ai.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/versus.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

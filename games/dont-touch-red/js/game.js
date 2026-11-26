@@ -328,7 +328,7 @@ function tickMulti(dt) {
     if (alive && performance.now() - lastSend > 50) {
         lastSend = performance.now();
         const q = x => Math.round(x * 100) / 100;
-        updMe({ ps: [q(P.x), q(P.y), q(P.z), q(yaw), q(ms), q(fw), q(sv), sc, q(tm), ++pk, Math.round(N.serverNow()), q(pvx), q(pvz), q(P.vy), atkSeq, atkTgt, q(adx), q(adz), inZ(B) ? 1 : 0, mZone.k] });
+        updMe({ ps: [q(P.x), q(P.y), q(P.z), q(yaw), q(ms), q(fw), q(sv), sc, q(tm), ++pk, Math.round(N.serverNow()), q(pvx), q(pvz), q(P.vy), atkSeq, atkTgt, q(adx), q(adz), mZone && inZ(mZone.b) ? 1 : 0, mZone ? mZone.k : 0] });
     }
     if (started && !ended && mZone && room && room.leaderId === N.F.uid && advK !== mZone.k) {
         const aliveIds = seats.map((_, i) => i).filter(i => dd[i] === null);

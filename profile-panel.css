@@ -665,6 +665,37 @@
     color: rgba(255, 255, 255, 0.62);
 }
 
+.theme-swatch-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.theme-swatch-item .theme-swatch {
+    flex: 1;
+}
+
+.theme-ad-unlock-btn {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 209, 102, 0.42);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.24));
+    color: #ffe8a3;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-ad-unlock-btn:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.42), rgba(234, 88, 12, 0.42));
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+    color: #fff;
+}
+
 .theme-swatch {
     position: relative;
     overflow: hidden;

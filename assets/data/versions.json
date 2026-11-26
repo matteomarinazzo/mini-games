@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.72.2026-11-26",
+    "currentVersion": "1.73.2026-11-26",
     "lastUpdate": "2026-11-26",
     "history": [
+        {
+            "version": "1.73.2026-11-26",
+            "date": "2026-11-26",
+            "changes": [
+                "Implémentation des pubs à récompenses hilltopads pour les thèmes et défis du jour"
+            ]
+        },
         {
             "version": "1.72.2026-11-26",
             "date": "2026-11-26",

@@ -1,5 +1,5 @@
 import * as N from './net.js';
-import * as G from './gl.js';
+import * as G from './core/gl.js';
 const H = 16, KEY = 'dont-touch-red', NK = 'mg_player_name', $ = id => document.getElementById(id);
 const qs = new URLSearchParams(location.search), MULTI = qs.get('mode') === 'multi', CODE = N.code(qs.get('room'));
 const cv = $('cv'), isT = matchMedia('(pointer:coarse)').matches;

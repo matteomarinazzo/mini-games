@@ -95,12 +95,17 @@ function getNewGamesEntries() {
   return getNewGamesList().map(id => [id, games[id]]);
 }
 
+// 1. On détermine la langue avant le chargement pour tout paralléliser
+const browserLang = (navigator.language || 'en').split('-')[0].toUpperCase();
+const defaultLang = localStorage.getItem("lang") || browserLang || "EN";
+
 Promise.all([
   fetch("./assets/data/games.json").then((res) => {
     if (!res.ok) throw new Error("Erreur chargement games.json");
     return res.json();
   }),
-  fetch("./assets/data/versions.json").then((res) => res.ok ? res.json() : null).catch(() => null)
+  fetch("./assets/data/versions.json").then((res) => res.ok ? res.json() : null).catch(() => null),
+  initI18n(defaultLang)
 ])
   .then(async ([data, manifest]) => {
     categoriesData = data;
@@ -116,15 +121,11 @@ Promise.all([
     // Détection automatique STRICTEMENT des 5 derniers jeux ajoutés
     newGameIds = extractNewGameIds(versionsData, games, 5);
 
-    // 1. On détermine la langue : Priorité au Cache, sinon Navigateur, sinon FR
-    const browserLang = navigator.language.split('-')[0].toUpperCase();
-    const defaultLang = localStorage.getItem("lang") || browserLang || "EN";
-
-    // 2. On initialise avec la bonne langue directement
-    await loadFallback();
-    await setLang(defaultLang);
     const langDisplay = document.getElementById('currentLangDisplay');
     if (langDisplay) langDisplay.textContent = I18N.lang;
+
+    // Délégation d'événements immédiate : chaque carte est cliquable dès son insertion dans le DOM
+    initGameGridDelegation();
 
     // 3. On lance le reste
     refreshTexts();
@@ -800,9 +801,9 @@ function generateGameCards() {
     }
   }
 
-  // Rendu progressif pour le TBT, mais on rend les 6 premiers immédiatement pour le CLS
+  // Rendu progressif rapide : 12 premiers immédiatement, puis paquets de 12 par frame
   let currentIndex = 0;
-  const initialBurst = 6;
+  const initialBurst = 12;
   const firstBatch = Math.min(initialBurst, allItems.length);
 
   for (let i = 0; i < firstBatch; i++) {
@@ -814,7 +815,7 @@ function generateGameCards() {
   }
 
   const renderNextChunk = () => {
-    const chunkSize = 4;
+    const chunkSize = 12;
     const end = Math.min(currentIndex + chunkSize, allItems.length);
 
     for (let i = currentIndex; i < end; i++) {
@@ -826,8 +827,7 @@ function generateGameCards() {
     }
 
     if (currentIndex < allItems.length) {
-      if (window.requestIdleCallback) requestIdleCallback(renderNextChunk);
-      else setTimeout(renderNextChunk, 16);
+      requestAnimationFrame(renderNextChunk);
     } else {
       finalizeGrid();
     }
@@ -837,7 +837,6 @@ function generateGameCards() {
     localStorage.setItem("gamesAvailableCount", Object.keys(games).length);
     const gamesNumberEl = document.getElementById("gamesNumber");
     if (gamesNumberEl) gamesNumberEl.innerText = Object.keys(games).length;
-    initGameCards();
     initRatingSystem().catch(() => { });
     filterGames();
   };
@@ -966,45 +965,34 @@ function createGameCard(gameId, game, isPriority = false) {
   return card;
 }
 
-// Initialiser les éléments interactifs des cartes
-function initGameCards() {
-  const gameCards = document.querySelectorAll(".game-card:not(.random-game)");
+// Délégation d'événements sur la grille : chaque carte est cliquable dès son insertion dans le DOM
+let _gridDelegationInited = false;
+function initGameGridDelegation() {
+  if (_gridDelegationInited) return;
+  const gamesGrid = document.querySelector("#mainGamesGrid");
+  if (!gamesGrid) return;
+  _gridDelegationInited = true;
 
-  gameCards.forEach((card) => {
+  gamesGrid.addEventListener("click", (e) => {
+    const card = e.target.closest(".game-card:not(.random-game)");
+    if (!card) return;
     const gameId = card.dataset.game;
+    if (!gameId) return;
 
-    // 1. Clic sur l'overlay (l'image et le bouton play central)
-    const overlay = card.querySelector(".card-overlay");
-    if (overlay) {
-      overlay.style.cursor = "pointer";
-      overlay.addEventListener("click", () => {
-        launchGame(gameId);
-      });
-    }
-
-    // 2. Clic sur le bouton jouer en bas
-    const playBtn = card.querySelector(".btn-play");
-    if (playBtn) {
-      playBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        launchGame(gameId);
-      });
-    }
-
-    // 3. Clic sur le coeur (Like)
-    const heartBtn = card.querySelector(".heart-btn");
+    const heartBtn = e.target.closest(".heart-btn");
     if (heartBtn) {
-      heartBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const liked = toggleLikeGame(gameId);
-        heartBtn.classList.toggle("liked", liked);
-        // On met à jour les filtres (par ex. pour afficher "Favoris" si 1er favori)
-        initCategoryFilters();
-        checkAndUnlockBadges();
-      });
+      e.stopPropagation();
+      const liked = toggleLikeGame(gameId);
+      heartBtn.classList.toggle("liked", liked);
+      initCategoryFilters();
+      checkAndUnlockBadges();
+      return;
     }
 
-
+    if (e.target.closest(".btn-play") || e.target.closest(".card-overlay")) {
+      e.stopPropagation();
+      launchGame(gameId);
+    }
   });
 }
 
@@ -1020,14 +1008,14 @@ function launchGame(gameId) {
     return;
   }
 
-  // Effet de transition
+  // Effet de transition rapide
   document.body.style.opacity = "0";
-  document.body.style.transition = "opacity 0.3s ease-out";
+  document.body.style.transition = "opacity 0.12s ease-out";
 
   // Redirection après l'animation
   setTimeout(() => {
     window.location.href = game.path;
-  }, 300);
+  }, 120);
 
   // Sauvegarder dans localStorage pour tracking
   saveGameLaunch(gameId);

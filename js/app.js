@@ -1,5 +1,7 @@
+import { checkRealConnection } from './network.js';
+
 if ('serviceWorker' in navigator) {
-    window.addEventListener('load', async () => {
+    (async () => {
         try {
             const registration = await navigator.serviceWorker.register('./sw.js', {
                 scope: './',
@@ -7,6 +9,21 @@ if ('serviceWorker' in navigator) {
             });
 
             console.log('✅ SW enregistré ! Scope:', registration.scope);
+
+            const checkForSwUpdate = async () => {
+                if (!navigator.onLine) return;
+                try {
+                    const isOnline = await checkRealConnection();
+                    if (isOnline) {
+                        await registration.update();
+                    }
+                } catch {
+                    // Ignorer si hors-ligne
+                }
+            };
+
+            // Vérification immédiate dès le démarrage si connecté
+            checkForSwUpdate();
 
             function showToast(message, type, duration = 2500) {
                 const toast = document.createElement('div');
@@ -29,16 +46,16 @@ if ('serviceWorker' in navigator) {
 
             // Vérifier les mises à jour toutes les 30 minutes
             setInterval(() => {
-                registration.update();
-                console.log('[SW] Vérification de mise à jour...');
+                checkForSwUpdate();
             }, 30 * 60 * 1000);
 
-            // Vérifier aussi au retour sur l’onglet
+            // Vérifier aussi au retour sur l’onglet ou au retour de la connexion
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
-                    registration.update();
+                    checkForSwUpdate();
                 }
             });
+            window.addEventListener('online', checkForSwUpdate);
 
             // Nouveau SW installé : lui demander de s’activer
             registration.addEventListener('updatefound', () => {
@@ -56,7 +73,7 @@ if ('serviceWorker' in navigator) {
                 });
             });
 
-            // Nouveau SW actif : afficher le toast, puis recharger
+            // Nouveau SW actif : recharger rapidement
             let refreshing = false;
 
             navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -66,15 +83,15 @@ if ('serviceWorker' in navigator) {
                 console.log('[SW] 🔁 Nouvelle version active.');
 
                 sessionStorage.setItem('sw_update_done', 'true');
-                showToast('Une mise à jour est en cours…', 1800);
+                showToast('Mise à jour en cours…', '', 1000);
 
                 setTimeout(() => {
                     window.location.reload();
-                }, 1800);
+                }, 350);
             });
 
         } catch (error) {
             console.error('❌ Erreur d’enregistrement du SW:', error);
         }
-    });
+    })();
 }

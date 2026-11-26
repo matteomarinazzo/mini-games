@@ -8,12 +8,18 @@ window.I18N = {
     fallbackData: {}
 };
 
-// Charger une langue
+// Charger une langue (réutilise le fallback FR s'il est déjà chargé)
 async function loadLanguage(lang) {
+    const upper = (lang || 'FR').toUpperCase();
+    if (upper === 'FR' && I18N.fallbackData && Object.keys(I18N.fallbackData).length > 0) {
+        I18N.data = I18N.fallbackData;
+        I18N.lang = 'FR';
+        return;
+    }
     try {
-        const res = await fetch(`${BASE}assets/lang/${lang.toLowerCase()}.json?v=1.1`);
+        const res = await fetch(`${BASE}assets/lang/${upper.toLowerCase()}.json?v=1.1`);
         I18N.data = await res.json();
-        I18N.lang = lang;
+        I18N.lang = upper;
     } catch (e) {
         console.warn("Lang load failed:", lang);
     }
@@ -21,16 +27,22 @@ async function loadLanguage(lang) {
 
 // Charger fallback (FR)
 async function loadFallback() {
+    if (I18N.fallbackData && Object.keys(I18N.fallbackData).length > 0) return;
     const res = await fetch(`${BASE}assets/lang/fr.json?v=1.1`);
     I18N.fallbackData = await res.json();
 }
 
-// Init au lancement
-async function initI18n() {
-    const cachedLang = localStorage.getItem("lang") || "FR";
+// Init au lancement (parallélisé, sans double fetch de fr.json)
+async function initI18n(preferredLang) {
+    const cachedLang = (preferredLang || localStorage.getItem("lang") || "FR").toUpperCase();
 
-    await loadFallback();
-    await loadLanguage(cachedLang);
+    if (cachedLang === 'FR') {
+        await loadFallback();
+        I18N.data = I18N.fallbackData;
+        I18N.lang = 'FR';
+    } else {
+        await Promise.all([loadFallback(), loadLanguage(cachedLang)]);
+    }
 }
 
 // Getter sécurisé avec fallback

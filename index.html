@@ -66,10 +66,15 @@
   </script>
 
   <link rel="stylesheet" href="./style.css" />
-  <link rel="stylesheet" href="./rating-modal.css" />
   <link rel="stylesheet" href="./fonts.css" />
-  <link rel="stylesheet" href="./profile-panel.css" />
-  <link rel="stylesheet" href="./chat-panel.css" />
+  <link rel="stylesheet" href="./rating-modal.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./profile-panel.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./chat-panel.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="./rating-modal.css" />
+    <link rel="stylesheet" href="./profile-panel.css" />
+    <link rel="stylesheet" href="./chat-panel.css" />
+  </noscript>
   <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
   <meta name="monetag" content="e0ef3a14662af27c3cb4ad0ca53eec07">
   <meta name="02f1de76da1e4270a6cebfe9d965aa7991f16c2f" content="02f1de76da1e4270a6cebfe9d965aa7991f16c2f" />
@@ -78,11 +83,13 @@
   <!-- Preconnect to improve performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload"
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
-    as="style">
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap">
+  </noscript>
 
   <!-- Script Google Adsense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"

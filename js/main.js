@@ -1169,9 +1169,6 @@ async function refreshStatus() {
     console.log("🌐 Passage en ligne");
     showBMC();
 
-    // Import dynamique Rating
-    import("./rating-system.js").then(m => m.initRatingSystem()).catch(() => { });
-
     if (statusBadge && statusText) {
       statusBadge.style.backgroundColor = "rgba(81, 207, 102, 0.95)";
       statusBadge.style.boxShadow = "0 0 10px rgba(81, 207, 102, 0.95)";

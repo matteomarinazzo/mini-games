@@ -360,6 +360,10 @@
             "petanque": {
                 "name": "Pétanque 3D",
                 "description": "Drei Kugeln, ein Schweinchen und freischaltbare Karten: zielen, loslassen und so nah wie möglich ans Ziel kommen."
+            },
+            "dont-touch-red": {
+                "name": "Don't Touch Red",
+                "description": "Lauf über das Weiß, spring über das Rot und erreiche das Grün, bevor die Zeit abläuft. Allein oder mit bis zu 8 Spielern: Wer zuletzt übrig bleibt, gewinnt."
             }
         },
         "badges": {

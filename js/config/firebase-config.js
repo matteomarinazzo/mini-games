@@ -24,7 +24,7 @@ async function initFirebase() {
     const fbDb = await import("https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js");
     const fbAuth = await import("https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js");
     // Détection de l'environnement : local/test vs production
-    const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname) || window.location.hostname.endsWith('.local');
+    const isLocal = ['localhost', '127.0.0.1', 'marinazzom.emf-informatique.ch'].includes(window.location.hostname) || window.location.hostname.endsWith('.local');
 
     const configProd = {
       apiKey: "AIzaSyBatdWjY9IrFlYm9wAiAsAXqGkhxwCu5NI",

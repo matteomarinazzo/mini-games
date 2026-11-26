@@ -308,7 +308,7 @@ function closeChatPanel() {
   if (!chatPanel) return;
   isOpen = false;
   chatPanel.classList.remove('open');
-  
+
   // Enregistrer le timestamp de sortie du chat pour ne compter que les futurs messages
   setLastReadTimestamp(Date.now());
 
@@ -394,7 +394,7 @@ function listenToRoom(roomId) {
   if (activeListeners[roomId]) return;
   activeListeners[roomId] = true;
 
-  const roomRef = _ref(database, `chat/rooms/${roomId}`);
+  const roomRef = _ref(database, `livechat/rooms/${roomId}`);
   const roomQuery = _query(roomRef, _limitToLast(40));
 
   _onChildAdded(roomQuery, (snapshot) => {
@@ -560,7 +560,7 @@ async function handleSendMessage(e) {
   const playerAvatar = localStorage.getItem('mg_player_avatar') || '🎮';
   const uid = auth?.currentUser?.uid || localStorage.getItem('mg_player_uid') || 'anon_' + Math.random().toString(36).substring(2, 8);
 
-  const roomRef = _ref(database, `chat/rooms/${currentRoom}`);
+  const roomRef = _ref(database, `livechat/rooms/${currentRoom}`);
   const newMsgRef = _push(roomRef);
   const newMsgId = newMsgRef.key;
 
@@ -608,7 +608,7 @@ async function handleSendMessage(e) {
     if (status && status.isBanned) {
       updateBanUI(status);
     }
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
 /**

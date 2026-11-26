@@ -359,6 +359,10 @@
             "petanque": {
                 "name": "Pétanque 3D",
                 "description": "Trois boules, un cochonnet et des maps à débloquer : visez, lâchez et rapprochez-vous au maximum du but."
+            },
+            "dont-touch-red": {
+                "name": "Don't Touch Red",
+                "description": "Marche sur le blanc, saute par-dessus le rouge et atteins le vert avant la fin du chrono. Seul ou jusqu'à 8 joueurs : le dernier en vie gagne."
             }
         },
         "badges": {

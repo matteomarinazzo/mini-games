@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.72.2026-11-26.2";
+const CACHE_NAME = "mini-games-cache-v1.72.2026-11-26.10";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -138,6 +138,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/molecule.webp',
     'assets/logos/galaxies.webp',
     'assets/logos/petanque.webp',
+    'assets/logos/dont-touch-red.webp',
 
     // About
     'about/about.html',
@@ -857,6 +858,16 @@ const ASSETS_TO_CACHE = [
     'games/petanque/js/core/maps.js',
     'games/petanque/js/core/physics.js',
     'games/petanque/js/core/render.js',
+
+    // Game: Don't touch Red
+    'games/dont-touch-red/index.html',
+    'games/dont-touch-red/game.html',
+    'games/dont-touch-red/css/menu.css',
+    'games/dont-touch-red/css/game.css',
+    'games/dont-touch-red/js/menu.js',
+    'games/dont-touch-red/js/game.js',
+    'games/dont-touch-red/js/net.js',
+    'games/dont-touch-red/js/core/gl.js'
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

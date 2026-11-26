@@ -690,37 +690,6 @@
     }
   },
   "multiplayer": {
-    "draw-guess": {
-      "path": "./games/draw-guess/index.html",
-      "name": "Draw and Guess",
-      "emoji": "✏️",
-      "description": "Exprimez votre talent artistique (ou pas) et faites deviner des mots en temps réel !",
-      "tags": [
-        "creativity",
-        "reflexion",
-        "multiplayer",
-        "real-time"
-      ],
-      "badge": "fun",
-      "badgeText": "Fun !",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
-    },
-    "battleship": {
-      "path": "./games/battleship/index.html",
-      "name": "Bataille navale",
-      "emoji": "🚢",
-      "description": "Localisez et coulez la flotte adverse avant que la vôtre ne sombre. Stratégie et intuition en multijoueur !",
-      "tags": [
-        "real-time",
-        "strategy",
-        "multiplayer"
-      ],
-      "badge": "strategy",
-      "badgeText": "Stratégie",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
-    },
     "billard": {
       "path": "./games/billard/index.html",
       "name": "Billard",
@@ -771,6 +740,39 @@
       "rating": "0",
       "stars": "☆☆☆☆☆"
     },
+    "dont-touch-red": {
+      "path": "./games/dont-touch-red/index.html",
+      "name": "Don't Touch Red",
+      "emoji": "🟥",
+      "description": "Marche sur le blanc, saute par-dessus le rouge et atteins le vert avant la fin du chrono. Seul ou jusqu'à 8 joueurs : le dernier en vie gagne.",
+      "tags": [
+        "arcade",
+        "reflexes",
+        "survival",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "action",
+      "badgeText": "Action",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    },
+    "draw-guess": {
+      "path": "./games/draw-guess/index.html",
+      "name": "Draw and Guess",
+      "emoji": "✏️",
+      "description": "Exprimez votre talent artistique (ou pas) et faites deviner des mots en temps réel !",
+      "tags": [
+        "creativity",
+        "reflexion",
+        "multiplayer",
+        "real-time"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    },
     "skyjo": {
       "path": "./games/skyjo/index.html",
       "name": "Skyjo",
@@ -815,6 +817,21 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
+      "rating": "0",
+      "stars": "☆☆☆☆☆"
+    },
+    "battleship": {
+      "path": "./games/battleship/index.html",
+      "name": "Bataille navale",
+      "emoji": "🚢",
+      "description": "Localisez et coulez la flotte adverse avant que la vôtre ne sombre. Stratégie et intuition en multijoueur !",
+      "tags": [
+        "real-time",
+        "strategy",
+        "multiplayer"
+      ],
+      "badge": "strategy",
+      "badgeText": "Stratégie",
       "rating": "0",
       "stars": "☆☆☆☆☆"
     },

@@ -1,27 +1,22 @@
 <!doctype html>
-<html lang="fr" class="i18n-pending">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8" />
+    <title>Don't Touch Red – Le rouge tue : atteins le vert en solo ou multi | Mini‑Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Don’t Touch Red | Mini‑Games</title>
-    <style>
-        .i18n-pending body {
-            opacity: 0;
-        }
-    </style>
-    <script>setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 3000);</script>
-    <script src="../../js/utils/i18n.js"></script>
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#10131f">
 
     <meta name="description"
-        content="Don’t Touch Red : marche sur le sol blanc, le rouge tue. Atteins les deux zones vertes et tiens le plus longtemps possible sur Mini‑Games.">
+        content="Don't Touch Red : marche sur le sol blanc, le rouge tue. Atteins les deux zones vertes et tiens le plus longtemps possible sur Mini‑Games.">
 
-    <link rel="canonical" href="https://mini-games.ch/games/dont-touch-red/" />
+    <link rel="canonical" href="https://mini-games.ch/games/dont-touch-red/index.html" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Don’t Touch Red | Mini‑Games">
-    <meta property="og:description" content="Sol blanc, rouge qui tue, deux zones vertes : tiens le plus longtemps possible.">
+    <meta property="og:title" content="Don't Touch Red – Le rouge tue : atteins le vert en solo ou multi | Mini‑Games">
+    <meta property="og:description"
+        content="Sol blanc, rouge qui tue, deux zones vertes : tiens le plus longtemps possible.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mini-games.ch/games/dont-touch-red/index.html">
     <meta property="og:image" content="https://mini-games.ch/assets/logos/dont-touch-red.webp">
@@ -30,8 +25,9 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Don’t Touch Red | Mini‑Games">
-    <meta name="twitter:description" content="Sol blanc, rouge qui tue, deux zones vertes : tiens le plus longtemps possible.">
+    <meta name="twitter:title" content="Don't Touch Red – Le rouge tue : atteins le vert en solo ou multi | Mini‑Games">
+    <meta name="twitter:description"
+        content="Sol blanc, rouge qui tue, deux zones vertes : tiens le plus longtemps possible.">
     <meta name="twitter:image" content="https://mini-games.ch/assets/logos/dont-touch-red.webp">
 
     <!-- Schema.org -->
@@ -39,12 +35,12 @@
     {
       "@context": "https://schema.org",
       "@type": "VideoGame",
-      "name": "Don’t Touch Red",
+      "name": "Don't Touch Red",
       "url": "https://mini-games.ch/games/dont-touch-red/",
       "description": "Marche sur le sol blanc, évite le rouge qui tue et atteins les deux zones vertes le plus longtemps possible.",
       "applicationCategory": "Game",
       "operatingSystem": "Any",
-      "genre": ["Action", "Arcade", "Reflex", "Fun", "Solo"],
+      "genre": ["Action", "Arcade", "Reflex", "Fun", "Solo", "Multiplayer"],
       "inLanguage": "fr",
       "publisher": { 
         "@type": "Organization",
@@ -90,14 +86,16 @@
         <header class="header animate-up">
             <div class="logo">
                 <span class="logo-icon">🟥</span>
-                <h1>Don’t Touch Red</h1>
+                <h1>Don't Touch Red</h1>
             </div>
             <p class="subtitle">Atteins le vert. Le rouge tue.</p>
         </header>
 
         <section class="gs-tabs animate-up">
-            <button class="gs-tab active" id="tabSolo" data-tab="solo"><span>👤</span> <span>Jouer en solo</span></button>
-            <button class="gs-tab" id="tabMulti" data-tab="multi"><span>👥</span> <span>Jouer en multijoueur</span> <span class="pub-badge" id="multiPubBadge" hidden>0</span></button>
+            <button class="gs-tab active" id="tabSolo" data-tab="solo"><span>👤</span> <span>Jouer en
+                    solo</span></button>
+            <button class="gs-tab" id="tabMulti" data-tab="multi"><span>👥</span> <span>Jouer en multijoueur</span>
+                <span class="pub-badge" id="multiPubBadge" hidden>0</span></button>
         </section>
 
         <section class="gs-options animate-up-2" id="soloOptions">
@@ -126,7 +124,8 @@
 
             <div class="gs-subtabs" id="multiSubTabs">
                 <button type="button" class="gs-subtab active" id="subCreate" data-sub="create">🏠 Créer</button>
-                <button type="button" class="gs-subtab" id="subJoin" data-sub="join">🚪 Rejoindre <span class="pub-badge" id="pubBadge" hidden>0</span></button>
+                <button type="button" class="gs-subtab" id="subJoin" data-sub="join">🚪 Rejoindre <span
+                        class="pub-badge" id="pubBadge" hidden>0</span></button>
             </div>
 
             <div class="gs-multi-card" id="createSection">
@@ -139,8 +138,11 @@
 
             <div class="gs-multi-card" id="joinSection" style="display:none">
                 <div class="pub-section">
-                    <div class="pub-header"><span class="pub-label">Rooms publiques</span><span class="pub-count" id="pubCount">0 en ligne</span></div>
-                    <div class="pub-box"><div class="pub-list" id="pubList"></div></div>
+                    <div class="pub-header"><span class="pub-label">Rooms publiques</span><span class="pub-count"
+                            id="pubCount">0 en ligne</span></div>
+                    <div class="pub-box">
+                        <div class="pub-list" id="pubList"></div>
+                    </div>
                     <div class="pub-nav">
                         <button type="button" class="pub-nav-btn" id="pubPrev" disabled>‹ Précédent</button>
                         <span class="pub-page" id="pubPage">Page 1 / 1</span>
@@ -171,7 +173,8 @@
                 <button class="btn btn-outline gs-copy-btn" id="copyCodeBtn">📋 Copier</button>
             </div>
             <div class="gs-waiting-players" id="waitingPlayers"></div>
-            <label class="pub-check" id="waitPublicWrap" hidden><input type="checkbox" id="waitPublic"> Room publique (visible par tous)</label>
+            <label class="pub-check" id="waitPublicWrap" hidden><input type="checkbox" id="waitPublic"> Room publique
+                (visible par tous)</label>
             <p class="gs-waiting-hint" id="waitingHint">2 à 8 joueurs. Le dernier en vie gagne.</p>
             <p class="gs-status" id="waitingStatus"></p>
             <button class="btn btn-primary" id="startBtn" hidden>Lancer la partie</button>

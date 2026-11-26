@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.72.2026-11-26.1";
+const CACHE_NAME = "mini-games-cache-v1.72.2026-11-26.2";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -860,6 +860,15 @@ const ASSETS_TO_CACHE = [
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────
+function cleanRedirectedResponse(response) {
+    if (!response || !response.redirected || response.type === 'opaque') return response;
+    return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers
+    });
+}
+
 function shouldForceNetworkFetch(url) {
     if (FORCE_UPDATE_GAMES.includes('all')) return true;
 
@@ -929,7 +938,7 @@ self.addEventListener('install', (event) => {
                             // ⚠️ IMPORTANT : cache: 'reload' force à bypasser le cache HTTP du navigateur
                             const response = await fetch(url, { cache: 'reload' });
                             if (response.ok || response.type === 'opaque') {
-                                await cache.put(url, response);
+                                await cache.put(url, cleanRedirectedResponse(response));
                                 fetchedCount++;
                             } else {
                                 console.warn(`⚠️ Fichier ignoré (Status ${response.status}): ${url}`);
@@ -1030,8 +1039,10 @@ self.addEventListener('fetch', (event) => {
         const networkPromise = fetch(request)
             .then(async (response) => {
                 if (response && response.ok) {
+                    const clean = cleanRedirectedResponse(response);
                     const cache = await caches.open(CACHE_NAME);
-                    await cache.put(request, response.clone());
+                    await cache.put(request, clean.clone());
+                    return clean;
                 }
                 return response;
             })
@@ -1042,8 +1053,8 @@ self.addEventListener('fetch', (event) => {
 
         return event.respondWith(
             caches.match(request, { ignoreSearch: true, ignoreVary: true }).then((cached) => {
-                if (cached) return cached;
-                return networkPromise.then((res) => res || caches.match('index.html', { ignoreVary: true }));
+                if (cached) return cleanRedirectedResponse(cached);
+                return networkPromise.then((res) => res || caches.match('index.html', { ignoreVary: true }).then(cleanRedirectedResponse));
             })
         );
     }

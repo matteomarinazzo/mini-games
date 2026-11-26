@@ -1,21 +1,30 @@
 <!doctype html>
-<html lang="fr" class="i18n-pending">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Partie en cours – Don’t Touch Red | Mini‑Games</title>
-    <style>
-        .i18n-pending body {
-            opacity: 0;
-        }
-    </style>
-    <script>setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 3000);</script>
+    <title>Don't Touch Red – Le rouge tue : atteins le vert en solo ou multi | Mini‑Games</title>
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#10131f">
+
     <link rel="stylesheet" href="css/menu.css" />
     <link rel="stylesheet" href="css/game.css" />
     <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
-    <script src="../../js/utils/i18n.js"></script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
 </head>
 
 <body class="hg-body">
@@ -40,7 +49,16 @@
             <span class="score-value" id="sc" aria-live="polite">0</span>
         </div>
         <div class="hud-right">
-            <span class="score-value" id="tm">30.0</span>
+            <span class="score-value" id="tm">15.0</span>
+            <button class="icon-btn" id="recordsBtn" title="Records" aria-label="Records">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+            </button>
             <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -66,9 +84,16 @@
             <ul>
                 <li>Marche sur le <strong>blanc</strong>. Le <strong>rouge</strong> tue : saute par-dessus.</li>
                 <li>Atteins le <strong>vert</strong> avant la fin du chrono (mur et HUD).</li>
-                <li>Une fois dessus, l'autre vert réapparaît plus loin : c'est le nouveau but.</li>
-                <li><strong>Multijoueur</strong> : touche le rouge ou rate le chrono et tu es éliminé. Le dernier en vie gagne.</li>
-                <li>Chaque relais : zone plus petite, rouges plus rapides, chrono plus court.</li>
+                <li>Une fois dessus, l'autre vert réapparaît plus loin : c'est le nouveau but. En
+                    <strong>multi</strong>, tous les joueurs en vie doivent être sur le vert <strong>en même
+                        temps</strong>.
+                </li>
+                <li><strong>Multijoueur</strong> : touche le rouge ou rate le chrono et tu es éliminé. Les joueurs sont
+                    solides et peuvent se pousser ! Le dernier en vie gagne.</li>
+                <li><strong>Clic</strong> (PC) ou <strong>toucher la partie droite</strong> (mobile) : pousse le joueur
+                    en face pour le repousser.</li>
+                <li>Chaque relais : zone plus petite, rouges plus rapides et des murs apparaissent pour bloquer le
+                    chemin direct.</li>
             </ul>
         </div>
     </div>
@@ -94,6 +119,40 @@
                 <button class="btn-sky" id="endNewBtn">Rejouer</button>
                 <button class="btn-sky secondary" id="endQuitBtn">Quitter</button>
             </div>
+        </div>
+    </div>
+
+    <div class="cq-overlay" id="recordsOverlay">
+        <div class="cq-modal">
+            <button class="cq-modal-close" id="recordsClose" aria-label="Fermer">✕</button>
+            <h2 class="records-title">🏆 Records</h2>
+            <section class="records-section">
+                <h3>👤 Mon record</h3>
+                <div class="record-grid">
+                    <div class="record-card"><span class="rc-label">Verts atteints</span><span class="rc-value"
+                            id="recBest">–</span></div>
+                </div>
+            </section>
+            <section class="records-section">
+                <h3>🌍 Record mondial</h3>
+                <div class="record-grid">
+                    <div class="record-card global"><span class="rc-label">Verts atteints</span><span class="rc-value"
+                            id="recWorld">–</span></div>
+                </div>
+                <div class="connection-status" id="recStatus">Synchronisation...</div>
+            </section>
+        </div>
+    </div>
+
+    <div class="cq-overlay" id="recordMessagePopup">
+        <div class="cq-modal">
+            <h2>🏆 Record mondial !</h2>
+            <p>Tu as battu le record mondial. Laisse un message pour l'histoire :</p>
+            <div class="message-input-wrapper">
+                <input type="text" id="recordMsgInput" placeholder="Ton message..." maxlength="50" autocomplete="off">
+                <div class="char-counter" id="recordCharCounter">0/50</div>
+            </div>
+            <button class="btn-sky" id="saveRecordMsgBtn">Sauvegarder</button>
         </div>
     </div>
 

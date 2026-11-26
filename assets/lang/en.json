@@ -360,6 +360,10 @@
             "petanque": {
                 "name": "Petanque 3D",
                 "description": "Three boules, one jack, and maps to unlock: aim, release, and get as close as possible to the target."
+            },
+            "dont-touch-red": {
+                "name": "Don't Touch Red",
+                "description": "Walk on white, jump over red and reach the green before the timer runs out. Play solo or with up to 8 players: last one standing wins."
             }
         },
         "badges": {

@@ -1,4 +1,8 @@
-const CACHE_NAME = "mini-games-cache-v1.71.2026-11-25.1";
+const CACHE_NAME = "mini-games-cache-v1.72.2026-11-26.0";
+
+// Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
+// Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
+const FORCE_UPDATE_GAMES = [];
 
 const ASSETS_TO_CACHE = [
     '',
@@ -855,32 +859,97 @@ const ASSETS_TO_CACHE = [
     'games/petanque/js/core/render.js',
 ];
 
+// ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────
+function shouldForceNetworkFetch(url) {
+    if (FORCE_UPDATE_GAMES.includes('all')) return true;
+
+    // Les assets statiques lourds (logos, fonts, SDK Firebase) sont réutilisés depuis l'ancien cache s'ils y sont déjà
+    if (
+        url.startsWith('assets/logos/') ||
+        url.startsWith('assets/fonts/') ||
+        url.startsWith('https://fonts.') ||
+        url.startsWith('https://www.gstatic.com/') ||
+        url.startsWith('https://mini-games.ch/assets/logos/')
+    ) {
+        return false;
+    }
+
+    // Pour les jeux, on ne re-télécharge que ceux listés dans FORCE_UPDATE_GAMES (ou s'ils sont absents de l'ancien cache)
+    if (url.startsWith('games/')) {
+        const parts = url.split('/');
+        const gameId = parts[1];
+        return FORCE_UPDATE_GAMES.includes(gameId);
+    }
+
+    // Tous les fichiers du cœur du site (index.html, CSS, JS racine, lang, data, about) sont toujours re-téléchargés
+    return true;
+}
+
+async function findInOldCaches(oldCaches, url) {
+    for (const oldCache of oldCaches) {
+        const match = await oldCache.match(url, { ignoreSearch: false, ignoreVary: true });
+        if (match && (match.ok || match.type === 'opaque')) return match;
+    }
+    return null;
+}
+
 // ─── 1. Installation ──────────────────────────────────────────────────────────
 self.addEventListener('install', (event) => {
     self.skipWaiting();
     event.waitUntil(
-        caches.open(CACHE_NAME).then(async (cache) => {
-            console.log(`[SW] 📦 Mise en cache de ${CACHE_NAME}...`);
-            const BATCH_SIZE = 15;
-            for (let i = 0; i < ASSETS_TO_CACHE.length; i += BATCH_SIZE) {
-                const batch = ASSETS_TO_CACHE.slice(i, i + BATCH_SIZE);
+        (async () => {
+            const cache = await caches.open(CACHE_NAME);
+            const allCacheNames = await caches.keys();
+            const oldCacheNames = allCacheNames.filter(
+                (name) => name !== CACHE_NAME && name.startsWith('mini-games-cache-')
+            );
+            const oldCaches = await Promise.all(oldCacheNames.map((name) => caches.open(name)));
+
+            const uniqueAssets = [...new Set(ASSETS_TO_CACHE)];
+            console.log(`[SW] 📦 Mise en cache différentielle de ${CACHE_NAME} (${uniqueAssets.length} assets)...`);
+
+            const BATCH_SIZE = 30;
+            let reusedCount = 0;
+            let fetchedCount = 0;
+
+            for (let i = 0; i < uniqueAssets.length; i += BATCH_SIZE) {
+                const batch = uniqueAssets.slice(i, i + BATCH_SIZE);
                 await Promise.all(
                     batch.map(async (url) => {
                         try {
+                            if (!shouldForceNetworkFetch(url) && oldCaches.length > 0) {
+                                const cachedResponse = await findInOldCaches(oldCaches, url);
+                                if (cachedResponse) {
+                                    await cache.put(url, cachedResponse.clone());
+                                    reusedCount++;
+                                    return;
+                                }
+                            }
+
                             // ⚠️ IMPORTANT : cache: 'reload' force à bypasser le cache HTTP du navigateur
                             const response = await fetch(url, { cache: 'reload' });
                             if (response.ok || response.type === 'opaque') {
                                 await cache.put(url, response);
+                                fetchedCount++;
                             } else {
                                 console.warn(`⚠️ Fichier ignoré (Status ${response.status}): ${url}`);
                             }
                         } catch (err) {
-                            console.error(`❌ Erreur : ${url}`);
+                            // En dernier recours si le réseau échoue, tenter de récupérer depuis l'ancien cache
+                            const fallback = await findInOldCaches(oldCaches, url);
+                            if (fallback) {
+                                await cache.put(url, fallback.clone());
+                                reusedCount++;
+                            } else {
+                                console.error(`❌ Erreur : ${url}`);
+                            }
                         }
                     })
                 );
             }
-        })
+
+            console.log(`[SW] ✅ ${CACHE_NAME} prêt (${fetchedCount} téléchargés, ${reusedCount} réutilisés depuis l'ancien cache).`);
+        })()
     );
 });
 
@@ -931,7 +1000,9 @@ self.addEventListener('fetch', (event) => {
 
     // B. Trackers / pubs
     if (url.hostname.includes('google-analytics.com') ||
+        url.hostname.includes('analytics.google.com') ||
         url.hostname.includes('googletagmanager.com') ||
+        url.pathname.includes('ga-audiences') ||
         url.hostname.includes('profitablecpmratenetwork.com') ||
         url.hostname.includes('fundingchoicesmessages.google.com') ||
         url.hostname.includes('adtrafficquality.google') ||
@@ -941,53 +1012,46 @@ self.addEventListener('fetch', (event) => {
         );
     }
 
-    // C. 🔥 NETWORK FIRST (avec timeout) pour HTML + versions.json + sw.js
-    //    => garantit que les utilisateurs voient la dernière version, mais sans bloquer si le réseau est lent
+    // C. sw.js toujours réseau (ne jamais servir un vieux sw.js depuis le cache)
+    if (url.pathname.endsWith('sw.js')) {
+        return event.respondWith(
+            fetch(request).catch(() => new Response('', { status: 503 }))
+        );
+    }
+
+    // D. 🔥 STALE-WHILE-REVALIDATE pour HTML + versions.json
+    //    => Affichage instantané depuis le cache, puis mise à jour silencieuse en arrière-plan
     const isHTML = request.mode === 'navigate' ||
         request.destination === 'document' ||
         url.pathname.endsWith('.html');
-    const isVersionFile = url.pathname.endsWith('versions.json') ||
-        url.pathname.endsWith('sw.js');
+    const isVersionFile = url.pathname.endsWith('versions.json');
 
     if (isHTML || isVersionFile) {
-        return event.respondWith(
-            new Promise((resolve) => {
-                let isResolved = false;
-                const timeoutId = setTimeout(() => {
-                    if (!isResolved) {
-                        isResolved = true;
-                        caches.match(request, { ignoreSearch: true })
-                            .then(cached => resolve(cached || caches.match('index.html')));
-                    }
-                }, 3000); // 3 secondes de tolérance max
+        const networkPromise = fetch(request)
+            .then(async (response) => {
+                if (response && response.ok) {
+                    const cache = await caches.open(CACHE_NAME);
+                    await cache.put(request, response.clone());
+                }
+                return response;
+            })
+            .catch(() => null);
 
-                fetch(request)
-                    .then(response => {
-                        if (!isResolved) {
-                            isResolved = true;
-                            clearTimeout(timeoutId);
-                            if (response && response.ok) {
-                                const clone = response.clone();
-                                caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
-                            }
-                            resolve(response);
-                        }
-                    })
-                    .catch(() => {
-                        if (!isResolved) {
-                            isResolved = true;
-                            clearTimeout(timeoutId);
-                            caches.match(request, { ignoreSearch: true })
-                                .then(cached => resolve(cached || caches.match('index.html')));
-                        }
-                    });
+        // Appel synchrone obligatoire pendant le dispatch de l'événement fetch
+        event.waitUntil(networkPromise);
+
+        return event.respondWith(
+            caches.match(request, { ignoreSearch: true, ignoreVary: true }).then((cached) => {
+                if (cached) return cached;
+                return networkPromise.then((res) => res || caches.match('index.html', { ignoreVary: true }));
             })
         );
     }
 
-    // D. CACHE FIRST pour le reste (CSS, JS, images, fonts)
+    // E. CACHE FIRST pour le reste (CSS, JS, images, fonts)
+    //    ignoreVary: true est indispensable pour les <script type="module"> (requêtes CORS avec header Origin)
     event.respondWith(
-        caches.match(request, { ignoreSearch: true }).then(cached => {
+        caches.match(request, { ignoreSearch: true, ignoreVary: true }).then(cached => {
             if (cached) return cached;
             return fetch(request).then(response => {
                 if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {

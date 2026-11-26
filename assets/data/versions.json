@@ -1,7 +1,15 @@
 {
-    "currentVersion": "1.71.2026-11-25",
-    "lastUpdate": "2026-11-25",
+    "currentVersion": "1.72.2026-11-26",
+    "lastUpdate": "2026-11-26",
     "history": [
+        {
+            "version": "1.72.2026-11-26",
+            "date": "2026-11-26",
+            "changes": [
+                "Amélioration gestion cache -> mise à jour plus rapide",
+                "Listeners des clics sur les jeux possibles avant que tous les jeux ne soient init"
+            ]
+        },
         {
             "version": "1.71.2026-11-25",
             "date": "2026-11-25",

@@ -720,6 +720,8 @@ body.no-scroll {
   margin: 0 auto;
   border: 1px solid rgba(255, 255, 255, 0.12);
   min-height: 470px;
+  content-visibility: auto;
+  contain-intrinsic-size: 470px;
   display: flex;
   flex-direction: column;
 }

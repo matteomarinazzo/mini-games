@@ -11,12 +11,14 @@ import { checkRealConnection } from './network.js';
 import { getSecret } from './utils/secretManager.js';
 import { getDailyChallengeStats } from './utils/dailyChallenge.js';
 import { getLevel, getXPInLevel } from './utils/xpSystem.js';
+import { showRewardedAd } from './utils/ads.js';
 
 
 const t = (path) => window.t ? window.t(path) : path;
 
 const THEME_STORAGE_KEY = 'mg_theme';
 const PURCHASE_STORAGE_KEY = 'mg_purchases';
+const AD_UNLOCKED_THEMES_KEY = 'mg_ad_unlocked_themes';
 const DEFAULT_THEME = 'default';
 const PREMIUM_PACK_KEY = 'premium_pack';
 const DEFAULT_PREMIUM_PAYMENT_URL = 'https://buymeacoffee.com/minigames/e/536732';
@@ -400,10 +402,31 @@ function getThemePreview(theme) {
   return `linear-gradient(135deg, ${theme['--primary']}, ${theme['--secondary']})`;
 }
 
+function getAdUnlockedThemes() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(AD_UNLOCKED_THEMES_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+function unlockThemeViaAd(themeName) {
+  if (!themeName || !THEMES[themeName]) return;
+  const list = getAdUnlockedThemes();
+  if (!list.includes(themeName)) {
+    list.push(themeName);
+    try {
+      localStorage.setItem(AD_UNLOCKED_THEMES_KEY, JSON.stringify(list));
+    } catch { }
+  }
+}
+
 function isThemeUnlocked(themeName) {
   const theme = THEMES[themeName];
   if (!theme || !theme.locked) return true;
   if (hasPremiumPack()) return true;
+  if (getAdUnlockedThemes().includes(themeName)) return true;
 
   if (theme.unlockType === 'level') {
     return getLevel() >= theme.unlockValue;
@@ -441,6 +464,7 @@ function getThemeStatusLine(themeName) {
   const theme = THEMES[themeName];
   if (!theme?.locked) return themeText('always_available');
   if (hasPremiumPack()) return themeText('premium_owned');
+  if (getAdUnlockedThemes().includes(themeName)) return themeText('unlocked_ready');
 
   if (theme.unlockType === 'level') {
     const currentLevel = getLevel();
@@ -591,22 +615,29 @@ function _renderThemeGrid(themeGrid) {
     const statusLine = getThemeStatusLine(themeName);
 
     return `
-      <button
-        type="button"
-        class="theme-swatch ${unlocked ? 'unlocked' : 'locked'} ${active ? 'active' : ''} badge-track"
-        data-theme="${themeName}"
-        title="${escapeHtml(getThemeLabel(themeName))}"
-      >
-        <span class="theme-swatch-chip">${escapeHtml(chipLabel)}</span>
-        <span class="swatch-preview-frame">
-          <span class="swatch-preview" style="background:${preview}"></span>
-          ${unlocked ? '' : '<span class="swatch-lock">🔒</span>'}
-        </span>
-        <span class="theme-swatch-name">${escapeHtml(getThemeLabel(themeName))}</span>
-        <span class="theme-swatch-condition">${escapeHtml(conditionLabel)}</span>
-        <span class="theme-swatch-status">${escapeHtml(statusLine)}</span>
-        <span class="theme-swatch-state">${escapeHtml(stateLabel)}</span>
-      </button>
+      <div class="theme-swatch-item">
+        <button
+          type="button"
+          class="theme-swatch ${unlocked ? 'unlocked' : 'locked'} ${active ? 'active' : ''} badge-track"
+          data-theme="${themeName}"
+          title="${escapeHtml(getThemeLabel(themeName))}"
+        >
+          <span class="theme-swatch-chip">${escapeHtml(chipLabel)}</span>
+          <span class="swatch-preview-frame">
+            <span class="swatch-preview" style="background:${preview}"></span>
+            ${unlocked ? '' : '<span class="swatch-lock">🔒</span>'}
+          </span>
+          <span class="theme-swatch-name">${escapeHtml(getThemeLabel(themeName))}</span>
+          <span class="theme-swatch-condition">${escapeHtml(conditionLabel)}</span>
+          <span class="theme-swatch-status">${escapeHtml(statusLine)}</span>
+          <span class="theme-swatch-state">${escapeHtml(stateLabel)}</span>
+        </button>
+        ${unlocked ? '' : `
+          <button type="button" class="theme-ad-unlock-btn" data-ad-unlock-theme="${themeName}">
+            🎬 Débloquer (pub)
+          </button>
+        `}
+      </div>
     `;
   }).join('');
 }
@@ -733,6 +764,9 @@ function _showThemeLockedDialog(themeName) {
 
   const actions = `
     <div class="theme-dialog-actions">
+      <button type="button" class="theme-dialog-btn primary" id="dialog-watch-ad">
+        🎬 Débloquer avec une pub
+      </button>
       <button type="button" class="theme-dialog-btn primary" id="dialog-buy">
         ${escapeHtml(themeText('dialog_buy'))}
       </button>
@@ -769,6 +803,11 @@ function _showThemeLockedDialog(themeName) {
   dialog.innerHTML = html;
   document.body.appendChild(dialog);
   requestAnimationFrame(() => dialog.classList.add('open'));
+
+  dialog.querySelector('#dialog-watch-ad')?.addEventListener('click', () => {
+    _closeThemeDialog(dialog);
+    _unlockThemeWithRewardedAd(themeName);
+  });
 
   dialog.querySelector('#dialog-buy')?.addEventListener('click', async () => {
     const result = await _openPremiumPackPurchase();
@@ -813,6 +852,23 @@ async function _openPremiumPackPurchase() {
   return { ok: true };
 }
 
+function _unlockThemeWithRewardedAd(themeName) {
+  if (!themeName || !THEMES[themeName] || isThemeUnlocked(themeName)) return;
+  const label = getThemeLabel(themeName);
+  showRewardedAd({
+    title: `Débloquer « ${label} »`,
+    rewardText: `Regarde la vidéo jusqu’à la fin pour débloquer et activer le thème ${label}.`,
+    onReward: () => {
+      unlockThemeViaAd(themeName);
+      setActiveTheme(themeName);
+      _renderThemeSettings();
+      const msg = `🎨 Thème « ${label} » débloqué !`;
+      setThemeUnlockFeedback(msg, 'ok');
+      showThemeToast(msg, 'ok');
+    },
+  });
+}
+
 function initThemeSettingsUI() {
   const themeGrid = document.getElementById('themeGrid');
   if (!themeGrid) return;
@@ -840,6 +896,14 @@ function initThemeSettingsUI() {
   });
 
   themeGrid.addEventListener('click', (event) => {
+    const adBtn = event.target.closest('[data-ad-unlock-theme]');
+    if (adBtn) {
+      event.stopPropagation();
+      const themeName = adBtn.dataset.adUnlockTheme;
+      if (themeName) _unlockThemeWithRewardedAd(themeName);
+      return;
+    }
+
     const swatch = event.target.closest('.theme-swatch');
     if (!swatch) return;
 
@@ -1334,7 +1398,7 @@ async function _renderBadges() {
   }
 }
 
-  // ─── GESTION "NOUVEAUX BADGES" (pastille basée sur timestamp comme le chat) ──
+// ─── GESTION "NOUVEAUX BADGES" (pastille basée sur timestamp comme le chat) ──
 const BADGES_LAST_SEEN_KEY = 'mg_badges_last_seen_ts';
 const BADGES_UNLOCK_TIMES_KEY = 'mg_badges_unlock_times';
 

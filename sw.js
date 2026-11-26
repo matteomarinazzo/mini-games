@@ -1022,6 +1022,9 @@ self.addEventListener('fetch', (event) => {
     if (url.hostname.includes('google-analytics.com') ||
         url.hostname.includes('analytics.google.com') ||
         url.hostname.includes('googletagmanager.com') ||
+        url.hostname.includes('imasdk.googleapis.com') ||
+        url.hostname.includes('enchantingboss.com') ||
+        url.hostname.includes('dismal-library.pro') ||
         url.pathname.includes('ga-audiences') ||
         url.hostname.includes('profitablecpmratenetwork.com') ||
         url.hostname.includes('fundingchoicesmessages.google.com') ||

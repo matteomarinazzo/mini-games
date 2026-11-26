@@ -20,6 +20,7 @@ import { checkRealConnection } from '../network.js';
 import { addXP } from './xpSystem.js';
 import { reportGamePlayed } from './badges.js';
 import { updateStreak } from '../profilePanel.js';
+import { showRewardedAd } from './ads.js';
 
 // ─── CONSTANTE : ne jamais changer après la mise en prod ──────────────────────
 const START_DATE = '2026-05-12';
@@ -31,6 +32,7 @@ const KEYS = {
     CACHE: 'mg_daily_cache',   // { date, challenge } — cache du défi du jour
     SKIPPED: 'mg_daily_skipped', // { "YYYY-MM-DD": true } — défis ignorés
     ACTIVE: 'mg_daily_active',  // { date, gameId, condition } — défi en cours
+    DOUBLED: 'mg_daily_doubled', // { "YYYY-MM-DD": true } — récompense doublée via pub
 };
 
 // Cache mémoire (évite double fetch dans la même session)
@@ -109,6 +111,21 @@ function _markTodayDone() {
     const map = _getDoneMap();
     map[todayStr()] = true;
     localStorage.setItem(KEYS.DONE, JSON.stringify(map));
+}
+
+export function isTodayDoubled() {
+    try {
+        const d = JSON.parse(localStorage.getItem(KEYS.DOUBLED) || '{}');
+        return !!d[todayStr()];
+    } catch { return false; }
+}
+
+function _markTodayDoubled() {
+    try {
+        const d = JSON.parse(localStorage.getItem(KEYS.DOUBLED) || '{}');
+        d[todayStr()] = true;
+        localStorage.setItem(KEYS.DOUBLED, JSON.stringify(d));
+    } catch { }
 }
 
 // ─── HELPERS GÉNÉRIQUES ───────────────────────────────────────────────────────
@@ -539,11 +556,22 @@ function _openModal(challenge) {
           <path d="M20 6L9 17l-5-5"></path>
         </svg>
         <span>${t('menu.daily_challenge.success')}</span>
-      </div>` : `
+      </div>
+      ${xp && !isTodayDoubled() ? `
+      <div class="dc-actions" style="margin-top: 10px;">
+        <button id="challengeDoubleAdBtn" class="dc-btn-ad" type="button">
+          <span>🎬</span>
+          <span>${_tr('menu.daily_challenge.double_reward_ad', `Doubler la récompense (+${xp} XP)`)}</span>
+        </button>
+      </div>` : (xp && isTodayDoubled() ? `<div class="dc-ad-done">✨ ${_tr('menu.daily_challenge.reward_doubled', 'Récompense doublée aujourd’hui !')}</div>` : '')}` : `
       <div class="dc-actions">
         <button id="challengePlayBtn" class="dc-btn-play" type="button">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
           <span>${t('menu.daily_challenge.modal_button')}</span>
+        </button>
+        <button id="challengeWatchAdBtn" class="dc-btn-ad" type="button">
+          <span>🎬</span>
+          <span>${_tr('menu.daily_challenge.skip_with_ad', `Regarder une pub pour valider${xp ? ` (+${xp} XP)` : ''}`)}</span>
         </button>
         <button id="challengeSkipBtn" class="dc-btn-skip" type="button">
           ${t('menu.daily_challenge.modal_not_ready')}
@@ -592,6 +620,37 @@ function _openModal(challenge) {
         close();
         const btn = document.getElementById('dailyChallengeBtn');
         if (btn) _updateBtn(btn, challenge);
+    });
+
+    // Regarder une pub pour valider le défi sans jouer
+    document.getElementById('challengeWatchAdBtn')?.addEventListener('click', () => {
+        showRewardedAd({
+            title: _tr('menu.daily_challenge.ad_title_claim', 'Valider le défi du jour'),
+            rewardText: xp ? `Gagne +${xp} XP dès la fin de la publicité !` : 'Valide le défi du jour dès la fin de la publicité !',
+            onReward: () => {
+                _markTodayDone();
+                if (xp) addXP(xp);
+                updateStreak();
+                updateChallengeStat();
+                const btn = document.getElementById('dailyChallengeBtn');
+                if (btn) _updateBtn(btn, challenge);
+                _openModal(challenge);
+            },
+        });
+    });
+
+    // Regarder une pub pour doubler la récompense d'un défi déjà réussi
+    document.getElementById('challengeDoubleAdBtn')?.addEventListener('click', () => {
+        if (!xp || isTodayDoubled()) return;
+        showRewardedAd({
+            title: _tr('menu.daily_challenge.ad_title_double', 'Doubler la récompense'),
+            rewardText: `Reçois +${xp} XP bonus dès la fin de la publicité !`,
+            onReward: () => {
+                _markTodayDoubled();
+                addXP(xp);
+                _openModal(challenge);
+            },
+        });
     });
 }
 

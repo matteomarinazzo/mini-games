@@ -388,6 +388,10 @@
             "code-the-cube": {
                 "name": "Code the Cube",
                 "description": "Write a little code to fill a 3D cube, cell by cell, and match the target shape. 63 levels, from your first return to hollow spheres."
+            },
+            "cut-the-path": {
+                "name": "Cut the Path",
+                "description": "Place a wall or step forward: reach the opposite side before the others, without ever fully blocking the path. For 2, 3 or 4 players, solo against the AI or online, with a 2 vs 2 mode."
             }
         },
         "badges": {

@@ -837,6 +837,22 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "cut-the-path": {
+      "path": "./games/cut-the-path/index.html",
+      "name": "Cut the Path",
+      "emoji": "🧱",
+      "description": "Pose un mur ou avance d'une case : atteins le bord opposé avant les autres, sans jamais fermer complètement le chemin. À 2, 3 ou 4, seul contre l'IA ou en ligne, avec un mode 2 contre 2.",
+      "tags": [
+        "strategy",
+        "reflexion",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "strategy",
+      "badgeText": "Stratégie",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "battleship": {
       "path": "./games/battleship/index.html",
       "name": "Bataille navale",

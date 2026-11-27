@@ -387,6 +387,10 @@
             "code-the-cube": {
                 "name": "Code the Cube",
                 "description": "Écris un peu de code pour remplir un cube 3D, case par case, et colle à la forme demandée. 63 niveaux, du premier return aux sphères creuses."
+            },
+            "cut-the-path": {
+                "name": "Cut the Path",
+                "description": "Pose un mur ou avance d'une case : atteins le bord opposé avant les autres, sans jamais fermer complètement le chemin. À 2, 3 ou 4, seul contre l'IA ou en ligne, avec un mode 2 contre 2."
             }
         },
         "badges": {

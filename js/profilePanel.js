@@ -633,7 +633,7 @@ function _renderThemeGrid(themeGrid) {
           <span class="theme-swatch-state">${escapeHtml(stateLabel)}</span>
         </button>
         ${unlocked ? '' : `
-          <button type="button" class="theme-ad-unlock-btn" data-ad-unlock-theme="${themeName}">
+          <button type="button" class="theme-ad-unlock-btn theme-ad-unlock-btn--video" data-ad-unlock-theme="${themeName}">
             🎬 Débloquer (pub)
           </button>
         `}
@@ -764,7 +764,7 @@ function _showThemeLockedDialog(themeName) {
 
   const actions = `
     <div class="theme-dialog-actions">
-      <button type="button" class="theme-dialog-btn primary" id="dialog-watch-ad">
+      <button type="button" class="theme-dialog-btn primary theme-dialog-btn--video" id="dialog-watch-ad">
         🎬 Débloquer avec une pub
       </button>
       <button type="button" class="theme-dialog-btn primary" id="dialog-buy">

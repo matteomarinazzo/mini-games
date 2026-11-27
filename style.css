@@ -3084,6 +3084,59 @@ body.no-scroll {
   box-shadow: 0 6px 20px rgba(255, 146, 43, 0.6);
 }
 
+/* Jeu vedette : « Jouer  ou  🎬 vidéo » */
+/* Récompense au-dessus des boutons, alignée à gauche sur le début de « Jouer » */
+.boost-action {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.boost-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.boost-or {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: lowercase;
+}
+
+.btn-boost-ad {
+  padding: 9px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 212, 59, 0.55);
+  background: rgba(255, 212, 59, 0.12);
+  color: #ffd43b;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.btn-boost-ad:hover {
+  background: rgba(255, 212, 59, 0.24);
+  transform: translateY(-1px);
+}
+
+.btn-boost-ad.hidden,
+.boost-or.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .boost-buttons {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
 /* Récemment Joués */
 .recent-games-wrapper {
   background: rgba(255, 255, 255, 0.06);

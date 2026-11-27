@@ -63,7 +63,7 @@
         "ad_video_closed": "Ad closed before the end: no reward.",
         "ad_video_error": "Unable to play the ad.",
         "ad_video_unavailable": "Ad unavailable at the moment.",
-        "ad_video_validated": "✅ Ad validated! Reward unlocked.",
+        "ad_video_validated": "Ad validated! Reward unlocked.",
         "ad_quit_title": "Quit the ad?",
         "ad_quit_desc": "If you leave now, you will not receive any reward.",
         "ad_quit_yes": "Leave without reward",

@@ -16,6 +16,18 @@ const SOCIAL_BAR_SCRIPT = "https://quarrelsomebitter.com/bOXVVxs.dXGPlt0qYcWRcu/
 const SMART_LINK_URL = "#";
 const VAST_AD_TAG_URL = "https://enchantingboss.com/dmmGFIz-d.GFN/vlZqGYUG/He/me9Vu/ZiUflrkzP/TOcp2/NHjQMU2KNeDTEftcNBziYr2qM/z/YP0AN/Qe";
 
+const SOCIAL_BAR_ENABLED = false;
+
+/**
+ * Traduction avec repli : utilise window.t (i18n.js) et retombe sur le texte
+ * français si la clé est absente.
+ */
+function _tr(key, fallback) {
+    try {
+        const v = window.t ? window.t(key) : key;
+        return (!v || v === key) ? fallback : v;
+    } catch { return fallback; }
+}
 
 /**
  * Initialise la Social Bar avec un contrôle de fréquence (max 1 fois par minute)
@@ -27,6 +39,11 @@ let isAuthorized = false;
  * Si la pub tente de réapparaître trop vite, elle est supprimée.
  */
 export function initAds() {
+    if (!SOCIAL_BAR_ENABLED) {
+        console.log('Social Bar désactivée (SOCIAL_BAR_ENABLED = false)');
+        return;
+    }
+
     const lastShow = Number(sessionStorage.getItem('mg_socialbar_last') || 0);
     const now = Date.now();
     const canShow = !lastShow || (now - lastShow) >= 10000;
@@ -44,9 +61,6 @@ export function initAds() {
     script.id = 'mg-socialbar-script';
     script.async = true;
     script.referrerPolicy = 'no-referrer-when-downgrade';
-    script.onerror = () => console.error('Échec du chargement de la Social Bar');
-    document.body.appendChild(script);
-
     script.onload = () => {
         console.log('Social Bar : script chargé');
         sessionStorage.setItem('mg_socialbar_last', String(now));
@@ -173,15 +187,20 @@ function _parseVast(xmlText) {
  * Lance une publicité vidéo récompensée (VAST lu avec une balise <video>).
  * Déclenche onReward uniquement à la fin complète de la vidéo.
  * Affiche le temps restant, double-confirmation sur la croix, toast succès, webhook Discord.
+ * Tous les textes passent par i18n (clés menu.ad_video_* et menu.ad_quit_*).
  *
  * @param {Object} options
  * @param {Function} options.onReward Callback exécuté uniquement à la fin complète de la vidéo
  * @param {string} [options.title] Titre affiché dans la modale
  * @param {string} [options.rewardText] Description de la récompense
  */
-export async function showRewardedAd({ onReward, title = 'Publicité à récompense', rewardText = 'Regarde la vidéo jusqu\u2019\u00e0 la fin pour d\u00e9bloquer ta r\u00e9compense.' } = {}) {
+export async function showRewardedAd({
+    onReward,
+    title = _tr('menu.ad_video_title', 'Publicité à récompense'),
+    rewardText = _tr('menu.ad_video_desc', 'Regarde la vidéo jusqu’à la fin pour débloquer ta récompense.'),
+} = {}) {
     if (!navigator.onLine) {
-        _showAdToast('Connexion internet requise pour regarder une publicité.');
+        _showAdToast(_tr('menu.ad_video_no_connection', 'Connexion internet requise pour regarder une publicité.'));
         return false;
     }
 
@@ -205,15 +224,15 @@ export async function showRewardedAd({ onReward, title = 'Publicité à récompe
         </div>
         <div class="mg-ad-player-wrap" id="mgAdPlayerWrap">
           <video id="ad-video" playsinline style="width:100%;height:100%;background:#000"></video>
-          <div class="mg-ad-loading" id="mgAdLoading">Chargement de la vidéo…</div>
+          <div class="mg-ad-loading" id="mgAdLoading">${_tr('menu.ad_video_loading', 'Chargement de la vidéo…')}</div>
         </div>
         <!-- Double-confirmation pour quitter -->
         <div id="mgAdConfirmQuit" style="display:none;position:absolute;inset:0;background:rgba(5,8,18,0.93);align-items:center;justify-content:center;flex-direction:column;gap:14px;border-radius:20px;padding:28px;text-align:center;z-index:20;backdrop-filter:blur(8px)">
-          <p style="font-size:1.05rem;font-weight:800;color:#fff;margin:0">⚠️ Quitter la publicité ?</p>
-          <p style="font-size:0.85rem;color:rgba(255,255,255,0.75);margin:0;max-width:280px">Si vous quittez maintenant, vous n'obtiendrez aucune récompense.</p>
+          <p style="font-size:1.05rem;font-weight:800;color:#fff;margin:0">⚠️ ${_tr('menu.ad_quit_title', 'Quitter la publicité ?')}</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.75);margin:0;max-width:280px">${_tr('menu.ad_quit_desc', "Si vous quittez maintenant, vous n'obtiendrez aucune récompense.")}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px">
-            <button id="mgAdConfirmYes" type="button" style="padding:10px 22px;border-radius:12px;border:none;background:rgba(255,107,107,0.85);color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer">Quitter sans récompense</button>
-            <button id="mgAdConfirmNo" type="button" style="padding:10px 22px;border-radius:12px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer">Continuer la vidéo ▶</button>
+            <button id="mgAdConfirmYes" type="button" style="padding:10px 22px;border-radius:12px;border:none;background:rgba(255,107,107,0.85);color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer">${_tr('menu.ad_quit_yes', 'Quitter sans récompense')}</button>
+            <button id="mgAdConfirmNo" type="button" style="padding:10px 22px;border-radius:12px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer">${_tr('menu.ad_quit_no', 'Continuer la vidéo ▶')}</button>
           </div>
         </div>
       </div>`;
@@ -254,7 +273,7 @@ export async function showRewardedAd({ onReward, title = 'Publicité à récompe
     // Confirmer quitter
     document.getElementById('mgAdConfirmYes')?.addEventListener('click', () => {
         cleanup();
-        _showAdToast('Publicité fermée avant la fin : aucune récompense.');
+        _showAdToast(_tr('menu.ad_video_closed', 'Publicité fermée avant la fin : aucune récompense.'));
     });
 
     // Annuler et reprendre
@@ -294,28 +313,28 @@ export async function showRewardedAd({ onReward, title = 'Publicité à récompe
 
         video.addEventListener('error', () => {
             cleanup();
-            _showAdToast('Impossible de lire la publicité.');
+            _showAdToast(_tr('menu.ad_video_error', 'Impossible de lire la publicité.'));
         });
 
         video.addEventListener('ended', async () => {
             completed = true;
             vast.completes.forEach(_firePixel);
             cleanup();
-            // Toast de succès
-            _showAdToast('✅ Publicité validée ! Récompense débloquée.', 'success');
+            // Toast de succès (la clé contient déjà le ✅)
+            _showAdToast(_tr('menu.ad_video_validated', '✅ Publicité validée ! Récompense débloquée.'), 'success');
             // Webhook Discord
             notifyAdWatched(title).catch(() => { });
             if (typeof onReward === 'function') await onReward();
         });
 
         try { await video.play(); }
-        catch { if (loadingEl) loadingEl.textContent = 'Touche la vidéo pour lancer'; }
+        catch { if (loadingEl) loadingEl.textContent = _tr('menu.ad_video_tap', 'Touche la vidéo pour lancer'); }
 
         return true;
     } catch (err) {
         console.warn('[Ad] Erreur :', err);
         cleanup();
-        _showAdToast('Publicité indisponible pour le moment.');
+        _showAdToast(_tr('menu.ad_video_unavailable', 'Publicité indisponible pour le moment.'));
         return false;
     }
 }

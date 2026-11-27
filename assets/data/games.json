@@ -15,7 +15,7 @@
       ],
       "badge": "simulation",
       "badgeText": "Simulation",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "rush-highway": {
@@ -32,7 +32,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "ball-rush": {
@@ -48,7 +48,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "at-your-own-risk": {
@@ -65,7 +65,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "fruit-cutter": {
@@ -81,7 +81,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "punch-reflex": {
@@ -96,7 +96,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "lights-out-reflex": {
@@ -111,7 +111,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "beatfall": {
@@ -127,7 +127,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "orbit": {
@@ -143,7 +143,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "balloon-rise": {
@@ -160,7 +160,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "layer-pile": {
@@ -176,7 +176,7 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     }
   },
@@ -194,7 +194,7 @@
       ],
       "badge": "adventure",
       "badgeText": "Aventure",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "endless-hall": {
@@ -209,7 +209,7 @@
       ],
       "badge": "adventure",
       "badgeText": "Aventure",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "escape-game": {
@@ -226,7 +226,7 @@
       ],
       "badge": "adventure",
       "badgeText": "Aventure",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "lostBelow": {
@@ -242,7 +242,7 @@
       ],
       "badge": "adventure",
       "badgeText": "Aventure",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "rocketeer": {
@@ -257,7 +257,7 @@
       ],
       "badge": "simulation",
       "badgeText": "Simulation",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     }
   },
@@ -276,7 +276,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "anagram": {
@@ -291,7 +291,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "traffic-jam": {
@@ -307,7 +307,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "block-puzzle": {
@@ -322,7 +322,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "2048": {
@@ -338,7 +338,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "connected": {
@@ -354,7 +354,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "sudoku": {
@@ -370,7 +370,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "ball-sort": {
@@ -386,7 +386,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "target-count": {
@@ -403,7 +403,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "aires": {
@@ -419,7 +419,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "path": {
@@ -435,7 +435,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "netwalk": {
@@ -451,7 +451,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "kings": {
@@ -467,7 +467,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "molecule": {
@@ -483,7 +483,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "galaxies": {
@@ -499,7 +499,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "nonogram": {
@@ -515,7 +515,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "letter-by-letter": {
@@ -531,7 +531,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "hangman": {
@@ -547,7 +547,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "crossword": {
@@ -562,7 +562,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     }
   },
@@ -579,7 +579,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mindplay-sequence": {
@@ -595,7 +595,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mindplay-words": {
@@ -610,7 +610,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mindplay-pairs": {
@@ -625,7 +625,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mindplay-numbers": {
@@ -641,7 +641,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mindplay-differences": {
@@ -657,7 +657,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mindplay-shapes": {
@@ -673,7 +673,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mindplay-wire": {
@@ -687,7 +687,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mindplay-trail": {
@@ -702,7 +702,7 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     }
   },
@@ -720,7 +720,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "minigolf": {
@@ -737,7 +737,7 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "petanque": {
@@ -754,7 +754,7 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "dont-touch-red": {
@@ -771,7 +771,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "draw-guess": {
@@ -787,7 +787,7 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "skyjo": {
@@ -803,7 +803,7 @@
       ],
       "badge": "strategy",
       "badgeText": "Stratégie",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "morpion": {
@@ -818,7 +818,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "four-in-a-row": {
@@ -834,7 +834,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "battleship": {
@@ -849,7 +849,7 @@
       ],
       "badge": "strategy",
       "badgeText": "Stratégie",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "pong": {
@@ -864,7 +864,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     }
   },
@@ -882,7 +882,7 @@
       ],
       "badge": "strategy",
       "badgeText": "Stratégie",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "minesweeper": {
@@ -898,7 +898,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "snow-digger": {
@@ -914,7 +914,7 @@
       ],
       "badge": "popular",
       "badgeText": "Populaire",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     }
   },
@@ -932,7 +932,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "culturequiz": {
@@ -948,7 +948,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "where-am-i": {
@@ -963,7 +963,7 @@
       ],
       "badge": "exploration",
       "badgeText": "Explo",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "wiki-challenge": {
@@ -979,7 +979,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "mystery-page": {
@@ -996,7 +996,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     }
   },
@@ -1013,7 +1013,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "falling-blocks": {
@@ -1028,7 +1028,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "color-rush": {
@@ -1045,7 +1045,7 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "fill-it-all": {
@@ -1062,7 +1062,7 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "horizon": {
@@ -1078,7 +1078,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "tap-to-fly": {
@@ -1093,7 +1093,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "casse-briques": {
@@ -1109,7 +1109,7 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "casino": {
@@ -1125,7 +1125,7 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     },
     "funfair": {
@@ -1141,7 +1141,7 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "5",
+      "rating": "5.0",
       "stars": "★★★★★"
     }
   }

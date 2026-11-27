@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.73.2026-11-26.20";
+const CACHE_NAME = "mini-games-cache-v1.74.2026-11-26.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -139,6 +139,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/galaxies.webp',
     'assets/logos/petanque.webp',
     'assets/logos/dont-touch-red.webp',
+    'assets/logos/code-the-cube.webp',
 
     // About
     'about/about.html',
@@ -867,7 +868,18 @@ const ASSETS_TO_CACHE = [
     'games/dont-touch-red/js/menu.js',
     'games/dont-touch-red/js/game.js',
     'games/dont-touch-red/js/net.js',
-    'games/dont-touch-red/js/core/gl.js'
+    'games/dont-touch-red/js/core/gl.js',
+
+    // Game: Code the Cube
+    'games/code-the-cube/index.html',
+    'games/code-the-cube/game.html',
+    'games/code-the-cube/css/menu.css',
+    'games/code-the-cube/css/game.css',
+    'games/code-the-cube/js/menu.js',
+    'games/code-the-cube/js/game.js',
+    'games/code-the-cube/js/core/gl.js',
+    'games/code-the-cube/js/core/interp.js',
+    'games/code-the-cube/js/core/levels.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

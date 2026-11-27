@@ -1,0 +1,233 @@
+:root {
+    --bg: #0d1014;
+    --card: #151a21;
+    --line: #27313d;
+    --ink: #e8edf2;
+    --dim: #8a97a5;
+    --lime: #b8f35a;
+    --vio: #b57bff;
+    --mono: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-smooth: all 0.35s var(--ease-out-expo);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body.ix {
+    min-height: 100dvh;
+    background: var(--bg);
+    background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    padding: 20px 16px 60px
+}
+
+
+.home-button {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--chalk);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    opacity: 0.6;
+    transition: var(--transition-smooth);
+    z-index: 2000;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.home-button:hover {
+    opacity: 1;
+    transform: translateX(-5px);
+}
+
+.home-button svg {
+    transition: transform 0.3s var(--ease-spring);
+}
+
+.home-button:hover svg {
+    transform: scale(1.1);
+}
+
+.hero {
+    max-width: 760px;
+    margin: 44px auto 26px;
+    text-align: center
+}
+
+.snip {
+    display: inline-block;
+    text-align: left;
+    font: 14px/1.6 var(--mono);
+    background: #090c10;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 18px;
+    color: #c9d3dd;
+    margin-bottom: 18px
+}
+
+.snip .k {
+    color: var(--vio)
+}
+
+.snip .f {
+    color: var(--lime)
+}
+
+.snip .s {
+    color: #ffb86b
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 52px);
+    letter-spacing: -1px
+}
+
+h1 b {
+    color: var(--lime)
+}
+
+.hero p {
+    color: var(--dim);
+    margin-top: 6px
+}
+
+.prog {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+    font: 13px var(--mono);
+    color: var(--dim)
+}
+
+.bar {
+    width: 180px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--lime)
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto
+}
+
+h2 {
+    font: 700 13px var(--mono);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin: 28px 0 12px
+}
+
+h2 small {
+    color: var(--dim);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-left: 8px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px
+}
+
+.tile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 12px;
+    align-items: baseline;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    transition: transform .15s, border-color .15s
+}
+
+a.tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--lime)
+}
+
+.no {
+    grid-row: span 2;
+    font: 700 22px var(--mono);
+    color: var(--dim)
+}
+
+.nm {
+    font-weight: 700;
+    font-size: 16px
+}
+
+.gl {
+    grid-column: 2;
+    color: var(--dim);
+    font-size: 13px;
+    line-height: 1.35
+}
+
+.st {
+    grid-column: 1/-1;
+    margin-top: 8px;
+    font: 12px var(--mono);
+    color: var(--lime)
+}
+
+.tile.tuto {
+    border-style: dashed
+}
+
+.tile.tuto .nm::after {
+    content: 'DIDACTICIEL';
+    margin-left: 8px;
+    font: 700 9px var(--mono);
+    letter-spacing: 1px;
+    color: #0d1014;
+    background: var(--vio);
+    padding: 2px 5px;
+    border-radius: 4px;
+    vertical-align: 2px
+}
+
+.tile.ok {
+    border-color: rgba(184, 243, 90, .45)
+}
+
+.tile.ok .no {
+    color: var(--lime)
+}
+
+.tile.lock {
+    opacity: .5
+}
+
+.tile.lock .st {
+    color: var(--dim)
+}

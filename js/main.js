@@ -969,9 +969,6 @@ function createGameCard(gameId, game, isPriority = false) {
 
   // Badges contextuels dynamiques (Multijoueur, 3D, Stratégie...)
   const contextBadges = [];
-  if (game.tags && game.tags.includes('multiplayer')) {
-    contextBadges.push(`<span class="badge-context multiplayer">👥 2J</span>`);
-  }
   if (gameId === 'maze' || (game.tags && game.tags.some(tg => tg.includes('3d')))) {
     contextBadges.push(`<span class="badge-context is-3d">🌀 3D</span>`);
   }

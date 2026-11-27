@@ -388,6 +388,10 @@
             "code-the-cube": {
                 "name": "Code the Cube",
                 "description": "Schreibe ein wenig Code, um einen 3D-Würfel Feld für Feld zu füllen und die Zielform nachzubauen. 63 Level, vom ersten return bis zu Hohlkugeln."
+            },
+            "cut-the-path": {
+                "name": "Cut the Path",
+                "description": "Setze eine Mauer oder geh ein Feld vor: Erreiche als Erster die gegenüberliegende Seite, ohne den Weg jemals ganz zu versperren. Zu zweit, zu dritt oder zu viert, solo gegen die KI oder online, mit einem 2-gegen-2-Modus."
             }
         },
         "badges": {

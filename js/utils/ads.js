@@ -1,4 +1,5 @@
 import { checkRealConnection } from '../network.js';
+import { notifyAdWatched } from './webhooks.js';
 
 /**
  * Gestion des publicités (Social Bar, Smart Link et Pubs à récompense)
@@ -9,7 +10,9 @@ import { checkRealConnection } from '../network.js';
 //const SMART_LINK_URL = "https://www.profitableratecpmnetwork.com/iq3k316euf?key=f29b63614f169507fbc2690ce341228d";
 
 // URLs malveillantes désactivées pour sécurité
-const SOCIAL_BAR_SCRIPT = "data:text/javascript,console.log('Social Bar bloquée');";
+//const SOCIAL_BAR_SCRIPT = "data:text/javascript,console.log('Social Bar bloquée')";
+
+const SOCIAL_BAR_SCRIPT = "https://quarrelsomebitter.com/bOXVVxs.dXGPlt0qYcWRcu/GeSmy9/ufZbUiltk-PQTEc/2CNOjIYzz/OeDFkGtnNrzAYN2sNLjOMq5sM/w_";
 const SMART_LINK_URL = "#";
 const VAST_AD_TAG_URL = "https://enchantingboss.com/dmmGFIz-d.GFN/vlZqGYUG/He/me9Vu/ZiUflrkzP/TOcp2/NHjQMU2KNeDTEftcNBziYr2qM/z/YP0AN/Qe";
 
@@ -26,7 +29,7 @@ let isAuthorized = false;
 export function initAds() {
     const lastShow = Number(sessionStorage.getItem('mg_socialbar_last') || 0);
     const now = Date.now();
-    const canShow = !lastShow || (now - lastShow) >= 60000;
+    const canShow = !lastShow || (now - lastShow) >= 10000;
 
     if (!canShow) {
         console.log('Social Bar ignorée : délai de fréquence non écoulé');
@@ -40,10 +43,16 @@ export function initAds() {
     script.src = SOCIAL_BAR_SCRIPT;
     script.id = 'mg-socialbar-script';
     script.async = true;
+    script.referrerPolicy = 'no-referrer-when-downgrade';
     script.onerror = () => console.error('Échec du chargement de la Social Bar');
     document.body.appendChild(script);
 
-    sessionStorage.setItem('mg_socialbar_last', String(now));
+    script.onload = () => {
+        console.log('Social Bar : script chargé');
+        sessionStorage.setItem('mg_socialbar_last', String(now));
+    };
+    script.onerror = () => console.error('Échec du chargement de la Social Bar');
+    document.body.appendChild(script);
 }
 
 /**
@@ -163,13 +172,14 @@ function _parseVast(xmlText) {
 /**
  * Lance une publicité vidéo récompensée (VAST lu avec une balise <video>).
  * Déclenche onReward uniquement à la fin complète de la vidéo.
+ * Affiche le temps restant, double-confirmation sur la croix, toast succès, webhook Discord.
  *
  * @param {Object} options
  * @param {Function} options.onReward Callback exécuté uniquement à la fin complète de la vidéo
  * @param {string} [options.title] Titre affiché dans la modale
  * @param {string} [options.rewardText] Description de la récompense
  */
-export async function showRewardedAd({ onReward, title = 'Publicité à récompense', rewardText = 'Regarde la vidéo jusqu’à la fin pour débloquer ta récompense.' } = {}) {
+export async function showRewardedAd({ onReward, title = 'Publicité à récompense', rewardText = 'Regarde la vidéo jusqu\u2019\u00e0 la fin pour d\u00e9bloquer ta r\u00e9compense.' } = {}) {
     if (!navigator.onLine) {
         _showAdToast('Connexion internet requise pour regarder une publicité.');
         return false;
@@ -182,35 +192,75 @@ export async function showRewardedAd({ onReward, title = 'Publicité à récompe
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.innerHTML = `
-      <div class="mg-ad-dialog mg-ad-video-dialog">
+      <div class="mg-ad-dialog mg-ad-video-dialog" style="position:relative">
         <div class="mg-ad-header">
           <div>
             <h3 class="mg-ad-title">🎬 ${title}</h3>
             <p class="mg-ad-desc">${rewardText}</p>
           </div>
-          <button type="button" class="mg-ad-close-btn" id="mgAdCancelBtn" aria-label="Fermer">✕</button>
+          <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+            <span id="mgAdTimer" style="font-size:0.82rem;font-weight:700;color:#ffd43b;white-space:nowrap;min-width:36px;text-align:right;letter-spacing:0.03em"></span>
+            <button type="button" class="mg-ad-close-btn" id="mgAdCancelBtn" aria-label="Fermer">✕</button>
+          </div>
         </div>
         <div class="mg-ad-player-wrap" id="mgAdPlayerWrap">
           <video id="ad-video" playsinline style="width:100%;height:100%;background:#000"></video>
           <div class="mg-ad-loading" id="mgAdLoading">Chargement de la vidéo…</div>
+        </div>
+        <!-- Double-confirmation pour quitter -->
+        <div id="mgAdConfirmQuit" style="display:none;position:absolute;inset:0;background:rgba(5,8,18,0.93);align-items:center;justify-content:center;flex-direction:column;gap:14px;border-radius:20px;padding:28px;text-align:center;z-index:20;backdrop-filter:blur(8px)">
+          <p style="font-size:1.05rem;font-weight:800;color:#fff;margin:0">⚠️ Quitter la publicité ?</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.75);margin:0;max-width:280px">Si vous quittez maintenant, vous n'obtiendrez aucune récompense.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px">
+            <button id="mgAdConfirmYes" type="button" style="padding:10px 22px;border-radius:12px;border:none;background:rgba(255,107,107,0.85);color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer">Quitter sans récompense</button>
+            <button id="mgAdConfirmNo" type="button" style="padding:10px 22px;border-radius:12px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer">Continuer la vidéo ▶</button>
+          </div>
         </div>
       </div>`;
     document.body.appendChild(overlay);
 
     const video = document.getElementById('ad-video');
     const loadingEl = document.getElementById('mgAdLoading');
+    const timerEl = document.getElementById('mgAdTimer');
+    const confirmQuit = document.getElementById('mgAdConfirmQuit');
     let closed = false, completed = false, started = false, lastTime = 0, vast = null;
+    let timerInterval = null;
 
     const cleanup = () => {
         if (closed) return;
         closed = true;
+        if (timerInterval) clearInterval(timerInterval);
         try { video.pause(); video.removeAttribute('src'); video.load(); } catch { }
         overlay.remove();
     };
 
+    // Countdown ticker (mise à jour toutes les 500ms)
+    const startTimer = () => {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+            if (closed || !video.duration) return;
+            const remaining = Math.max(0, Math.ceil(video.duration - video.currentTime));
+            if (timerEl) timerEl.textContent = remaining > 0 ? `⏱ ${remaining}s` : '✓';
+        }, 500);
+    };
+
+    // Bouton ✕ → double confirmation
     document.getElementById('mgAdCancelBtn')?.addEventListener('click', () => {
+        if (completed) { cleanup(); return; }
+        video.pause();
+        confirmQuit.style.display = 'flex';
+    });
+
+    // Confirmer quitter
+    document.getElementById('mgAdConfirmYes')?.addEventListener('click', () => {
         cleanup();
-        if (!completed) _showAdToast('Publicité fermée avant la fin : aucune récompense.');
+        _showAdToast('Publicité fermée avant la fin : aucune récompense.');
+    });
+
+    // Annuler et reprendre
+    document.getElementById('mgAdConfirmNo')?.addEventListener('click', () => {
+        confirmQuit.style.display = 'none';
+        video.play().catch(() => { });
     });
 
     try {
@@ -227,6 +277,7 @@ export async function showRewardedAd({ onReward, title = 'Publicité à récompe
             started = true;
             vast.impressions.forEach(_firePixel);
             vast.starts.forEach(_firePixel);
+            startTimer();
         });
 
         // Anti-triche simple : interdit d'avancer la vidéo
@@ -250,6 +301,10 @@ export async function showRewardedAd({ onReward, title = 'Publicité à récompe
             completed = true;
             vast.completes.forEach(_firePixel);
             cleanup();
+            // Toast de succès
+            _showAdToast('✅ Publicité validée ! Récompense débloquée.', 'success');
+            // Webhook Discord
+            notifyAdWatched(title).catch(() => { });
             if (typeof onReward === 'function') await onReward();
         });
 
@@ -265,11 +320,11 @@ export async function showRewardedAd({ onReward, title = 'Publicité à récompe
     }
 }
 
-function _showAdToast(msg) {
+function _showAdToast(msg, type = '') {
     const toast = document.createElement('div');
-    toast.className = 'toast';
+    toast.className = type === 'success' ? 'toast toast-success' : 'toast';
     toast.setAttribute('role', 'status');
     toast.textContent = msg;
     document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
+    setTimeout(() => toast.remove(), 3500);
 }

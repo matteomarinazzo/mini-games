@@ -4,7 +4,7 @@ import { showBMC, hideBMC } from './BuyMeACoffee.js';
 import { notifyGameLaunch, notifyBackToHome, notifyAboutVisit } from './utils/webhooks.js';
 import { initProfilePanel, updateStreak, updateProfileLanguage, checkPremiumReturn, openPanel } from './profilePanel.js';
 import { reportGamePlayed, reportRandomUsed, checkAndUnlockBadges, checkPendingBadges } from './utils/badges.js';
-import { initAds, handleSmartLink, checkPendingGameLaunch } from './utils/ads.js';
+import { initAds, handleSmartLink, checkPendingGameLaunch, showRewardedAd } from './utils/ads.js';
 import { initDailyChallenge } from './utils/dailyChallenge.js';
 import { getLevel, getXPInLevel, getLevelProgress, addXP } from './utils/xpSystem.js';
 
@@ -268,10 +268,10 @@ function initSortControls() {
   if (!box) return;
 
   const sortOptions = [
-    { value: 'default',  i18nKey: 'menu.sort_default',  icon: '⚡' },
-    { value: 'rating',   i18nKey: 'menu.sort_rating',   icon: '⭐' },
-    { value: 'popular',  i18nKey: 'menu.sort_popular',  icon: '🎮' },
-    { value: 'new',      i18nKey: 'menu.sort_new',       icon: '🚀' },
+    { value: 'default', i18nKey: 'menu.sort_default', icon: '⚡' },
+    { value: 'rating', i18nKey: 'menu.sort_rating', icon: '⭐' },
+    { value: 'popular', i18nKey: 'menu.sort_popular', icon: '🎮' },
+    { value: 'new', i18nKey: 'menu.sort_new', icon: '🚀' },
   ];
 
   // ── Construit le HTML du custom dropdown
@@ -306,9 +306,9 @@ function initSortControls() {
       </div>`;
 
     const trigger = box.querySelector('#sortCustomDropdown');
-    const panel   = box.querySelector('#sortDropdownPanel');
-    const valEl   = box.querySelector('#sortDropdownValue');
-    const iconEl  = box.querySelector('.sort-dropdown-icon');
+    const panel = box.querySelector('#sortDropdownPanel');
+    const valEl = box.querySelector('#sortDropdownValue');
+    const iconEl = box.querySelector('.sort-dropdown-icon');
 
     // Ouvrir / fermer
     function openDropdown() {
@@ -363,7 +363,7 @@ function initSortControls() {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDropdown(); }
       if (e.key === 'Escape') closeDropdown();
       if (e.key === 'ArrowDown') { e.preventDefault(); openDropdown(); items[(idx + 1) % items.length]?.focus(); }
-      if (e.key === 'ArrowUp')   { e.preventDefault(); openDropdown(); items[(idx - 1 + items.length) % items.length]?.focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); openDropdown(); items[(idx - 1 + items.length) % items.length]?.focus(); }
     });
   }
 
@@ -378,7 +378,7 @@ function initSortControls() {
 
   // Rebuild le dropdown si la langue change (refreshTexts est appelé par setLang)
   const _origRefreshTexts = window.refreshTexts;
-  window.refreshTexts = function(...args) {
+  window.refreshTexts = function (...args) {
     if (_origRefreshTexts) _origRefreshTexts.apply(this, args);
     buildDropdown();
   };
@@ -424,6 +424,11 @@ function sortGamesList(entriesList) {
 }
 
 // ─── JEU VEDETTE DU JOUR (DAILY BOOST) ────────────────────────────────────────
+// Récompense du jour : 2 paliers de 50 XP (max 100 XP / jour).
+//  - « Jouer » donne 50 XP (une seule fois) puis lance le jeu.
+//  - « Vidéo » donne 50 XP, sans lancer le jeu. On peut la regarder jusqu'à 2 fois,
+//    tant que le total du jour n'a pas atteint 100 XP
+//    (ex : jouer = 50 XP, puis revenir au menu et regarder une vidéo = +50 XP).
 function initDailyBoostGame() {
   const boostCard = document.getElementById("dailyBoostCard");
   if (!boostCard) return;
@@ -444,6 +449,9 @@ function initDailyBoostGame() {
   const thumbEl = document.getElementById("boostThumb");
   const titleEl = document.getElementById("boostGameTitle");
   const playBtn = document.getElementById("boostPlayBtn");
+  const adBtn = document.getElementById("boostAdBtn");
+  const orEl = document.getElementById("boostOr");
+  const rewardEl = boostCard.querySelector('.boost-reward');
 
   if (thumbEl) {
     thumbEl.innerHTML = `<img src="assets/logos/${featuredId}.webp" alt="${featuredGame.name}" width="54" height="54" />`;
@@ -452,22 +460,78 @@ function initDailyBoostGame() {
     titleEl.textContent = `${featuredGame.emoji} ${t("menu.games." + featuredId + ".name")}`;
   }
 
-  const claimKey = `mg_daily_boost_${todayStr}`;
-  const alreadyClaimed = localStorage.getItem(claimKey) === 'true';
+  // ── État du jour (relu à chaque fois : il change après une partie ou une vidéo)
+  const STEP_XP = 50;
+  const MAX_STEPS = 2;
+  const playKey = `mg_daily_boost_${todayStr}`;       // 'true' si les 50 XP ont été pris en jouant
+  const adsKey = `mg_daily_boost_ads_${todayStr}`;    // nombre de vidéos validées (0..2)
+  const playClaimed = () => localStorage.getItem(playKey) === 'true';
+  const adsCount = () => Math.min(MAX_STEPS, parseInt(localStorage.getItem(adsKey) || '0', 10) || 0);
+  const stepsDone = () => Math.min(MAX_STEPS, (playClaimed() ? 1 : 0) + adsCount());
 
-  const rewardEl = boostCard.querySelector('.boost-reward');
-  if (rewardEl && alreadyClaimed) {
-    rewardEl.textContent = "✓ Boost validé aujourd'hui";
-    rewardEl.style.opacity = "0.7";
-  }
+  const tr = (key, fallback) => {
+    try {
+      const v = t(key);
+      return (!v || v === key) ? fallback : v;
+    } catch { return fallback; }
+  };
 
+  // Met à jour le badge de récompense, le bouton vidéo et le « ou » selon l'état.
+  // data-i18n est mis à jour pour que le texte suive un changement de langue.
+  const refreshBoostUI = () => {
+    const steps = stepsDone();
+
+    if (rewardEl) {
+      const key = steps >= 2 ? 'menu.daily_boost_doubled'
+        : steps === 1 ? 'menu.daily_boost_claimed'
+          : 'menu.daily_boost_bonus';
+      const fallback = steps >= 2 ? '✨ 100 XP gagnés aujourd’hui !'
+        : steps === 1 ? '✓ 50 XP gagnés' : '+50 XP Bonus';
+      rewardEl.dataset.i18n = key;
+      rewardEl.textContent = tr(key, fallback);
+    }
+
+    const showAd = steps < MAX_STEPS;
+    adBtn?.classList.toggle('hidden', !showAd);
+    orEl?.classList.toggle('hidden', !showAd);
+    if (adBtn && showAd) {
+      const key = steps === 0 ? 'menu.daily_boost_ad_first' : 'menu.daily_boost_ad_double';
+      const fallback = steps === 0 ? '🎬 Regarder une vidéo (+50 XP)' : '🎬 Vidéo : doubler (+50 XP)';
+      adBtn.dataset.i18n = key;
+      adBtn.textContent = tr(key, fallback);
+    }
+  };
+  refreshBoostUI();
+
+  // Jouer : +50 XP si le palier « jouer » n'a pas encore été pris, puis lancement du jeu
   if (playBtn) {
     playBtn.addEventListener("click", () => {
-      if (!alreadyClaimed) {
-        addXP(50);
-        localStorage.setItem(claimKey, 'true');
+      if (!playClaimed() && stepsDone() < MAX_STEPS) {
+        addXP(STEP_XP);
+        localStorage.setItem(playKey, 'true');
+        refreshBoostUI();
       }
       launchGame(featuredId);
+    });
+  }
+
+  // Vidéo : +50 XP, SANS lancer le jeu (le joueur reste sur le menu)
+  if (adBtn) {
+    adBtn.addEventListener("click", () => {
+      if (stepsDone() >= MAX_STEPS) return;
+
+      showRewardedAd({
+        title: tr('menu.daily_boost_ad_title', 'Gagner 50 XP'),
+        rewardText: tr('menu.daily_boost_ad_text', 'Regarde la vidéo jusqu’à la fin pour gagner +{xp} XP.')
+          .replace('{xp}', STEP_XP),
+        onReward: () => {
+          // Vérifié au moment de la récompense (jamais plus de 100 XP / jour)
+          if (stepsDone() >= MAX_STEPS) return;
+          addXP(STEP_XP);
+          localStorage.setItem(adsKey, String(adsCount() + 1));
+          refreshBoostUI();
+        },
+      });
     });
   }
 

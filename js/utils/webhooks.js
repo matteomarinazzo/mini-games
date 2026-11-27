@@ -6,6 +6,7 @@ import { checkRealConnection } from "../network.js";
 
 let webhookUrl = null;
 let feedbackWebhookUrl = null;
+let adsWebhookUrl = null;
 let cachedVersion = null;
 
 const DEFAULT_FEEDBACK_WEBHOOK_URL = "https://discord.com/api/webhooks/1563874719416066099/oyfOLmNojezSJ4o1S5i7TT9Rhu4XmVfsrs8NXbpSJ4lIR2n8-LnnAY3UjkJgxOz31n07";
@@ -72,6 +73,31 @@ export async function sendDiscordMessage(content) {
         });
     } catch (e) {
         console.warn("Erreur webhook Discord", e);
+    }
+}
+
+/**
+ * Envoie un message texte au webhook Discord dédié aux publicités.
+ * L'URL vient de la clé secrète DISCORD_ADS_WEBHOOK_URL (secret.js) :
+ * aucune valeur par défaut, et pas de repli sur le webhook principal.
+ */
+export async function sendAdsDiscordMessage(content) {
+    try {
+        const isOnline = await checkRealConnection();
+        if (!isOnline) return;
+
+        if (!adsWebhookUrl) {
+            adsWebhookUrl = await getSecret("DISCORD_ADS_WEBHOOK_URL");
+        }
+        if (!adsWebhookUrl) return;
+
+        await fetch(adsWebhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content })
+        });
+    } catch (e) {
+        console.warn("Erreur webhook Discord (pubs)", e);
     }
 }
 
@@ -222,5 +248,19 @@ export async function notifyAboutVisit() {
     const version = await getAppVersion();
     await sendDiscordMessage(
         `ℹ️ **Visite page À propos**\n👤 UID : \`${uid}\`\n👤 Nom : \`${userName}\`\n📦 Version : \`${version}\`\n🕒 Heure : ${new Date().toLocaleTimeString()}\n_ _`
+    );
+}
+
+/**
+ * Appelée quand un joueur regarde une publicité vidéo jusqu'au bout.
+ * @param {string} [adTitle] Titre de la publicité regardée
+ */
+export async function notifyAdWatched(adTitle = 'Publicité inconnue') {
+    const uid = await getFirebaseUid();
+    const userName = localStorage.getItem("mg_player_name") || "Anonyme";
+    const version = await getAppVersion();
+    const page = document.title || location.pathname;
+    await sendAdsDiscordMessage(
+        `📺 **Publicité regardée**\n📌 Pub : \`${adTitle}\`\n👤 UID : \`${uid}\`\n👤 Nom : \`${userName}\`\n📦 Version : \`${version}\`\n📄 Page : \`${page}\`\n🕒 Heure : ${new Date().toLocaleTimeString()}\n_ _`
     );
 }

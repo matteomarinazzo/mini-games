@@ -247,7 +247,6 @@
       <!-- Jeu vedette du jour -->
       <div class="daily-boost-card hidden" id="dailyBoostCard">
         <div class="boost-badge">
-          <span class="boost-star">⭐</span>
           <span data-i18n="menu.daily_boost_badge">VEDETTE DU JOUR</span>
         </div>
         <div class="boost-main">
@@ -262,7 +261,13 @@
         </div>
         <div class="boost-action">
           <div class="boost-reward" data-i18n="menu.daily_boost_bonus">+50 XP Bonus</div>
-          <button class="btn-boost-play" id="boostPlayBtn" data-i18n="menu.play">Jouer</button>
+          <div class="boost-buttons">
+            <button class="btn-boost-play" id="boostPlayBtn" data-i18n="menu.play">Jouer</button>
+            <span class="boost-or" id="boostOr" data-i18n="menu.daily_boost_or">ou</span>
+            <!-- Vidéo récompensée : +50 XP, sans lancer le jeu -->
+            <button class="btn-boost-ad" id="boostAdBtn" type="button" data-i18n="menu.daily_boost_ad_first">🎬 Regarder
+              une vidéo (+50 XP)</button>
+          </div>
         </div>
       </div>
 

@@ -383,6 +383,10 @@
             "dont-touch-red": {
                 "name": "Don't Touch Red",
                 "description": "Marche sur le blanc, saute par-dessus le rouge et atteins le vert avant la fin du chrono. Seul ou jusqu'à 8 joueurs : le dernier en vie gagne."
+            },
+            "code-the-cube": {
+                "name": "Code the Cube",
+                "description": "Écris un peu de code pour remplir un cube 3D, case par case, et colle à la forme demandée. 63 niveaux, du premier return aux sphères creuses."
             }
         },
         "badges": {
@@ -456,7 +460,8 @@
             "2d": "📏 2D",
             "music": "🎵 Musique",
             "cards": "🃏 Cartes",
-            "infinite": "♾️ Infini"
+            "infinite": "♾️ Infini",
+            "programming": "💻 Programmation"
         }
     },
     "about": {

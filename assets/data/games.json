@@ -15,8 +15,8 @@
       ],
       "badge": "simulation",
       "badgeText": "Simulation",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "rush-highway": {
       "path": "./games/rush-highway/index.html",
@@ -32,8 +32,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "ball-rush": {
       "path": "./games/ball-rush/index.html",
@@ -48,8 +48,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "at-your-own-risk": {
       "path": "./games/at-your-own-risk/index.html",
@@ -65,8 +65,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "fruit-cutter": {
       "path": "./games/fruit-cutter/index.html",
@@ -81,8 +81,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "punch-reflex": {
       "path": "./games/punch-reflex/index.html",
@@ -96,8 +96,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "lights-out-reflex": {
       "path": "./games/lights-out-reflex/index.html",
@@ -111,8 +111,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "beatfall": {
       "path": "./games/beatfall/index.html",
@@ -127,8 +127,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "orbit": {
       "path": "./games/orbit/index.html",
@@ -143,8 +143,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "balloon-rise": {
       "path": "./games/balloon-rise/index.html",
@@ -160,8 +160,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "layer-pile": {
       "path": "./games/layer-pile/index.html",
@@ -176,8 +176,8 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     }
   },
   "adventure": {
@@ -194,8 +194,8 @@
       ],
       "badge": "adventure",
       "badgeText": "Aventure",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "endless-hall": {
       "path": "./games/endless-hall/index.html",
@@ -209,8 +209,8 @@
       ],
       "badge": "adventure",
       "badgeText": "Aventure",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "escape-game": {
       "path": "./games/escape-game/index.html",
@@ -226,8 +226,8 @@
       ],
       "badge": "adventure",
       "badgeText": "Aventure",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "lostBelow": {
       "path": "./games/lostBelow/index.html",
@@ -242,8 +242,8 @@
       ],
       "badge": "adventure",
       "badgeText": "Aventure",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "rocketeer": {
       "path": "./games/rocketeer/index.html",
@@ -257,11 +257,28 @@
       ],
       "badge": "simulation",
       "badgeText": "Simulation",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     }
   },
   "puzzle": {
+    "code-the-cube": {
+      "path": "./games/code-the-cube/index.html",
+      "name": "Code the Cube",
+      "emoji": "🧊",
+      "description": "Écris un peu de code pour remplir un cube 3D, case par case, et colle à la forme demandée. 63 niveaux, du premier return aux sphères creuses.",
+      "tags": [
+        "logic",
+        "puzzle",
+        "programming",
+        "reflexion",
+        "solo"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
+      "rating": "5",
+      "stars": "★★★★★"
+    },
     "anagram": {
       "path": "./games/anagram/index.html",
       "name": "Anagramme",
@@ -274,8 +291,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "traffic-jam": {
       "path": "./games/traffic-jam/index.html",
@@ -290,8 +307,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "block-puzzle": {
       "path": "./games/block-puzzle/index.html",
@@ -305,8 +322,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "2048": {
       "path": "./games/2048/index.html",
@@ -321,8 +338,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "connected": {
       "path": "./games/connected/index.html",
@@ -337,8 +354,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "sudoku": {
       "path": "./games/sudoku/index.html",
@@ -353,8 +370,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "ball-sort": {
       "path": "./games/ball-sort/index.html",
@@ -369,8 +386,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "target-count": {
       "path": "./games/target-count/index.html",
@@ -386,8 +403,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "aires": {
       "path": "./games/aires/index.html",
@@ -402,8 +419,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "path": {
       "path": "./games/path/index.html",
@@ -418,8 +435,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "netwalk": {
       "path": "./games/netwalk/index.html",
@@ -434,8 +451,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "kings": {
       "path": "./games/kings/index.html",
@@ -450,8 +467,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "molecule": {
       "path": "./games/molecule/index.html",
@@ -466,8 +483,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "galaxies": {
       "path": "./games/galaxies/index.html",
@@ -482,8 +499,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "nonogram": {
       "path": "./games/nonogram/index.html",
@@ -498,8 +515,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "letter-by-letter": {
       "path": "./games/letter-by-letter/index.html",
@@ -514,8 +531,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "hangman": {
       "path": "./games/hangman/index.html",
@@ -530,8 +547,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "crossword": {
       "path": "./games/crossword/index.html",
@@ -545,8 +562,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     }
   },
   "memory": {
@@ -562,8 +579,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mindplay-sequence": {
       "path": "./games/mindplay-sequence/index.html",
@@ -578,8 +595,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mindplay-words": {
       "path": "./games/mindplay-words/index.html",
@@ -593,8 +610,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mindplay-pairs": {
       "path": "./games/mindplay-pairs/index.html",
@@ -608,8 +625,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mindplay-numbers": {
       "path": "./games/mindplay-numbers/index.html",
@@ -624,8 +641,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mindplay-differences": {
       "path": "./games/mindplay-differences/index.html",
@@ -640,8 +657,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mindplay-shapes": {
       "path": "./games/mindplay-shapes/index.html",
@@ -656,8 +673,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mindplay-wire": {
       "path": "./games/mindplay-wire/index.html",
@@ -670,8 +687,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mindplay-trail": {
       "path": "./games/mindplay-trail/index.html",
@@ -685,8 +702,8 @@
       ],
       "badge": "memory",
       "badgeText": "Mémoire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     }
   },
   "multiplayer": {
@@ -703,8 +720,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "minigolf": {
       "path": "./games/minigolf/index.html",
@@ -720,8 +737,8 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "petanque": {
       "path": "./games/petanque/index.html",
@@ -737,8 +754,8 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "dont-touch-red": {
       "path": "./games/dont-touch-red/index.html",
@@ -754,8 +771,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "draw-guess": {
       "path": "./games/draw-guess/index.html",
@@ -770,8 +787,8 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "skyjo": {
       "path": "./games/skyjo/index.html",
@@ -786,8 +803,8 @@
       ],
       "badge": "strategy",
       "badgeText": "Stratégie",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "morpion": {
       "path": "./games/morpion/index.html",
@@ -801,8 +818,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "four-in-a-row": {
       "path": "./games/four-in-a-row/index.html",
@@ -817,8 +834,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "battleship": {
       "path": "./games/battleship/index.html",
@@ -832,8 +849,8 @@
       ],
       "badge": "strategy",
       "badgeText": "Stratégie",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "pong": {
       "path": "./games/pong/index.html",
@@ -847,8 +864,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     }
   },
   "strategy": {
@@ -865,8 +882,8 @@
       ],
       "badge": "strategy",
       "badgeText": "Stratégie",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "minesweeper": {
       "path": "./games/minesweeper/index.html",
@@ -881,8 +898,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "snow-digger": {
       "path": "./games/snow-digger/index.html",
@@ -897,8 +914,8 @@
       ],
       "badge": "popular",
       "badgeText": "Populaire",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     }
   },
   "quiz": {
@@ -915,8 +932,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "culturequiz": {
       "path": "./games/culturequiz/index.html",
@@ -931,8 +948,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "where-am-i": {
       "path": "./games/where-am-i/index.html",
@@ -946,8 +963,8 @@
       ],
       "badge": "exploration",
       "badgeText": "Explo",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "wiki-challenge": {
       "path": "./games/wiki-challenge/index.html",
@@ -962,8 +979,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "mystery-page": {
       "path": "./games/mystery-page/index.html",
@@ -979,8 +996,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     }
   },
   "retro": {
@@ -996,8 +1013,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "falling-blocks": {
       "path": "./games/falling-blocks/index.html",
@@ -1011,8 +1028,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "color-rush": {
       "path": "./games/color-rush/index.html",
@@ -1028,8 +1045,8 @@
       ],
       "badge": "action",
       "badgeText": "Action",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "fill-it-all": {
       "path": "./games/fill-it-all/index.html",
@@ -1045,8 +1062,8 @@
       ],
       "badge": "brain",
       "badgeText": "Casse-tête",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "horizon": {
       "path": "./games/horizon/index.html",
@@ -1061,8 +1078,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "tap-to-fly": {
       "path": "./games/tap-to-fly/index.html",
@@ -1076,8 +1093,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "casse-briques": {
       "path": "./games/casse-briques/index.html",
@@ -1092,8 +1109,8 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "casino": {
       "path": "./games/casino/index.html",
@@ -1108,8 +1125,8 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     },
     "funfair": {
       "path": "./games/funfair/index.html",
@@ -1124,8 +1141,8 @@
       ],
       "badge": "fun",
       "badgeText": "Fun !",
-      "rating": "0",
-      "stars": "☆☆☆☆☆"
+      "rating": "5",
+      "stars": "★★★★★"
     }
   }
 }

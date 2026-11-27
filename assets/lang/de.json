@@ -384,6 +384,10 @@
             "dont-touch-red": {
                 "name": "Don't Touch Red",
                 "description": "Lauf über das Weiß, spring über das Rot und erreiche das Grün, bevor die Zeit abläuft. Allein oder mit bis zu 8 Spielern: Wer zuletzt übrig bleibt, gewinnt."
+            },
+            "code-the-cube": {
+                "name": "Code the Cube",
+                "description": "Schreibe ein wenig Code, um einen 3D-Würfel Feld für Feld zu füllen und die Zielform nachzubauen. 63 Level, vom ersten return bis zu Hohlkugeln."
             }
         },
         "badges": {
@@ -457,7 +461,8 @@
             "2d": "📏 2D",
             "music": "🎵 Musik",
             "cards": "🃏 Karten",
-            "infinite": "♾️ Endlos"
+            "infinite": "♾️ Endlos",
+            "programming": "💻 Programmieren"
         }
     },
     "about": {

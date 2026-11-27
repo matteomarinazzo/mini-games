@@ -384,6 +384,10 @@
             "dont-touch-red": {
                 "name": "Don't Touch Red",
                 "description": "Walk on white, jump over red and reach the green before the timer runs out. Play solo or with up to 8 players: last one standing wins."
+            },
+            "code-the-cube": {
+                "name": "Code the Cube",
+                "description": "Write a little code to fill a 3D cube, cell by cell, and match the target shape. 63 levels, from your first return to hollow spheres."
             }
         },
         "badges": {
@@ -457,7 +461,8 @@
             "2d": "📏 2D",
             "music": "🎵 Music",
             "cards": "🃏 Cards",
-            "infinite": "♾️ Endless"
+            "infinite": "♾️ Endless",
+            "programming": "💻 Programming"
         }
     },
     "about": {

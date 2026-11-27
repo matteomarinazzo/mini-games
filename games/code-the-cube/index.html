@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Code the Cube — puzzle de code 3D | Mini Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0d1014">
+
+    <meta name="description"
+        content="Écris un peu de code pour remplir un cube 3D, case par case, et colle à la forme demandée. Gratuit, dans le navigateur, sur mobile et PC.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/code-the-cube/index.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Code the Cube — puzzle de code 3D | Mini Games">
+    <meta property="og:description"
+        content="Écris un peu de code pour remplir un cube 3D, case par case, et colle à la forme demandée.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/code-the-cube/index.html">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/code-the-cube.webp">
+    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Code the Cube — puzzle de code 3D | Mini Games">
+    <meta name="twitter:description"
+        content="Écris un peu de code pour remplir un cube 3D, case par case, et colle à la forme demandée.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/code-the-cube.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Code the Cube",
+      "url": "https://mini-games.ch/games/code-the-cube/",
+      "description": "Écris le corps d'une fonction pour remplir un cube 3D case par case et colle à la forme demandée.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Puzzle", "Programming", "Logic", "Solo"],
+      "inLanguage": "fr",
+      "publisher": { 
+        "@type": "Organization",
+        "name": "Mini‑Games"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="ix">
+    <a href="../../index.html" class="home-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Accueil</span>
+    </a>
+    <header class="hero">
+        <pre class="snip"><span class="k">def</span> <span class="f">cube</span>(x, y, z):
+    <span class="k">if</span> z == 0:
+        <span class="k">return</span> <span class="s">"rouge"</span></pre>
+        <h1>Code the <b>Cube</b></h1>
+        <p>Une fonction par case. Remplis le cube pour coller à la cible.</p>
+        <div class="prog">
+            <div class="bar"><i id="fill"></i></div><span id="prog"></span>
+        </div>
+    </header>
+    <main id="path"></main>
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Code the Cube — puzzle de code 3D | Mini Games</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#10131f">
+
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="hg-body">
+    <div class="hud">
+        <div class="hud-left">
+            <button class="icon-btn" id="menuBtn" title="Index" aria-label="Index">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </button>
+        </div>
+        <div class="hud-center">
+            <span class="score-label">Caractères</span>
+            <span class="score-value" id="sc" aria-live="polite">0</span>
+        </div>
+        <div class="hud-right">
+            <button class="icon-btn" id="rulesBtn" title="Livret" aria-label="Livret">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="hg-info" id="info"></div>
+
+    <div class="work">
+        <section class="code-pane">
+            <div class="ed">
+                <div class="def"><span class="tk-o">def</span> <span class="tk-f">cube</span>(<span
+                        class="ax x">x</span>, <span class="ax y">y</span>, <span class="ax z">z</span>):</div>
+                <div class="edw">
+                    <pre id="hl" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" autocapitalize="off"
+                        autocomplete="off" autocorrect="off" wrap="off" maxlength="2000" aria-label="Code"></textarea>
+                </div>
+            </div>
+            <div class="err" id="err"></div>
+            <div class="hint" id="hint"></div>
+            <div class="bar">
+                <button class="btn-sky" id="runBtn">▶ Valider</button>
+                <div class="meta" id="meta"></div>
+            </div>
+            <div class="bar bar2" id="bar2">
+                <button class="btn-sky secondary" id="hintBtn">💡 Indice</button>
+                <button class="btn-sky btn-gold" id="skipBtn">🎬 Passer (vidéo)</button>
+            </div>
+        </section>
+        <main class="stage" id="stage">
+            <canvas id="cv"></canvas>
+            <div class="pdiv"></div>
+            <div class="lbl" id="lblT">Cible</div>
+            <div class="lbl r" id="lblR">Résultat</div>
+            <button class="sbtn tg" id="tgBtn">⇄ Cible / Résultat</button>
+            <button class="sbtn rv" id="rvBtn" title="Vue de départ" aria-label="Vue de départ">⟲</button>
+        </main>
+    </div>
+
+    <section class="coach" id="coach" hidden>
+        <div class="coach-top"><span id="cStep"></span></div>
+        <h3 id="cT"></h3>
+        <p id="cP"></p>
+        <pre id="cC" hidden></pre>
+        <div class="coach-fb" id="cF"></div>
+        <div class="coach-act"><button class="btn-sky" id="cGo">Continuer</button></div>
+    </section>
+
+    <div class="cq-overlay" id="bookOverlay">
+        <div class="cq-modal wide">
+            <button class="cq-modal-close" id="bookClose" aria-label="Fermer">✕</button>
+            <h2>📖 Livret</h2>
+            <div class="tabs" id="tabs">
+                <button class="tab on" data-t="jouer">Jouer</button>
+                <button class="tab" data-t="but">But</button>
+                <button class="tab" data-t="syn">Syntaxe</button>
+                <button class="tab" data-t="ex">Exemples</button>
+            </div>
+            <div class="tp on" id="p_jouer">
+                <ul>
+                    <li>Écris le <strong>corps</strong> de la fonction : il est appelé une fois pour chaque case (x, y,
+                        z).</li>
+                    <li>L’aperçu se met à jour à <strong>chaque frappe</strong>. Dès que ton résultat est identique à la
+                        cible, le niveau est <strong>validé automatiquement</strong>.</li>
+                    <li><strong>Glisse</strong> pour tourner le cube, <strong>molette</strong> ou
+                        <strong>pincement</strong> pour zoomer, ⟲ pour la vue de départ.
+                    </li>
+                    <li>Les cases <strong>fausses</strong> sont violettes ; une case manquante apparaît en violet
+                        transparent (seulement une fois que tu as rempli au moins une case).</li>
+                    <li>Axes : <span class="ax x">x</span> part de l’origine vers la <strong>droite</strong>, <span
+                            class="ax y">y</span> vers la <strong>gauche</strong>, <span class="ax z">z</span> vers le
+                        <strong>haut</strong>. L’origine (0, 0, 0) est le coin le plus proche, en bas. Les
+                        <strong>graduations 0, 1, 2…</strong> sur chaque axe donnent la valeur à utiliser.
+                    </li>
+                    <li>Taille du cube : <strong id="size"></strong>.</li>
+                </ul>
+            </div>
+            <div class="tp" id="p_but">
+                <ul>
+                    <li>Ton résultat doit être <strong>identique à la cible</strong>, case par case.</li>
+                    <li>Plusieurs codes justes sont acceptés : seul le résultat compte.</li>
+                    <li>Le score est le <strong>nombre de caractères</strong> du code (indentation non comptée). Plus
+                        c’est court, mieux c’est.</li>
+                    <li id="shortest"></li>
+                </ul>
+            </div>
+            <div class="tp" id="p_syn">
+                <ul>
+                    <li>Ligne verrouillée : <code>def cube(x, y, z):</code> — tu écris seulement le corps, indenté de 4
+                        espaces (automatique après « : »).</li>
+                    <li><code>if</code> / <code>elif</code> / <code>else</code> + <code>return</code>. Le
+                        <code>return</code> n’est jamais obligatoire : toute case sans <code>return</code> reste
+                        <strong>vide</strong>.
+                    </li>
+                    <li>Comparaisons : <code>== != &lt; &gt; &lt;= &gt;=</code> — combine avec <code>and or not</code>.
+                    </li>
+                    <li>Calculs : <code>+ - * %</code> et parenthèses. <code>%</code> = reste de la division :
+                        <code>x % 2 == 0</code> pour « x pair ».
+                    </li>
+                    <li>Couleurs, en français, anglais ou allemand (au choix, mélange possible) :
+                        <code>"rouge" "red" "rot"</code> · <code>"bleu" "blue" "blau"</code> ·
+                        <code>"vert" "green" "grün"</code> · <code>"jaune" "yellow" "gelb"</code> ·
+                        <code>"blanc" "white" "weiß"</code> · <code>"vide" "empty" "leer"</code>.
+                    </li>
+                    <li>Variables : <code class="ax x">x</code>, <code class="ax y">y</code>, <code
+                            class="ax z">z</code>, de 0 à taille−1.</li>
+                    <li>Un plafond d’opérations par case évite les gels.</li>
+                </ul>
+            </div>
+            <div class="tp" id="p_ex"></div>
+        </div>
+    </div>
+
+    <div class="cq-overlay" id="endOverlay">
+        <div class="cq-modal end-modal">
+            <div class="gameover-title" id="endTitle">Réussi !</div>
+            <div class="end-score" id="endScore">0</div>
+            <div class="end-info" id="endBest"></div>
+            <div class="pause-menu">
+                <button class="btn-sky" id="endNext">Niveau suivant ›</button>
+                <button class="btn-sky secondary" id="endStay">Faire plus court</button>
+                <button class="btn-sky secondary" id="endIdx">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

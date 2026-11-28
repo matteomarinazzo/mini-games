@@ -321,7 +321,7 @@ export async function showRewardedAd({
             vast.completes.forEach(_firePixel);
             cleanup();
             // Toast de succès (la clé contient déjà le ✅)
-            _showAdToast(_tr('menu.ad_video_validated', '✅ Publicité validée ! Récompense débloquée.'), 'success');
+            _showAdToast(_tr('menu.ad_video_validated', 'Publicité validée ! Récompense débloquée.'), 'success');
             // Webhook Discord
             notifyAdWatched(title).catch(() => { });
             if (typeof onReward === 'function') await onReward();

@@ -917,6 +917,21 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "overrun": {
+      "path": "./games/overrun/index.html",
+      "name": "Overrun",
+      "emoji": "⚔️",
+      "description": "Glisse ton disque pour envoyer tes troupes de région en région, prends les territoires voisins et bats les IA. Plusieurs cartes, des améliorations à la boutique, et des IA qui progressent à chaque victoire.",
+      "tags": [
+        "strategy",
+        "real-time",
+        "solo"
+      ],
+      "badge": "strategy",
+      "badgeText": "Stratégie",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "snow-digger": {
       "path": "./games/snow-digger/index.html",
       "name": "Snow Digger",

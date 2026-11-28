@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Overrun - envoie tes troupes, prends le territoire | Mini-Games</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#04122a">
+
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <canvas id="cv"></canvas>
+    <i id="sa"></i>
+    <button class="b" id="rb" aria-label="Règles">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+    </button>
+    <button class="b" id="pb" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+            <rect x="3" y="2" width="4" height="14" />
+            <rect x="11" y="2" width="4" height="14" />
+        </svg></button>
+
+    <div class="ov" id="ru" hidden>
+        <div class="pn">
+            <h2>Règles</h2>
+            <ul>
+                <li>Glisse ton disque : envoie tout sauf 1.</li>
+                <li>Glisse ailleurs : déplace la vue.</li>
+                <li>Deux doigts ou la molette : zoom.</li>
+                <li>Plus de points que la défense : la région tombe.</li>
+                <li>Prends d’abord les gris.</li>
+                <li>Les IA suivent tes améliorations (à 60 %).</li>
+                <li>Chaque victoire sur une carte augmente son niveau IA : elles jouent mieux. Une défaite ne le baisse
+                    pas.</li>
+                <li>Gagner après Revivre ne fait pas monter le niveau.</li>
+                <li>Rapport de gain : multiplie les pièces gagnées.</li>
+            </ul>
+            <button class="bt pri" id="rc">Fermer</button>
+        </div>
+    </div>
+
+    <div class="ov" id="pa" hidden>
+        <div class="pn">
+            <h2>Pause</h2>
+            <button class="bt pri" id="pc">Continuer</button>
+            <button class="bt" id="pr">Recommencer</button>
+            <button class="bt" id="pm">Menu</button>
+        </div>
+    </div>
+
+    <div class="ov" id="en" hidden>
+        <div class="pn">
+            <h2 id="et"></h2>
+            <div id="ei"></div>
+            <button class="btn-boost-ad" id="ev" type="button" hidden>Revivre</button>
+            <button class="bt pri" id="er">Rejouer</button>
+            <button class="bt" id="em">Menu</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

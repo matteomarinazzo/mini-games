@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Overrun – envoie tes troupes, prends le territoire | Mini-Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#04122a">
+
+    <meta name="description"
+        content="Overrun : envoie tes troupes de région en région, prends les territoires voisins et bats les IA sur trois cartes.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/overrun/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Overrun – envoie tes troupes, prends le territoire | Mini-Games">
+    <meta property="og:description"
+        content="Overrun : envoie tes troupes de région en région, prends les territoires voisins et bats les IA sur trois cartes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/overrun/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/overrun.webp">
+    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Overrun – envoie tes troupes, prends le territoire | Mini-Games">
+    <meta name="twitter:description"
+        content="Overrun : envoie tes troupes de région en région, prends les territoires voisins et bats les IA sur trois cartes.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/overrun.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Overrun",
+      "url": "https://mini-games.ch/games/overrun/",
+      "description": "Envoie tes troupes de région en région, prends les territoires voisins et bats les IA sur trois cartes.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Strategy"],
+      "inLanguage": "fr",
+      "playMode": ["SinglePlayer"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mini-Games",
+        "url": "https://mini-games.ch"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <a href="../../index.html" class="home-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Accueil</span>
+    </a>
+
+    <main>
+        <h1>OVER<span>RUN</span></h1>
+        <p class="sub">Envoie tes troupes, prends le territoire.</p>
+        <section aria-label="Choix de la carte">
+            <h2>Choisis ta carte</h2>
+            <div id="maps" role="radiogroup" aria-label="Cartes"></div>
+        </section>
+        <div class="acts">
+            <button class="btn pri" id="play" type="button">Jouer</button>
+            <button class="btn" id="resume" type="button" hidden>Reprendre</button>
+            <button class="btn" id="shop" type="button">Boutique</button>
+        </div>
+        <p class="note">Glisse ton disque vers une autre région pour y envoyer tes troupes.</p>
+    </main>
+
+    <div id="shopOv" hidden>
+        <div class="modal">
+            <button id="shopX" type="button" aria-label="Fermer">✕</button>
+            <h3>Boutique</h3>
+            <p>Pièces : <b id="coins">0</b> 🪙</p>
+            <div id="ups"></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

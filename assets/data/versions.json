@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.74.2026-11-27",
-    "lastUpdate": "2026-11-27",
+    "currentVersion": "1.75.2026-11-28",
+    "lastUpdate": "2026-11-28",
     "history": [
+        {
+            "version": "1.75.2026-11-28",
+            "date": "2026-11-28",
+            "changes": [
+                "Ajout du jeu Overrun"
+            ]
+        },
         {
             "version": "1.74.2026-11-27",
             "date": "2026-11-27",

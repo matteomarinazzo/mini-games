@@ -391,6 +391,10 @@
             "cut-the-path": {
                 "name": "Cut the Path",
                 "description": "Pose un mur ou avance d'une case : atteins le bord opposé avant les autres, sans jamais fermer complètement le chemin. À 2, 3 ou 4, seul contre l'IA ou en ligne, avec un mode 2 contre 2."
+            },
+            "overrun": {
+                "name": "Overrun",
+                "description": "Glisse ton disque pour envoyer tes troupes de région en région, prends les territoires voisins et bats les IA. Plusieurs cartes, des améliorations à la boutique, et des IA qui progressent à chaque victoire."
             }
         },
         "badges": {

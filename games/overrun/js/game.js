@@ -226,7 +226,7 @@ $('ev').onclick = async () => {
   try {
     const { showRewardedAd } = await import('../../../js/utils/ads.js');
     await showRewardedAd({
-      title: 'overrun:revive',
+      title: 'Revivre',
       rewardText: 'Regarde la vidéo jusqu’à la fin pour revivre.',
       onReward: revive,
     });
@@ -244,7 +244,7 @@ $('ei').onclick = async e => {
   try {
     const { showRewardedAd } = await import('../../../js/utils/ads.js');
     await showRewardedAd({
-      title: 'overrun:double',
+      title: 'Doubler la récompense',
       rewardText: 'Regarde la vidéo jusqu’à la fin pour doubler tes pièces.',
       onReward: dbl,
     });

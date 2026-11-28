@@ -52,7 +52,7 @@ async function watch(i) {
   try {
     const { showRewardedAd } = await import('../../../js/utils/ads.js');
     await showRewardedAd({
-      title: `overrun:${UPID[i]}`,
+      title: `Gagner un niveau de ${UPS[i].toLowerCase()}`,
       rewardText: `Regarde la vidéo jusqu’à la fin pour gagner un niveau : ${UPS[i]}.`,
       onReward: () => { const s = loadShop(); s.lv[i]++; saveShop(s); shopUi(); },
     });

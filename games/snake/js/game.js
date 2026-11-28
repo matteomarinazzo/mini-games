@@ -321,6 +321,7 @@ function showExistingRecord() {
 function endGame(won) {
     if (!running) return;
     running = false;
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'snake', score })).catch(() => {});
     canvas.classList.add('shake');
     setTimeout(() => canvas.classList.remove('shake'), 400);
 

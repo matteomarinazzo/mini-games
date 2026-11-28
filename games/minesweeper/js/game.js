@@ -287,7 +287,8 @@ function handleResult() {
     if (committedKey) { if (k !== committedKey) { committedKey = k; showEnd(false); } return; }
     if (pendingKey === k) return;
     pendingKey = k; clearTimeout(resultTimer);
-    if (frozenMs === null) frozenMs = elapsed();          // fige le chrono au moment de la fin
+    if (frozenMs === null) frozenMs = elapsed();
+    if (first && oc === 'win') import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'minesweeper', finishedInSec: Math.floor(frozenMs / 1000) })).catch(() => {});          // fige le chrono au moment de la fin
     // Petite temporisation multi : laisse les horodatages serveur se résoudre avant d'afficher un verdict
     resultTimer = setTimeout(() => { if (!D || !D.result) { pendingKey = null; return; } committedKey = keyOf(D.result); showEnd(true); }, SOLO ? 350 : 700);
 }
@@ -295,6 +296,7 @@ function handleResult() {
 function showEnd(first) {
     const r = D.result, oc = outcome(r);
     if (frozenMs === null) frozenMs = elapsed();
+    if (first && oc === 'win') import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'minesweeper', finishedInSec: Math.floor(frozenMs / 1000) })).catch(() => {});
     if (first) { oc === 'win' ? sfx.win() : (r.type === 'mine' ? sfx.boom() : 0); }
     const title = $('endTitle');
     title.className = oc;

@@ -297,6 +297,7 @@ function setWorldStatus(text) { $('goWorldStatus').textContent = text; }
 function finishGame() {
     if (state !== 'dying') return;
     state = 'over';
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'tap-to-fly', score })).catch(() => {});
     const isPersonalBest = score > best;
     if (isPersonalBest) { best = score; saveCache({ best }); }
 

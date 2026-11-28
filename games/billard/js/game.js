@@ -128,6 +128,7 @@ function applyResult(r) {
   ghost = null;
   if (r.respot?.length && !g.over) doRespot(r.respot);
   if (g.over) {
+    if (mode.cpu && g.winner === 0) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'billard', wonVsAi: true })).catch(() => {});
     rmBits = 0; rmMine = null; rmSince = 0; setSpin(SPIN0);   // V8 : nouveaux votes de revanche
     refreshPlayers(); ui.showEnd(winTitle(g.winner), g.reason + reward()); setState('gameOver'); renderRm(); save();
     if (isHost()) { pub(''); net?.setEnded(ROOM); }
@@ -557,7 +558,8 @@ function onTurnDoc(v) {
   world = r.world; g = r.g; aim = r.aim; shot = null; ghost = null; shotTime = 0; pv.clear();
   pocketed = r.pocketed.map((e, k) => { const o = old.find(x => x.n === e.n); if (o?.a) o.a.slot = k; return { n: e.n, by: e.by, a: o ? o.a : null }; });
   chargeSource = null; setPower(0); ui.setCancelling(false); input.reset();
-  if (g.over) { refreshPlayers(); ui.setInfo(''); ui.setTime(0); ui.setCpu(''); ui.showEnd(winTitle(g.winner), g.reason + reward()); setState('gameOver'); renderRm(); return; }
+  if (g.over) {
+    if (mode.cpu && g.winner === 0) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'billard', wonVsAi: true })).catch(() => {}); refreshPlayers(); ui.setInfo(''); ui.setTime(0); ui.setCpu(''); ui.showEnd(winTitle(g.winner), g.reason + reward()); setState('gameOver'); renderRm(); return; }
   startTurn(d.msg, r.timeLeft);
   if (pendingFrame) { const f = pendingFrame; pendingFrame = null; onFrame(f); }
 }

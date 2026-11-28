@@ -459,6 +459,7 @@ function endGame(why) {
     gameOver = true; state = 'over'; cause = why;
     const r = { score, ms: Math.round(elapsed) };
     if (isBetter(r, bestRec)) { bestRec = r; recBroken = true; }
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'fruit-cutter', score })).catch(() => {});
     save();
     const id = runId;
     setTimeout(() => { if (id === runId) showOver(true); }, why === 'bomb' ? OVER_DELAY_BOMB_MS : OVER_DELAY_LIVES_MS);

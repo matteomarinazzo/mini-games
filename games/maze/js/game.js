@@ -300,6 +300,7 @@ function showEndNote(text) { $('winNote').textContent = text; $('winNote').hidde
 
 async function win() {
     state = 'won';
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'maze', finishedInSec: Math.floor(elapsed) })).catch(() => {});
     clearControls();
     playMazeSound('win');
     addTrailPoint(trail, player.x, player.y, true);   // le trajet se termine exactement sur la sortie

@@ -411,6 +411,7 @@ function finishGame(lastRow) {
   let text;
   if (state.won) {
     playLetterbyLetterSound("win");
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'letter-by-letter', wins: 1 })).catch(() => {});
     el.endTitle.textContent = "Victoire !";
     text = `Bravo ! Vous avez trouvé le mot en ${used} essai${used > 1 ? "s" : ""}.`;
   } else {

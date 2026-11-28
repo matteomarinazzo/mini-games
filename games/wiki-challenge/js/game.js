@@ -245,7 +245,10 @@ async function go(title, push = true) {
         backBtn.disabled = !stack.length;
         if (trail[trail.length - 1] !== pg.title) trail.push(pg.title);
         const path = trail.join('|');
-        if (pg.id === data.targetPage.id) setMe({ page: pg.title, path, status: 'found', finishedAt: SOLO ? Date.now() : ts() }, true);
+        if (pg.id === data.targetPage.id) {
+            import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'wiki-challenge', wins: 1 })).catch(() => {});
+            setMe({ page: pg.title, path, status: 'found', finishedAt: SOLO ? Date.now() : ts() }, true);
+        }
         else setMe({ page: pg.title, path });
     } catch (e) {
         setLoader(e.code === 'missingtitle' ? 'Page introuvable.' : `Erreur réseau (${e.message || 'inconnue'}).`, () => go(title, push));

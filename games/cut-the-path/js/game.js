@@ -185,6 +185,7 @@ function showEnd(delay) {
   const run = () => {
     const w = S.win, me = mine(), tm = w.team >= 0;
     const ok = tm ? R.teamOf(me) === w.team : w.seat === me;
+    if (C.mode === 'solo' && ok) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'cut-the-path', wonVsAi: true })).catch(() => {});
     let t = w.seat < 0 ? 'Égalité' : tm ? (ok ? 'Victoire de ton équipe !' : `Équipe ${w.team + 1} gagne`) : ok ? 'Victoire !' : `${nm(w.seat)} gagne`;
     $('endTitle').textContent = t; $('endTitle').classList.toggle('bad', !ok && w.seat >= 0);
     $('endInfo').textContent = tm ? S.order.filter(s => R.teamOf(s) === w.team).map(nm).join(' + ') : '';

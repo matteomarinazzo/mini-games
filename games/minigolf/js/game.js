@@ -37,6 +37,7 @@
     timer = 1.6; C.saveRun(map.id, run); hud();
   }
   function showEnd() {
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'minigolf', wins: 1 })).catch(() => {});
     const sc = C.score(run.s), b = C.best(map.id), g = $('eGoal');
     $('eTot').textContent = `Score : ${sc} pts`;
     $('eSub').textContent = `${sum(run.s)} coups sur ${H} trous (chaque trou : 7 − coups)`;

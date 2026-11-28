@@ -258,6 +258,7 @@ function settle(kind) {
     ended = true; running = false;
     const won = kind === 'won';
     const pct = Math.min(100, Math.max(0, game.finalPct));
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'color-rush', score: Math.round(pct) })).catch(() => {});
     const base = Math.floor(pct * REWARDS.coinsPerPercent);   // pièces « juste avant la mort »
     const bonus = won ? REWARDS.victoryBonus : 0;
     let record = false, balance = 0;

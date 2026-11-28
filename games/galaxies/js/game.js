@@ -318,6 +318,7 @@ function showEndNote(t) { $('winNote').textContent = t; $('winNote').hidden = fa
 async function win() {
     state = 'won'; drag = null;
     g.status = 'won';
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'galaxies', wins: 1 })).catch(() => {});
     const n = g.n, tenths = Math.max(1, Math.floor(g.ms / 100));
     const isRecord = !data.best[n] || tenths < data.best[n];
     if (isRecord) data.best[n] = tenths;

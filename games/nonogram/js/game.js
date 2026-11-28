@@ -134,6 +134,7 @@ puz.addEventListener('click', e => { const c = e.target.closest('.cell'); if (c 
 
 function end(win) {
     state = 'over'; st.g = null; save();
+    if (win) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'nonogram', noLifeLost: lives === MAXL })).catch(() => {});
     $('goEmoji').textContent = win ? '🎉' : '💥';
     $('goTitle').textContent = win ? 'Bravo !' : 'Perdu…';
     $('goName').textContent = pat.n;

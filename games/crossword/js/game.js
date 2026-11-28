@@ -529,6 +529,7 @@ function submitFinal() {
 function win() {
   flushTime();
   game.phase = "won";
+  import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'crossword', wins: 1 })).catch(() => {});
   $("winCategory").textContent = game.categoryLabel;
   $("winWord").textContent = game.finalWord;
   $("winTime").textContent = formatTime(game.elapsedMs);

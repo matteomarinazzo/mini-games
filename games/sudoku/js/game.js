@@ -332,6 +332,7 @@ function checkWin() {
 
 function showWin() {
     const time = Math.floor(elapsed);
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'sudoku', finishedInSec: time })).catch(() => {});
     const best = parseInt(loadStore().best[difficulty], 10);
     let message;
     if (isNaN(best) || time < best) {

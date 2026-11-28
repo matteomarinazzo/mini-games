@@ -679,6 +679,7 @@ export function changePace(state, driverId, pace) {
 export function finishRace(state, save) {
   const weekend = weekendFor(save, state.roundId);
   if (weekend.race?.results) return { ok: false, error: 'Cette course est déjà terminée.' };
+  if (typeof window !== 'undefined') import('../../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'race-manager' })).catch(() => {});
 
   const weather = getCurrentWeather(state);
   const wasDry = weatherCategory(state.currentMm, state.weather) === 'dry';

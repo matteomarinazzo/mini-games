@@ -698,6 +698,7 @@ function showEnd() {
         sub = `${closerName} fermé la manche${h.doubled ? ' (score doublé !)' : '.'}`;
     }
     if (over) {
+        if (!ROOM && S.winners.includes(ME)) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'skyjo', wonVsAi: true })).catch(() => {});
         sub = S.winners.length > 1
             ? `Victoire partagée : ${S.winners.map(i => esc(playerPseudo(i))).join(', ')} !`
             : `${S.winners[0] === ME ? 'Vous remportez la partie' : esc(playerPseudo(S.winners[0])) + ' remporte la partie'} !`;
@@ -741,7 +742,8 @@ function showEnd() {
             return;
         }
         $('endOverlay').classList.remove('open');
-        if (over) { clear(); location.href = 'index.html'; return; }
+        if (over) {
+        if (!ROOM && S.winners.includes(ME)) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'skyjo', wonVsAi: true })).catch(() => {}); clear(); location.href = 'index.html'; return; }
         R.nextRound(S);
         save();
         loop();

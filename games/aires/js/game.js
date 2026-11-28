@@ -316,6 +316,7 @@ function showEndNote(t) { $('winNote').textContent = t; $('winNote').hidden = fa
 
 async function win() {
     state = 'won'; gest = null;
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'aires', wins: 1 })).catch(() => {});
     g.status = 'won'; save();
     const lvl = g.level, tenths = Math.max(1, Math.floor(g.ms / 100));
     const { isRecord } = recordTime(data, lvl, tenths);

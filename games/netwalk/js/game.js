@@ -340,6 +340,7 @@ function showWorldStat(lvl) { const w = RC.getWorldCache(store, lvl); $('winWorl
 
 async function win() {
     state = 'won'; g.done = true; stopGesture(); clearSave();
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'netwalk', wins: 1 })).catch(() => {});
     boardEl.classList.add('locked');
     const mode = g.mode, ms = Math.max(1, Math.floor(g.ms)), recordable = isRecordMode(mode, g.wrap);
     const isRecord = recordable && RC.setBest(store, mode, ms);

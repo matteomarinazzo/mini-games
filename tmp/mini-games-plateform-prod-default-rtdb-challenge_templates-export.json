@@ -1,0 +1,1122 @@
+[
+  {
+    "_index": 0,
+    "condition": {
+      "type": "rocket_value_gte",
+      "value": 10000
+    },
+    "description_de": "Baue eine Rakete, deren Gesamtwert 10 000 Münzen übersteigt.",
+    "description_en": "Build a rocket whose total value exceeds 10,000 coins.",
+    "description_fr": "Construis une fusée dont la valeur totale dépasse 10 000 pièces.",
+    "difficulty": "medium",
+    "gameEmoji": "🚀",
+    "gameId": "rocketeer",
+    "gameName": "Rocketeer",
+    "gamePath": "./games/rocketeer/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Luxus-Rakete",
+    "title_en": "Luxury Rocket",
+    "title_fr": "Fusée de Luxe"
+  },
+  {
+    "_index": 1,
+    "condition": {
+      "type": "win_streak_gte",
+      "value": 10
+    },
+    "description_de": "Gewinne 10 Partien in Folge.",
+    "description_en": "Win 10 games in a row.",
+    "description_fr": "Remporte 10 parties d'affilée.",
+    "difficulty": "hard",
+    "gameEmoji": "🎡",
+    "gameId": "funfair",
+    "gameName": "Funfair Frenzy",
+    "gamePath": "./games/funfair/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Unermüdlich",
+    "title_en": "Unstoppable",
+    "title_fr": "Inarrêtable"
+  },
+  {
+    "_index": 2,
+    "condition": {
+      "config": {
+        "grid": "9x9"
+      },
+      "type": "beat_ai_expert"
+    },
+    "description_de": "Schlage die KI im Expertenmodus auf dem 9×9-Raster.",
+    "description_en": "Beat the AI in expert mode on the 9×9 grid.",
+    "description_fr": "Bats l'IA en mode Expert sur l'immense grille 9×9.",
+    "difficulty": "legendary",
+    "gameEmoji": "⭕",
+    "gameId": "morpion",
+    "gameName": "Morpion",
+    "gamePath": "./games/morpion/index.html",
+    "reward": {
+      "xp": 200
+    },
+    "title_de": "IA Gebändigt 9×9",
+    "title_en": "AI Tamed 9×9",
+    "title_fr": "IA Domptée 9×9"
+  },
+  {
+    "_index": 3,
+    "condition": {
+      "type": "survive_sec",
+      "value": 180
+    },
+    "description_de": "Spiele ein Spiel, das länger als 3 Minuten dauert.",
+    "description_en": "Play a game that lasts more than 3 minutes.",
+    "description_fr": "Fais une partie qui dure plus de 3 minutes.",
+    "difficulty": "medium",
+    "gameEmoji": "🧱",
+    "gameId": "falling-blocks",
+    "gameName": "Falling Blocks",
+    "gamePath": "./games/falling-blocks/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Durchhaltevermögen",
+    "title_en": "Endurance",
+    "title_fr": "Endurant"
+  },
+  {
+    "_index": 4,
+    "condition": {
+      "type": "balance_gte",
+      "value": 500
+    },
+    "description_de": "Erreiche einen Saldo von 500€.",
+    "description_en": "Reach a balance of 500€.",
+    "description_fr": "Atteins un solde de 500€.",
+    "difficulty": "legendary",
+    "gameEmoji": "🎰",
+    "gameId": "casino",
+    "gameName": "Casino",
+    "gamePath": "./games/casino/index.html",
+    "reward": {
+      "xp": 200
+    },
+    "title_de": "Zukünftiger Reicher",
+    "title_en": "Future Rich",
+    "title_fr": "Futur riche"
+  },
+  {
+    "_index": 5,
+    "condition": {
+      "config": {
+        "difficulty": "standard",
+        "mode": "guess_flag"
+      },
+      "type": "perfect_score"
+    },
+    "description_de": "Erreiche eine perfekte Punktzahl im Modus \"Flagge erraten\", Schwierigkeit Standard.",
+    "description_en": "Get a perfect score in the mode \"Guess the Flag\", difficulty Standard.",
+    "description_fr": "Obtiens un score parfait en mode \"Devine le drapeau\", difficulté Standard.",
+    "difficulty": "medium",
+    "gameEmoji": "🌍",
+    "gameId": "geoquiz",
+    "gameName": "GeoQuiz",
+    "gamePath": "./games/geoquiz/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Flaggenkunde Standard",
+    "title_en": "Flag Expert Standard",
+    "title_fr": "Vexillologue Standard"
+  },
+  {
+    "_index": 6,
+    "condition": {
+      "config": {
+        "mode": "free"
+      },
+      "type": "score_gte",
+      "value": 10000
+    },
+    "description_de": "Erreiche 10 000 Punkte im Freemodus.",
+    "description_en": "Achieve 10 000 points in free mode.",
+    "description_fr": "Atteins 10 000 points en mode Libre.",
+    "difficulty": "medium",
+    "gameEmoji": "🧩",
+    "gameId": "block-puzzle",
+    "gameName": "Block Puzzle",
+    "gamePath": "./games/block-puzzle/index.html",
+    "reward": {
+      "xp": 150
+    },
+    "title_de": "10 000 Punkte",
+    "title_en": "10 000 Points",
+    "title_fr": "10 000 Points"
+  },
+  {
+    "_index": 7,
+    "condition": {
+      "type": "altitude_km_gte",
+      "value": 1000
+    },
+    "description_de": "Erreiche 1 000 km Höhe !",
+    "description_en": "Reach 1,000 km altitude !",
+    "description_fr": "Atteins 1 000 km d'altitude !",
+    "difficulty": "legendary",
+    "gameEmoji": "🚀",
+    "gameId": "rocketeer",
+    "gameName": "Rocketeer",
+    "gamePath": "./games/rocketeer/index.html",
+    "reward": {
+      "xp": 200
+    },
+    "title_de": "Zu den Sternen",
+    "title_en": "To the Stars",
+    "title_fr": "Vers les Étoiles"
+  },
+  {
+    "_index": 8,
+    "condition": {
+      "type": "avg_reaction_lte_ms",
+      "value": 280
+    },
+    "description_de": "Erreiche eine durchschnittliche Zeit von 280 ms oder weniger in einer Sitzung.",
+    "description_en": "Achieve an average of 280 ms or less in a session.",
+    "description_fr": "Atteins une moyenne de 280 ms ou moins sur une session.",
+    "difficulty": "medium",
+    "gameEmoji": "🚦",
+    "gameId": "lights-out-reflex",
+    "gameName": "Lights Out Reflex",
+    "gamePath": "./games/lights-out-reflex/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Regelmäßigkeit",
+    "title_en": "Consistency",
+    "title_fr": "Régularité"
+  },
+  {
+    "_index": 9,
+    "condition": {
+      "type": "score_gte",
+      "value": 4500
+    },
+    "description_de": "Erreiche 4.500 Punkte in einem einzigen Spiel.",
+    "description_en": "Reach 4,500 points in a single game.",
+    "description_fr": "Atteins 4 500 points en une seule partie.",
+    "difficulty": "hard",
+    "gameEmoji": "🏗️",
+    "gameId": "layer-pile",
+    "gameName": "Layer Pile",
+    "gamePath": "./games/layer-pile/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "4.500 Punkte",
+    "title_en": "4,500 Points",
+    "title_fr": "4 500 Points"
+  },
+  {
+    "_index": 10,
+    "condition": {
+      "type": "reaction_lte_ms",
+      "value": 250
+    },
+    "description_de": "Reagiere in weniger als 250 ms.",
+    "description_en": "React in less than 250 ms.",
+    "description_fr": "Réagis en moins de 250 ms.",
+    "difficulty": "hard",
+    "gameEmoji": "🚦",
+    "gameId": "lights-out-reflex",
+    "gameName": "Lights Out Reflex",
+    "gamePath": "./games/lights-out-reflex/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Blitzeblank",
+    "title_en": "Lightning Fast",
+    "title_fr": "Fulgurant"
+  },
+  {
+    "_index": 11,
+    "condition": {
+      "stat": "floors",
+      "type": "beat_personal_best"
+    },
+    "description_fr": "Bats ton record personnel de nombre d'étages.",
+    "difficulty": "easy",
+    "gameEmoji": "🏗️",
+    "gameId": "layer-pile",
+    "gameName": "Layer Pile",
+    "gamePath": "./games/layer-pile/index.html",
+    "reward": {
+      "xp": 30
+    },
+    "title_de": "Etagenrekord",
+    "title_en": "Floor Record",
+    "title_fr": "Record d'Étages"
+  },
+  {
+    "_index": 12,
+    "condition": {
+      "config": {
+        "difficulty": "hard",
+        "mode": "guess_shape"
+      },
+      "type": "perfect_score"
+    },
+    "description_de": "Erreiche eine perfekte Punktzahl im Modus \"Form erraten\", Schwierigkeit Difficile.",
+    "description_en": "Get a perfect score in the mode \"Guess the Shape\", difficulty Hard.",
+    "description_fr": "Obtiens un score parfait en mode \"Devine la forme\", difficulté Difficile.",
+    "difficulty": "legendary",
+    "gameEmoji": "🌍",
+    "gameId": "geoquiz",
+    "gameName": "GeoQuiz",
+    "gamePath": "./games/geoquiz/index.html",
+    "reward": {
+      "xp": 200
+    },
+    "title_de": "Geograph Expert",
+    "title_en": "Geographer Expert",
+    "title_fr": "Géographe Expert"
+  },
+  {
+    "_index": 13,
+    "condition": {
+      "type": "win_streak_gte",
+      "value": 10
+    },
+    "description_de": "Gewinne 10 Partien in Folge.",
+    "description_en": "Win 10 games in a row.",
+    "description_fr": "Remporte 10 parties d'affilée.",
+    "difficulty": "hard",
+    "gameEmoji": "🎰",
+    "gameId": "casino",
+    "gameName": "Casino",
+    "gamePath": "./games/casino/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Im Feuer",
+    "title_en": "On Fire",
+    "title_fr": "En Feu"
+  },
+  {
+    "_index": 14,
+    "condition": {
+      "type": "altitude_and_land_km",
+      "value": 100
+    },
+    "description_de": "Erreiche 100 km Höhe und lande.",
+    "description_en": "Reach 100 km altitude then land.",
+    "description_fr": "Atteins 100 km d'altitude puis atterris.",
+    "difficulty": "easy",
+    "gameEmoji": "🚀",
+    "gameId": "rocketeer",
+    "gameName": "Rocketeer",
+    "gamePath": "./games/rocketeer/index.html",
+    "reward": {
+      "xp": 30
+    },
+    "title_de": "Erster Flug",
+    "title_en": "First Flight",
+    "title_fr": "Premier Vol"
+  },
+  {
+    "_index": 15,
+    "condition": {
+      "type": "score_gte",
+      "value": 3500
+    },
+    "description_de": "Erreiche 3 500 Punkte in einer einzigen Partie.",
+    "description_en": "Reach 3 500 points in a single game.",
+    "description_fr": "Atteins 3 500 points en une seule partie.",
+    "difficulty": "medium",
+    "gameEmoji": "🧱",
+    "gameId": "casse-brique",
+    "gameName": "Casse Brique",
+    "gamePath": "./games/casse-briques/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Punkte von 3 500",
+    "title_en": "Score of 3 500",
+    "title_fr": "Score de 3 500"
+  },
+  {
+    "_index": 16,
+    "condition": {
+      "config": {
+        "mode": "expert"
+      },
+      "type": "finish_mode"
+    },
+    "description_de": "Beende ein Spiel im Expertenmodus.",
+    "description_en": "Finish a game in expert mode.",
+    "description_fr": "Termine une partie en mode Expert.",
+    "difficulty": "hard",
+    "gameEmoji": "🧪",
+    "gameId": "ball-sort",
+    "gameName": "Ball Sort",
+    "gamePath": "./games/ball-sort/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Expertenmodus",
+    "title_en": "Expert Mode",
+    "title_fr": "Mode Expert"
+  },
+  {
+    "_index": 17,
+    "condition": {
+      "type": "coins_gte",
+      "value": 100000
+    },
+    "description_de": "Sammle 100 000 Münzen insgesamt.",
+    "description_en": "Accumulate 100,000 coins in total.",
+    "description_fr": "Accumule 100 000 pièces au total.",
+    "difficulty": "legendary",
+    "gameEmoji": "❄️",
+    "gameId": "snow-digger",
+    "gameName": "Snow Digger",
+    "gamePath": "./games/snow-digger/index.html",
+    "reward": {
+      "xp": 200
+    },
+    "title_de": "Reich wie Kresus",
+    "title_en": "Rich like Croesus",
+    "title_fr": "Riche comme Crésus"
+  },
+  {
+    "_index": 18,
+    "condition": {
+      "type": "brick_resistance_gte",
+      "value": 5
+    },
+    "description_de": "Beende eine Partie mit einem Ziegelstein-Widerstand von 5.",
+    "description_en": "Complete a game with a brick resistance of 5.",
+    "description_fr": "Termine une partie avec une résistance de briques de 5.",
+    "difficulty": "medium",
+    "gameEmoji": "🧱",
+    "gameId": "casse-brique",
+    "gameName": "Casse Brique",
+    "gamePath": "./games/casse-briques/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Ziegelstein-Widerstand 5",
+    "title_en": "Brick Resistance 5",
+    "title_fr": "Résistance de Briques 5"
+  },
+  {
+    "_index": 19,
+    "condition": {
+      "type": "floors_gte",
+      "value": 50
+    },
+    "description_de": "Baue einen Turm mit 50 Etagen.",
+    "description_en": "Build a tower with 50 floors.",
+    "description_fr": "Construis une tour de 50 étages.",
+    "difficulty": "medium",
+    "gameEmoji": "🏗️",
+    "gameId": "layer-pile",
+    "gameName": "Layer Pile",
+    "gamePath": "./games/layer-pile/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "50 Etagen",
+    "title_en": "50 Floors",
+    "title_fr": "50 Étages"
+  },
+  {
+    "_index": 20,
+    "condition": {
+      "type": "skiers_gte",
+      "value": 5
+    },
+    "description_de": "Entsperrt 5 Skifahrer gleichzeitig.",
+    "description_en": "Unlocks 5 skiers simultaneously.",
+    "description_fr": "Débloque 5 skieurs simultanément.",
+    "difficulty": "hard",
+    "gameEmoji": "❄️",
+    "gameId": "snow-digger",
+    "gameName": "Snow Digger",
+    "gamePath": "./games/snow-digger/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Skistation",
+    "title_en": "Ski Station",
+    "title_fr": "Station de Ski"
+  },
+  {
+    "_index": 21,
+    "condition": {
+      "config": {
+        "game": "wheel"
+      },
+      "type": "lose_all"
+    },
+    "description_de": "Verliere all deinen Geld bei der Glücksrad.",
+    "description_en": "Lose all your money on the Wheel of Fortune.",
+    "description_fr": "Perds tout ton argent à la Roue de la Fortune.",
+    "difficulty": "easy",
+    "gameEmoji": "🎰",
+    "gameId": "casino",
+    "gameName": "Casino",
+    "gamePath": "./games/casino/index.html",
+    "reward": {
+      "xp": 20
+    },
+    "title_de": "Alles Verloren",
+    "title_en": "All Lost",
+    "title_fr": "Tout Perdu"
+  },
+  {
+    "_index": 22,
+    "condition": {
+      "stat": "score",
+      "type": "beat_world_record"
+    },
+    "description_de": "Schlage den Weltrekord in Punkten.",
+    "description_en": "Beat the world record for points.",
+    "description_fr": "Bats le record du monde de points.",
+    "difficulty": "legendary",
+    "gameEmoji": "🏗️",
+    "gameId": "layer-pile",
+    "gameName": "Layer Pile",
+    "gamePath": "./games/layer-pile/index.html",
+    "reward": {
+      "xp": 300
+    },
+    "title_de": "Meister Bauter",
+    "title_en": "Master Builder",
+    "title_fr": "Maître Bâtisseur"
+  },
+  {
+    "_index": 23,
+    "condition": {
+      "config": {
+        "mode": "duo"
+      },
+      "type": "wins_gte",
+      "value": 1
+    },
+    "description_de": "Schlage deinen Gegner mindestens einmal im Duo-Modus.",
+    "description_en": "Beat your opponent at least once in duo mode.",
+    "description_fr": "Bats ton adversaire au moins une fois en mode Duo.",
+    "difficulty": "easy",
+    "gameEmoji": "🧩",
+    "gameId": "block-puzzle",
+    "gameName": "Block Puzzle",
+    "gamePath": "./games/block-puzzle/index.html",
+    "reward": {
+      "xp": 30
+    },
+    "title_de": "Sieg im Duo",
+    "title_en": "Victory in Duo",
+    "title_fr": "Victoire en Duo"
+  },
+  {
+    "_index": 24,
+    "condition": {
+      "stat": "score",
+      "type": "beat_personal_best"
+    },
+    "description_de": "Schlage deinen persönlichen Punkte-Rekord.",
+    "description_en": "Beat your personal score record.",
+    "description_fr": "Bats ton record personnel de points.",
+    "difficulty": "easy",
+    "gameEmoji": "🏗️",
+    "gameId": "layer-pile",
+    "gameName": "Layer Pile",
+    "gamePath": "./games/layer-pile/index.html",
+    "reward": {
+      "xp": 30
+    },
+    "title_de": "Punkte-Rekord",
+    "title_en": "Score Record",
+    "title_fr": "Record de Points"
+  },
+  {
+    "_index": 25,
+    "condition": {
+      "type": "finish_under_sec",
+      "value": 30
+    },
+    "description_de": "Beende ein Spiel in weniger als 30 Sekunden.",
+    "description_en": "Finish a game in less than 30 seconds.",
+    "description_fr": "Termine une partie en moins de 30 secondes.",
+    "difficulty": "hard",
+    "gameEmoji": "🧪",
+    "gameId": "ball-sort",
+    "gameName": "Ball Sort",
+    "gamePath": "./games/ball-sort/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Express Sortieren",
+    "title_en": "Express Sort",
+    "title_fr": "Tri Express"
+  },
+  {
+    "_index": 26,
+    "condition": {
+      "type": "distance_lte_m",
+      "value": 10000
+    },
+    "description_de": "Finde den genauen Ort innerhalb von 10 000 Metern.",
+    "description_en": "Find the exact location within 10 000 meters.",
+    "description_fr": "Trouve l'endroit exact à moins de 10 000 mètres près.",
+    "difficulty": "legendary",
+    "gameEmoji": "🌍",
+    "gameId": "where-am-i",
+    "gameName": "Where Am I",
+    "gamePath": "./games/where-am-i/index.html",
+    "reward": {
+      "xp": 500
+    },
+    "title_de": "In der Nähe von 10 000 Metern",
+    "title_en": "Within 10 000 Meters",
+    "title_fr": "À 10 000 Mètres Près"
+  },
+  {
+    "_index": 27,
+    "condition": {
+      "config": {
+        "minigame": "couvre_tout"
+      },
+      "type": "perfect_score"
+    },
+    "description_de": "Erreiche eine 100 %ige Punktzahl im Minispiel \"Alles bedeckt\".",
+    "description_en": "Get a 100 % score in the minigame \"Cover All\".",
+    "description_fr": "Obtiens un score de 100 % au mini-jeu \"Couvre-Tout\".",
+    "difficulty": "legendary",
+    "gameEmoji": "🎡",
+    "gameId": "funfair",
+    "gameName": "Funfair Frenzy",
+    "gamePath": "./games/funfair/index.html",
+    "reward": {
+      "xp": 500
+    },
+    "title_de": "Alles bedeckt",
+    "title_en": "Cover All",
+    "title_fr": "Couvre-Tout"
+  },
+  {
+    "_index": 28,
+    "condition": {
+      "type": "wins_gte",
+      "value": 5
+    },
+    "description_de": "Gewinne 5 Spiele gegen deinen Gegner.",
+    "description_en": "Win 5 games against your opponent.",
+    "description_fr": "Remporte 5 parties contre ton adversaire.",
+    "difficulty": "easy",
+    "gameEmoji": "⭕",
+    "gameId": "morpion",
+    "gameName": "Morpion",
+    "gamePath": "./games/morpion/index.html",
+    "reward": {
+      "xp": 30
+    },
+    "title_de": "Gewinnserie",
+    "title_en": "Winning Streak",
+    "title_fr": "Série Gagnante"
+  },
+  {
+    "_index": 29,
+    "condition": {
+      "config": {
+        "difficulty": "hard"
+      },
+      "type": "win_no_life_lost"
+    },
+    "description_de": "Beende eine Partie in Schwierigkeit Schwer ohne Leben zu verlieren.",
+    "description_en": "Complete a game in difficulty Hard without losing any lives.",
+    "description_fr": "Termine une partie en difficulté Difficile sans perdre de vie.",
+    "difficulty": "hard",
+    "gameEmoji": "🧱",
+    "gameId": "casse-brique",
+    "gameName": "Casse Brique",
+    "gamePath": "./games/casse-briques/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Ohne Fehler",
+    "title_en": "Perfect",
+    "title_fr": "Sans Faute"
+  },
+  {
+    "_index": 30,
+    "condition": {
+      "config": {
+        "difficulty": "standard",
+        "mode": "guess_shape"
+      },
+      "type": "perfect_score"
+    },
+    "description_de": "Erreiche eine perfekte Punktzahl im Modus \"Form erraten\", Schwierigkeit Standard.",
+    "description_en": "Get a perfect score in the mode \"Guess the Shape\", difficulty Standard.",
+    "description_fr": "Obtiens un score parfait en mode \"Devine la forme\", difficulté Standard.",
+    "difficulty": "medium",
+    "gameEmoji": "🌍",
+    "gameId": "geoquiz",
+    "gameName": "GeoQuiz",
+    "gamePath": "./games/geoquiz/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Geograph Standard",
+    "title_en": "Geographer Standard",
+    "title_fr": "Géographe Standard"
+  },
+  {
+    "_index": 31,
+    "condition": {
+      "type": "tickets_gte",
+      "value": 500
+    },
+    "description_de": "Sammle 500 Tickets.",
+    "description_en": "Accumulate 500 tickets.",
+    "description_fr": "Accumule 500 tickets.",
+    "difficulty": "medium",
+    "gameEmoji": "🎡",
+    "gameId": "funfair",
+    "gameName": "Funfair Frenzy",
+    "gamePath": "./games/funfair/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Ticket-Sammler",
+    "title_en": "Ticket Collector",
+    "title_fr": "Collectionneur de Tickets"
+  },
+  {
+    "_index": 32,
+    "condition": {
+      "config": {
+        "mode": "free"
+      },
+      "stat": "score",
+      "type": "beat_world_record"
+    },
+    "description_de": "Schlage den Weltrekord im Freemodus.",
+    "description_en": "Beat the world record in free mode.",
+    "description_fr": "Bats le record du monde en mode Libre.",
+    "difficulty": "legendary",
+    "gameEmoji": "🧩",
+    "gameId": "block-puzzle",
+    "gameName": "Block Puzzle",
+    "gamePath": "./games/block-puzzle/index.html",
+    "reward": {
+      "xp": 200
+    },
+    "title_de": "Weltrekord im Freemodus",
+    "title_en": "World Record in Free Mode",
+    "title_fr": "Record du Monde Libre"
+  },
+  {
+    "_index": 33,
+    "condition": {
+      "config": {
+        "paddleSize": 60
+      },
+      "type": "win_vs_ai"
+    },
+    "description_de": "Schlage die KI mit einer Plattformgröße von 60.",
+    "description_en": "Beat the AI with a paddle size set to 60.",
+    "description_fr": "Bats l'IA avec une taille de plateforme réglée à 60.",
+    "difficulty": "hard",
+    "gameEmoji": "🏓",
+    "gameId": "pong",
+    "gameName": "Pong",
+    "gamePath": "./games/pong/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Timbre-Poste-Schläger",
+    "title_en": "Timbre-Poste Paddle",
+    "title_fr": "Raquette Timbre-Poste"
+  },
+  {
+    "_index": 34,
+    "condition": {
+      "config": {
+        "speed": "insane"
+      },
+      "type": "win_vs_ai"
+    },
+    "description_de": "Schlage die KI mit der Geschwindigkeit \"Wahnsinn\" aktiviert.",
+    "description_en": "Beat the AI with the \"Insane\" speed enabled.",
+    "description_fr": "Bats l'IA avec la vitesse \"Folle\" activée.",
+    "difficulty": "hard",
+    "gameEmoji": "🏓",
+    "gameId": "pong",
+    "gameName": "Pong",
+    "gamePath": "./games/pong/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Viper-Reaktionen",
+    "title_en": "Viper Reflexes",
+    "title_fr": "Réflexes de Viper"
+  },
+  {
+    "_index": 35,
+    "condition": {
+      "config": {
+        "mode": "survival"
+      },
+      "type": "survive_sec",
+      "value": 35
+    },
+    "description_de": "Überlebe 35 Sekunden im Überlebensmodus.",
+    "description_en": "Survive for 35 seconds in survival mode.",
+    "description_fr": "Survis 35 secondes en mode Survie.",
+    "difficulty": "easy",
+    "gameEmoji": "🥊",
+    "gameId": "punch-reflex",
+    "gameName": "Punch Reflex",
+    "gamePath": "./games/punch-reflex/index.html",
+    "reward": {
+      "xp": 30
+    },
+    "title_de": "Überleben 35s",
+    "title_en": "Survival 35s",
+    "title_fr": "Survie 35s"
+  },
+  {
+    "_index": 36,
+    "condition": {
+      "config": {
+        "mode": "challenge_60s"
+      },
+      "type": "score_gte",
+      "value": 1000
+    },
+    "description_de": "Erreiche 1 000 Punkte im Modus Herausforderung 1 Minute.",
+    "description_en": "Achieve 1 000 points in the Challenge 1 Minute mode.",
+    "description_fr": "Atteins 1 000 points en mode Défi 1 minute.",
+    "difficulty": "medium",
+    "gameEmoji": "🧩",
+    "gameId": "block-puzzle",
+    "gameName": "Block Puzzle",
+    "gamePath": "./games/block-puzzle/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Herausforderung 1 Minute",
+    "title_en": "Challenge 1 Minute",
+    "title_fr": "Défi 1 Minute"
+  },
+  {
+    "_index": 37,
+    "condition": {
+      "type": "score_gte",
+      "value": 2500
+    },
+    "description_de": "Erreiche 2.500 Punkte in einem einzigen Spiel.",
+    "description_en": "Reach 2,500 points in a single game.",
+    "description_fr": "Atteins 2 500 points en une seule partie.",
+    "difficulty": "medium",
+    "gameEmoji": "🧱",
+    "gameId": "falling-blocks",
+    "gameName": "Falling Blocks",
+    "gamePath": "./games/falling-blocks/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Solide Punkte",
+    "title_en": "Solid Score",
+    "title_fr": "Score Solide"
+  },
+  {
+    "_index": 38,
+    "condition": {
+      "config": {
+        "mode": "chrono_60s"
+      },
+      "type": "avg_reaction_lte_ms",
+      "value": 300
+    },
+    "description_de": "Erreiche eine durchschnittliche Reaktionszeit von 300 ms in dem Chrono 60s-Modus.",
+    "description_en": "Achieve an average reaction time of 300 ms in the Chrono 60s mode.",
+    "description_fr": "Obtiens un temps de réaction moyen de 300 ms en mode Chrono 60s.",
+    "difficulty": "medium",
+    "gameEmoji": "🥊",
+    "gameId": "punch-reflex",
+    "gameName": "Punch Reflex",
+    "gamePath": "./games/punch-reflex/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Durchschnitt 300ms",
+    "title_en": "Average 300ms",
+    "title_fr": "Moyenne 300ms"
+  },
+  {
+    "_index": 39,
+    "condition": {
+      "config": {
+        "difficulty": "hard",
+        "mode": "guess_flag"
+      },
+      "type": "perfect_score"
+    },
+    "description_de": "Erreiche eine perfekte Punktzahl im Modus \"Flagge erraten\", Schwierigkeit Difficile.",
+    "description_en": "Get a perfect score in the mode \"Guess the Flag\", difficulty Hard.",
+    "description_fr": "Obtiens un score parfait en mode \"Devine le drapeau\", difficulté Difficile.",
+    "difficulty": "hard",
+    "gameEmoji": "🌍",
+    "gameId": "geoquiz",
+    "gameName": "GeoQuiz",
+    "gamePath": "./games/geoquiz/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Flaggenkunde Expert",
+    "title_en": "Flag Expert Expert",
+    "title_fr": "Vexillologue Expert"
+  },
+  {
+    "_index": 40,
+    "condition": {
+      "type": "shovel_level_gte",
+      "value": 6
+    },
+    "description_de": "Entsperrt die Schaufel des Niveaus 6.",
+    "description_en": "Unlocks the level 6 shovel.",
+    "description_fr": "Débloque la pelle de niveau 6.",
+    "difficulty": "hard",
+    "gameEmoji": "❄️",
+    "gameId": "snow-digger",
+    "gameName": "Snow Digger",
+    "gamePath": "./games/snow-digger/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Meister-Schaufel",
+    "title_en": "Master Shovel",
+    "title_fr": "Pelle de Maître"
+  },
+  {
+    "_index": 41,
+    "condition": {
+      "type": "surface_pct_gte",
+      "value": 90
+    },
+    "description_de": "Erreiche 90 % der aufgedeckten Fläche in einer einzigen Runde.",
+    "description_en": "Reach 90% cleared surface in a single game.",
+    "description_fr": "Atteins 90 % de surface déblayée en une seule partie.",
+    "difficulty": "medium",
+    "gameEmoji": "❄️",
+    "gameId": "snow-digger",
+    "gameName": "Snow Digger",
+    "gamePath": "./games/snow-digger/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Große Fläche",
+    "title_en": "Big Surface",
+    "title_fr": "Grande Surface"
+  },
+  {
+    "_index": 42,
+    "condition": {
+      "config": {
+        "mode": "free"
+      },
+      "stat": "score",
+      "type": "beat_personal_best"
+    },
+    "description_de": "Schlage deinen persönlichen Rekord im Freemodus.",
+    "description_en": "Beat your personal best in free mode.",
+    "description_fr": "Bats ton record personnel en mode Libre.",
+    "difficulty": "easy",
+    "gameEmoji": "🧩",
+    "gameId": "block-puzzle",
+    "gameName": "Block Puzzle",
+    "gamePath": "./games/block-puzzle/index.html",
+    "reward": {
+      "xp": 30
+    },
+    "title_de": "Persönlicher Rekord im Freemodus",
+    "title_en": "Personal Best in Free Mode",
+    "title_fr": "Record Personnel Libre"
+  },
+  {
+    "_index": 43,
+    "condition": {
+      "stat": "score",
+      "type": "beat_world_record"
+    },
+    "description_de": "Schlage den Weltrekord in Punkten.",
+    "description_en": "Beat the world record for points.",
+    "description_fr": "Bats le record du monde de points.",
+    "difficulty": "legendary",
+    "gameEmoji": "🧱",
+    "gameId": "falling-blocks",
+    "gameName": "Falling Blocks",
+    "gamePath": "./games/falling-blocks/index.html",
+    "reward": {
+      "xp": 300
+    },
+    "title_de": "Weltrekord",
+    "title_en": "World Record",
+    "title_fr": "Record du Monde"
+  },
+  {
+    "_index": 44,
+    "condition": {
+      "config": {
+        "game": "scratch_card"
+      },
+      "type": "win_streak_gte",
+      "value": 3
+    },
+    "description_de": "Erhalte 3 Mal Gewinn in Folge bei Scratch-Karten.",
+    "description_en": "Get wins 3 times in a row on scratch cards.",
+    "description_fr": "Obtiens des gains 3 fois d'affilée aux cartes à gratter.",
+    "difficulty": "medium",
+    "gameEmoji": "🎰",
+    "gameId": "casino",
+    "gameName": "Casino",
+    "gamePath": "./games/casino/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "Gewinnender Ticket ×3",
+    "title_en": "Winning Ticket ×3",
+    "title_fr": "Ticket Gagnant ×3"
+  },
+  {
+    "_index": 45,
+    "condition": {
+      "from": 10,
+      "to": 250,
+      "type": "grow_from_to"
+    },
+    "description_de": "Beginne mit 10€ und erreiche 250€.",
+    "description_en": "Start with 10€ and reach 250€.",
+    "description_fr": "Commence avec 10€ et atteins 250€.",
+    "difficulty": "hard",
+    "gameEmoji": "🎰",
+    "gameId": "casino",
+    "gameName": "Casino",
+    "gamePath": "./games/casino/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "Wenn es steigt",
+    "title_en": "When It Rises",
+    "title_fr": "Quand ça grimpe"
+  },
+  {
+    "_index": 46,
+    "condition": {
+      "config": {
+        "grid": "3x3"
+      },
+      "type": "beat_ai_expert"
+    },
+    "description_de": "Schlage die KI im Expertenmodus auf dem 3×3-Raster.",
+    "description_en": "Beat the AI in expert mode on the 3×3 grid.",
+    "description_fr": "Bats l'IA en mode Expert sur la grille 3×3.",
+    "difficulty": "medium",
+    "gameEmoji": "⭕",
+    "gameId": "morpion",
+    "gameName": "Morpion",
+    "gamePath": "./games/morpion/index.html",
+    "reward": {
+      "xp": 60
+    },
+    "title_de": "IA Gebändigt 3×3",
+    "title_en": "AI Tamed 3×3",
+    "title_fr": "IA Domptée 3×3"
+  },
+  {
+    "_index": 47,
+    "condition": {
+      "config": {
+        "grid": "5x5"
+      },
+      "type": "beat_ai_expert"
+    },
+    "description_de": "Schlage die KI im Expertenmodus auf dem 5×5-Raster.",
+    "description_en": "Beat the AI in expert mode on the 5×5 grid.",
+    "description_fr": "Bats l'IA en mode Expert sur la grille 5×5.",
+    "difficulty": "hard",
+    "gameEmoji": "⭕",
+    "gameId": "morpion",
+    "gameName": "Morpion",
+    "gamePath": "./games/morpion/index.html",
+    "reward": {
+      "xp": 100
+    },
+    "title_de": "IA Gebändigt 5×5",
+    "title_en": "AI Tamed 5×5",
+    "title_fr": "IA Domptée 5×5"
+  },
+  {
+    "_index": 48,
+    "condition": {
+      "stat": "floors",
+      "type": "beat_world_record"
+    },
+    "description_fr": "Bats le record du monde de nombre d'étages.",
+    "difficulty": "legendary",
+    "gameEmoji": "🏗️",
+    "gameId": "layer-pile",
+    "gameName": "Layer Pile",
+    "gamePath": "./games/layer-pile/index.html",
+    "reward": {
+      "xp": 300
+    },
+    "title_de": "Bester Architekt",
+    "title_en": "Best Architect",
+    "title_fr": "Meilleur Architecte"
+  },
+  {
+    "_index": 49,
+    "condition": {
+      "stat": "score",
+      "type": "beat_personal_best"
+    },
+    "description_fr": "Bats ton record personnel de points.",
+    "difficulty": "easy",
+    "gameEmoji": "🧱",
+    "gameId": "falling-blocks",
+    "gameName": "Falling Blocks",
+    "gamePath": "./games/falling-blocks/index.html",
+    "reward": {
+      "xp": 30
+    },
+    "title_de": "Neuer Rekord",
+    "title_en": "New Record",
+    "title_fr": "Nouveau Record"
+  },
+  {
+    "_index": 50,
+    "condition": {
+      "stat": "reaction_ms",
+      "type": "beat_world_record"
+    },
+    "description_de": "Schlage den Weltrekord für die schnellste Reaktionszeit.",
+    "description_en": "Beat the world record for the fastest reaction time.",
+    "description_fr": "Bats le record du monde du temps de réaction le plus court.",
+    "difficulty": "legendary",
+    "gameEmoji": "🚦",
+    "gameId": "lights-out-reflex",
+    "gameName": "Lights Out Reflex",
+    "gamePath": "./games/lights-out-reflex/index.html",
+    "reward": {
+      "xp": 300
+    },
+    "title_de": "Weltrekord",
+    "title_en": "World Record",
+    "title_fr": "Record du Monde"
+  }
+]

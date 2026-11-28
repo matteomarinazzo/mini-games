@@ -85,6 +85,7 @@ function resetFlight() { f.x = 0; f.alt = 0; f.vx = 0; f.vy = 0; f.fuel = 0; f.a
 
 function finish() {
     const dist = Math.floor(f.x), lvR = st.lv[2], earned = earn(dist, lvR), prev = st.best, isRec = dist > prev;
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'horizon', score: dist })).catch(() => {});
     st.coins += earned;
     if (isRec) st.best = dist;
     st.res = { dist, lvR, earned, rec: isRec, prev, rank: 0, wr: false, sent: false, draft: '', msg: '' };

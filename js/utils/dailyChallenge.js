@@ -247,6 +247,8 @@ export function evaluateCondition(condition, gameStats) {
         case 'score_gte':
             if (condition.config?.mode && gameStats.mode !== condition.config.mode) return false;
             return (gameStats.score ?? 0) >= condition.value;
+        case 'tile_gte':
+            return (gameStats.maxTile ?? 0) >= condition.value;
         case 'beat_world_record': {
             if (condition.stat === 'score') return !!gameStats.beatWorldRecordScore;
             if (condition.stat === 'floors') return !!gameStats.beatWorldRecordFloors;
@@ -286,6 +288,7 @@ export function evaluateCondition(condition, gameStats) {
         case 'reaction_lte_ms': return (gameStats.reactionMs ?? Infinity) <= condition.value;
         case 'balance_gte': return (gameStats.balance ?? 0) >= condition.value;
         case 'no_life_lost': return !!gameStats.noLifeLost;
+        case 'rooms_no_life_lost': return !!gameStats.noLifeLost && (gameStats.rooms ?? 0) >= condition.value;
         case 'grow_from_to': return (gameStats.startBalance ?? Infinity) <= condition.from && (gameStats.balance ?? 0) >= condition.to;
         case 'lose_all': return !!gameStats.lostAll;
         case 'finish_with_brick_resistance': return (gameStats.brickResistance ?? 0) >= condition.value;

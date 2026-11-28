@@ -237,6 +237,7 @@ function closeOverlays() { [startOverlay, rulesOverlay, pauseOverlay, gameoverOv
 const setWorldStatus = (t) => { $('goWorldStatus').textContent = t; };
 
 function finishGame() {
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'mindplay-wire', score: level })).catch(() => {});
     if (state !== 'running') return;
     state = 'over'; phase = 'idle';
     const score = level, eligible = score >= MIN_SCORE_LEVEL;

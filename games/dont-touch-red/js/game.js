@@ -218,7 +218,7 @@ function update(dt) {
         sc = mZone.k;
         if (tm <= 0 && !inZ(B)) return die('Temps écoulé');
     } else {
-        if (inZ(B)) { sc++;[A, B] = zn(me, sc); ensureWalls(sc, A, B); tm = BASE_TM; }
+        if (inZ(B)) { sc++;[A, B] = zn(me, sc); ensureWalls(sc, A, B); tm = BASE_TM; if (sc >= 5) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'dont-touch-red', score: sc })).catch(() => {}); }
         else if (tm <= 0) return die('Temps écoulé');
     }
     if (!inZ(A) && !inZ(B) && P.y < .5 && hz.some(h => quadsC(h).some(q => inQ(q, P.x, P.z)))) die('Touché par le rouge');

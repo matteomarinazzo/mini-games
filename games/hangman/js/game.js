@@ -188,6 +188,7 @@ function render() {
     $('info').textContent = info;
 
     if (done) {
+        if (!isMulti && won) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'hangman', wins: 1 })).catch(() => {});
         if (!isMulti) setEnd(won ? tr('game.win_solo') : tr('game.lose_solo', { word }), won ? 'ok' : 'bad');
         else {
             const meGuessed = pg(roomData.players[myUID])?.role === 'G';

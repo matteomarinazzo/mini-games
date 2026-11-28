@@ -288,6 +288,7 @@ function endGame() {
     state = 'over'; gameOver = true; overT = 0;
     const ms = Math.round(elapsed);
     if (ms > best) { best = ms; recBroken = true; }
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'orbit', survived: Math.floor(ms / 1000) })).catch(() => {});
     save();
     const id = runId;
     setTimeout(() => { if (id === runId) showOver(true); }, OVER_MS);

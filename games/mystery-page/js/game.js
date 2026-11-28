@@ -346,6 +346,7 @@ function revealAll() {
 }
 function win() {
     g.running = false; g.over = true; g.paused = false; cancelAnimationFrame(g.raf); setInputs(false); $('pauseBtn').disabled = false; clearGame();
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'mystery-page', wins: 1 })).catch(() => {});
     const r = { time: isMulti ? Math.max(1, Math.round(serverNow() - startAt)) : Math.round(g.elapsed), tries: g.tries, words: g.revealedKeys.size, hints: g.hints };
     revealAll(); $('giveUpBtn').hidden = true;
     $('timer').textContent = fmt(r.time);

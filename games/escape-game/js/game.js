@@ -34,6 +34,9 @@ const input = createInput(cv, { active: live, search: () => search(), lost: () =
 
 const later = [];   // actions affichées une fois le geste terminé (page lue, clé au HUD)
 function loadRoom(restore) {
+    if (!restore && run && run.n >= 4 && run.tries === 3) {
+        import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'escape-game', rooms: run.n - 1, noLifeLost: true })).catch(() => {});
+    }
     later.length = 0;
     room = makeRoom(run.seed, run.n);
     const p = run.p;
@@ -138,6 +141,10 @@ function startRun() {
 
 function finish(kind, note) {
     const rooms = run.n - 1, ms = Math.round(run.ms), rec = submitBest(rooms, ms);
+    const noLifeLost = run.tries === 3;
+    if (rooms >= 3 && noLifeLost) {
+        import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'escape-game', rooms, noLifeLost: true })).catch(() => {});
+    }
     clearRun(); run = null; room = null; later.length = 0; clearTarget(); leaving = false; shown = '';
     closeAll(); input.reset(); input.unlock();
     setWorldStatus('');

@@ -96,8 +96,15 @@ function render() {
     }));
 }
 
+let anagramWinStreak = 0;
 function finish(kind) {
     S.end = kind;
+    if (kind === 'found') {
+        anagramWinStreak++;
+        import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'anagram', winStreak: anagramWinStreak })).catch(() => {});
+    } else {
+        anagramWinStreak = 0;
+    }
     sel = -1;
     render();
     const t = fmt(cur());

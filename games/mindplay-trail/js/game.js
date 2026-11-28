@@ -303,6 +303,7 @@ function resumeGame() {
 }
 
 function finishGame() {
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'mindplay-trail', score: level })).catch(() => {});
     if (state !== 'running') return;
     state = 'over'; phase = 'idle';
     const result = { level, duration: Math.round(elapsed), rounds: roundsWon };

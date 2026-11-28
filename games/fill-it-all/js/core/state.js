@@ -77,6 +77,7 @@ function win() {
     state.result = { coups: r.coups, par: r.par, temps: t, pieces, doubled, record, run: r };
     state.run = null;
     persist();
+    import('../../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'fill-it-all', wins: 1 })).catch(() => {});
 }
 
 export function move(dx, dy) {

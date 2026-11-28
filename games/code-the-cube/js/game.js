@@ -204,6 +204,7 @@ function win(chars) {
     if (p == null || chars < p) { sv.done[lv.id] = chars; save(sv); meta(); }
     if (won) return;
     won = 1; view = 1; setLbl(); flashT = 1.6;
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'code-the-cube', wins: 1 })).catch(() => {});
     if (matchMedia('(pointer:coarse)').matches) ta.blur();
     setTimeout(() => { won = 2; openEnd(chars); }, 1700);
 }

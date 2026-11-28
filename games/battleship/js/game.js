@@ -942,6 +942,7 @@ function markSunk(shipId, fleet, gridType) {
 function triggerGameOver(won) {
     if (isGameOver) return;
     isGameOver = true;
+    if (won) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'battleship', wins: 1 })).catch(() => {});
 
     endEmoji.textContent = won ? '🏆' : '💀';
     endTitle.textContent = won ? 'VICTOIRE !' : 'DÉFAITE…';

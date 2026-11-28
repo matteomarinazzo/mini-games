@@ -253,6 +253,7 @@ $('ei').onclick = async e => {
 function endGame() {
   pz = 1; show('pa', 0);
   const w = S.st === 'won', par = 60 * (M.starts.length - 1), m = S.t / 60 | 0, s = String(S.t % 60 | 0).padStart(2, '0');
+  if (w) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'overrun', wonVsAi: true })).catch(() => {});
   const gn = S.up.gain || 1, fc = FAC[M.id];
   const base = w ? Math.min(100, Math.max(50, Math.round(100 - 50 * S.t / par))) : Math.min(30, Math.round(30 * S.t / par)), pay = Math.round(base * fc * gn);
   if (S.paid == null || pay > S.paid) {

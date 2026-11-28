@@ -143,8 +143,11 @@ function doMove(i, q, rem = null, speed = 0) {
     if (D.used >= D.limit) endRun();
 }
 
+let tjSessionWins = 0;
 async function win(exitMs = 0) {
     mode = 'won';
+    tjSessionWins++;
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'traffic-jam', wins: tjSessionWins })).catch(() => {});
     const gain = D.limit - D.used, lvl = D.level;
     D.score += gain; D.level++;
     D.vehicles = null; D.history = []; D.used = 0; D.limit = 0;

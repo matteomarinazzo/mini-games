@@ -272,6 +272,7 @@ function doMove(dir) {
 
 function endGame() {
     gameOver = true; state = 'over';
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: '2048', maxTile })).catch(() => {});
     setStatus('Plus aucun mouvement !', 'bad');
     const id = runId;
     setTimeout(() => { if (id === runId) showOver(true); }, OVER_DELAY_MS);

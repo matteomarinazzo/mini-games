@@ -42,6 +42,7 @@ function cross(c) {
 }
 
 function win(c, oldL0) {
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'endless-hall', wins: 1 })).catch(() => {});
     lastMs = Math.round(S.chrono.ms);
     const nb = saveBest(lastMs);
     $('winTime').textContent = fmt(lastMs);

@@ -221,11 +221,25 @@ function updateFloatingTexts() {
 }
 
 // ── HUD ───────────────────────────────────────────────────────
+let _lastDailyCheck = 0;
+function checkSnowDaily(pct) {
+  const now = Date.now();
+  if (now - _lastDailyCheck < 1500) return;
+  _lastDailyCheck = now;
+  import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({
+    gameId: 'snow-digger',
+    coins: Math.max(state.coins, state.totalCoinsEarned || 0),
+    surfacePct: pct,
+    shovelLevel: state.shovelLevel,
+    skiers: state.skierUnlocked ? skierCount(state) : 0,
+  })).catch(() => {});
+}
 function updateHUD() {
   elCoins.textContent = fmt(state.coins);
   const pct = getClearedPercent();
   elPct.textContent = pct + '%';
   elPctFill.style.width = pct + '%';
+  checkSnowDaily(pct);
 }
 
 function updateSkierPill() {

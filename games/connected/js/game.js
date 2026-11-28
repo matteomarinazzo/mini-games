@@ -316,6 +316,7 @@ function checkWin() {
     if (G.paths.some(P => !P.length) || total !== G.n * G.n) return;
     G.won = true;
     save();
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'connected', wins: 1 })).catch(() => {});
     grid.classList.add('win');
     setStatus('Grille résolue !', 'good');
     const my = runId, ms = Math.max(1, Math.round(G.elapsed)), n = G.n, diff = G.diff;

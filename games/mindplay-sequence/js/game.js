@@ -404,6 +404,7 @@ function resumeGame() {
 function setWorldStatus(text) { $('goWorldStatus').textContent = text; }
 
 function finishGame() {
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'mindplay-sequence', score: level })).catch(() => {});
     if (state !== 'running') return;
     state = 'over';
     phase = 'idle';

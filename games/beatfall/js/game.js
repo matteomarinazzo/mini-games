@@ -148,6 +148,7 @@ function die() {
   S.nr = { t: S.ms > best.t, s: S.score > best.s };
   if (S.nr.t) best.t = Math.round(S.ms); if (S.nr.s) best.s = S.score;
   saveRec(); save(); board.classList.add('lose');
+  import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'beatfall', score: S.score })).catch(() => {});
   const id = runId; setTimeout(() => { if (id === runId && mode === 'over') showOver(true); }, 700);
 }
 function showOver(check) {

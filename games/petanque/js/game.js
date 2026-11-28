@@ -54,6 +54,7 @@
   }
   function showEnd() {
     const d = run.d, r = run.res, g = $('eGoal'), bn = $('bNext'), nx = NXT;
+    if (r.beaten) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'petanque', wins: 1 })).catch(() => {});
     $('eTot').textContent = `Moyenne : ${f2(r.avg)}`;
     $('eSub').textContent = d.map((v, i) => `Boule ${i + 1} : ${f2(v)}${run.balls[i].out ? ' (hors terrain)' : ''}`).join('\n');
     g.className = 'goal ' + (r.beaten ? 'ok' : 'ko');

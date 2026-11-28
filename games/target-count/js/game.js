@@ -288,6 +288,7 @@ function showEndNote(text) { $('winNote').textContent = text; $('winNote').hidde
 async function win() {
     state = 'won'; sel = null;
     const lvl = level, tenths = Math.max(1, Math.floor(elapsed * 10));
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'target-count', finishedInSec: Math.floor(elapsed) })).catch(() => {});
     const { isRecord } = recordTime(data, lvl, tenths);
     if (isRecord) saveData(store, data);
     refreshBest();

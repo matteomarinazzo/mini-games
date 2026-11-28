@@ -97,7 +97,10 @@ function record() {
   if (g.left) return;
   const m = me(), P = { uid: g.uids[m], name: g.names[m] }, Q = { uid: g.uids[1 - m], name: g.names[1 - m] }, w = g.w, key = ROOM + ':' + g.rd;
   if (ONLINE ? S.stats().done === key : g.counted) return;
-  if (OPP === 'cpu') S.recAI(M.id, g.level, w === 2 ? 'd' : w === 0 ? 'w' : 'l');
+  if (OPP === 'cpu') {
+    S.recAI(M.id, g.level, w === 2 ? 'd' : w === 0 ? 'w' : 'l');
+    if (w === 0) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'four-in-a-row', wonVsAi: true })).catch(() => {});
+  }
   else S.recPair(M.id, ONLINE ? 'online' : 'local', P, Q, w === 2 ? -1 : w === m ? 0 : 1);
   if (ONLINE) S.setDone(key); else g.counted = 1;
 }

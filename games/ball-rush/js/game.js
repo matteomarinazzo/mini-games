@@ -517,6 +517,7 @@ async function gameOver() {
 
     // Meilleur score personnel (cache local)
     const isPersonalBest = score > bestScore;
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'ball-rush', score })).catch(() => {});
     if (isPersonalBest) { bestScore = score; saveCache({ best: bestScore }); }
     bestValEl.textContent = bestScore;
 

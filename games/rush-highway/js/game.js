@@ -321,6 +321,7 @@ function gameOver(reason = 'crash') {
     render();
     stopLoop();
     if (!r) return;
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'rush-highway', score: r.distM })).catch(() => {});
     $('ovIcon').textContent = reason === 'battery' ? '🔋' : '💥';
     $('ovTitle').textContent = reason === 'battery' ? 'Batterie à plat !' : 'Accident !';
     $('ovDist').textContent = fmt(r.distM) + ' m';

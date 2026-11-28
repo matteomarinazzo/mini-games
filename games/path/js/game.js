@@ -263,6 +263,7 @@ function showWorldStat(lvl) { const w = RC.getWorldCache(store, lvl); $('winWorl
 
 async function win() {
     state = 'won'; gest = null; clearSave();
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'path', wins: 1 })).catch(() => {});
     boardEl.classList.add('locked');
     const lvl = g.level, ms = Math.max(1, Math.floor(g.ms));
     const isRecord = RC.setBest(store, lvl, ms);

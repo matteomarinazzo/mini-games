@@ -298,6 +298,7 @@ function endGame() {
     gameOver = true; state = 'over';
     const ms = Math.round(elapsed);
     recS = score > best.score; recT = ms > best.ms;
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'balloon-rise', score })).catch(() => {});
     if (recS) best.score = score;
     if (recT) best.ms = ms;
     save();

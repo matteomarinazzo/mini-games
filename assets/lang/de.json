@@ -392,6 +392,10 @@
             "cut-the-path": {
                 "name": "Cut the Path",
                 "description": "Setze eine Mauer oder geh ein Feld vor: Erreiche als Erster die gegenüberliegende Seite, ohne den Weg jemals ganz zu versperren. Zu zweit, zu dritt oder zu viert, solo gegen die KI oder online, mit einem 2-gegen-2-Modus."
+            },
+            "overrun": {
+                "name": "Overrun",
+                "description": "Ziehe deine Scheibe, um deine Truppen von Region zu Region zu schicken, erobere benachbarte Gebiete und besiege die KIs. Mehrere Karten, Upgrades im Shop und KIs, die mit jedem Sieg stärker werden."
             }
         },
         "badges": {

@@ -392,6 +392,10 @@
             "cut-the-path": {
                 "name": "Cut the Path",
                 "description": "Place a wall or step forward: reach the opposite side before the others, without ever fully blocking the path. For 2, 3 or 4 players, solo against the AI or online, with a 2 vs 2 mode."
+            },
+            "overrun": {
+                "name": "Overrun",
+                "description": "Drag your disc to send your troops from region to region, capture neighboring territories and beat the AIs. Multiple maps, upgrades in the shop, and AIs that get stronger with every win."
             }
         },
         "badges": {

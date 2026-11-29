@@ -3,8 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Netwalk – Tourne les câbles jusqu’à tout allumer | Mini‑Games</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Netwalk – Tourne les câbles jusqu’à tout allumer | Replay Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="description" content="Tourne les câbles pour allumer tout le réseau, sans fil dans le vide.">
     <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
     <link rel="canonical" href="https://mini-games.ch/games/netwalk/" />
@@ -12,17 +13,17 @@
     <link rel="stylesheet" href="css/game.css">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Netwalk – Tourne les câbles jusqu’à tout allumer | Mini‑Games">
+    <meta property="og:title" content="Netwalk – Tourne les câbles jusqu’à tout allumer | Replay Games">
     <meta property="og:description" content="Tourne les câbles pour allumer tout le réseau, sans fil dans le vide.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mini-games.ch/games/netwalk/">
     <meta property="og:image" content="https://mini-games.ch/assets/logos/netwalk.webp">
-    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:site_name" content="Replay Games">
     <meta property="og:locale" content="fr_CH">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Netwalk – Tourne les câbles jusqu’à tout allumer | Mini‑Games">
+    <meta name="twitter:title" content="Netwalk – Tourne les câbles jusqu’à tout allumer | Replay Games">
     <meta name="twitter:description" content="Tourne les câbles pour allumer tout le réseau, sans fil dans le vide.">
     <meta name="twitter:image" content="https://mini-games.ch/assets/logos/netwalk.webp">
 
@@ -38,7 +39,7 @@
       "operatingSystem": "Any",
       "genre": ["Puzzle Game", "Singleplayer"],
       "inLanguage": "fr",
-      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
     }
     </script>
 
@@ -79,10 +80,12 @@
             <h1 class="start-title">Netwalk</h1>
             <p class="start-text">Tourne les câbles jusqu’à tout allumer.</p>
             <div class="diff-row" id="diffRow" role="group" aria-label="Difficulté">
-                <button class="diff-btn selected" data-level="facile" aria-pressed="true">Facile<span>5×5</span></button>
+                <button class="diff-btn selected" data-level="facile"
+                    aria-pressed="true">Facile<span>5×5</span></button>
                 <button class="diff-btn" data-level="moyen" aria-pressed="false">Moyen<span>7×7</span></button>
                 <button class="diff-btn" data-level="difficile" aria-pressed="false">Difficile<span>9×9</span></button>
-                <button class="diff-btn" data-level="perso" aria-pressed="false">Personnaliser<span>5 à 50</span></button>
+                <button class="diff-btn" data-level="perso" aria-pressed="false">Personnaliser<span>5 à
+                        50</span></button>
             </div>
             <div class="custom" id="customBox" hidden>
                 <div class="field">
@@ -127,8 +130,10 @@
             <div class="final-stats">
                 <div class="stat-row"><span>Temps</span><span class="stat-val" id="winTime">0:00</span></div>
                 <div class="stat-row"><span>Tours</span><span class="stat-val" id="winTurns">0</span></div>
-                <div class="stat-row" id="rowBest"><span>Meilleur temps</span><span class="stat-val" id="winRecTime">–</span></div>
-                <div class="stat-row" id="rowWorld"><span>Record mondial</span><span class="stat-val" id="winWorld">–</span></div>
+                <div class="stat-row" id="rowBest"><span>Meilleur temps</span><span class="stat-val"
+                        id="winRecTime">–</span></div>
+                <div class="stat-row" id="rowWorld"><span>Record mondial</span><span class="stat-val"
+                        id="winWorld">–</span></div>
                 <div class="stat-row"><span>Mode</span><span class="stat-val" id="winMode">Facile</span></div>
             </div>
             <div class="pause-menu">
@@ -152,13 +157,15 @@
             <section class="records-section">
                 <h3>👤 Mon meilleur temps</h3>
                 <div class="record-grid">
-                    <div class="record-card"><span class="rc-label">Meilleur temps</span><span class="rc-value" id="recBest">–</span></div>
+                    <div class="record-card"><span class="rc-label">Meilleur temps</span><span class="rc-value"
+                            id="recBest">–</span></div>
                 </div>
             </section>
             <section class="records-section">
                 <h3>🌍 Record mondial</h3>
                 <div class="record-grid">
-                    <div class="record-card global"><span class="rc-label">Record mondial</span><span class="rc-value" id="recWorld">–</span></div>
+                    <div class="record-card global"><span class="rc-label">Record mondial</span><span class="rc-value"
+                            id="recWorld">–</span></div>
                 </div>
                 <div class="connection-status" id="recStatus">Synchronisation...</div>
             </section>
@@ -172,10 +179,15 @@
             <h2>📖 Règles de Netwalk</h2>
             <section>
                 <ul>
-                    <li>Chaque case est un câble. Un tap le tourne d’un quart. Le bouton <strong>Sens</strong> inverse le tap.</li>
-                    <li>Le clic molette, ou l’appui long, grise une case pour la bloquer. Ça ne dit pas qu’elle est juste. Recommence pour la libérer. Une boucle alimentée passe en rouge : c’est un court-circuit.</li>
-                    <li>Le courant part du serveur, au centre. Une case allumée le touche. Une case éteinte ne l’atteint pas.</li>
-                    <li>Tu peux casser le réseau. C’est gagné quand tout est allumé, sans boucle, et qu’aucun câble ne part dans le vide.</li>
+                    <li>Chaque case est un câble. Un tap le tourne d’un quart. Le bouton <strong>Sens</strong> inverse
+                        le tap.</li>
+                    <li>Le clic molette, ou l’appui long, grise une case pour la bloquer. Ça ne dit pas qu’elle est
+                        juste. Recommence pour la libérer. Une boucle alimentée passe en rouge : c’est un court-circuit.
+                    </li>
+                    <li>Le courant part du serveur, au centre. Une case allumée le touche. Une case éteinte ne l’atteint
+                        pas.</li>
+                    <li>Tu peux casser le réseau. C’est gagné quand tout est allumé, sans boucle, et qu’aucun câble ne
+                        part dans le vide.</li>
                     <li><strong>Bords reliés</strong> : la gauche rejoint la droite, le haut rejoint le bas.</li>
                 </ul>
             </section>
@@ -226,7 +238,8 @@
                     stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10" />
                     <line x1="2" y1="12" x2="22" y2="12" />
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                 </svg>
             </button>
             <button class="icon-btn" id="pauseBtn" title="Pause">

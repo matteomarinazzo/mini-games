@@ -53,7 +53,7 @@
         "sound": "Sound",
         "about": "About",
         "contact": "Contact",
-        "ads_support": "Support Mini Games",
+        "ads_support": "Support Replay Games",
         "ads_message": "A small ad helps us keep the platform free!",
         "ad_video_title": "Rewarded Ad",
         "ad_video_desc": "Watch the video to the end to unlock your reward.",
@@ -477,15 +477,15 @@
         "back": "Back",
         "online": "Online",
         "offline": "Offline",
-        "title": "About Mini Games",
+        "title": "About Replay Games",
         "subtitle": "A passion for games, a platform for everyone",
         "mission_title": "Our Mission",
-        "mission_p1": "Mini Games was born from a simple passion: <strong>creating fun and accessible games for everyone</strong>. We believe the best gaming moments are those we share, whether for a few minutes of relaxation or hours of challenge.",
+        "mission_p1": "Replay Games was born from a simple passion: <strong>creating fun and accessible games for everyone</strong>. We believe the best gaming moments are those we share, whether for a few minutes of relaxation or hours of challenge.",
         "mission_p2": "Each game is accessible for free and without pay-to-win mechanics. To maintain our servers and keep creating new challenges, we integrate a few advertisements. We strive to balance them so that your gaming enjoyment remains our top priority.",
         "story": "Our Story & Evolution",
         "milestone_1_badge": "Phase 1 • Origins",
         "milestone_1_title": "Genesis & Web Arcade",
-        "milestone_1_desc": "Launch of Mini Games with a strong promise: instant, free games with no intrusive mechanics. Introduction of our first classics like <strong>Snow Digger</strong> and <strong>Tic Tac Toe</strong>, powered by a <strong>PWA</strong> architecture that works anywhere, even 100% offline.",
+        "milestone_1_desc": "Launch of Replay Games with a strong promise: instant, free games with no intrusive mechanics. Introduction of our first classics like <strong>Snow Digger</strong> and <strong>Tic Tac Toe</strong>, powered by a <strong>PWA</strong> architecture that works anywhere, even 100% offline.",
         "milestone_1_tag1": "PWA & Offline Mode",
         "milestone_1_tag2": "Retro Arcade",
         "milestone_1_tag3": "Zero Download",
@@ -515,7 +515,7 @@
         "milestone_5_tag3": "3D Billiards & Trivia",
         "milestone_6_badge": "Phase 6 • Vision",
         "milestone_6_title": "Looking Ahead",
-        "milestone_6_desc": "Mini Games never stops evolving! We continue crafting fresh game concepts, refining mobile performance, and developing exciting new competitive and co-op modes. The adventure is just beginning.",
+        "milestone_6_desc": "Replay Games never stops evolving! We continue crafting fresh game concepts, refining mobile performance, and developing exciting new competitive and co-op modes. The adventure is just beginning.",
         "milestone_6_tag1": "Upcoming Games",
         "milestone_6_tag2": "Competitive Modes",
         "milestone_6_tag3": "Continuous Innovation",
@@ -537,7 +537,7 @@
         "contact_btn": "Send an email",
         "privacy_title": "Privacy",
         "privacy_p": "We respect your privacy. To learn more, check our privacy policy.",
-        "footer": "Made with ❤️ in Switzerland · © 2026 Mini Games · Version :"
+        "footer": "Made with ❤️ in Switzerland · © 2026 Replay Games · Version :"
     },
     "privacy": {
         "button": "Privacy"
@@ -875,9 +875,9 @@
     },
     "minesweeper": {
         "meta": {
-            "title": "Minesweeper – Solo & Multiplayer | Mini‑Games",
+            "title": "Minesweeper – Solo & Multiplayer | Replay Games",
             "description": "Solo or real-time multiplayer Minesweeper. Reveal cells, plant flags and dominate the grid before your opponent!",
-            "og_title": "Multiplayer Minesweeper | Mini‑Games.ch",
+            "og_title": "Multiplayer Minesweeper | Replay Games.ch",
             "og_description": "Face an opponent in real time on the same minefield. Who will survive the longest?",
             "game_name": "MINESWEEPER"
         },
@@ -982,9 +982,9 @@
     },
     "hangman": {
         "meta": {
-            "title": "Hangman – Guess the word | Mini‑Games",
-            "game_title": "Game in progress – Hangman | Mini‑Games",
-            "description": "Hangman game: guess the word letter by letter before the 10th mistake. Play solo offline or with a friend online on Mini‑Games."
+            "title": "Hangman – Guess the word | Replay Games",
+            "game_title": "Game in progress – Hangman | Replay Games",
+            "description": "Hangman game: guess the word letter by letter before the 10th mistake. Play solo offline or with a friend online on Replay Games."
         },
         "menu": {
             "home": "Home",

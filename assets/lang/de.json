@@ -53,7 +53,7 @@
         "sound": "Ton",
         "about": "Über",
         "contact": "Kontakt",
-        "ads_support": "Unterstütze Mini Games",
+        "ads_support": "Unterstütze Replay Games",
         "ads_message": "Eine kleine Werbung hilft uns, die Plattform kostenlos zu halten!",
         "ad_video_title": "Belohnungswerbung",
         "ad_video_desc": "Schau das Video bis zum Ende, um deine Belohnung freizuschalten.",
@@ -477,15 +477,15 @@
         "back": "Zurück",
         "online": "Online",
         "offline": "Offline",
-        "title": "Über Mini Games",
+        "title": "Über Replay Games",
         "subtitle": "Eine Leidenschaft für Spiele, eine Plattform für alle",
         "mission_title": "Unsere Mission",
-        "mission_p1": "Mini Games entstand aus einer einfachen Leidenschaft: <strong>unterhaltsame und zugängliche Spiele für alle zu schaffen</strong>. Wir glauben, dass die besten Spielmomente die sind, die man teilt – ob für ein paar Minuten Entspannung oder stundenlange Herausforderungen.",
+        "mission_p1": "Replay Games entstand aus einer einfachen Leidenschaft: <strong>unterhaltsame und zugängliche Spiele für alle zu schaffen</strong>. Wir glauben, dass die besten Spielmomente die sind, die man teilt – ob für ein paar Minuten Entspannung oder stundenlange Herausforderungen.",
         "mission_p2": "Jedes Spiel ist kostenlos zugänglich und kommt ohne Pay-to-Win-Mechaniken aus. Um unsere Server zu finanzieren und weiterhin neue Herausforderungen zu entwickeln, binden wir einige Werbeanzeigen ein. Wir bemühen uns um eine ausgewogene Balance, damit dein Spielvergnügen unsere oberste Priorität bleibt.",
         "story": "Unsere Geschichte & Entwicklung",
         "milestone_1_badge": "Phase 1 • Ursprung",
         "milestone_1_title": "Die Anfänge & Web-Arcade",
-        "milestone_1_desc": "Start von Mini Games mit einem klaren Versprechen: sofort spielbare, kostenlose Spiele ohne aufdringliche Mechaniken. Einführung der ersten Klassiker wie <strong>Snow Digger</strong> und <strong>Tic Tac Toe</strong>, basierend auf einer <strong>PWA</strong>-Architektur für 100% Offline-Spielbarkeit.",
+        "milestone_1_desc": "Start von Replay Games mit einem klaren Versprechen: sofort spielbare, kostenlose Spiele ohne aufdringliche Mechaniken. Einführung der ersten Klassiker wie <strong>Snow Digger</strong> und <strong>Tic Tac Toe</strong>, basierend auf einer <strong>PWA</strong>-Architektur für 100% Offline-Spielbarkeit.",
         "milestone_1_tag1": "PWA & Offline-Modus",
         "milestone_1_tag2": "Retro-Arcade",
         "milestone_1_tag3": "Ohne Download",
@@ -515,7 +515,7 @@
         "milestone_5_tag3": "3D-Billard & Wissen",
         "milestone_6_badge": "Phase 6 • Zukunft",
         "milestone_6_title": "Blick in die Zukunft",
-        "milestone_6_desc": "Mini Games entwickelt sich unermüdlich weiter! Wir arbeiten an neuen Spielkonzepten, optimieren die Performance auf allen Geräten und bereiten neue kompetitive und kooperative Spielmodi vor. Die Reise hat gerade erst begonnen.",
+        "milestone_6_desc": "Replay Games entwickelt sich unermüdlich weiter! Wir arbeiten an neuen Spielkonzepten, optimieren die Performance auf allen Geräten und bereiten neue kompetitive und kooperative Spielmodi vor. Die Reise hat gerade erst begonnen.",
         "milestone_6_tag1": "Neue Spiele in Arbeit",
         "milestone_6_tag2": "Kompetitive Modi",
         "milestone_6_tag3": "Ständige Innovation",
@@ -537,7 +537,7 @@
         "contact_btn": "E-Mail senden",
         "privacy_title": "Datenschutz",
         "privacy_p": "Wir respektieren Ihre Privatsphäre. Um mehr zu erfahren, lesen Sie unsere Datenschutzerklärung.",
-        "footer": "Made with ❤️ in Switzerland · © 2026 Mini Games · Version :"
+        "footer": "Made with ❤️ in Switzerland · © 2026 Replay Games · Version :"
     },
     "privacy": {
         "button": "Datenschutz"
@@ -875,9 +875,9 @@
     },
     "minesweeper": {
         "meta": {
-            "title": "Minensuchboot – Solo & Mehrspieler | Mini‑Games",
+            "title": "Minensuchboot – Solo & Mehrspieler | Replay Games",
             "description": "Minensuchboot solo oder in Echtzeit mit Gegner. Deckt Felder auf, setzt Flaggen und beherrscht das Feld vor deinem Gegner!",
-            "og_title": "Minensuchboot Mehrspieler | Mini‑Games.ch",
+            "og_title": "Minensuchboot Mehrspieler | Replay Games.ch",
             "og_description": "Tritt in Echtzeit auf demselben Minenfeld gegen einen Gegner an. Wer überlebt am längsten?",
             "game_name": "MiNENSUCHBOOT"
         },
@@ -982,9 +982,9 @@
     },
     "hangman": {
         "meta": {
-            "title": "Galgenmännchen – Errate das Wort | Mini‑Games",
-            "game_title": "Spiel läuft – Galgenmännchen | Mini‑Games",
-            "description": "Galgenmännchen: Errate das Wort Buchstabe für Buchstabe vor dem 10. Fehler. Solo offline oder zu zweit online auf Mini‑Games."
+            "title": "Galgenmännchen – Errate das Wort | Replay Games",
+            "game_title": "Spiel läuft – Galgenmännchen | Replay Games",
+            "description": "Galgenmännchen: Errate das Wort Buchstabe für Buchstabe vor dem 10. Fehler. Solo offline oder zu zweit online auf Replay Games."
         },
         "menu": {
             "home": "Startseite",

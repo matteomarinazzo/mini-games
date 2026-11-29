@@ -6,6 +6,8 @@
             "version": "1.75.2026-11-29",
             "date": "2026-11-29",
             "changes": [
+                "Mini-Games devient Replay Games sur toutes les pages",
+                "Forge Clicker V1 (non publié)",
                 "Ajout d'une page de top 10 des meilleurs jeu de Replay Games",
                 "Fichiers CSS de la racines déplacés dans /css"
             ]

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Compte Cible – Atteins la cible | Mini‑Games</title>
+    <title>Compte Cible – Atteins la cible | Replay Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="robots" content="index, follow">
 
@@ -11,22 +11,22 @@
     <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
     <meta name="description"
-        content="Jouez gratuitement à Compte Cible sur Mini‑Games. Trouvez l'expression qui donne exactement la cible avec les nombres tirés, le plus vite possible !">
+        content="Jouez gratuitement à Compte Cible sur Replay Games. Trouvez l'expression qui donne exactement la cible avec les nombres tirés, le plus vite possible !">
 
     <link rel="canonical" href="https://mini-games.ch/games/target-count/" />
 
     <!-- Open Graph (og:image / twitter:image volontairement absents : visuel assets/logos/target-count.webp à créer) -->
-    <meta property="og:title" content="Compte Cible – Atteins la cible | Mini‑Games">
+    <meta property="og:title" content="Compte Cible – Atteins la cible | Replay Games">
     <meta property="og:description"
         content="Construisez l'expression qui donne exactement la cible avec les nombres tirés, le plus vite possible !">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mini-games.ch/games/target-count/">
-    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:site_name" content="Replay Games">
     <meta property="og:locale" content="fr_CH">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Compte Cible – Atteins la cible | Mini‑Games">
+    <meta name="twitter:title" content="Compte Cible – Atteins la cible | Replay Games">
     <meta name="twitter:description"
         content="Construisez l'expression qui donne exactement la cible avec les nombres tirés, le plus vite possible !">
 
@@ -42,7 +42,7 @@
       "operatingSystem": "Any",
       "genre": ["Puzzle Game", "Educational Game", "Singleplayer"],
       "inLanguage": "fr",
-      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
     }
     </script>
 
@@ -90,13 +90,15 @@
         <div class="modal start-modal">
             <div class="gameover-emoji">🎯</div>
             <h2 class="start-title">Compte Cible</h2>
-            <p class="start-text">Combine les <strong>nombres tirés</strong> avec des opérations pour obtenir exactement la
+            <p class="start-text">Combine les <strong>nombres tirés</strong> avec des opérations pour obtenir exactement
+                la
                 <strong>cible</strong>.<br>Plus tu es rapide, mieux c'est !
             </p>
             <p class="start-keys">Choisis un nombre ou une opération, puis touche une case<br>(ou glisse-la à la
                 souris). Échap : pause</p>
             <div class="diff-row" id="diffRow" role="group" aria-label="Mode de difficulté">
-                <button class="diff-btn selected" data-level="easy" aria-pressed="true">Facile<span>+ − × ÷</span></button>
+                <button class="diff-btn selected" data-level="easy" aria-pressed="true">Facile<span>+ − ×
+                        ÷</span></button>
                 <button class="diff-btn" data-level="medium" aria-pressed="false">Moyen<span>x² x³ √</span></button>
                 <button class="diff-btn" data-level="hard" aria-pressed="false">Difficile<span>0–99</span></button>
             </div>
@@ -127,7 +129,8 @@
             <div class="end-expr" id="winExpr"></div>
 
             <div class="final-stats">
-                <div class="stat-row" id="rowTime"><span>Temps</span><span class="stat-val" id="winTime">0:00.0</span></div>
+                <div class="stat-row" id="rowTime"><span>Temps</span><span class="stat-val" id="winTime">0:00.0</span>
+                </div>
                 <div class="stat-row"><span>Meilleur temps</span><span class="stat-val" id="winRecTime">–</span></div>
                 <div class="stat-row"><span>Record mondial</span><span class="stat-val" id="winWorld">–</span></div>
                 <div class="stat-row"><span>Mode</span><span class="stat-val" id="winMode">Facile</span></div>
@@ -156,7 +159,8 @@
             <section>
                 <h3>🔢 Les nombres</h3>
                 <ul>
-                    <li>Les <strong>nombres tirés</strong> (4 en Facile et Moyen, 6 en Difficile) doivent tous être utilisés <strong>au moins une
+                    <li>Les <strong>nombres tirés</strong> (4 en Facile et Moyen, 6 en Difficile) doivent tous être
+                        utilisés <strong>au moins une
                             fois</strong>.</li>
                     <li>Un nombre peut être <strong>réutilisé</strong> : ajoute des cases avec <strong>+ case</strong>
                         (jusqu'à 10 cases).</li>

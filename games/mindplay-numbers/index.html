@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mindplay : Nombres – Jeu de mémoire de nombres | Mini‑Games</title>
+    <title>Mindplay : Nombres – Jeu de mémoire de nombres | Replay Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="robots" content="index, follow">
 
@@ -11,23 +11,22 @@
     <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
     <meta name="description"
-        content="Jouez gratuitement à Mindplay : Nombres sur Mini‑Games. Mémorisez le nombre qui s'affiche brièvement, retapez-le sans la moindre erreur et grimpez de niveau !">
+        content="Jouez gratuitement à Mindplay : Nombres sur Replay Games. Mémorisez le nombre qui s'affiche brièvement, retapez-le sans la moindre erreur et grimpez de niveau !">
 
     <link rel="canonical" href="https://mini-games.ch/games/mindplay-numbers/" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Mindplay : Nombres – Jeu de mémoire de nombres | Mini‑Games">
-    <meta property="og:description"
-        content="Mémorisez le nombre, retapez-le sans erreur et battez le record mondial !">
+    <meta property="og:title" content="Mindplay : Nombres – Jeu de mémoire de nombres | Replay Games">
+    <meta property="og:description" content="Mémorisez le nombre, retapez-le sans erreur et battez le record mondial !">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mini-games.ch/games/mindplay-numbers/">
     <meta property="og:image" content="https://mini-games.ch/assets/logos/mindplay-numbers.webp">
-    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:site_name" content="Replay Games">
     <meta property="og:locale" content="fr_CH">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mindplay : Nombres – Jeu de mémoire de nombres | Mini‑Games">
+    <meta name="twitter:title" content="Mindplay : Nombres – Jeu de mémoire de nombres | Replay Games">
     <meta name="twitter:description"
         content="Mémorisez le nombre, retapez-le sans erreur et battez le record mondial !">
     <meta name="twitter:image" content="https://mini-games.ch/assets/logos/mindplay-numbers.webp">
@@ -44,7 +43,7 @@
       "operatingSystem": "Any",
       "genre": ["Puzzle Game", "Memory Game", "Singleplayer"],
       "inLanguage": "fr",
-      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
     }
     </script>
 
@@ -71,7 +70,8 @@
             <div class="gameover-emoji">🔢</div>
             <h2 class="start-title">Mindplay : Nombres</h2>
             <p class="start-text">Un nombre s'affiche <strong>quelques instants</strong>, puis disparaît.<br>
-                <strong>Retape-le</strong>, chiffre pour chiffre, <strong>sans aucune erreur</strong>.</p>
+                <strong>Retape-le</strong>, chiffre pour chiffre, <strong>sans aucune erreur</strong>.
+            </p>
             <p class="start-keys">Clavier ou pavé numérique · Entrée pour valider · Échap pour la pause</p>
             <button class="btn-sky" id="playBtn">Jouer</button>
             <br><br>
@@ -88,15 +88,18 @@
                 <h3>🎯 Objectif</h3>
                 <ul>
                     <li>Atteins le <strong>niveau le plus élevé</strong> possible.</li>
-                    <li>Une seule erreur et la partie est <strong>terminée</strong> : tu repars du niveau 1, manche 1.</li>
+                    <li>Une seule erreur et la partie est <strong>terminée</strong> : tu repars du niveau 1, manche 1.
+                    </li>
                 </ul>
             </section>
             <section>
                 <h3>🔢 Déroulement d'une manche</h3>
                 <ul>
-                    <li>Un nombre s'affiche <strong>brièvement</strong>, puis disparaît : <strong>mémorise-le</strong>.</li>
+                    <li>Un nombre s'affiche <strong>brièvement</strong>, puis disparaît : <strong>mémorise-le</strong>.
+                    </li>
                     <li>Retape ensuite le nombre <strong>exact</strong>, puis valide avec le bouton ou la touche
-                        <strong>Entrée</strong>.</li>
+                        <strong>Entrée</strong>.
+                    </li>
                     <li>Tu n'as <strong>aucune limite de temps</strong> pour répondre.</li>
                 </ul>
             </section>
@@ -104,9 +107,11 @@
                 <h3>📈 Niveaux</h3>
                 <ul>
                     <li>Le nombre commence avec <strong class="js-start-digits">3</strong> chiffres et gagne
-                        <strong>un chiffre</strong> à chaque niveau réussi.</li>
+                        <strong>un chiffre</strong> à chaque niveau réussi.
+                    </li>
                     <li>Chaque niveau compte <strong>2 manches</strong>.</li>
-                    <li>Manche 1 : <strong>2/3 de seconde</strong> par chiffre. Manche 2 : <strong>1/3 de seconde</strong>
+                    <li>Manche 1 : <strong>2/3 de seconde</strong> par chiffre. Manche 2 : <strong>1/3 de
+                            seconde</strong>
                         par chiffre, soit environ <strong>deux fois moins</strong> de temps.</li>
                 </ul>
             </section>
@@ -130,8 +135,8 @@
         </div>
     </div>
 
-    
-<!-- ─── PAUSE OVERLAY ─── -->
+
+    <!-- ─── PAUSE OVERLAY ─── -->
     <div class="overlay" id="pauseOverlay">
         <div class="modal">
             <h2>Pause</h2>
@@ -259,13 +264,15 @@
             <div class="panel" id="panel" role="group" aria-label="Zone du nombre">
                 <div class="show-view">
                     <div class="number-display" id="numberDisplay" aria-hidden="true"></div>
-                    <div class="expo-timer"><div class="expo-fill" id="expoFill"></div></div>
+                    <div class="expo-timer">
+                        <div class="expo-fill" id="expoFill"></div>
+                    </div>
                     <div class="expo-sec" id="expoSec"></div>
                 </div>
                 <div class="input-view">
                     <input type="text" class="num-input" id="numInput" inputmode="numeric" pattern="[0-9]*"
-                        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                        enterkeyhint="done" aria-label="Retape le nombre mémorisé">
+                        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"
+                        aria-label="Retape le nombre mémorisé">
                     <button class="btn-sky" id="submitBtn" type="button">Valider</button>
                 </div>
                 <div class="result-view" id="resultView" aria-live="polite"></div>
@@ -273,8 +280,8 @@
         </div>
     </main>
 
-    
-<!-- 🏆 Popup Record 🏆 -->
+
+    <!-- 🏆 Popup Record 🏆 -->
     <div class="overlay" id="recordMessagePopup" style="display: none; z-index: 2000;">
         <div class="modal">
             <h2>🏆 Nouveau Record !</h2>

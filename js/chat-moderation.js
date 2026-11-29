@@ -179,7 +179,7 @@ export async function handleInappropriateMessage(uid, author, avatar, rawText) {
             { name: "📜 Historique des 5 messages inappropriés (en clair) :", value: messagesHistoryStr || "*(Non disponible)*", inline: false },
             { name: "🔓 Annuler manuellement le ban :", value: `[👉 Cliquez ici pour débannir immédiatement ce joueur](${unbanUrl})\n*(Si aucune action n'est effectuée, le ban expirera automatiquement après 7 jours)*`, inline: false }
           ],
-          footer: { text: "Système de Modération Automatique • Mini Games" },
+          footer: { text: "Système de Modération Automatique • Replay Games" },
           timestamp: new Date().toISOString()
         }]
       });
@@ -201,7 +201,7 @@ export async function handleInappropriateMessage(uid, author, avatar, rawText) {
             { name: "💬 Message en clair", value: `>>> ${rawText}`, inline: false },
             { name: "🗑️ Annuler cet avertissement :", value: `[👉 Cliquez ici pour annuler cet avertissement](${unwarnUrl})`, inline: false }
           ],
-          footer: { text: "Système de Modération Automatique • Mini Games" },
+          footer: { text: "Système de Modération Automatique • Replay Games" },
           timestamp: new Date().toISOString()
         }]
       });
@@ -258,7 +258,7 @@ export async function handleAdminUnbanUrl() {
                 { name: "🆔 UID", value: `\`${unwarnUid}\``, inline: true },
                 { name: "💬 Message retiré", value: `>>> ${data.text || '(vide)'}`, inline: false }
               ],
-              footer: { text: "Modération Manuelle • Mini Games" },
+              footer: { text: "Modération Manuelle • Replay Games" },
               timestamp: new Date().toISOString()
             }]
           });
@@ -304,7 +304,7 @@ export async function handleAdminUnbanUrl() {
                 { name: "🆔 UID", value: `\`${unbanUid}\``, inline: true },
                 { name: "ℹ️ Statut", value: "Le joueur a été débanni et son historique d'avertissements a été réinitialisé.", inline: false }
               ],
-              footer: { text: "Débannissement Manuel • Mini Games" },
+              footer: { text: "Débannissement Manuel • Replay Games" },
               timestamp: new Date().toISOString()
             }]
           });

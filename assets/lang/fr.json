@@ -53,7 +53,7 @@
         "sound": "Son",
         "about": "À propos",
         "contact": "Contact",
-        "ads_support": "Soutenez Mini Games",
+        "ads_support": "Soutenez Replay Games",
         "ad_video_title": "Publicité à récompense",
         "ad_video_desc": "Regarde la vidéo jusqu'à la fin pour débloquer ta récompense.",
         "ad_video_loading": "Chargement de la vidéo…",
@@ -476,15 +476,15 @@
         "back": "Retour",
         "online": "En ligne",
         "offline": "Hors ligne",
-        "title": "À propos de Mini Games",
+        "title": "À propos de Replay Games",
         "subtitle": "Une passion pour les jeux, une plateforme pour tous",
         "mission_title": "Notre Mission",
-        "mission_p1": "Mini Games est né d'une passion simple : <strong>créer des jeux fun et accessibles à tous</strong>. Nous croyons que les meilleurs moments de jeu sont ceux qu'on partage, que ce soit pour quelques minutes de détente ou des heures de challenge.",
+        "mission_p1": "Replay Games est né d'une passion simple : <strong>créer des jeux fun et accessibles à tous</strong>. Nous croyons que les meilleurs moments de jeu sont ceux qu'on partage, que ce soit pour quelques minutes de détente ou des heures de challenge.",
         "mission_p2": "Chaque jeu est accessible gratuitement et sans mécanique de pay-to-win. Pour maintenir nos serveurs et continuer à créer de nouveaux défis, nous intégrons quelques publicités. Nous nous efforçons de les équilibrer pour que votre plaisir de jeu reste notre priorité absolue.",
         "story": "Notre Histoire & Évolution",
         "milestone_1_badge": "Phase 1 • Origines",
         "milestone_1_title": "La Genèse & L'Arcade Web",
-        "milestone_1_desc": "Lancement de Mini Games avec une promesse forte : des jeux instantanés, gratuits et sans mécaniques intrusives. Déploiement des premiers classiques comme <strong>Snow Digger</strong> et <strong>Morpion</strong>, accompagnés d'une architecture <strong>PWA</strong> permettant de jouer partout, même 100% hors-ligne.",
+        "milestone_1_desc": "Lancement de Replay Games avec une promesse forte : des jeux instantanés, gratuits et sans mécaniques intrusives. Déploiement des premiers classiques comme <strong>Snow Digger</strong> et <strong>Morpion</strong>, accompagnés d'une architecture <strong>PWA</strong> permettant de jouer partout, même 100% hors-ligne.",
         "milestone_1_tag1": "PWA & Hors-ligne",
         "milestone_1_tag2": "Arcade Rétro",
         "milestone_1_tag3": "Zéro Téléchargement",
@@ -514,7 +514,7 @@
         "milestone_5_tag3": "Billard 3D & Culture",
         "milestone_6_badge": "Phase 6 • Vision",
         "milestone_6_title": "Cap sur l'Avenir",
-        "milestone_6_desc": "Mini Games ne cesse d'innover ! Nous continuons à développer de nouveaux concepts de jeux originaux, à perfectionner les performances mobiles et à préparer de nouveaux modes compétitifs et coopératifs. L'aventure ne fait que commencer.",
+        "milestone_6_desc": "Replay Games ne cesse d'innover ! Nous continuons à développer de nouveaux concepts de jeux originaux, à perfectionner les performances mobiles et à préparer de nouveaux modes compétitifs et coopératifs. L'aventure ne fait que commencer.",
         "milestone_6_tag1": "Nouveaux Jeux en Route",
         "milestone_6_tag2": "Modes Compétitifs",
         "milestone_6_tag3": "Innovation Continue",
@@ -536,7 +536,7 @@
         "contact_btn": "Envoyer un email",
         "privacy_title": "Confidentialité",
         "privacy_p": "Nous respectons votre vie privée. Pour en savoir plus, consultez notre politique de confidentialité.",
-        "footer": "Made with ❤️ in Switzerland · © 2026 Mini Games · Version :"
+        "footer": "Made with ❤️ in Switzerland · © 2026 Replay Games · Version :"
     },
     "privacy": {
         "button": "Confidentialité"
@@ -874,9 +874,9 @@
     },
     "minesweeper": {
         "meta": {
-            "title": "Démineur – Solo et Multijoueur | Mini‑Games",
+            "title": "Démineur – Solo et Multijoueur | Replay Games",
             "description": "Démineur solo ou multijoueur en temps réel. Révélez des cases, posez des drapeaux et dominez la grille avant votre adversaire !",
-            "og_title": "Démineur Multijoueur | Mini‑Games.ch",
+            "og_title": "Démineur Multijoueur | Replay Games.ch",
             "og_description": "Affrontez un adversaire en temps réel sur la même grille de démineur. Qui survivra le plus longtemps ?",
             "game_name": "DÉMINEUR"
         },
@@ -981,9 +981,9 @@
     },
     "hangman": {
         "meta": {
-            "title": "Pendu – Devine le mot | Mini‑Games",
-            "game_title": "Partie en cours – Pendu | Mini‑Games",
-            "description": "Jeu du pendu : devine le mot lettre par lettre avant la 10e erreur. Solo hors ligne ou à deux en ligne sur Mini‑Games."
+            "title": "Pendu – Devine le mot | Replay Games",
+            "game_title": "Partie en cours – Pendu | Replay Games",
+            "description": "Jeu du pendu : devine le mot lettre par lettre avant la 10e erreur. Solo hors ligne ou à deux en ligne sur Replay Games."
         },
         "menu": {
             "home": "Accueil",

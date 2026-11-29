@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mindplay : Différences – Jeu d'observation et de mémoire visuelle | Mini‑Games</title>
+    <title>Mindplay : Différences – Jeu d'observation et de mémoire visuelle | Replay Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="robots" content="index, follow">
 
@@ -11,23 +11,25 @@
     <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
     <meta name="description"
-        content="Jouez gratuitement à Mindplay : Différences sur Mini‑Games. Observez la scène, mémorisez-la puis repérez toutes les différences dans la seconde scène sans la moindre erreur !">
+        content="Jouez gratuitement à Mindplay : Différences sur Replay Games. Observez la scène, mémorisez-la puis repérez toutes les différences dans la seconde scène sans la moindre erreur !">
 
     <link rel="canonical" href="https://mini-games.ch/games/mindplay-differences/" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Mindplay : Différences – Jeu d'observation et de mémoire visuelle | Mini‑Games">
+    <meta property="og:title"
+        content="Mindplay : Différences – Jeu d'observation et de mémoire visuelle | Replay Games">
     <meta property="og:description"
         content="Mémorisez la scène, repérez toutes les différences sans erreur et battez le record mondial !">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mini-games.ch/games/mindplay-differences/">
     <meta property="og:image" content="https://mini-games.ch/assets/logos/mindplay-differences.webp">
-    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:site_name" content="Replay Games">
     <meta property="og:locale" content="fr_CH">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mindplay : Différences – Jeu d'observation et de mémoire visuelle | Mini‑Games">
+    <meta name="twitter:title"
+        content="Mindplay : Différences – Jeu d'observation et de mémoire visuelle | Replay Games">
     <meta name="twitter:description"
         content="Mémorisez la scène, repérez toutes les différences sans erreur et battez le record mondial !">
     <meta name="twitter:image" content="https://mini-games.ch/assets/logos/mindplay-differences.webp">
@@ -44,7 +46,7 @@
       "operatingSystem": "Any",
       "genre": ["Puzzle Game", "Memory Game", "Singleplayer"],
       "inLanguage": "fr",
-      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
     }
     </script>
 
@@ -97,13 +99,15 @@
                 <h3>🔍 Déroulement d'une manche</h3>
                 <ul>
                     <li>Une première scène s'affiche <strong>brièvement</strong> : observe-la et
-                        <strong>mémorise-la</strong>.</li>
+                        <strong>mémorise-la</strong>.
+                    </li>
                     <li>Elle est ensuite remplacée par une <strong>seconde scène</strong> qui contient le même nombre
                         de différences.</li>
                     <li>Clique ou touche <strong>l'emplacement de chaque différence</strong> : une différence trouvée
                         est entourée en vert.</li>
                     <li>La manche est réussie dès que <strong>toutes</strong> les différences sont trouvées. Tu n'as
-                        <strong>aucune limite de temps</strong> pour répondre.</li>
+                        <strong>aucune limite de temps</strong> pour répondre.
+                    </li>
                 </ul>
             </section>
             <section>
@@ -114,7 +118,8 @@
                     <li>Chaque niveau compte <strong>2 manches</strong>.</li>
                     <li>Manche 1 : la première scène reste affichée <strong class="js-show-1">1</strong> s par
                         différence. Manche 2 : <strong class="js-show-2">0,5</strong> s par différence, soit
-                        <strong>deux fois moins</strong> de temps.</li>
+                        <strong>deux fois moins</strong> de temps.
+                    </li>
                 </ul>
             </section>
             <section>
@@ -263,7 +268,9 @@
             <div class="status-line" id="statusLine" aria-live="polite">Prépare-toi…</div>
             <div class="scene-wrap">
                 <div id="scene" role="group" aria-label="Scène de jeu"></div>
-                <div class="expo-timer" id="expoTimer"><div class="expo-fill" id="expoFill"></div></div>
+                <div class="expo-timer" id="expoTimer">
+                    <div class="expo-fill" id="expoFill"></div>
+                </div>
             </div>
         </div>
     </main>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.75.2026-11-28.6";
+const CACHE_NAME = "mini-games-cache-v1.75.2026-11-29.0";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -7,12 +7,12 @@ const FORCE_UPDATE_GAMES = [];
 const ASSETS_TO_CACHE = [
     '',
     'index.html',
-    'style.css',
-    'profile-panel.css',
-    'chat-panel.css',
-    'rating-modal.css',
+    'css/style.css',
+    'css/profile-panel.css',
+    'css/chat-panel.css',
+    'css/rating-modal.css',
     'manifest.json',
-    'fonts.css',
+    'css/fonts.css',
     'privacy',
 
     // firebase

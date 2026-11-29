@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mindplay : Mots – Jeu de mémoire de mots | Mini‑Games</title>
+    <title>Mindplay : Mots – Jeu de mémoire de mots | Replay Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="robots" content="index, follow">
 
@@ -11,23 +11,23 @@
     <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
     <meta name="description"
-        content="Jouez gratuitement à Mindplay : Mots sur Mini‑Games. Mémorisez la liste de mots qui défile, retrouvez ceux qui en faisaient partie sans la moindre erreur et grimpez de niveau !">
+        content="Jouez gratuitement à Mindplay : Mots sur Replay Games. Mémorisez la liste de mots qui défile, retrouvez ceux qui en faisaient partie sans la moindre erreur et grimpez de niveau !">
 
     <link rel="canonical" href="https://mini-games.ch/games/mindplay-words/" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Mindplay : Mots – Jeu de mémoire de mots | Mini‑Games">
+    <meta property="og:title" content="Mindplay : Mots – Jeu de mémoire de mots | Replay Games">
     <meta property="og:description"
         content="Mémorisez les mots affichés, retrouvez-les sans erreur et battez le record mondial !">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mini-games.ch/games/mindplay-words/">
     <meta property="og:image" content="https://mini-games.ch/assets/logos/mindplay-words.webp">
-    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:site_name" content="Replay Games">
     <meta property="og:locale" content="fr_CH">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mindplay : Mots – Jeu de mémoire de mots | Mini‑Games">
+    <meta name="twitter:title" content="Mindplay : Mots – Jeu de mémoire de mots | Replay Games">
     <meta name="twitter:description"
         content="Mémorisez les mots affichés, retrouvez-les sans erreur et battez le record mondial !">
     <meta name="twitter:image" content="https://mini-games.ch/assets/logos/mindplay-words.webp">
@@ -44,7 +44,7 @@
       "operatingSystem": "Any",
       "genre": ["Puzzle Game", "Memory Game", "Singleplayer"],
       "inLanguage": "fr",
-      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
     }
     </script>
 
@@ -88,23 +88,27 @@
                 <h3>🎯 Objectif</h3>
                 <ul>
                     <li>Atteins le <strong>niveau le plus élevé</strong> possible.</li>
-                    <li>Une seule mauvaise réponse et la partie est <strong>terminée</strong> : tu repars du niveau 1.</li>
+                    <li>Une seule mauvaise réponse et la partie est <strong>terminée</strong> : tu repars du niveau 1.
+                    </li>
                 </ul>
             </section>
             <section>
                 <h3>📝 Déroulement d'un niveau</h3>
                 <ul>
                     <li>Une liste de mots français s'affiche <strong>un mot à la fois</strong>, puis disparaît.</li>
-                    <li>Quatre mots te sont ensuite proposés : <strong>2 faisaient partie de la liste</strong>, 2 sont des
+                    <li>Quatre mots te sont ensuite proposés : <strong>2 faisaient partie de la liste</strong>, 2 sont
+                        des
                         intrus.</li>
-                    <li>Sélectionne les <strong>2 mots mémorisés</strong>. Tu n'as <strong>aucune limite de temps</strong>
+                    <li>Sélectionne les <strong>2 mots mémorisés</strong>. Tu n'as <strong>aucune limite de
+                            temps</strong>
                         pour répondre.</li>
                 </ul>
             </section>
             <section>
                 <h3>📈 Niveaux</h3>
                 <ul>
-                    <li>Tu commences avec <strong class="js-start-words">5</strong> mots, puis il y en a <strong>1 de plus
+                    <li>Tu commences avec <strong class="js-start-words">5</strong> mots, puis il y en a <strong>1 de
+                            plus
                             tous les 2 niveaux</strong>.</li>
                     <li>Niveaux impairs : chaque mot reste affiché <strong>2 secondes</strong>. Niveaux pairs :
                         <strong>1 seconde</strong>.
@@ -260,7 +264,9 @@
             <div class="panel" id="panel" role="group" aria-label="Zone des mots">
                 <div class="word-view" aria-live="off">
                     <div class="word-display" id="wordDisplay"></div>
-                    <div class="word-timer"><div class="word-timer-fill" id="timerFill"></div></div>
+                    <div class="word-timer">
+                        <div class="word-timer-fill" id="timerFill"></div>
+                    </div>
                     <div class="dots" id="dots"></div>
                 </div>
                 <div class="choices" id="choices"></div>

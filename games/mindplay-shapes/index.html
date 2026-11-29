@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mindplay : Formes – Jeu de mémoire des formes | Mini‑Games</title>
+    <title>Mindplay : Formes – Jeu de mémoire des formes | Replay Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="robots" content="index, follow">
 
@@ -11,23 +11,23 @@
     <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
     <meta name="description"
-        content="Jouez gratuitement à Mindplay : Formes sur Mini‑Games. Mémorisez la composition de formes, puis reconstituez-la : position, taille et rotation, avec seulement trois vies !">
+        content="Jouez gratuitement à Mindplay : Formes sur Replay Games. Mémorisez la composition de formes, puis reconstituez-la : position, taille et rotation, avec seulement trois vies !">
 
     <link rel="canonical" href="https://mini-games.ch/games/mindplay-shapes/" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Mindplay : Formes – Jeu de mémoire des formes | Mini‑Games">
+    <meta property="og:title" content="Mindplay : Formes – Jeu de mémoire des formes | Replay Games">
     <meta property="og:description"
         content="Mémorisez la composition, reconstituez-la avec précision et battez le record mondial !">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mini-games.ch/games/mindplay-shapes/">
     <meta property="og:image" content="https://mini-games.ch/assets/logos/mindplay-shapes.webp">
-    <meta property="og:site_name" content="Mini‑Games">
+    <meta property="og:site_name" content="Replay Games">
     <meta property="og:locale" content="fr_CH">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mindplay : Formes – Jeu de mémoire des formes | Mini‑Games">
+    <meta name="twitter:title" content="Mindplay : Formes – Jeu de mémoire des formes | Replay Games">
     <meta name="twitter:description"
         content="Mémorisez la composition, reconstituez-la avec précision et battez le record mondial !">
     <meta name="twitter:image" content="https://mini-games.ch/assets/logos/mindplay-shapes.webp">
@@ -44,7 +44,7 @@
       "operatingSystem": "Any",
       "genre": ["Puzzle Game", "Memory Game", "Singleplayer"],
       "inLanguage": "fr",
-      "publisher": { "@type": "Organization", "name": "Mini‑Games" }
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
     }
     </script>
 
@@ -70,9 +70,12 @@
         <div class="modal start-modal">
             <div class="gameover-emoji">🔷</div>
             <h2 class="start-title">Mindplay : Formes</h2>
-            <p class="start-text">Une composition de formes s'affiche <strong>quelques instants</strong>, puis disparaît.<br>
-                <strong>Reconstitue-la</strong> : place, agrandis et pivote chaque forme, avec <strong>3 vies</strong>.</p>
-            <p class="start-keys">Glisser les formes sur le plateau · poignées ou deux doigts · flèches · Échap pour la pause</p>
+            <p class="start-text">Une composition de formes s'affiche <strong>quelques instants</strong>, puis
+                disparaît.<br>
+                <strong>Reconstitue-la</strong> : place, agrandis et pivote chaque forme, avec <strong>3 vies</strong>.
+            </p>
+            <p class="start-keys">Glisser les formes sur le plateau · poignées ou deux doigts · flèches · Échap pour la
+                pause</p>
             <button class="btn-sky" id="playBtn">Jouer</button>
             <br><br>
             <button class="btn-sky secondary" id="startRulesBtn">📖 Règles du jeu</button>
@@ -88,19 +91,23 @@
                 <h3>🎯 Objectif</h3>
                 <ul>
                     <li>Atteins le <strong>niveau le plus élevé</strong> possible.</li>
-                    <li>Chaque réussite rapporte des <strong>points</strong>, d'autant plus que ta reconstitution est précise.</li>
+                    <li>Chaque réussite rapporte des <strong>points</strong>, d'autant plus que ta reconstitution est
+                        précise.</li>
                 </ul>
             </section>
             <section>
                 <h3>🔷 Déroulement d'une manche</h3>
                 <ul>
                     <li>Une composition de formes s'affiche <strong>brièvement</strong>, puis disparaît :
-                        <strong>mémorise-la</strong>.</li>
+                        <strong>mémorise-la</strong>.
+                    </li>
                     <li>Les formes de la composition se <strong>chevauchent toujours</strong> : croisées, l'une
-                        <strong>dans</strong> l'autre, ou autour d'une autre. Elles forment une seule grande figure.</li>
+                        <strong>dans</strong> l'autre, ou autour d'une autre. Elles forment une seule grande figure.
+                    </li>
                     <li>Reconstitue-la avec la <strong>palette</strong> : <strong>glisse</strong> chaque forme là où tu
                         veux la poser sur le plateau (la <strong>grille</strong> t'aide à te repérer), puis
-                        <strong>redimensionne-la</strong> et <strong>pivote-la</strong> si besoin.</li>
+                        <strong>redimensionne-la</strong> et <strong>pivote-la</strong> si besoin.
+                    </li>
                     <li>Appuie sur <strong>Valider</strong> quand tu as terminé : tu n'as <strong>aucune limite de
                             temps</strong> pour répondre.</li>
                     <li>Une <strong>petite différence</strong> de position, de taille ou de rotation est acceptée.
@@ -112,7 +119,8 @@
                 <ul>
                     <li>Chaque manche commence avec <strong class="js-lives">3</strong> vies.</li>
                     <li>Une reconstitution trop éloignée coûte <strong>une vie</strong> : la manche recommence avec une
-                        <strong>nouvelle composition</strong>.</li>
+                        <strong>nouvelle composition</strong>.
+                    </li>
                     <li>À la dernière vie perdue, la partie est <strong>terminée</strong> : tu repars du niveau 1,
                         manche 1.</li>
                 </ul>
@@ -121,10 +129,13 @@
                 <h3>📈 Niveaux</h3>
                 <ul>
                     <li>Le niveau 1 compte <strong class="js-start-shapes">3</strong> formes, puis
-                        <strong>une de plus</strong> à chaque niveau.</li>
+                        <strong>une de plus</strong> à chaque niveau.
+                    </li>
                     <li>Chaque niveau compte <strong>2 manches</strong>.</li>
                     <li>Manche 1 : <strong class="js-show-1">1</strong> s d'observation par forme. Manche 2 :
-                        <strong class="js-show-2">0,5</strong> s par forme, soit <strong>deux fois moins</strong> de temps.</li>
+                        <strong class="js-show-2">0,5</strong> s par forme, soit <strong>deux fois moins</strong> de
+                        temps.
+                    </li>
                     <li>Les compositions se complexifient : plus de types de formes, des tailles et des rotations
                         plus variées.</li>
                 </ul>
@@ -141,9 +152,11 @@
             <section>
                 <h3>⌨️ Commandes</h3>
                 <ul>
-                    <li><strong>Palette</strong> – <strong>Glisser</strong> une forme sur le plateau pour la poser (relâcher hors du plateau
+                    <li><strong>Palette</strong> – <strong>Glisser</strong> une forme sur le plateau pour la poser
+                        (relâcher hors du plateau
                         annule ; un simple appui la pose au centre)</li>
-                    <li><strong>Toucher</strong> une forme posée – La sélectionner ; la <strong>glisser</strong> – La déplacer</li>
+                    <li><strong>Toucher</strong> une forme posée – La sélectionner ; la <strong>glisser</strong> – La
+                        déplacer</li>
                     <li><strong>Carré</strong> de la poignée – Taille ; <strong>rond</strong> au-dessus – Rotation</li>
                     <li><strong>Deux doigts</strong> sur le plateau – Taille et rotation de la forme choisie</li>
                     <li><strong>Boutons ↺ ↻ − + 🗑</strong> – Pivoter, réduire, agrandir, supprimer</li>
@@ -299,16 +312,23 @@
             <div class="status-line" id="statusLine" aria-live="polite">Prépare-toi…</div>
             <div class="scene-wrap">
                 <div id="scene" role="group" aria-label="Plateau de jeu"></div>
-                <div class="expo-timer" id="expoTimer"><div class="expo-fill" id="expoFill"></div></div>
+                <div class="expo-timer" id="expoTimer">
+                    <div class="expo-fill" id="expoFill"></div>
+                </div>
             </div>
             <div class="dock off" id="dock">
                 <div class="palette" id="palette" role="group" aria-label="Palette de formes"></div>
                 <div class="tools" role="group" aria-label="Outils">
-                    <button type="button" class="icon-btn tool-btn" id="rotLBtn" title="Pivoter à gauche" aria-label="Pivoter à gauche">↺</button>
-                    <button type="button" class="icon-btn tool-btn" id="rotRBtn" title="Pivoter à droite" aria-label="Pivoter à droite">↻</button>
-                    <button type="button" class="icon-btn tool-btn" id="smallerBtn" title="Réduire" aria-label="Réduire">−</button>
-                    <button type="button" class="icon-btn tool-btn" id="biggerBtn" title="Agrandir" aria-label="Agrandir">+</button>
-                    <button type="button" class="icon-btn tool-btn" id="deleteBtn" title="Supprimer la forme" aria-label="Supprimer la forme">🗑</button>
+                    <button type="button" class="icon-btn tool-btn" id="rotLBtn" title="Pivoter à gauche"
+                        aria-label="Pivoter à gauche">↺</button>
+                    <button type="button" class="icon-btn tool-btn" id="rotRBtn" title="Pivoter à droite"
+                        aria-label="Pivoter à droite">↻</button>
+                    <button type="button" class="icon-btn tool-btn" id="smallerBtn" title="Réduire"
+                        aria-label="Réduire">−</button>
+                    <button type="button" class="icon-btn tool-btn" id="biggerBtn" title="Agrandir"
+                        aria-label="Agrandir">+</button>
+                    <button type="button" class="icon-btn tool-btn" id="deleteBtn" title="Supprimer la forme"
+                        aria-label="Supprimer la forme">🗑</button>
                     <button type="button" class="btn-sky" id="validateBtn">Valider</button>
                 </div>
             </div>

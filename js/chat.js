@@ -1,5 +1,5 @@
 // js/chat.js
-// Contrôleur du Livechat en direct pour Mini Games
+// Contrôleur du Livechat en direct pour Replay Games
 
 import {
   database,

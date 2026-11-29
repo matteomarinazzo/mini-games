@@ -1,4 +1,4 @@
-/* Pétanque – game.css : thème pétanque (gravier ocre, ciel poussiéreux, terre cuite, encre sombre, crème) sur la structure Mini-Games (variables, HUD, boutons, modales). */
+/* Pétanque – game.css : thème pétanque (gravier ocre, ciel poussiéreux, terre cuite, encre sombre, crème) sur la structure Replay Games (variables, HUD, boutons, modales). */
 :root {
     --ui-bg: rgba(24, 19, 15, .92);
     --ui-border: rgba(214, 170, 120, .38);

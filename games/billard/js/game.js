@@ -41,7 +41,7 @@ const NAMES = mode.cpu ? ['Joueur 1', 'Ordinateur'] : ['Joueur 1', 'Joueur 2'];
 $('hudMode').textContent = mode.label + (mode.cpu ? ' · Ordi' : '') + (ONLINE ? ' · En ligne' : '');
 $('p1').firstElementChild.textContent = NAMES[1];
 const winTitle = w => (mode.cpu ? (w === 0 ? 'Tu as gagné !' : 'L\'ordinateur gagne') : ONLINE ? (w === seat ? 'Tu as gagné !' : NAMES[w] + ' gagne') : 'Victoire de ' + NAMES[w] + ' !');
-document.title = mode.label + ' | Billard | Mini‑Games';
+document.title = mode.label + ' | Billard | Replay Games';
 if (!mode.valid && !ONLINE) { $('warn').textContent = 'Mode absent ou invalide : 8-ball utilisé par défaut.'; $('warn').hidden = false; }
 
 // Reçoit des coordonnées DÉJÀ converties en repère logique par input.js (toView) : aucune conversion ici (sinon elle serait appliquée deux fois).
@@ -128,7 +128,7 @@ function applyResult(r) {
   ghost = null;
   if (r.respot?.length && !g.over) doRespot(r.respot);
   if (g.over) {
-    if (mode.cpu && g.winner === 0) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'billard', wonVsAi: true })).catch(() => {});
+    if (mode.cpu && g.winner === 0) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'billard', wonVsAi: true })).catch(() => { });
     rmBits = 0; rmMine = null; rmSince = 0; setSpin(SPIN0);   // V8 : nouveaux votes de revanche
     refreshPlayers(); ui.showEnd(winTitle(g.winner), g.reason + reward()); setState('gameOver'); renderRm(); save();
     if (isHost()) { pub(''); net?.setEnded(ROOM); }
@@ -329,8 +329,10 @@ function drawTable(g) {
   for (const [x0, y0, x1, y1, rx, ry, rw, rh] of [[X0, Y0, X0, Y0 + sd, X0, Y0, T.W, sd], [X0, Y0 + T.H, X0, Y0 + T.H - sd, X0, Y0 + T.H - sd, T.W, sd], [X0, Y0, X0 + sd, Y0, X0, Y0, sd, T.H], [X0 + T.W, Y0, X0 + T.W - sd, Y0, X0 + T.W - sd, Y0, sd, T.H]]) {
     const s = g.createLinearGradient(x0, y0, x1, y1); s.addColorStop(0, 'rgba(0,0,0,.38)'); s.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = s; g.fillRect(rx, ry, rw, rh);
   }
-  { const e = g.createLinearGradient(0, Y0 - c, 0, Y0 + T.H + c); e.addColorStop(0, 'rgba(255,255,255,.3)'); e.addColorStop(.5, 'rgba(255,255,255,.04)'); e.addColorStop(1, 'rgba(0,0,0,.4)');
-    rr(g, X0 - c + 1, Y0 - c + 1, T.W + 2 * c - 2, T.H + 2 * c - 2, 9); g.lineWidth = 2; g.strokeStyle = e; g.stroke(); }   // arête arrondie de la bande
+  {
+    const e = g.createLinearGradient(0, Y0 - c, 0, Y0 + T.H + c); e.addColorStop(0, 'rgba(255,255,255,.3)'); e.addColorStop(.5, 'rgba(255,255,255,.04)'); e.addColorStop(1, 'rgba(0,0,0,.4)');
+    rr(g, X0 - c + 1, Y0 - c + 1, T.W + 2 * c - 2, T.H + 2 * c - 2, 9); g.lineWidth = 2; g.strokeStyle = e; g.stroke();
+  }   // arête arrondie de la bande
   g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 2;
   g.beginPath(); g.moveTo(T.R + T.W / 4, T.R); g.lineTo(T.R + T.W / 4, T.R + T.H); g.stroke();
   g.fillStyle = 'rgba(255,255,255,.35)';
@@ -559,7 +561,8 @@ function onTurnDoc(v) {
   pocketed = r.pocketed.map((e, k) => { const o = old.find(x => x.n === e.n); if (o?.a) o.a.slot = k; return { n: e.n, by: e.by, a: o ? o.a : null }; });
   chargeSource = null; setPower(0); ui.setCancelling(false); input.reset();
   if (g.over) {
-    if (mode.cpu && g.winner === 0) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'billard', wonVsAi: true })).catch(() => {}); refreshPlayers(); ui.setInfo(''); ui.setTime(0); ui.setCpu(''); ui.showEnd(winTitle(g.winner), g.reason + reward()); setState('gameOver'); renderRm(); return; }
+    if (mode.cpu && g.winner === 0) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'billard', wonVsAi: true })).catch(() => { }); refreshPlayers(); ui.setInfo(''); ui.setTime(0); ui.setCpu(''); ui.showEnd(winTitle(g.winner), g.reason + reward()); setState('gameOver'); renderRm(); return;
+  }
   startTurn(d.msg, r.timeLeft);
   if (pendingFrame) { const f = pendingFrame; pendingFrame = null; onFrame(f); }
 }

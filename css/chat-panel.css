@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   chat-panel.css — Styles du Livechat Mini Games (Bulle bas-gauche & Tiroir)
+   chat-panel.css — Styles du Livechat Replay Games (Bulle bas-gauche & Tiroir)
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ─── BOUTON BULLE FLOTTANTE (BOTTOM-LEFT) ────────────────────────────── */
@@ -89,8 +89,15 @@
 }
 
 @keyframes popIn {
-  from { transform: scale(0); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 /* ─── PANNEAU CHAT (DRAWER LATÉRAL GAUCHE) ───────────────────────────── */
@@ -199,8 +206,17 @@
 }
 
 @keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
 }
 
 .chat-close-btn {
@@ -314,8 +330,15 @@
 }
 
 @keyframes fadeInMsg {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .chat-msg.is-other {
@@ -430,9 +453,19 @@
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  75% { transform: translateX(6px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-6px);
+  }
+
+  75% {
+    transform: translateX(6px);
+  }
 }
 
 /* ─── PIED DE PAGE & SAISIE (FOOTER) ────────────────────────────────── */
@@ -541,9 +574,9 @@
     bottom: 18px;
     left: 18px;
   }
+
   .chat-panel-inner {
     width: 100vw;
     border-right: none;
   }
 }
-

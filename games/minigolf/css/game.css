@@ -1,4 +1,4 @@
-/* Minigolf 3D – game.css : thème golf (feutre vert, bois, crème, or) sur la structure Mini-Games (variables, HUD, boutons, modales) + cadre 16:9 du canvas. */
+/* Minigolf 3D – game.css : thème golf (feutre vert, bois, crème, or) sur la structure Replay Games (variables, HUD, boutons, modales) + cadre 16:9 du canvas. */
 :root {
     --ui-bg: rgba(10, 28, 18, .92);
     --ui-border: rgba(200, 154, 91, .38);
@@ -801,7 +801,7 @@ button {
     cursor: not-allowed;
 }
 
-.rmap-btn > span {
+.rmap-btn>span {
     font-size: 11px;
     opacity: .75;
     font-weight: 400;

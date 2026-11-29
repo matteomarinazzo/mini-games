@@ -123,7 +123,7 @@ function run(save) {
     document.documentElement.style.setProperty('--team', t.color);
     document.getElementById('hdrTeam').textContent = t.name;
     document.getElementById('hdrBalance').textContent = `Solde : ${formatMoney(t.balance)}`;
-    document.title = `${t.name} · Race Manager | Mini‑Games`;
+    document.title = `${t.name} · Race Manager | Replay Games`;
   }
   // Enregistre avant de quitter vers le menu des slots (la navigation se poursuit normalement)
   document.getElementById('backLink').addEventListener('click', () => { persist(); });

@@ -163,7 +163,7 @@ export async function sendFeedbackNotification({ action, rating = 0, message = "
                 color,
                 fields,
                 footer: {
-                    text: `Mini-Games Platform • Version ${version}`
+                    text: `Replay Games Platform • Version ${version}`
                 },
                 timestamp: new Date().toISOString()
             }]

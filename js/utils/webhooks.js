@@ -252,6 +252,18 @@ export async function notifyAboutVisit() {
 }
 
 /**
+ * Appelée quand un joueur ouvre la page Top 10 des jeux originaux.
+ */
+export async function notifyTop10Visit() {
+    const uid = await getFirebaseUid();
+    const userName = localStorage.getItem("mg_player_name") || "Anonyme";
+    const version = await getAppVersion();
+    await sendDiscordMessage(
+        `📰 **Visite page Top 10 Jeux Originaux**\n👤 UID : \`${uid}\`\n👤 Nom : \`${userName}\`\n📦 Version : \`${version}\`\n🕒 Heure : ${new Date().toLocaleTimeString()}\n_ _`
+    );
+}
+
+/**
  * Appelée quand un joueur regarde une publicité vidéo jusqu'au bout.
  * @param {string} [adTitle] Titre de la publicité regardée
  */

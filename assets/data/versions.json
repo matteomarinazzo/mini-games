@@ -1,7 +1,15 @@
 {
-    "currentVersion": "1.75.2026-11-28",
-    "lastUpdate": "2026-11-28",
+    "currentVersion": "1.75.2026-11-29",
+    "lastUpdate": "2026-11-29",
     "history": [
+        {
+            "version": "1.75.2026-11-29",
+            "date": "2026-11-29",
+            "changes": [
+                "Ajout d'une page de top 10 des meilleurs jeu de Replay Games",
+                "Fichiers CSS de la racines déplacés dans /css"
+            ]
+        },
         {
             "version": "1.75.2026-11-28",
             "date": "2026-11-28",

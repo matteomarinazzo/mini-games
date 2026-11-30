@@ -21,7 +21,8 @@ const POPUNDER_URL = "https://motionless-bus.com/b.3UVd0fPd3np/vFb/mFVxJqZODj0j3
 const POPUNDER_EVERY_N = 5;
 const POPUNDER_KEY = 'mg_popunder_count';
 
-const SOCIAL_BAR_ENABLED = false;
+const SOCIAL_BAR_ENABLED = true;
+const SOCIAL_BAR_EVERY_N = 10000;
 
 /**
  * Traduction avec repli : utilise window.t (i18n.js) et retombe sur le texte
@@ -51,7 +52,7 @@ export function initAds() {
 
     const lastShow = Number(sessionStorage.getItem('mg_socialbar_last') || 0);
     const now = Date.now();
-    const canShow = !lastShow || (now - lastShow) >= 10000;
+    const canShow = !lastShow || (now - lastShow) >= SOCIAL_BAR_EVERY_N;
 
     if (!canShow) {
         console.log('Social Bar ignorée : délai de fréquence non écoulé');

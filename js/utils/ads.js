@@ -16,6 +16,11 @@ const SOCIAL_BAR_SCRIPT = "https://quarrelsomebitter.com/bOXVVxs.dXGPlt0qYcWRcu/
 const SMART_LINK_URL = "#";
 const VAST_AD_TAG_URL = "https://enchantingboss.com/dmmGFIz-d.GFN/vlZqGYUG/He/me9Vu/ZiUflrkzP/TOcp2/NHjQMU2KNeDTEftcNBziYr2qM/z/YP0AN/Qe";
 
+// Popunder HilltopAds — déclenché tous les 5 lancements de jeu
+const POPUNDER_URL = "https://motionless-bus.com/b.3UVd0fPd3np/vFb/mFVxJqZODj0j3MNbjEcy3ZMCDWgsxwLCTDc_2yN/z_c/wdOjDyUx";
+const POPUNDER_EVERY_N = 5;
+const POPUNDER_KEY = 'mg_popunder_count';
+
 const SOCIAL_BAR_ENABLED = false;
 
 /**
@@ -125,7 +130,35 @@ export function handleSmartLink(gameId) {
     //    return true;
     //}
 
+    // --- Popunder HilltopAds : tous les POPUNDER_EVERY_N lancements ---
+    _handlePopunder();
+
     return false;
+}
+
+/**
+ * Popunder HilltopAds — ouvre le direct link en arrière-plan tous les N lancements.
+ * Utilise sessionStorage pour le comptage (réinitialisé à chaque session).
+ * On n'interrompt PAS le lancement du jeu : c'est silencieux.
+ */
+function _handlePopunder() {
+    let count = parseInt(sessionStorage.getItem(POPUNDER_KEY) || '0');
+    count++;
+    sessionStorage.setItem(POPUNDER_KEY, String(count));
+
+    if (count % POPUNDER_EVERY_N !== 0) return;
+
+    try {
+        // Ouvre en arrière-plan (popunder) : le jeu reste au premier plan
+        const w = window.open(POPUNDER_URL, '_blank', 'noopener,noreferrer');
+        if (w) {
+            // Si le navigateur n'a pas bloqué, on remet le focus sur le jeu
+            w.blur();
+            window.focus();
+        }
+    } catch (e) {
+        console.warn('[Popunder] Bloqué par le navigateur :', e);
+    }
 }
 
 /**

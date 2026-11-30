@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.76.2026-11-30.2";
+const CACHE_NAME = "mini-games-cache-v1.76.2026-11-30.4";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.

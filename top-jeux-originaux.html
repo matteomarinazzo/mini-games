@@ -360,7 +360,7 @@
         <img src="./assets/logos/logo.png" alt="Logo Replay Games" />
         <span>Replay Games</span>
       </a>
-      <a class="back-btn" href="./index.html">← Tous les jeux (73)</a>
+      <a class="back-btn" href="./index.html">← Tous les jeux</a>
     </nav>
 
     <header class="hero">
@@ -483,7 +483,8 @@
             l’IA, qualifications, contre-la-montre ou multijoueur en ligne jusqu’à 20 pilotes.</p>
           <p><strong>Commandes :</strong> Flèches directionnelles ou WASD sur ordinateur ; boutons directionnels et
             pédales tactiles sur mobile.</p>
-          <p><strong>Points forts :</strong> C’est le titre le plus complet de Replay Games. Il propose non seulement des
+          <p><strong>Points forts :</strong> C’est le titre le plus complet de Replay Games. Il propose non seulement
+            des
             tracés variés, mais aussi un mode <em>Concevoir une voiture</em> et un mode <em>Concevoir un circuit</em>
             pour créer et tester vos propres créations.</p>
           <p><strong>Pour qui :</strong> Idéal si vous cherchez un vrai jeu de course arcade/simulation sur navigateur
@@ -639,7 +640,7 @@
   <script type="module">
     import { notifyTop10Visit, notifyGameLaunch } from './js/utils/webhooks.js';
 
-    notifyTop10Visit().catch(() => {});
+    notifyTop10Visit().catch(() => { });
 
     document.querySelectorAll('a[href^="./games/"]').forEach((link) => {
       link.addEventListener('click', async (e) => {
@@ -654,7 +655,7 @@
             ? card.querySelector('.card-title')?.textContent?.replace(/^\d+\.\s*/, '').trim() || gameId
             : link.closest('tr')?.children[1]?.textContent?.trim() || gameId;
           await Promise.race([
-            notifyGameLaunch(gameId, gameName).catch(() => {}),
+            notifyGameLaunch(gameId, gameName).catch(() => { }),
             new Promise((r) => setTimeout(r, 600))
           ]);
         }

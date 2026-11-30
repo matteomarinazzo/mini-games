@@ -69,91 +69,15 @@
 
     <main class="app">
         <section class="stage">
+            <div class="mis" id="mission" role="status">
+                <span class="mis-top"><b class="mis-name" id="mName"></b><i class="mis-prog" id="mProg"></i></span>
+                <small class="mis-rew" id="mRew"></small>
+            </div>
             <div class="zone" id="zone">
                 <button type="button" class="ingot" id="ingot" data-tier="pierre" aria-label="Frapper le lingot">
                     <span class="shade"></span>
                     <span class="press">
-                        <span class="scene">
-                            <span class="solid metal">
-                                <span class="f m-top"><span class="dent"></span><span class="spec"></span></span>
-                                <span class="f m-bot"></span>
-                                <span class="f m-front"></span>
-                                <span class="f m-back"></span>
-                                <span class="f m-right"></span>
-                                <span class="f m-left"></span>
-                            </span>
-                            <span class="solid stone">
-                                <span class="sf s-top"></span>
-                                <span class="sf s-bot"></span>
-                                <span class="sf s-front"></span>
-                                <span class="sf s-back"></span>
-                                <span class="sf s-right"></span>
-                                <span class="sf s-left"></span>
-                            </span>
-                        </span>
-                        <svg class="gem emerald" viewBox="0 0 180 150" aria-hidden="true" focusable="false">
-                            <defs>
-                                <linearGradient id="gE0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="140">
-                                    <stop offset="0" stop-color="#0C6B48" />
-                                    <stop offset="1" stop-color="#063D2A" />
-                                </linearGradient>
-                                <linearGradient id="gE1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="140">
-                                    <stop offset="0" stop-color="#1FAE78" />
-                                    <stop offset="1" stop-color="#0C6B48" />
-                                </linearGradient>
-                                <linearGradient id="gE2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="140">
-                                    <stop offset="0" stop-color="#5FE0AE" />
-                                    <stop offset="1" stop-color="#1FAE78" />
-                                </linearGradient>
-                                <linearGradient id="gE3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="140">
-                                    <stop offset="0" stop-color="#E2FFF2" />
-                                    <stop offset="1" stop-color="#B8FFE0" />
-                                </linearGradient>
-                            </defs>
-                            <polygon fill="#03201A" transform="translate(10 10)"
-                                points="34,0 136,0 170,34 170,106 136,140 34,140 0,106 0,34" />
-                            <polygon class="gs" fill="url(#gE0)"
-                                points="34,0 136,0 170,34 170,106 136,140 34,140 0,106 0,34" />
-                            <polygon class="gs" fill="url(#gE1)"
-                                points="39.8,14 130.2,14 156,39.8 156,100.2 130.2,126 39.8,126 14,100.2 14,39.8" />
-                            <polygon class="gs" fill="url(#gE2)"
-                                points="45.6,28 124.4,28 142,45.6 142,94.4 124.4,112 45.6,112 28,94.4 28,45.6" />
-                            <polygon class="gs" fill="url(#gE3)"
-                                points="51.4,42 118.6,42 128,51.4 128,88.6 118.6,98 51.4,98 42,88.6 42,51.4" />
-                            <path class="gl"
-                                d="M34 0L39.8 14L45.6 28L51.4 42 M136 0L130.2 14L124.4 28L118.6 42 M170 34L156 39.8L142 45.6L128 51.4 M170 106L156 100.2L142 94.4L128 88.6 M136 140L130.2 126L124.4 112L118.6 98 M34 140L39.8 126L45.6 112L51.4 98 M0 106L14 100.2L28 94.4L42 88.6 M0 34L14 39.8L28 45.6L42 51.4" />
-                            <polyline class="rim" points="0,34 34,0 136,0" />
-                            <polyline class="rim" points="14,39.8 39.8,14 130.2,14" />
-                            <rect class="glint" x="54" y="60" width="62" height="4" rx="2" fill="#fff"
-                                fill-opacity=".85" />
-                            <rect class="glint" x="62" y="69" width="38" height="2" rx="1" fill="#fff"
-                                fill-opacity=".5" />
-                        </svg>
-                        <svg class="gem diamond" viewBox="0 0 170 160" aria-hidden="true" focusable="false">
-                            <defs>
-                                <linearGradient id="gDs" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0" stop-color="#fff" stop-opacity=".5" />
-                                    <stop offset=".45" stop-color="#fff" stop-opacity="0" />
-                                    <stop offset="1" stop-color="#0a2a55" stop-opacity=".25" />
-                                </linearGradient>
-                            </defs>
-                            <polygon class="dp" fill="#CFE6F8" points="6,60 44,16 46,60" />
-                            <polygon class="dp" fill="#FFFFFF" points="44,16 85,16 46,60" />
-                            <polygon class="dp" fill="#E6F3FD" points="85,16 46,60 85,60" />
-                            <polygon class="dp" fill="#BFDDF3" points="85,16 85,60 124,60" />
-                            <polygon class="dp" fill="#DDEEFA" points="85,16 126,16 124,60" />
-                            <polygon class="dp" fill="#9CC7E6" points="124,60 126,16 164,60" />
-                            <polygon class="dp" fill="#7FB2D8" points="6,60 164,60 160,67 10,67" />
-                            <polygon class="dp" fill="#8FC2E6" points="10,67 47,67 85,152" />
-                            <polygon class="dp" fill="#5E9CCC" points="47,67 85,67 85,152" />
-                            <polygon class="dp" fill="#79B0DA" points="85,67 123,67 85,152" />
-                            <polygon class="dp" fill="#3F7DB2" points="123,67 160,67 85,152" />
-                            <polygon fill="url(#gDs)" points="6,60 44,16 126,16 164,60 160,67 85,152 10,67" />
-                            <polygon class="glint" fill="#fff"
-                                points="66.0,23.0 68.4,29.6 75.0,32.0 68.4,34.4 66.0,41.0 63.6,34.4 57.0,32.0 63.6,29.6" />
-                            <polygon class="glint" fill="#fff"
-                                points="116.0,40.5 117.5,44.5 121.5,46.0 117.5,47.5 116.0,51.5 114.5,47.5 110.5,46.0 114.5,44.5" />
-                        </svg>
+                        <canvas class="gl" id="gl" aria-hidden="true"></canvas>
                     </span>
                 </button>
             </div>
@@ -237,6 +161,8 @@
                         dans la limite de la durée maximale.</li>
                     <li>La <strong>matière du lingot</strong> évolue avec le total gagné, de la pierre au diamant, et
                         multiplie clics et production.</li>
+                    <li>Les <strong>missions</strong> se suivent, une récompense à chaque fois, et la dernière d’un
+                        palier change le lingot.</li>
                     <li><strong>Recommencer</strong> efface tout, définitivement.</li>
                 </ul>
             </section>
@@ -274,6 +200,8 @@
         <div class="hud-center">
             <span class="hud-val"><b id="pep">0</b> <i>pépites</i></span>
             <span class="hud-pps"><span id="pps">0</span> pépites/s</span>
+            <span class="hud-buffs" id="hudBuffs" hidden><span id="buffG" hidden></span><span id="buffA"
+                    hidden></span></span>
         </div>
         <div class="hud-right">
             <button class="reset-btn" id="resetBtn">Recommencer</button>

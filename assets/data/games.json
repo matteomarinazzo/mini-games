@@ -947,6 +947,22 @@
       "badgeText": "Populaire",
       "rating": "5.0",
       "stars": "★★★★★"
+    },
+    "forge-clicker": {
+      "path": "./games/forge-clicker/index.html",
+      "name": "Forge Clicker",
+      "emoji": "💎",
+      "description": "Frappe le lingot, achète des objets et des améliorations, et fais évoluer la matière de la pierre au diamant. Missions à enchaîner, gains hors ligne : ta forge travaille même quand tu n'es pas là.",
+      "tags": [
+        "clicker",
+        "strategy",
+        "idle",
+        "solo"
+      ],
+      "badge": "strategy",
+      "badgeText": "Stratégie",
+      "rating": "5.0",
+      "stars": "★★★★★"
     }
   },
   "quiz": {

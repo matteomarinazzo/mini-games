@@ -396,6 +396,10 @@
             "overrun": {
                 "name": "Overrun",
                 "description": "Ziehe deine Scheibe, um deine Truppen von Region zu Region zu schicken, erobere benachbarte Gebiete und besiege die KIs. Mehrere Karten, Upgrades im Shop und KIs, die mit jedem Sieg stärker werden."
+            },
+            "forge-clicker": {
+                "name": "Forge Clicker",
+                "description": "Schlage auf den Barren, kaufe Gegenstände und Verbesserungen und lass sein Material von Stein bis Diamant aufsteigen. Missionen nacheinander meistern, Offline-Gewinne einsammeln: Deine Schmiede arbeitet auch, wenn du nicht da bist."
             }
         },
         "badges": {
@@ -470,7 +474,8 @@
             "music": "🎵 Musik",
             "cards": "🃏 Karten",
             "infinite": "♾️ Endlos",
-            "programming": "💻 Programmieren"
+            "programming": "💻 Programmieren",
+            "idle": "⏳ Idle"
         }
     },
     "about": {

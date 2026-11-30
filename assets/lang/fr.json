@@ -395,6 +395,10 @@
             "overrun": {
                 "name": "Overrun",
                 "description": "Glisse ton disque pour envoyer tes troupes de région en région, prends les territoires voisins et bats les IA. Plusieurs cartes, des améliorations à la boutique, et des IA qui progressent à chaque victoire."
+            },
+            "forge-clicker": {
+                "name": "Forge Clicker",
+                "description": "Frappe le lingot, achète des objets et des améliorations, et fais évoluer la matière de la pierre au diamant. Missions à enchaîner, gains hors ligne : ta forge travaille même quand tu n'es pas là."
             }
         },
         "badges": {
@@ -469,7 +473,8 @@
             "music": "🎵 Musique",
             "cards": "🃏 Cartes",
             "infinite": "♾️ Infini",
-            "programming": "💻 Programmation"
+            "programming": "💻 Programmation",
+            "idle": "⏳ Idle"
         }
     },
     "about": {

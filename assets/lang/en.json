@@ -396,6 +396,10 @@
             "overrun": {
                 "name": "Overrun",
                 "description": "Drag your disc to send your troops from region to region, capture neighboring territories and beat the AIs. Multiple maps, upgrades in the shop, and AIs that get stronger with every win."
+            },
+            "forge-clicker": {
+                "name": "Forge Clicker",
+                "description": "Strike the ingot, buy items and upgrades, and evolve its material from stone to diamond. Chain missions together and earn offline gains: your forge keeps working even when you're away."
             }
         },
         "badges": {
@@ -470,7 +474,8 @@
             "music": "🎵 Music",
             "cards": "🃏 Cards",
             "infinite": "♾️ Endless",
-            "programming": "💻 Programming"
+            "programming": "💻 Programming",
+            "idle": "⏳ Idle"
         }
     },
     "about": {

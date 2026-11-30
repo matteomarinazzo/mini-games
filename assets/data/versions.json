@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.75.2026-11-29",
-    "lastUpdate": "2026-11-29",
+    "currentVersion": "1.76.2026-11-30",
+    "lastUpdate": "2026-11-30",
     "history": [
+        {
+            "version": "1.76.2026-11-30",
+            "date": "2026-11-29",
+            "changes": [
+                "Ajout du jeu Forge Clicker"
+            ]
+        },
         {
             "version": "1.75.2026-11-29",
             "date": "2026-11-29",

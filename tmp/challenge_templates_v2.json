@@ -2124,11 +2124,11 @@
     "_index": 99,
     "condition": {
       "type": "score_gte",
-      "value": 20
+      "value": 200
     },
-    "description_de": "Erreiche 20 Punkte in Snake.",
-    "description_en": "Reach a score of 20 points in Snake.",
-    "description_fr": "Atteins un score de 20 points au Snake.",
+    "description_de": "Erreiche 200 Punkte in Snake.",
+    "description_en": "Reach a score of 200 points in Snake.",
+    "description_fr": "Atteins un score de 200 points au Snake.",
     "difficulty": "easy",
     "gameEmoji": "🐍",
     "gameId": "snake",
@@ -2137,9 +2137,9 @@
     "reward": {
       "xp": 100
     },
-    "title_de": "Schlange 20",
-    "title_en": "Snake 20",
-    "title_fr": "Serpentin 20"
+    "title_de": "Schlange 200",
+    "title_en": "Snake 200",
+    "title_fr": "Serpentin 200"
   },
   {
     "_index": 100,

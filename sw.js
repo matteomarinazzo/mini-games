@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.76.2026-11-30.4";
+const CACHE_NAME = "mini-games-cache-v1.77.2026-12-01.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -143,6 +143,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/cut-the-path.webp',
     'assets/logos/overrun.webp',
     'assets/logos/forge-clicker.webp',
+    'assets/logos/viper.webp',
 
     // About
     'about/about.html',
@@ -910,6 +911,13 @@ const ASSETS_TO_CACHE = [
     'games/forge-clicker/css/game.css',
     'games/forge-clicker/js/game.js',
     'games/forge-clicker/js/core/gl.js',
+
+    // Game: Viper
+    'games/viper/index.html',
+    'games/viper/css/game.css',
+    'games/viper/js/game.js',
+    'games/viper/js/core/ai.js',
+    'games/viper/js/core/render.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

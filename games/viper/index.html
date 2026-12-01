@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Viper – Dévore les orbes et grandis | Replay Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#05070f">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <meta name="description"
+        content="Jouez gratuitement à Viper sur Replay Games. Guidez votre vipère dans l'arène, mangez les orbes, boostez et devenez la plus longue !">
+
+    <link rel="canonical" href="https://mini-games.ch/games/viper/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Viper – Dévore les orbes et grandis | Replay Games">
+    <meta property="og:description"
+        content="Guidez votre vipère dans l'arène, mangez les orbes, boostez et devenez la plus longue !">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/viper/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/viper.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Viper – Dévore les orbes et grandis | Replay Games">
+    <meta name="twitter:description"
+        content="Guidez votre vipère dans l'arène, mangez les orbes, boostez et devenez la plus longue !">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/viper.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Viper",
+      "url": "https://mini-games.ch/games/viper/",
+      "description": "Jeu d'arène : guidez votre vipère, mangez les orbes, boostez et évitez le bord.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Arcade Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
+    }
+    </script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body data-s="menu">
+    <canvas id="c"></canvas>
+    <div class="vig"></div>
+
+    <div class="hud">
+        <div class="hud-l">
+            <a href="../../index.html" class="ib" id="backBtn" aria-label="Retour" title="Retour">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </a>
+            <button class="ib" id="rulesBtn" aria-label="Règles" title="Règles">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+            </button>
+        </div>
+        <div class="hud-c"><span class="lbl">Longueur</span><span class="val" id="lenVal">12</span></div>
+        <div class="hud-r">
+            <button class="ib" id="rankBtn" aria-label="Classement mondial" title="Classement mondial">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="5" width="6" height="16" />
+                    <rect x="2" y="11" width="7" height="10" />
+                    <rect x="15" y="14" width="7" height="7" />
+                </svg>
+            </button>
+            <button class="ib" id="pauseBtn" aria-label="Pause" title="Pause">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="toast" id="toast">Confirmer ?</div>
+    <div class="lb" id="lb"></div>
+
+    <button class="boost" id="boost">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2 4 14h6l-1 8 9-12h-6z" />
+        </svg>
+        <span>BOOST</span>
+    </button>
+
+    <div class="overlay open" id="startOverlay">
+        <div class="modal">
+            <h2 class="title">Viper</h2>
+            <p class="txt">Guide ta vipère, mange les orbes et grandis.</p>
+            <input type="text" id="nameInput" maxlength="12" autocomplete="off" placeholder="Joueur">
+            <button class="btn" id="playBtn">Jouer</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="pauseOverlay">
+        <div class="modal">
+            <h2>Pause</h2>
+            <div class="menu">
+                <button class="btn" id="resumeBtn">Reprendre</button>
+                <button class="btn alt danger" id="restartBtn">Recommencer</button>
+                <button class="btn alt" id="menuBtn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="endOverlay">
+        <div class="modal">
+            <h2>Partie terminée</h2>
+            <div class="badge" id="newRec" hidden>Nouveau record !</div>
+            <div class="badge" id="eWr" hidden></div>
+            <div class="stats">
+                <div><span>Longueur</span><b id="eLen">0</b></div>
+                <div><span>Temps</span><b id="eTime">0:00.0</b></div>
+                <div><span>Éliminations</span><b id="eKills">0</b></div>
+                <div><span>Tué par</span><b id="eKill">Bord</b></div>
+                <div><span>Record</span><b id="eRec">–</b></div>
+            </div>
+            <div class="menu">
+                <button class="btn" id="againBtn">Rejouer</button>
+                <button class="btn alt gold" id="reviveBtn">🎬 Revivre</button>
+                <a class="btn alt" href="../../index.html">Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="msgOverlay">
+        <div class="modal">
+            <button class="x" id="msgClose" aria-label="Fermer" title="Fermer">✕</button>
+            <h2>🏆 Message</h2>
+            <p class="txt" id="wrText"></p>
+            <div class="message-input-wrapper">
+                <input type="text" id="recordMsgInput" placeholder="Ton message..." maxlength="37" autocomplete="off">
+                <div class="char-counter" id="recordCharCounter">0/37</div>
+            </div>
+            <div class="menu">
+                <button class="btn" id="saveRecordMsgBtn" type="button">Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="rulesOverlay">
+        <div class="modal">
+            <button class="x" id="rulesClose" aria-label="Retour" title="Retour">✕</button>
+            <h2>Règles</h2>
+            <ul>
+                <li>Mange les orbes pour grandir.</li>
+                <li>PC : la tête suit le curseur. Clic gauche ou Espace (maintenu) : boost.</li>
+                <li>Mobile : glisse depuis le point où tu poses le doigt pour tourner. Relâcher = tout droit. Bouton
+                    BOOST pour accélérer.</li>
+                <li>Le boost va plus vite, rétrécit et lâche des orbes. Impossible si tu es trop court.</li>
+                <li>Le bord de l'arène tue. Ton corps ne tue pas.</li>
+                <li>Échap : pause.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="overlay" id="rankOverlay">
+        <div class="modal records-modal">
+            <button class="x" id="rankClose" aria-label="Fermer" title="Fermer">✕</button>
+            <h2 class="records-title">🏆 Classement</h2>
+            <section class="records-section">
+                <h3>🌍 Top 10 mondial</h3>
+                <div class="rank-list" id="rankList"></div>
+                <div class="rank-sep" id="rankSep"></div>
+                <div class="rank-list" id="rankMe"></div>
+                <div class="connection-status" id="rankStatus">Synchronisation...</div>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script src="js/core/ai.js"></script>
+    <script src="js/core/render.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

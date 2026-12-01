@@ -400,6 +400,10 @@
             "forge-clicker": {
                 "name": "Forge Clicker",
                 "description": "Strike the ingot, buy items and upgrades, and evolve its material from stone to diamond. Chain missions together and earn offline gains: your forge keeps working even when you're away."
+            },
+            "viper": {
+                "name": "Viper",
+                "description": "Guide your viper in the arena, eat orbs, boost and become the longest!"
             }
         },
         "badges": {

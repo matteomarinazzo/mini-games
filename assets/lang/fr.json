@@ -399,6 +399,10 @@
             "forge-clicker": {
                 "name": "Forge Clicker",
                 "description": "Frappe le lingot, achète des objets et des améliorations, et fais évoluer la matière de la pierre au diamant. Missions à enchaîner, gains hors ligne : ta forge travaille même quand tu n'es pas là."
+            },
+            "viper": {
+                "name": "Viper",
+                "description": "Guide ta vipère dans l'arène, dévore les orbes, booste et deviens la plus longue !"
             }
         },
         "badges": {

@@ -1,1141 +1,1144 @@
 {
-    "menu": {
-        "subtitle": "Eine Kollektion von süchtig machenden Spielen für alle!",
-        "play": "Spielen",
-        "search_placeholder": "Spiel suchen...",
-        "search_clear": "Suche löschen",
-        "empty_search_title": "Keine Spiele entsprechen deiner Suche 🔍",
-        "empty_search_desc": "Versuche ein anderes Stichwort oder setze die Filter zurück.",
-        "empty_search_reset": "Filter zurücksetzen",
-        "recent_games_title": "🕹️ Weiterspielen",
-        "recent_games_resume": "Weiterspielen",
-        "daily_boost_badge": "⭐ SPIEL DES TAGES",
-        "daily_boost_title": "Spiel des Tages",
-        "daily_boost_desc": "Spiele dieses Spiel heute für einen exklusiven XP-Bonus!",
-        "daily_boost_bonus": "+50 XP Bonus",
-        "daily_boost_claim": "Tages-Boost abgeschlossen! +50 XP erhalten ⭐",
-        "daily_boost_claimed": "✓ 50 XP erhalten",
-        "daily_boost_doubled": "✨ Heute 100 XP erhalten!",
-        "daily_boost_or": "oder",
-        "daily_boost_ad_first": "🎬 Video ansehen (+50 XP)",
-        "daily_boost_ad_double": "🎬 Video: verdoppeln (+50 XP)",
-        "daily_boost_ad_title": "50 XP verdienen",
-        "daily_boost_ad_text": "Schau das Video bis zum Ende, um +{xp} XP zu erhalten.",
-        "roulette_title": "🎰 Arcade-Roulette",
-        "roulette_desc": "Drehe das Arcade-Rad und finde deine nächste Herausforderung!",
-        "roulette_spin": "Zieht...",
-        "roulette_result": "Deine gewählte Herausforderung:",
-        "roulette_play": "Jetzt spielen! 🚀",
-        "roulette_respin": "Nochmal drehen 🎲",
-        "sort_label": "Sortieren nach:",
-        "sort_default": "Empfohlen",
-        "sort_rating": "Bestbewertet ⭐",
-        "sort_popular": "Meistgespielt 🎮",
-        "sort_new": "Neuheiten 🚀",
-        "games_available": "Verfügbare Spiele",
-        "hours_fun": "Stunden Spaß",
-        "free": "Kostenlos",
-        "online": "Online",
-        "offline": "Offline",
-        "favorites": "❤️ Favoriten",
-        "new_games": "✨ Neuheiten",
-        "all": "Alle",
-        "random_title": "Zufälliges Spiel",
-        "random_desc": "Lass das Schicksal deine nächste Herausforderung aus allen unseren Spielen wählen!",
-        "random_btn": "Eine Herausforderung starten!",
-        "random_drawing": "🎲 Ziehen...",
-        "random_challenge": "HERAUSFORDERUNG",
-        "random_question": "🎯 Probiers mal!",
-        "footer_about": "Über uns",
-        "footer_contact": "Kontakt",
-        "settings": "Einstellungen",
-        "music": "Musik",
-        "sound": "Ton",
-        "about": "Über",
-        "contact": "Kontakt",
-        "ads_support": "Unterstütze Replay Games",
-        "ads_message": "Eine kleine Werbung hilft uns, die Plattform kostenlos zu halten!",
-        "ad_video_title": "Belohnungswerbung",
-        "ad_video_desc": "Schau das Video bis zum Ende, um deine Belohnung freizuschalten.",
-        "ad_video_loading": "Video wird geladen…",
-        "ad_video_tap": "Tippe auf das Video, um es zu starten",
-        "ad_video_no_connection": "Internetverbindung erforderlich, um eine Werbung anzusehen.",
-        "ad_video_closed": "Werbung vor dem Ende geschlossen: keine Belohnung.",
-        "ad_video_error": "Die Werbung konnte nicht abgespielt werden.",
-        "ad_video_unavailable": "Werbung momentan nicht verfügbar.",
-        "ad_video_validated": "Werbung bestätigt! Belohnung freigeschaltet.",
-        "ad_quit_title": "Werbung verlassen?",
-        "ad_quit_desc": "Wenn du jetzt gehst, erhältst du keine Belohnung.",
-        "ad_quit_yes": "Ohne Belohnung verlassen",
-        "ad_quit_no": "Video weiter ansehen ▶",
-        "rating": {
-            "title": "Spiel bewerten",
-            "subtitle_default": "Deine Meinung hilft der Community!",
-            "subtitle_rated": "Du hast dieses Spiel bereits bewertet. Du kannst deine Wertung anpassen.",
-            "average": "Durchschnitt",
-            "votes": "Gesamtstimmen",
-            "your_rating": "Deine aktuelle Wertung",
-            "btn_cancel": "Abbrechen",
-            "btn_submit": "Bewertung abgeben",
-            "btn_modify": "Wertung aktualisieren",
-            "saving": "Wird gespeichert...",
-            "success_title": "Danke für deine Bewertung!",
-            "success_desc": "Deine Bewertung wurde erfolgreich gespeichert.",
-            "success_sub": "🌍 Sofort weltweit für alle Spieler sichtbar!",
-            "info_shared": "🌍 Bewertungen werden in Echtzeit zwischen allen Spielern synchronisiert",
-            "score_1": "Nicht so gut 😕",
-            "score_2": "Mittelmäßig 😐",
-            "score_3": "Ganz gut 🙂",
-            "score_4": "Sehr gut! 😄",
-            "score_5": "Meisterwerk! 🤩"
-        },
-        "daily_challenge": {
-            "btn_label": "Tägliche Herausforderung",
-            "modal_title": "TÄGLICHE HERAUSFORDERUNG",
-            "modal_game": "SPIEL",
-            "modal_reward": "{xp} XP wenn abgeschlossen",
-            "modal_button": "JETZT SPIELEN",
-            "modal_not_ready": "Noch nicht verfügbar",
-            "success": "Tägliche Herausforderung abgeschlossen!",
-            "offline_title": "Offline",
-            "offline_message": "Die tägliche Herausforderung erfordert eine Internetverbindung."
-        },
-        "games": {
-            "2048": {
-                "name": "2048",
-                "description": "Schiebe die Platten, kombiniere Zweierpotenzen und ziele auf den höchsten Wert, bevor das Spielfeld gesperrt ist."
-            },
-            "battleship": {
-                "name": "Schiffe versenken",
-                "description": "Finde und versenke die feindliche Flotte, bevor deine untergeht. Strategie und Intuition im Mehrspieler!"
-            },
-            "lostBelow": {
-                "name": "Lost Below",
-                "description": "Überlebe die Tiefen: Erforsche die Höhle und finde den Ausgang, bevor es zu spät ist."
-            },
-            "rocketeer": {
-                "name": "Rocketeer",
-                "description": "Baue deine Rakete Stück für Stück und schieße sie so weit wie möglich ins All!"
-            },
-            "casino": {
-                "name": "Casino",
-                "description": "Versuch dein Glück bei Casinospielen. Gewinne groß, aber pass auf Verluste auf."
-            },
-            "funfair": {
-                "name": "Funfair Frenzy",
-                "description": "Gewinne Tickets und hol alle Preise auf dem Jahrmarkt! Wähle dein Budget und probiere dein Glück."
-            },
-            "falling-blocks": {
-                "name": "Falling Blocks",
-                "description": "Stapel Teile, vervollständige Linien und hau den Score raus!"
-            },
-            "layer-pile": {
-                "name": "Layer Pile",
-                "description": "Stapel Blöcke präzise. Jeder Millimeter zählt!"
-            },
-            "lights-out-reflex": {
-                "name": "Lights Out Reflex",
-                "description": "Inspiriert von Formel-1-Starts: Warte auf das Erlöschen der Lichter und reagiere so schnell wie möglich, um den Rekord zu brechen!"
-            },
-            "punch-reflex": {
-                "name": "Punch Reflex",
-                "description": "Sei schneller als der Blitz: Klicke auf die Ziele, sobald sie aufleuchten!"
-            },
-            "ball-sort": {
-                "name": "Ball Sort",
-                "description": "Sortiere die farbigen Bälle in die Kolben. Ruhig an der Oberfläche, schrecklich süchtig machend darunter."
-            },
-            "block-puzzle": {
-                "name": "Block Puzzle",
-                "description": "Ordne Blöcke an, um Linien zu vervollständigen und die Gittersperre zu vermeiden. Ein strategisches und süchtig machendes Puzzle!"
-            },
-            "morpion": {
-                "name": "Tic-Tac-Toe",
-                "description": "Das klassische Spiel neu interpretiert! Tritt gegen die KI oder einen Freund an."
-            },
-            "casse-briques": {
-                "name": "Breakout",
-                "description": "Brich alle Ziegel und halte den Ball im Spiel. Einfach und effektiv."
-            },
-            "pong": {
-                "name": "Pong",
-                "description": "Das Original-Pong. Schnell, intensiv und immer unterhaltsam."
-            },
-            "draw-guess": {
-                "name": "Draw and Guess",
-                "description": "Zeig dein künstlerisches Talent (oder nicht) und lass Wörter in Echtzeit erraten!"
-            },
-            "geoquiz": {
-                "name": "GeoQuiz",
-                "description": "Erkenne Flaggen oder Länderumrisse aus aller Welt. Zwei Modi, verschiedene Schwierigkeitsstufen, Kontinente und Sprachen."
-            },
-            "where-am-i": {
-                "name": "Where Am I",
-                "description": "Errate, wo das Foto auf der Weltkarte aufgenommen wurde. Mehrspieler oder Solo."
-            },
-            "snow-digger": {
-                "name": "Snow Digger",
-                "description": "Räume den Schnee, verdiene Geld und räume schneller. Einfach, schnell, süchtig machend."
-            },
-            "pancake": {
-                "name": "Pancake",
-                "description": "Wirf einen Pfannkuchen aus einer Pfanne und lasse ihn auf unwahrscheinlichen Objekten landen!"
-            },
-            "race-manager": {
-                "name": "Race Manager",
-                "description": "Leite dein eigenes Rennteam. Stelle Fahrer ein, entwickle dein Auto und gewinne die Meisterschaften!"
-            },
-            "sudoku": {
-                "name": "Sudoku",
-                "description": "Fülle das Gitter, ohne Zahlen in einer Zeile, Spalte oder einem Block zu wiederholen. Vier Schwierigkeitsstufen erwarten dich!"
-            },
-            "rush-highway": {
-                "name": "Rush Highway",
-                "description": "Weiche Fahrzeugen und Hindernissen auf einer endlosen Autobahn aus, sammle Bonusse und verdiene Münzen, um neue Autos freizuschalten!"
-            },
-            "wiki-challenge": {
-                "name": "Wiki Challenge",
-                "description": "Starte bei einem Wikipedia-Artikel und erreiche den Zielartikel, indem du nur auf Links klickst. Alleine oder mit Freunden!"
-            },
-            "minesweeper": {
-                "name": "Minensuchboot",
-                "description": "Entdecke die Felder, weiche den Minen aus und tritt in Echtzeit auf demselben Spielfeld gegen einen Gegner an."
-            },
-            "at-your-own-risk": {
-                "name": "At your own risk",
-                "description": "Ein einfaches und zugängliches Plattformspiel: Durchquere jedes Level und erreiche das Portal, um das Abenteuer fortzusetzen."
-            },
-            "letter-by-letter": {
-                "name": "Buchstabe für Buchstabe",
-                "description": "Errate das versteckte Wort, bevor dir die Versuche ausgehen!"
-            },
-            "ball-rush": {
-                "name": "Ball Rush",
-                "description": "Lenke deine Ball von Plattform zu Plattform, weiche den Stürzen aus und halte dich so lange wie möglich!"
-            },
-            "crossword": {
-                "name": "Kreuzworträtsel",
-                "description": "Finde die versteckten Wörter im Raster und entdecke dann das Geheimniswort mit den restlichen Buchstaben."
-            },
-            "snake": {
-                "name": "Snake",
-                "description": "Lass deine Schlange wachsen, indem du Früchte isst, aber pass auf, dass du dich nicht in den Schwanz beißt!"
-            },
-            "maze": {
-                "name": "Labyrinth 3D",
-                "description": "Erkunde ein 3D-Labyrinth und finde den Ausgang, bevor du dich verirrst!"
-            },
-            "color-rush": {
-                "name": "Color Rush",
-                "description": "Ein Einzelspiel gegen KI. Erobere das größte Territorium, indem du die Karte einfärbst. Weiche anderen Spielern aus und sichere deine Gebiete!"
-            },
-            "mindplay-lights": {
-                "name": "Mindplay: Licht",
-                "description": "Merke dir die erleuchteten Felder. Bis wohin reicht dein Gedächtnis?"
-            },
-            "mindplay-sequence": {
-                "name": "Mindplay: Sequenz",
-                "description": "Merke dir die Farbfolge und wiederhole sie in der richtigen Reihenfolge. Wie weit reicht dein Gedächtnis?"
-            },
-            "mindplay-words": {
-                "name": "Mindplay: Wörter",
-                "description": "Merke dir eine Liste von Wörtern und finde sie unter den Fremdwörtern. Wie weit reicht dein Gedächtnis?"
-            },
-            "mindplay-pairs": {
-                "name": "Mindplay: Paare",
-                "description": "Merke dir die Karten und finde alle Paare. Wie weit reicht dein Gedächtnis?"
-            },
-            "mindplay-numbers": {
-                "name": "Mindplay: Zahlen",
-                "description": "Merke dir die Zahlen und tippe sie in der richtigen Reihenfolge ein. Wie weit reicht dein Gedächtnis?"
-            },
-            "mindplay-differences": {
-                "name": "Mindplay: Unterschiede",
-                "description": "Vergleiche die beiden Szenen und finde alle Unterschiede. Wie weit reicht dein Gedächtnis?"
-            },
-            "mindplay-shapes": {
-                "name": "Mindplay: Formen",
-                "description": "Merke dir die Formen und tippe sie in der richtigen Reihenfolge ein. Wie weit reicht dein Gedächtnis?"
-            },
-            "culturequiz": {
-                "name": "KulturQuiz",
-                "description": "Teste dein Allgemeinwissen mit abwechslungsreichen Fragen. Wähle deine Kategorien, sammle Punkte und schlage deine Rekorde!"
-            },
-            "billard": {
-                "name": "Billard",
-                "description": "Spiele Billard 8-ball, 9-ball oder 10-ball gegen die KI oder einen Freund!"
-            },
-            "mystery-page": {
-                "name": "Mysterienseite",
-                "description": "Entdecke die Wörter eines Wikipedia-Artikels und errate seinen Titel. Spiele allein oder fordere deine Freunde im Mehrspielermodus heraus!"
-            },
-            "tap-to-fly": {
-                "name": "Tap to Fly",
-                "description": "Lass deinen Vogel fliegen und weiche Hindernissen aus. Wie lange wirst du durchhalten?"
-            },
-            "connected": {
-                "name": "Verbunden",
-                "description": "Verbinde jedes Punktepaar, ohne die Wege zu kreuzen, und fülle das gesamte Spielfeld. Je größer, desto schwieriger."
-            },
-            "mindplay-wire": {
-                "name": "Mindplay: Kabel",
-                "description": "Merke dir die Reihenfolge der Kabel und durchtrenne sie richtig. Wie weit reicht dein Gedächtnis?"
-            },
-            "nonogram": {
-                "name": "Nonogram",
-                "description": "Die Zahlen enthüllen ein verstecktes Bild. Male die richtigen Kästchen aus: Drei Fehler und es ist vorbei."
-            },
-            "mindplay-trail": {
-                "name": "Mindplay: Trai",
-                "description": "Merke dir den Weg auf dem Raster und wiederhole ihn. Wie weit reicht dein Gedächtnis?"
-            },
-            "fruit-cutter": {
-                "name": "Obstschneider",
-                "description": "Schneide die Früchte in einem Zug, reihe die Combos aneinander und weiche den Bomben aus. Drei Leben, dann ist es vorbei!"
-            },
-            "hangman": {
-                "name": "Galgenmännchen",
-                "description": "Errate das Wort Buchstabe für Buchstabe, bevor die Zeichnung vollständig ist. Alleine, oder abwechselnd mit einem Freund."
-            },
-            "beatfall": {
-                "name": "Beatfall",
-                "description": "Die Noten fallen auf vier Spalten: tippe im richtigen Moment, halte die langen Noten und reihe die Perfekten aneinander. Vier Musikstücke, drei Leben, und es wird schneller."
-            },
-            "orbit": {
-                "name": "Orbit",
-                "description": "Ein Punkt dreht sich um einen Kern. Wechsle den Ring, um den Bögen auszuweichen, halte dich so lange wie möglich. Drei Leben, und es wird schneller."
-            },
-            "skyjo": {
-                "name": "Skyjo",
-                "description": "Entdecke die Karten, tausche sie clever und beende die Runde mit den niedrigsten Punktzahlen. Klassisch oder Crazy, alleine gegen die KI oder mit bis zu 8 Freunden!"
-            },
-            "endless-hall": {
-                "name": "Endloser Flur",
-                "description": "Gehe einen Hotelflur entlang und entdecke, was nicht stimmt. Wenn alles normal ist, gehe über die Linie. Sonst gehe zurück. Acht Korridore ohne Fehler."
-            },
-            "balloon-rise": {
-                "name": "Balloon Rise",
-                "description": "Stößt Piques, Balken und Murmeln weg, bevor sie deinen Ballon platzen lassen."
-            },
-            "little-turismo": {
-                "name": "Little Turismo",
-                "description": "3D-Rennen: 32 Strecken, 22 Autos, Qualifikationsrunden, Zeitfahren und Online-Multiplayer für bis zu 20 Fahrer. Gestalte auch deine eigenen Autos und Strecken."
-            },
-            "anagram": {
-                "name": "Anagramm",
-                "description": "Ordne die Kacheln neu an, um das versteckte Wort zu finden, auf Französisch, Deutsch oder Englisch. Unendliches nächstes Wort, sogar offline."
-            },
-            "four-in-a-row": {
-                "name": "Vier in einer Reihe",
-                "description": "Bringe 4 Steine vor dem Gegner ins Zentrum. Gegen die KI, zu zweit auf demselben Bildschirm oder online."
-            },
-            "target-count": {
-                "name": "Zielzahl",
-                "description": "Kombiniere die gezogenen Zahlen mit Operationen, um genau die Zielzahl zu erreichen, so schnell wie möglich. Drei Modi, vom einfachsten bis zum schwierigsten."
-            },
-            "escape-game": {
-                "name": "Fluchtspiel",
-                "description": "Eingesperrt in einem dunklen Raum, durchsuche jede Ecke, entschlüssele die Hinweise und finde den Türcode, bevor dir die Versuche ausgehen. Die Räume reihen sich aneinander: wie weit wirst du kommen?"
-            },
-            "aires": {
-                "name": "Aires",
-                "description": "Teile das Raster in Rechtecke: jede Zahl ist die Fläche ihres Rechtecks. Nur eine Lösung pro Raster, drei Größen, von 7×cri à 10×10."
-            },
-            "path": {
-                "name": "Pfad",
-                "description": "Zeichne eine einzige Linie, die die Zahlen von 1 bis 10 der Reihe nach durchläuft und das ganze Gitter füllt. Pro Gitter gibt es nur eine Lösung, drei Größen von 5×5 bis 8×8."
-            },
-            "netwalk": {
-                "name": "Netwalk",
-                "description": "Durch Drehen der Kabel wird das gesamte Netzwerk vom Server aus mit Strom versorgt, wodurch Schleifen und lose Kabel vermieden werden. Eine Lösung pro Raster, drei Größen von 5x5 bis 9x9 oder Ihr eigenes benutzerdefiniertes Raster bis zu 50x50."
-            },
-            "minigolf": {
-                "name": "Minigolf 3D",
-                "description": "3D-Minigolf: 14 abwechslungsreiche Karten. Spiele allein, gegen die KI oder online mit bis zu 8 Spielern."
-            },
-            "fill-it-all": {
-                "name": "Fill it All",
-                "descrition": "Schiebe dich bis zur Wand und male das gesamte Raster aus. Weniger Schritte als erwartet, die Kacheln verdoppeln sich."
-            },
-            "traffic-jam": {
-                "name": "Verkehrsstau",
-                "description": "Verschiebe die Fahrzeuge, um das rote Auto Level für Level freizubekommen."
-            },
-            "horizon": {
-                "name": "Horizon",
-                "description": "Starten Sie das Flugzeug, halten Sie die Geschwindigkeit und fliegen Sie auf einer endlosen Startbahn so weit wie möglich."
-            },
-            "kings": {
-                "name": "Könige",
-                "description": "Setze in jeder Zeile, jeder Spalte und jeder Farbe genau einen König, ohne dass sich zwei Könige berühren. Genau eine Lösung pro Raster, von 5×5 bis 8×8."
-            },
-            "molecule": {
-                "name": "Molekül",
-                "description": "Verbinde die Atome: Jede Zahl gibt an, wie viele Bindungen das Atom hat, und alle zusammen müssen ein einziges Molekül bilden. Einfach- oder Doppelbindungen, von 6×6 bis 10×10."
-            },
-            "galaxies": {
-                "name": "Galaxien",
-                "description": "Teile das Raster in Galaxien: Jedes Gebiet hat genau einen Stern, und eine halbe Drehung um ihn bildet das Gebiet auf sich selbst ab. Von 5×5 bis 8×8."
-            },
-            "petanque": {
-                "name": "Pétanque 3D",
-                "description": "Drei Kugeln, ein Schweinchen und freischaltbare Karten: zielen, loslassen und so nah wie möglich ans Ziel kommen."
-            },
-            "dont-touch-red": {
-                "name": "Don't Touch Red",
-                "description": "Lauf über das Weiß, spring über das Rot und erreiche das Grün, bevor die Zeit abläuft. Allein oder mit bis zu 8 Spielern: Wer zuletzt übrig bleibt, gewinnt."
-            },
-            "code-the-cube": {
-                "name": "Code the Cube",
-                "description": "Schreibe ein wenig Code, um einen 3D-Würfel Feld für Feld zu füllen und die Zielform nachzubauen. 63 Level, vom ersten return bis zu Hohlkugeln."
-            },
-            "cut-the-path": {
-                "name": "Cut the Path",
-                "description": "Setze eine Mauer oder geh ein Feld vor: Erreiche als Erster die gegenüberliegende Seite, ohne den Weg jemals ganz zu versperren. Zu zweit, zu dritt oder zu viert, solo gegen die KI oder online, mit einem 2-gegen-2-Modus."
-            },
-            "overrun": {
-                "name": "Overrun",
-                "description": "Ziehe deine Scheibe, um deine Truppen von Region zu Region zu schicken, erobere benachbarte Gebiete und besiege die KIs. Mehrere Karten, Upgrades im Shop und KIs, die mit jedem Sieg stärker werden."
-            },
-            "forge-clicker": {
-                "name": "Forge Clicker",
-                "description": "Schlage auf den Barren, kaufe Gegenstände und Verbesserungen und lass sein Material von Stein bis Diamant aufsteigen. Missionen nacheinander meistern, Offline-Gewinne einsammeln: Deine Schmiede arbeitet auch, wenn du nicht da bist."
-            },
-            "viper": {
-                "name": "Viper",
-                "description": "Steuere deine Viper durch die Arena, friss Orbs, booste und werde die längste!"
-            }
-        },
-        "badges": {
-            "new": "Neu",
-            "popular": "Beliebt",
-            "classic": "Klassiker",
-            "adventure": "Abenteuer",
-            "simulation": "Simulation",
-            "fun": "Spaß!",
-            "brain": "Rätsel",
-            "strategy": "Strategie",
-            "action": "Action",
-            "exploration": "Erkundung",
-            "memory": "Gedächtnis",
-            "random": "MUT"
-        },
-        "categories": {
-            "random": "🎲 MUT",
-            "action": "⚡ Action & Reflexe",
-            "adventure": "🧭 Abenteuer & Erkundung",
-            "puzzle": "🧩 Rätsel & Logik",
-            "multiplayer": "👥 Mehrspieler & Duell",
-            "strategy": "🧠 Strategie & Management",
-            "quiz": "🌍 Quiz & Wissen",
-            "retro": "🕹️ Retro & Arcade",
-            "fun": "⚡ Spaß",
-            "memory": "🧠 Gedächtnis"
-        },
-        "tags": {
-            "real-time": "⚡ Echtzeit",
-            "strategy": "🧠 Strategie",
-            "multiplayer": "👥 Mehrspieler",
-            "survival": "🔦 Überleben",
-            "exploration": "🧗 Erkundung",
-            "space": "🚀 Weltraum",
-            "construction": "🔧 Bau",
-            "physics": "🧪 Physik",
-            "money": "💰 Geld",
-            "random": "🎲 Zufall",
-            "games": "🎮 Spiele",
-            "solo": "👤 Solo",
-            "tickets": "🎟️ Tickets",
-            "skill": "🎯 Geschick",
-            "arcade": "🕹️ Arcade",
-            "reflexes": "⚡ Reflexe",
-            "classic": "🎮 Klassiker",
-            "precision": "🎯 Präzision",
-            "speed": "⚡ Geschwindigkeit",
-            "logic": "🧠 Logik",
-            "puzzle": "🧪 Puzzle",
-            "reflexion": "🧩 Nachdenken",
-            "fast": "⚡ Schnell",
-            "creativity": "✏️ Kreativität",
-            "geography": "🌍 Geografie",
-            "culture": "🎓 Kultur",
-            "clicker": "🎮 Clicker",
-            "digger": "🪏 Gräber",
-            "snow": "❄️ Schnee",
-            "flipping": "🥞 Wurf",
-            "racing": "🚗 Rennen",
-            "platformer": "🏃 Plattform",
-            "traps": "🎯 Fallen",
-            "vocabulary": "📖 Vokabular",
-            "colors": "🎨 Farben",
-            "memory": "🧠 Gedächtnis",
-            "numbers": "🔢 Zahlen",
-            "observation": "🔍 Observation",
-            "shapes": "🔷 Formen",
-            "quiz": "📚 Quiz",
-            "sports": "🏆 Sports",
-            "2d": "📏 2D",
-            "music": "🎵 Musik",
-            "cards": "🃏 Karten",
-            "infinite": "♾️ Endlos",
-            "programming": "💻 Programmieren",
-            "idle": "⏳ Idle"
-        }
+  "menu": {
+    "subtitle": "Eine Kollektion von süchtig machenden Spielen für alle!",
+    "play": "Spielen",
+    "search_placeholder": "Spiel suchen...",
+    "search_clear": "Suche löschen",
+    "empty_search_title": "Keine Spiele entsprechen deiner Suche 🔍",
+    "empty_search_desc": "Versuche ein anderes Stichwort oder setze die Filter zurück.",
+    "empty_search_reset": "Filter zurücksetzen",
+    "recent_games_title": "🕹️ Weiterspielen",
+    "recent_games_resume": "Weiterspielen",
+    "daily_boost_badge": "⭐ SPIEL DES TAGES",
+    "daily_boost_title": "Spiel des Tages",
+    "daily_boost_desc": "Spiele dieses Spiel heute für einen exklusiven XP-Bonus!",
+    "daily_boost_bonus": "+50 XP Bonus",
+    "daily_boost_claim": "Tages-Boost abgeschlossen! +50 XP erhalten ⭐",
+    "daily_boost_claimed": "✓ 50 XP erhalten",
+    "daily_boost_doubled": "✨ Heute 100 XP erhalten!",
+    "daily_boost_or": "oder",
+    "daily_boost_ad_first": "🎬 Video ansehen (+50 XP)",
+    "daily_boost_ad_double": "🎬 Video: verdoppeln (+50 XP)",
+    "daily_boost_ad_title": "50 XP verdienen",
+    "daily_boost_ad_text": "Schau das Video bis zum Ende, um +{xp} XP zu erhalten.",
+    "roulette_title": "🎰 Arcade-Roulette",
+    "roulette_desc": "Drehe das Arcade-Rad und finde deine nächste Herausforderung!",
+    "roulette_spin": "Zieht...",
+    "roulette_result": "Deine gewählte Herausforderung:",
+    "roulette_play": "Jetzt spielen! 🚀",
+    "roulette_respin": "Nochmal drehen 🎲",
+    "sort_label": "Sortieren nach:",
+    "sort_default": "Empfohlen",
+    "sort_rating": "Bestbewertet ⭐",
+    "sort_popular": "Meistgespielt 🎮",
+    "sort_new": "Neuheiten 🚀",
+    "games_available": "Verfügbare Spiele",
+    "hours_fun": "Stunden Spaß",
+    "free": "Kostenlos",
+    "online": "Online",
+    "offline": "Offline",
+    "favorites": "❤️ Favoriten",
+    "new_games": "✨ Neuheiten",
+    "all": "Alle",
+    "random_title": "Zufälliges Spiel",
+    "random_desc": "Lass das Schicksal deine nächste Herausforderung aus allen unseren Spielen wählen!",
+    "random_btn": "Eine Herausforderung starten!",
+    "random_drawing": "🎲 Ziehen...",
+    "random_challenge": "HERAUSFORDERUNG",
+    "random_question": "🎯 Probiers mal!",
+    "footer_about": "Über uns",
+    "footer_contact": "Kontakt",
+    "settings": "Einstellungen",
+    "music": "Musik",
+    "sound": "Ton",
+    "about": "Über",
+    "contact": "Kontakt",
+    "ads_support": "Unterstütze Replay Games",
+    "ads_message": "Eine kleine Werbung hilft uns, die Plattform kostenlos zu halten!",
+    "ad_video_title": "Belohnungswerbung",
+    "ad_video_desc": "Schau das Video bis zum Ende, um deine Belohnung freizuschalten.",
+    "ad_video_loading": "Video wird geladen…",
+    "ad_video_tap": "Tippe auf das Video, um es zu starten",
+    "ad_video_no_connection": "Internetverbindung erforderlich, um eine Werbung anzusehen.",
+    "ad_video_closed": "Werbung vor dem Ende geschlossen: keine Belohnung.",
+    "ad_video_error": "Die Werbung konnte nicht abgespielt werden.",
+    "ad_video_unavailable": "Werbung momentan nicht verfügbar.",
+    "ad_video_validated": "Werbung bestätigt! Belohnung freigeschaltet.",
+    "ad_quit_title": "Werbung verlassen?",
+    "ad_quit_desc": "Wenn du jetzt gehst, erhältst du keine Belohnung.",
+    "ad_quit_yes": "Ohne Belohnung verlassen",
+    "ad_quit_no": "Video weiter ansehen ▶",
+    "rating": {
+      "title": "Spiel bewerten",
+      "subtitle_default": "Deine Meinung hilft der Community!",
+      "subtitle_rated": "Du hast dieses Spiel bereits bewertet. Du kannst deine Wertung anpassen.",
+      "average": "Durchschnitt",
+      "votes": "Gesamtstimmen",
+      "your_rating": "Deine aktuelle Wertung",
+      "btn_cancel": "Abbrechen",
+      "btn_submit": "Bewertung abgeben",
+      "btn_modify": "Wertung aktualisieren",
+      "saving": "Wird gespeichert...",
+      "success_title": "Danke für deine Bewertung!",
+      "success_desc": "Deine Bewertung wurde erfolgreich gespeichert.",
+      "success_sub": "🌍 Sofort weltweit für alle Spieler sichtbar!",
+      "info_shared": "🌍 Bewertungen werden in Echtzeit zwischen allen Spielern synchronisiert",
+      "score_1": "Nicht so gut 😕",
+      "score_2": "Mittelmäßig 😐",
+      "score_3": "Ganz gut 🙂",
+      "score_4": "Sehr gut! 😄",
+      "score_5": "Meisterwerk! 🤩"
     },
-    "about": {
-        "back": "Zurück",
-        "online": "Online",
-        "offline": "Offline",
-        "title": "Über Replay Games",
-        "subtitle": "Eine Leidenschaft für Spiele, eine Plattform für alle",
-        "mission_title": "Unsere Mission",
-        "mission_p1": "Replay Games entstand aus einer einfachen Leidenschaft: <strong>unterhaltsame und zugängliche Spiele für alle zu schaffen</strong>. Wir glauben, dass die besten Spielmomente die sind, die man teilt – ob für ein paar Minuten Entspannung oder stundenlange Herausforderungen.",
-        "mission_p2": "Jedes Spiel ist kostenlos zugänglich und kommt ohne Pay-to-Win-Mechaniken aus. Um unsere Server zu finanzieren und weiterhin neue Herausforderungen zu entwickeln, binden wir einige Werbeanzeigen ein. Wir bemühen uns um eine ausgewogene Balance, damit dein Spielvergnügen unsere oberste Priorität bleibt.",
-        "story": "Unsere Geschichte & Entwicklung",
-        "milestone_1_badge": "Phase 1 • Ursprung",
-        "milestone_1_title": "Die Anfänge & Web-Arcade",
-        "milestone_1_desc": "Start von Replay Games mit einem klaren Versprechen: sofort spielbare, kostenlose Spiele ohne aufdringliche Mechaniken. Einführung der ersten Klassiker wie <strong>Snow Digger</strong> und <strong>Tic Tac Toe</strong>, basierend auf einer <strong>PWA</strong>-Architektur für 100% Offline-Spielbarkeit.",
-        "milestone_1_tag1": "PWA & Offline-Modus",
-        "milestone_1_tag2": "Retro-Arcade",
-        "milestone_1_tag3": "Ohne Download",
-        "milestone_2_badge": "Phase 2 • Immersion",
-        "milestone_2_title": "Mehrspieler & Klangwelten",
-        "milestone_2_desc": "Ein großer technologischer Meilenstein: Einführung eines <strong>Echtzeit-Mehrspieler-Raumsystems</strong> (Lost Below, Schiffe versenken). Das Erlebnis wird durch <strong>dynamische Hintergrundmusik</strong> und <strong>Weltrekorde</strong> für die Community noch immersiver.",
-        "milestone_2_tag1": "Echtzeit-Mehrspieler",
-        "milestone_2_tag2": "Dynamische Soundtracks",
-        "milestone_2_tag3": "Weltrekorde",
-        "milestone_3_badge": "Phase 3 • Community",
-        "milestone_3_title": "Fortschritt, XP & Internationalisierung",
-        "milestone_3_desc": "Ein vollständiges Community-Ökosystem entsteht: <strong>benutzerdefinierte Profile</strong>, ein <strong>Level- und XP-System</strong>, <strong>tägliche Herausforderungen</strong> und freischaltbare Designs. Zudem wurde die Plattform vollständig <strong>mehrsprachig</strong> gestaltet.",
-        "milestone_3_tag1": "Level & XP",
-        "milestone_3_tag2": "Tägliche Quests",
-        "milestone_3_tag3": "Mehrsprachig FR / EN / DE",
-        "milestone_4_badge": "Phase 4 • Revolution",
-        "milestone_4_title": "3D-Ära, Simulationen & 25+ Spiele",
-        "milestone_4_desc": "Große Expansion mit innovativen Gameplay-Konzepten: anspruchsvolle Simulationen wie <strong>The Race Manager</strong> (Rennstall-Management, Wetter, Verträge), Raumfahrtphysik in <strong>Rocketeer</strong>, 3D-Erkundung mit <strong>3D-Labyrinth</strong> und beliebte Klassiker (Snake, Ball Rush, Sudoku, Kreuzworträtsel). Die Plattform umfasst nun über <strong>25 Originalspiele</strong>.",
-        "milestone_4_tag1": "25+ Mini-Spiele",
-        "milestone_4_tag2": "3D-Engine & Simulationen",
-        "milestone_4_tag3": "Hybrides Gameplay",
-        "milestone_5_badge": "Phase 5 • Blütezeit",
-        "milestone_5_title": "Der 50-Spiele-Meilenstein & Vielfalt",
-        "milestone_5_desc": "Ein historischer Meilenstein ist erreicht: Die Plattform knackt offiziell die Marke von <strong>50 kostenlosen Spielen</strong>! Bedeutende Genre-Erweiterungen mit der Gehirnjogging-Reihe <strong>Mindplay</strong>, realistischer 3D-Physik und Mehrspieler im <strong>Billard</strong> (Snooker & Karambolage), Quiz-Herausforderungen (CultureQuiz, Page Mystère) sowie dynamischer Arcade- und Rhythmus-Action (Beatfall, Fruchtschneider, 2048, Orbit).",
-        "milestone_5_tag1": "50 Mini-Spiele",
-        "milestone_5_tag2": "Mindplay-Reihe",
-        "milestone_5_tag3": "3D-Billard & Wissen",
-        "milestone_6_badge": "Phase 6 • Zukunft",
-        "milestone_6_title": "Blick in die Zukunft",
-        "milestone_6_desc": "Replay Games entwickelt sich unermüdlich weiter! Wir arbeiten an neuen Spielkonzepten, optimieren die Performance auf allen Geräten und bereiten neue kompetitive und kooperative Spielmodi vor. Die Reise hat gerade erst begonnen.",
-        "milestone_6_tag1": "Neue Spiele in Arbeit",
-        "milestone_6_tag2": "Kompetitive Modi",
-        "milestone_6_tag3": "Ständige Innovation",
-        "tech_title": "Technologien",
-        "tech_intro": "Alle unsere Spiele werden mit modernen Webtechnologien entwickelt, um optimale Leistung auf allen Geräten zu gewährleisten.",
-        "tech_js": "Leistungsstarke Spiellogik",
-        "tech_canvas": "Flüssiges Grafik-Rendering",
-        "tech_responsive": "Mobil & Desktop kompatibel",
-        "tech_optimized": "Optimiert",
-        "tech_optimized_p": "Ultraschnelles Laden",
-        "stats_title": "Statistiken",
-        "stat_games": "Verfügbare Spiele",
-        "stat_players": "Spieler",
-        "stat_hours": "Gespielte Stunden",
-        "stat_minutes": "Gespielte Minuten",
-        "stat_free": "% Kostenlos",
-        "contact_title": "In Verbindung bleiben",
-        "contact_p": "Einen Bug melden? Einen Vorschlag? Zögere nicht, uns zu kontaktieren!",
-        "contact_btn": "E-Mail senden",
-        "privacy_title": "Datenschutz",
-        "privacy_p": "Wir respektieren Ihre Privatsphäre. Um mehr zu erfahren, lesen Sie unsere Datenschutzerklärung.",
-        "footer": "Made with ❤️ in Switzerland · © 2026 Replay Games · Version :"
+    "daily_challenge": {
+      "btn_label": "Tägliche Herausforderung",
+      "modal_title": "TÄGLICHE HERAUSFORDERUNG",
+      "modal_game": "SPIEL",
+      "modal_reward": "{xp} XP wenn abgeschlossen",
+      "modal_button": "JETZT SPIELEN",
+      "modal_not_ready": "Noch nicht verfügbar",
+      "success": "Tägliche Herausforderung abgeschlossen!",
+      "offline_title": "Offline",
+      "offline_message": "Die tägliche Herausforderung erfordert eine Internetverbindung."
     },
-    "privacy": {
-        "button": "Datenschutz"
-    },
-    "morpion": {
-        "title": "Tic Tac Toe",
-        "win": "Sieg!",
-        "draw": "Unentschieden"
-    },
-    "rocketeer": {
-        "menu": {
-            "manual": "Handbuch",
-            "restart": "Neustart",
-            "back_to_menu": "Menü",
-            "parts_catalog": "TEILEKATALOG",
-            "rocket_stats": "RAKETEN-STATS",
-            "part_info": "Teilinfo",
-            "select_part_hint": "Teil auswählen, um Specs zu analysieren",
-            "build_hint": "Rechtsklick oder Entf zum Entfernen · Ziehen zum Verschieben · Leerfläche ziehen zum Schwenken",
-            "drag_hint": "Teile hierher ziehen, um deine Rakete zu bauen",
-            "drag_hint2": "← Aus der Teileliste auswählen",
-            "stat_cost": "Kosten",
-            "stat_mass": "Masse",
-            "stat_dv": "ΔV",
-            "stat_parts": "Teile",
-            "stat_twr": "SWV",
-            "stat_thrust": "Schub",
-            "btn_clear": "Löschen",
-            "btn_remove": "Entfernen",
-            "btn_launch": "STARTEN",
-            "menu_parts": "Teile",
-            "menu_stats": "Stats",
-            "menu_config": "Konfiguration",
-            "menu_build": "Konstruktion",
-            "menu_launch": "Start",
-            "build_mode": "Konstruktionsmodus",
-            "tip": "Tipp",
-            "pro_tip": "Profi-Tipp",
-            "optimize_mass_dv": "Optimisiere Masse ↓ / ΔV ↑",
-            "tools": "Werkzeuge",
-            "select_part": "Teil auswählen",
-            "tape_rocket": "Auf die Rakete tippen, um sie zu platzieren",
-            "selection_active": "Die Auswahl bleibt aktiv, bis sie platziert wird",
-            "add_title": "Fehlend :",
-            "add_cockpit": "Cockpit",
-            "add_engine": "Motor",
-            "add_fuel": "Treibstoff",
-            "ready": "✓ Darlehen — Verbleibendes Budget: {budget} ¢"
-        },
-        "game": {
-            "hud_altitude": "Höhe",
-            "hud_speed": "Geschw.",
-            "hud_dist_max": "Max. Dist.",
-            "hud_twr": "SWV",
-            "hud_credits": "Credits",
-            "hud_time": "Zeit",
-            "hud_throttle": "TRB",
-            "fuel_countdown": "⚠ KEIN TREIBSTOFF — Ende in {count}s",
-            "fuel_empty": "⚠ KRAFTSTOFF AUFGEGEBEN",
-            "landing_countdown": "LANDUNG — Bestätigt in {count}s",
-            "landing_success": "LANDUNG ERFOLGREICH!",
-            "stage_activated": "STUFE {stage} AKTIVIERT",
-            "time_scale": "Zeitskala:",
-            "btn_stage": "STUFE",
-            "btn_center": "ZENTRIEREN",
-            "btn_start": "STARTEN",
-            "btn_stop": "STOPPEN",
-            "btn_builder": "BUILDER",
-            "paused": "PAUSE",
-            "resume": "Fortsetzen",
-            "flight_manual": "Flughandbuch",
-            "back_to_builder": "Zurück zum Builder",
-            "mission_failed": "KABOOM — Mission fehlgeschlagen",
-            "mission_success": "Mission erfolgreich",
-            "max_distance": "MAX. DISTANZ",
-            "research_grant": "Forschungsförderung",
-            "ship_recovery": "Schiffsbergung",
-            "total_credits": "Credits gesamt",
-            "btn_retry": "Wiederholen",
-            "btn_builder_end": "Builder",
-            "back_to_flight": "Zurück zum Flug"
-        },
-        "modals": {
-            "restart_title": "Neustart",
-            "restart_body": "Möchtest du das Spiel wirklich neu starten?",
-            "restart_warning": "Aller aktuelle Fortschritt geht verloren",
-            "btn_cancel": "✕ Abbrechen",
-            "btn_restart": "Neustart",
-            "preflight_title": "Vor-Flug-Checkliste",
-            "preflight_mass": "Gesamtmasse",
-            "preflight_thrust": "Gesamtschub",
-            "preflight_twr": "SWV",
-            "preflight_dv": "Gesamt-ΔV",
-            "btn_ignition": "Zündung",
-            "modal_subtitle_default": "ROCKETEER OS",
-            "modal_dismiss": "Schließen"
-        },
-        "warnings": {
-            "twr_too_low": "SWV < 1 — Rakete hebt nicht ab!",
-            "twr_low": "Niedriger SWV — langsamer Aufstieg",
-            "ready": "Startbereit!",
-            "insufficient_funds": "UNZUREICHENDE MITTEL: {amount} ¢ fehlen",
-            "no_money_rd": "Nicht genug Geld für F&E! {amount} ¢ fehlen",
-            "rd_failed": "F&E FEHLGESCHLAGENE",
-            "overlap": "Überlappung — Teil zurückgesetzt",
-            "need_cockpit": "Cockpit benötigt",
-            "need_engine": "Triebwerk benötigt",
-            "need_fuel": "Treibstoff benötigt",
-            "clear_blueprint": "PLAN RESETTEN?",
-            "clear_blueprint_body": "Das Zurücksetzen des Layouts ist kostenlos. Alle Teile werden entfernt.",
-            "unlock_title": "{partName} FREISCHALTEN?",
-            "unlock_body": "{description} <br/> Forschungskosten : {price} ¢ <br/> Baukosten : {buildCost} ¢",
-            "rd_approval": "FORSCHUNGSGENEHMIGUNG ERFORDERLICH",
-            "rebuild": "Nicht genügend Credits, um die Rakete wieder aufzubauen! Benötige {amount} ¢ mehr."
-        },
-        "parts": {
-            "categories": {
-                "cockpit": "Cockpits",
-                "tank": "Treibstofftanks",
-                "engine": "Triebwerke",
-                "decoupler": "Entkoppler",
-                "fin": "Flossen",
-                "nosecone": "Nasenspitzen",
-                "bonus": "Bonusmodule"
-            },
-            "build_cost": "Bau: {amount} ¢",
-            "rd_cost": "F&E: {amount} ¢",
-            "cockpit_basic": {
-                "name": "Mk1-Kapsel",
-                "description": "Grundlegende Besatzungskapsel mit Standardausstattung."
-            },
-            "cockpit_advanced": {
-                "name": "Mk2-Kommandokapsel",
-                "description": "Stromlinienförmige Fortgeschrittenenkapsel für den Tiefraum."
-            },
-            "tank_small": {
-                "name": "FL-T100-Tank",
-                "description": "Kleiner Treibstofftank."
-            },
-            "tank_medium": {
-                "name": "FL-T400-Tank",
-                "description": "Mittlerer Treibstofftank."
-            },
-            "tank_long": {
-                "name": "FL-T800-Tank",
-                "description": "Langer vertikaler Tank für mehrstufige Raketen."
-            },
-            "tank_large": {
-                "name": "Jumbo-64-Tank",
-                "description": "Großer oranger Treibstofftank."
-            },
-            "tank_wide": {
-                "name": "X200-32-Tank",
-                "description": "Breiter Schwertank für Hochschubstufen."
-            },
-            "tank_side": {
-                "name": "Oscar-B-Tank",
-                "description": "Kompakter seitlich montierbarer Treibstofftank."
-            },
-            "engine_spark": {
-                "name": "Spark-Triebwerk",
-                "description": "Kleines leichtes Triebwerk für Oberstufen."
-            },
-            "engine_vacuum": {
-                "name": "Poodle-Vakuumtriebwerk",
-                "description": "Effizientes Triebwerk für das Weltall."
-            },
-            "engine_reliant": {
-                "name": "LV-T45 Reliant",
-                "description": "Hochschubtriebwerk ohne Schwenkdüse."
-            },
-            "engine_swivel": {
-                "name": "LV-T30 Swivel",
-                "description": "Zuverlässiges Triebwerk mit Schwenkdüse."
-            },
-            "engine_mainsail": {
-                "name": "RE-M3 Mainsail",
-                "description": "Riesiges Hochschubtriebwerk."
-            },
-            "engine_side": {
-                "name": "Thud-Booster",
-                "description": "Seitlich montierbares Boostertriebwerk."
-            },
-            "booster_srb": {
-                "name": "RT-10-Feststoffbooster",
-                "description": "Feststoffraketen-Booster. Kann nicht gedrosselt werden."
-            },
-            "decoupler_small": {
-                "name": "TR-18A-Entkoppler",
-                "description": "Stufentrenner."
-            },
-            "decoupler_radial": {
-                "name": "TT-70-Radialentkoppler",
-                "description": "Trennt seitlich montierte Teile ab."
-            },
-            "fin_small": {
-                "name": "Mini-Stabilisator",
-                "description": "Kleine Flosse zur Feinsteuerung."
-            },
-            "fin_basic": {
-                "name": "AV-R8-Winglet",
-                "description": "Grundlegende aerodynamische Flosse."
-            },
-            "fin_large": {
-                "name": "AV-T1 Schwerflosse",
-                "description": "Große Stabilisierungsflosse."
-            },
-            "nosecone_basic": {
-                "name": "AE-FF1-Verkleidung",
-                "description": "Aerodynamische Nasenspitze."
-            },
-            "bonus_science": {
-                "name": "Wissenschaftsmodul",
-                "description": "Schwere wissenschaftliche Nutzlast. Gewährt +25% Missionsbonus."
-            },
-            "bonus_cargo": {
-                "name": "Laderaum XL",
-                "description": "Riesiger Laderaum. Anfangs schwer, gewährt aber +25% Treibstoffkapazität."
-            },
-            "bonus_thruster_boost": {
-                "name": "Nachbrennerpaket",
-                "description": "Experimenteller Verbrennungsverbesserer. Erhöht den Schub aller Triebwerke um 25%."
-            }
-        },
-        "part_info": {
-            "thrust": "Schub",
-            "isp": "ISP",
-            "fuel_cap": "Tankkapazität",
-            "mass_wet": "Masse (voll)",
-            "fuel_amt": "Treibstoffmenge",
-            "configuration": "KONFIGURATION",
-            "set_as_primary": "ALS PRIMÄR SETZEN",
-            "primary_cockpit": "⭐ PRIMÄRES COCKPIT",
-            "rd_upgrades": "F&E-UPGRADES (Stufe {level})",
-            "current_bonus": "Aktueller Bonus",
-            "construction": "Konstruktion",
-            "next_upgrade": "NÄCHSTES UPGRADE:",
-            "new_bonus": "Neuer Bonus",
-            "new_construction": "Neue Konstr.",
-            "btn_upgrade": "🚀 F&E UPGRADEN ({amount} ¢)",
-            "ignite": "Zünden",
-            "detach": "Trennen"
-        },
-        "staging": {
-            "title": "MANUELLE STUFUNG",
-            "btn_add_stage": "+ Stufe hinzufügen",
-            "btn_remove_stage": "Entfernen",
-            "stage_label": "Stufe {n}",
-            "stage_empty": "Triebwerke oder Entkoppler hierher ziehen"
-        },
-        "manual": {
-            "page1_title": "1. Montage",
-            "page1_content": "<p>Teile aus dem Katalog ziehen. Sie rasten an Verbindungsknoten ein.</p><ul><li><b>Basis:</b> Jede Rakete braucht ein Cockpit, Treibstoff und ein Triebwerk.</li><li><b>Stufung:</b> Entkoppler verwenden, um leere Tanks abzutrennen und die nächste Phase zu zünden.</li><li><b>SWV:</b> Das Schub-Gewichts-Verhältnis muss > 1,0 sein, um abheben zu können.</li></ul>",
-            "page2_title": "2. Flugsteuerung",
-            "page2_content": "<ul><li><span class=\"key\">Shift</span> / <span class=\"key\">Strg</span> Schubkontrolle</li><li><span class=\"key\">Leertaste</span> Nächste Stufe / Entkoppeln</li><li><span class=\"key\">T</span> Zeitskala wechseln (1x, 2x, 4x, 8x, 15x)</li><li><span class=\"key\">C</span> Kamera zentrieren</li><li><b>Hinweis:</b> Manuelle Rotation ist deaktiviert. Gleichgewicht durch Design!</li></ul>",
-            "page3_title": "3. Wirtschaft",
-            "page3_content": "<ul><li><b>Distanz:</b> 1¢ pro 100m Reichweite.</li><li><b>Geschwindigkeitsbonus:</b> Schnellere Missionen bringen bis zu +10% extra!</li><li><b>Meilensteine:</b> Große Förderungen für das Erreichen von 100km, 500km usw.</li><li><b>F&E:</b> Credits ausgeben, um ISP, Schub und Wissenschaft zu verbessern.</li></ul>",
-            "page4_title": "4. Realismus & Physik",
-            "page4_content": "<ul><li><b>Drehmoment:</b> Wenn der Schub vom Schwerpunkt versetzt ist, neigt sich die Rakete.</li><li><b>Aerodynamik:</b> Die Luftdichte nimmt mit der Höhe ab. Flossen stabilisieren in der unteren Atmosphäre.</li><li><b>Hitze:</b> Schneller Abstieg in der Atmosphäre ist gefährlich!</li></ul>"
-        },
-        "bonus_descriptions": {
-            "thrustBoost": "Erhöht den Schub aller Triebwerke um {percent}%.",
-            "fuelBonus": "Gewährt +{percent}% Gesamttreibstoffkapazität.",
-            "sasBoost": "Verbessert SAS um {percent}%.",
-            "rewardMultiplier": "Gewährt +{percent}% Missionsbelohnung."
-        }
-    },
-    "pancake": {
-        "menu": {
-            "title": "Pancake",
-            "play": "Spielen",
-            "level": "Level",
-            "levels": "Level",
-            "completed": "Abgeschlossen",
-            "total_levels": "Level",
-            "progress": "Fortschritt",
-            "back": "Menü",
-            "description": "Wirf einen Pfannkuchen aus einer Pfanne und lasse ihn auf unwahrscheinlichen Objekten landen!"
-        },
-        "game": {
-            "tap_to_flip": "Tippen zum Werfen!",
-            "success": "Super!",
-            "fail": "Daneben!",
-            "next_level": "Nächstes Level",
-            "retry": "Nochmal",
-            "all_done": "Glückwunsch!",
-            "all_done_sub": "Du hast alle Level abgeschlossen!"
-        }
-    },
-    "profile": {
-        "last_session_played": "Letzte Sitzung: {date}",
-        "username_placeholder": "Dein Name",
-        "username_edit_title": "Name bearbeiten",
-        "title_stats": "Statistiken",
-        "title_badges": "Abzeichen",
-        "title_settings": "Einstellungen",
-        "time_played": "Spielzeit",
-        "games_tested": "Getestete Spiele",
-        "streak": "Serie",
-        "sessions": "Sitzung",
-        "favorite_game": "Lieblingsspiel",
-        "daily_challenges": "Tagesziele",
-        "badges_unlocked": "Freigeschaltete Abzeichen",
-        "theme": "Thema",
-        "theme_default": "Standard",
-        "theme_sunset": "Sonnenuntergang",
-        "theme_ocean": "Ozean",
-        "theme_forest": "Wald",
-        "theme_fire": "Feuer",
-        "theme_dark": "Dunkel",
-        "theme_cyberpunk": "Cyberpunk",
-        "theme_lavender": "Lavendel",
-        "theme_midnight": "Mitternacht",
-        "display_mode": "Spielansicht",
-        "display_grid": "Gitter",
-        "display_compact": "Kompakt",
-        "display_list": "Liste",
-        "display_showcase": "Vitrine",
-        "cloud_save": "Cloud-Speicherung",
-        "cloud_id_label": "Deine Speicher-ID",
-        "cloud_id_hint": "Bewahre diese ID auf, um deinen Fortschritt auf einem anderen Gerät wiederherzustellen.",
-        "cloud_import_placeholder": "Speicher-ID einfügen...",
-        "cloud_btn_import": "Importieren",
-        "level": "Stufe",
-        "xp_hint": "Verdiene XP durch tägliche Herausforderungen",
-        "xp_to_next": "{xp} XP bis Stufe {level}",
-        "level_up_title": "Stufe aufgestiegen!",
-        "eco_mode": "Sparmodus (Akku)",
-        "eco_mode_desc": "Deaktiviert schwere Hintergrundanimationen, um Akku zu sparen",
-        "auto_theme": "Automatisches System-Design",
-        "auto_theme_desc": "Passt sich automatisch an den Hell-/Dunkelmodus deines Geräts an"
+    "games": {
+      "2048": {
+        "name": "2048",
+        "description": "Schiebe die Platten, kombiniere Zweierpotenzen und ziele auf den höchsten Wert, bevor das Spielfeld gesperrt ist."
+      },
+      "battleship": {
+        "name": "Schiffe versenken",
+        "description": "Finde und versenke die feindliche Flotte, bevor deine untergeht. Strategie und Intuition im Mehrspieler!"
+      },
+      "lostBelow": {
+        "name": "Lost Below",
+        "description": "Überlebe die Tiefen: Erforsche die Höhle und finde den Ausgang, bevor es zu spät ist."
+      },
+      "rocketeer": {
+        "name": "Rocketeer",
+        "description": "Baue deine Rakete Stück für Stück und schieße sie so weit wie möglich ins All!"
+      },
+      "casino": {
+        "name": "Casino",
+        "description": "Versuch dein Glück bei Casinospielen. Gewinne groß, aber pass auf Verluste auf."
+      },
+      "funfair": {
+        "name": "Funfair Frenzy",
+        "description": "Gewinne Tickets und hol alle Preise auf dem Jahrmarkt! Wähle dein Budget und probiere dein Glück."
+      },
+      "falling-blocks": {
+        "name": "Falling Blocks",
+        "description": "Stapel Teile, vervollständige Linien und hau den Score raus!"
+      },
+      "layer-pile": {
+        "name": "Layer Pile",
+        "description": "Stapel Blöcke präzise. Jeder Millimeter zählt!"
+      },
+      "lights-out-reflex": {
+        "name": "Lights Out Reflex",
+        "description": "Inspiriert von Formel-1-Starts: Warte auf das Erlöschen der Lichter und reagiere so schnell wie möglich, um den Rekord zu brechen!"
+      },
+      "punch-reflex": {
+        "name": "Punch Reflex",
+        "description": "Sei schneller als der Blitz: Klicke auf die Ziele, sobald sie aufleuchten!"
+      },
+      "ball-sort": {
+        "name": "Ball Sort",
+        "description": "Sortiere die farbigen Bälle in die Kolben. Ruhig an der Oberfläche, schrecklich süchtig machend darunter."
+      },
+      "block-puzzle": {
+        "name": "Block Puzzle",
+        "description": "Ordne Blöcke an, um Linien zu vervollständigen und die Gittersperre zu vermeiden. Ein strategisches und süchtig machendes Puzzle!"
+      },
+      "morpion": {
+        "name": "Tic-Tac-Toe",
+        "description": "Das klassische Spiel neu interpretiert! Tritt gegen die KI oder einen Freund an."
+      },
+      "casse-briques": {
+        "name": "Breakout",
+        "description": "Brich alle Ziegel und halte den Ball im Spiel. Einfach und effektiv."
+      },
+      "pong": {
+        "name": "Pong",
+        "description": "Das Original-Pong. Schnell, intensiv und immer unterhaltsam."
+      },
+      "draw-guess": {
+        "name": "Draw and Guess",
+        "description": "Zeig dein künstlerisches Talent (oder nicht) und lass Wörter in Echtzeit erraten!"
+      },
+      "geoquiz": {
+        "name": "GeoQuiz",
+        "description": "Erkenne Flaggen oder Länderumrisse aus aller Welt. Zwei Modi, verschiedene Schwierigkeitsstufen, Kontinente und Sprachen."
+      },
+      "where-am-i": {
+        "name": "Where Am I",
+        "description": "Errate, wo das Foto auf der Weltkarte aufgenommen wurde. Mehrspieler oder Solo."
+      },
+      "snow-digger": {
+        "name": "Snow Digger",
+        "description": "Räume den Schnee, verdiene Geld und räume schneller. Einfach, schnell, süchtig machend."
+      },
+      "pancake": {
+        "name": "Pancake",
+        "description": "Wirf einen Pfannkuchen aus einer Pfanne und lasse ihn auf unwahrscheinlichen Objekten landen!"
+      },
+      "race-manager": {
+        "name": "Race Manager",
+        "description": "Leite dein eigenes Rennteam. Stelle Fahrer ein, entwickle dein Auto und gewinne die Meisterschaften!"
+      },
+      "sudoku": {
+        "name": "Sudoku",
+        "description": "Fülle das Gitter, ohne Zahlen in einer Zeile, Spalte oder einem Block zu wiederholen. Vier Schwierigkeitsstufen erwarten dich!"
+      },
+      "rush-highway": {
+        "name": "Rush Highway",
+        "description": "Weiche Fahrzeugen und Hindernissen auf einer endlosen Autobahn aus, sammle Bonusse und verdiene Münzen, um neue Autos freizuschalten!"
+      },
+      "wiki-challenge": {
+        "name": "Wiki Challenge",
+        "description": "Starte bei einem Wikipedia-Artikel und erreiche den Zielartikel, indem du nur auf Links klickst. Alleine oder mit Freunden!"
+      },
+      "minesweeper": {
+        "name": "Minensuchboot",
+        "description": "Entdecke die Felder, weiche den Minen aus und tritt in Echtzeit auf demselben Spielfeld gegen einen Gegner an."
+      },
+      "at-your-own-risk": {
+        "name": "At your own risk",
+        "description": "Ein einfaches und zugängliches Plattformspiel: Durchquere jedes Level und erreiche das Portal, um das Abenteuer fortzusetzen."
+      },
+      "letter-by-letter": {
+        "name": "Buchstabe für Buchstabe",
+        "description": "Errate das versteckte Wort, bevor dir die Versuche ausgehen!"
+      },
+      "ball-rush": {
+        "name": "Ball Rush",
+        "description": "Lenke deine Ball von Plattform zu Plattform, weiche den Stürzen aus und halte dich so lange wie möglich!"
+      },
+      "crossword": {
+        "name": "Kreuzworträtsel",
+        "description": "Finde die versteckten Wörter im Raster und entdecke dann das Geheimniswort mit den restlichen Buchstaben."
+      },
+      "snake": {
+        "name": "Snake",
+        "description": "Lass deine Schlange wachsen, indem du Früchte isst, aber pass auf, dass du dich nicht in den Schwanz beißt!"
+      },
+      "maze": {
+        "name": "Labyrinth 3D",
+        "description": "Erkunde ein 3D-Labyrinth und finde den Ausgang, bevor du dich verirrst!"
+      },
+      "color-rush": {
+        "name": "Color Rush",
+        "description": "Ein Einzelspiel gegen KI. Erobere das größte Territorium, indem du die Karte einfärbst. Weiche anderen Spielern aus und sichere deine Gebiete!"
+      },
+      "mindplay-lights": {
+        "name": "Mindplay: Licht",
+        "description": "Merke dir die erleuchteten Felder. Bis wohin reicht dein Gedächtnis?"
+      },
+      "mindplay-sequence": {
+        "name": "Mindplay: Sequenz",
+        "description": "Merke dir die Farbfolge und wiederhole sie in der richtigen Reihenfolge. Wie weit reicht dein Gedächtnis?"
+      },
+      "mindplay-words": {
+        "name": "Mindplay: Wörter",
+        "description": "Merke dir eine Liste von Wörtern und finde sie unter den Fremdwörtern. Wie weit reicht dein Gedächtnis?"
+      },
+      "mindplay-pairs": {
+        "name": "Mindplay: Paare",
+        "description": "Merke dir die Karten und finde alle Paare. Wie weit reicht dein Gedächtnis?"
+      },
+      "mindplay-numbers": {
+        "name": "Mindplay: Zahlen",
+        "description": "Merke dir die Zahlen und tippe sie in der richtigen Reihenfolge ein. Wie weit reicht dein Gedächtnis?"
+      },
+      "mindplay-differences": {
+        "name": "Mindplay: Unterschiede",
+        "description": "Vergleiche die beiden Szenen und finde alle Unterschiede. Wie weit reicht dein Gedächtnis?"
+      },
+      "mindplay-shapes": {
+        "name": "Mindplay: Formen",
+        "description": "Merke dir die Formen und tippe sie in der richtigen Reihenfolge ein. Wie weit reicht dein Gedächtnis?"
+      },
+      "culturequiz": {
+        "name": "KulturQuiz",
+        "description": "Teste dein Allgemeinwissen mit abwechslungsreichen Fragen. Wähle deine Kategorien, sammle Punkte und schlage deine Rekorde!"
+      },
+      "billard": {
+        "name": "Billard",
+        "description": "Spiele Billard 8-ball, 9-ball oder 10-ball gegen die KI oder einen Freund!"
+      },
+      "mystery-page": {
+        "name": "Mysterienseite",
+        "description": "Entdecke die Wörter eines Wikipedia-Artikels und errate seinen Titel. Spiele allein oder fordere deine Freunde im Mehrspielermodus heraus!"
+      },
+      "tap-to-fly": {
+        "name": "Tap to Fly",
+        "description": "Lass deinen Vogel fliegen und weiche Hindernissen aus. Wie lange wirst du durchhalten?"
+      },
+      "connected": {
+        "name": "Verbunden",
+        "description": "Verbinde jedes Punktepaar, ohne die Wege zu kreuzen, und fülle das gesamte Spielfeld. Je größer, desto schwieriger."
+      },
+      "mindplay-wire": {
+        "name": "Mindplay: Kabel",
+        "description": "Merke dir die Reihenfolge der Kabel und durchtrenne sie richtig. Wie weit reicht dein Gedächtnis?"
+      },
+      "nonogram": {
+        "name": "Nonogram",
+        "description": "Die Zahlen enthüllen ein verstecktes Bild. Male die richtigen Kästchen aus: Drei Fehler und es ist vorbei."
+      },
+      "mindplay-trail": {
+        "name": "Mindplay: Trai",
+        "description": "Merke dir den Weg auf dem Raster und wiederhole ihn. Wie weit reicht dein Gedächtnis?"
+      },
+      "fruit-cutter": {
+        "name": "Obstschneider",
+        "description": "Schneide die Früchte in einem Zug, reihe die Combos aneinander und weiche den Bomben aus. Drei Leben, dann ist es vorbei!"
+      },
+      "hangman": {
+        "name": "Galgenmännchen",
+        "description": "Errate das Wort Buchstabe für Buchstabe, bevor die Zeichnung vollständig ist. Alleine, oder abwechselnd mit einem Freund."
+      },
+      "beatfall": {
+        "name": "Beatfall",
+        "description": "Die Noten fallen auf vier Spalten: tippe im richtigen Moment, halte die langen Noten und reihe die Perfekten aneinander. Vier Musikstücke, drei Leben, und es wird schneller."
+      },
+      "orbit": {
+        "name": "Orbit",
+        "description": "Ein Punkt dreht sich um einen Kern. Wechsle den Ring, um den Bögen auszuweichen, halte dich so lange wie möglich. Drei Leben, und es wird schneller."
+      },
+      "skyjo": {
+        "name": "Skyjo",
+        "description": "Entdecke die Karten, tausche sie clever und beende die Runde mit den niedrigsten Punktzahlen. Klassisch oder Crazy, alleine gegen die KI oder mit bis zu 8 Freunden!"
+      },
+      "endless-hall": {
+        "name": "Endloser Flur",
+        "description": "Gehe einen Hotelflur entlang und entdecke, was nicht stimmt. Wenn alles normal ist, gehe über die Linie. Sonst gehe zurück. Acht Korridore ohne Fehler."
+      },
+      "balloon-rise": {
+        "name": "Balloon Rise",
+        "description": "Stößt Piques, Balken und Murmeln weg, bevor sie deinen Ballon platzen lassen."
+      },
+      "little-turismo": {
+        "name": "Little Turismo",
+        "description": "3D-Rennen: 32 Strecken, 22 Autos, Qualifikationsrunden, Zeitfahren und Online-Multiplayer für bis zu 20 Fahrer. Gestalte auch deine eigenen Autos und Strecken."
+      },
+      "anagram": {
+        "name": "Anagramm",
+        "description": "Ordne die Kacheln neu an, um das versteckte Wort zu finden, auf Französisch, Deutsch oder Englisch. Unendliches nächstes Wort, sogar offline."
+      },
+      "four-in-a-row": {
+        "name": "Vier in einer Reihe",
+        "description": "Bringe 4 Steine vor dem Gegner ins Zentrum. Gegen die KI, zu zweit auf demselben Bildschirm oder online."
+      },
+      "target-count": {
+        "name": "Zielzahl",
+        "description": "Kombiniere die gezogenen Zahlen mit Operationen, um genau die Zielzahl zu erreichen, so schnell wie möglich. Drei Modi, vom einfachsten bis zum schwierigsten."
+      },
+      "escape-game": {
+        "name": "Fluchtspiel",
+        "description": "Eingesperrt in einem dunklen Raum, durchsuche jede Ecke, entschlüssele die Hinweise und finde den Türcode, bevor dir die Versuche ausgehen. Die Räume reihen sich aneinander: wie weit wirst du kommen?"
+      },
+      "aires": {
+        "name": "Aires",
+        "description": "Teile das Raster in Rechtecke: jede Zahl ist die Fläche ihres Rechtecks. Nur eine Lösung pro Raster, drei Größen, von 7×cri à 10×10."
+      },
+      "path": {
+        "name": "Pfad",
+        "description": "Zeichne eine einzige Linie, die die Zahlen von 1 bis 10 der Reihe nach durchläuft und das ganze Gitter füllt. Pro Gitter gibt es nur eine Lösung, drei Größen von 5×5 bis 8×8."
+      },
+      "netwalk": {
+        "name": "Netwalk",
+        "description": "Durch Drehen der Kabel wird das gesamte Netzwerk vom Server aus mit Strom versorgt, wodurch Schleifen und lose Kabel vermieden werden. Eine Lösung pro Raster, drei Größen von 5x5 bis 9x9 oder Ihr eigenes benutzerdefiniertes Raster bis zu 50x50."
+      },
+      "minigolf": {
+        "name": "Minigolf 3D",
+        "description": "3D-Minigolf: 14 abwechslungsreiche Karten. Spiele allein, gegen die KI oder online mit bis zu 8 Spielern."
+      },
+      "fill-it-all": {
+        "name": "Fill it All",
+        "descrition": "Schiebe dich bis zur Wand und male das gesamte Raster aus. Weniger Schritte als erwartet, die Kacheln verdoppeln sich."
+      },
+      "traffic-jam": {
+        "name": "Verkehrsstau",
+        "description": "Verschiebe die Fahrzeuge, um das rote Auto Level für Level freizubekommen."
+      },
+      "horizon": {
+        "name": "Horizon",
+        "description": "Starten Sie das Flugzeug, halten Sie die Geschwindigkeit und fliegen Sie auf einer endlosen Startbahn so weit wie möglich."
+      },
+      "kings": {
+        "name": "Könige",
+        "description": "Setze in jeder Zeile, jeder Spalte und jeder Farbe genau einen König, ohne dass sich zwei Könige berühren. Genau eine Lösung pro Raster, von 5×5 bis 8×8."
+      },
+      "molecule": {
+        "name": "Molekül",
+        "description": "Verbinde die Atome: Jede Zahl gibt an, wie viele Bindungen das Atom hat, und alle zusammen müssen ein einziges Molekül bilden. Einfach- oder Doppelbindungen, von 6×6 bis 10×10."
+      },
+      "galaxies": {
+        "name": "Galaxien",
+        "description": "Teile das Raster in Galaxien: Jedes Gebiet hat genau einen Stern, und eine halbe Drehung um ihn bildet das Gebiet auf sich selbst ab. Von 5×5 bis 8×8."
+      },
+      "petanque": {
+        "name": "Pétanque 3D",
+        "description": "Drei Kugeln, ein Schweinchen und freischaltbare Karten: zielen, loslassen und so nah wie möglich ans Ziel kommen."
+      },
+      "dont-touch-red": {
+        "name": "Don't Touch Red",
+        "description": "Lauf über das Weiß, spring über das Rot und erreiche das Grün, bevor die Zeit abläuft. Allein oder mit bis zu 8 Spielern: Wer zuletzt übrig bleibt, gewinnt."
+      },
+      "code-the-cube": {
+        "name": "Code the Cube",
+        "description": "Schreibe ein wenig Code, um einen 3D-Würfel Feld für Feld zu füllen und die Zielform nachzubauen. 63 Level, vom ersten return bis zu Hohlkugeln."
+      },
+      "cut-the-path": {
+        "name": "Cut the Path",
+        "description": "Setze eine Mauer oder geh ein Feld vor: Erreiche als Erster die gegenüberliegende Seite, ohne den Weg jemals ganz zu versperren. Zu zweit, zu dritt oder zu viert, solo gegen die KI oder online, mit einem 2-gegen-2-Modus."
+      },
+      "overrun": {
+        "name": "Overrun",
+        "description": "Ziehe deine Scheibe, um deine Truppen von Region zu Region zu schicken, erobere benachbarte Gebiete und besiege die KIs. Mehrere Karten, Upgrades im Shop und KIs, die mit jedem Sieg stärker werden."
+      },
+      "forge-clicker": {
+        "name": "Forge Clicker",
+        "description": "Schlage auf den Barren, kaufe Gegenstände und Verbesserungen und lass sein Material von Stein bis Diamant aufsteigen. Missionen nacheinander meistern, Offline-Gewinne einsammeln: Deine Schmiede arbeitet auch, wenn du nicht da bist."
+      },
+      "viper": {
+        "name": "Viper",
+        "description": "Steuere deine Viper durch die Arena, friss Orbs, booste und werde die längste!"
+      }
     },
     "badges": {
-        "unlocked_title": "Abzeichen freigeschaltet!"
+      "new": "Neu",
+      "popular": "Beliebt",
+      "classic": "Klassiker",
+      "adventure": "Abenteuer",
+      "simulation": "Simulation",
+      "fun": "Spaß!",
+      "brain": "Rätsel",
+      "strategy": "Strategie",
+      "action": "Action",
+      "exploration": "Erkundung",
+      "memory": "Gedächtnis",
+      "random": "MUT"
     },
-    "minesweeper": {
-        "meta": {
-            "title": "Minensuchboot – Solo & Mehrspieler | Replay Games",
-            "description": "Minensuchboot solo oder in Echtzeit mit Gegner. Deckt Felder auf, setzt Flaggen und beherrscht das Feld vor deinem Gegner!",
-            "og_title": "Minensuchboot Mehrspieler | Replay Games.ch",
-            "og_description": "Tritt in Echtzeit auf demselben Minenfeld gegen einen Gegner an. Wer überlebt am längsten?",
-            "game_name": "MiNENSUCHBOOT"
-        },
-        "menu": {
-            "mode_title": "Spielmodus",
-            "mode_solo": "Solo",
-            "mode_solo_sub": "Einzelmission — schlage deine Bestzeit",
-            "mode_multi": "2 Spieler",
-            "mode_multi_sub": "Duell in Echtzeit",
-            "config_title": "Einstellungen",
-            "name_label": "Soldatenname",
-            "name_placeholder": "z. B. Ghost",
-            "difficulty_label": "Schwierigkeit",
-            "diff_easy": "Leicht",
-            "diff_medium": "Mittel",
-            "diff_hard": "Schwer",
-            "diff_extreme": "Extrem",
-            "custom_btn": "Anpassen",
-            "custom_cols": "Spalten",
-            "custom_rows": "Zeilen",
-            "custom_mines": "Minen",
-            "custom_hint_ok": "{mines} Minen auf {total} Feldern — Dichte {pct}%",
-            "custom_hint_warn": "⚠ Zu viele Minen! Maximal {max} für dieses Feld",
-            "join_title": "Spiel beitreten",
-            "join_code_label": "Raumcode",
-            "join_code_placeholder": "z. B. AB3X7Z",
-            "join_btn": "Beitreten",
-            "tab_create": "Raum erstellen",
-            "tab_join": "Beitreten",
-            "start_btn": "Spiel starten",
-            "start_btn_create": "Raum erstellen",
-            "start_btn_join": "Raum beitreten",
-            "error_name": "Gib einen Soldatennamen ein, um fortzufahren.",
-            "error_code": "Gib einen gültigen Raumcode ein (6 Zeichen).",
-            "error_room_full": "Dieser Raum ist bereits voll.",
-            "error_room_not_found": "Raum nicht gefunden. Prüfe den Code.",
-            "error_started": "Das Spiel hat bereits begonnen.",
-            "error_offline": "Mehrspieler nicht verfügbar: keine Verbindung.",
-            "error_firebase": "Mehrspieler nicht verfügbar (Firebase).",
-            "connecting": "Verbindung wird aufgebaut, bitte gleich erneut versuchen.",
-            "creating_room": "Raum wird erstellt…",
-            "joining_room": "Verbindung zum Raum…",
-            "create_error": "Fehler beim Erstellen des Raums.",
-            "join_error": "Fehler beim Beitreten des Raums.",
-            "launch_error": "Spiel konnte nicht gestartet werden, bitte erneut versuchen.",
-            "need_two": "Zum Starten werden 2 Soldaten benötigt.",
-            "left_room": "Du hast den Raum verlassen.",
-            "offline_tag": "OFFLINE",
-            "waiting_leader": "Warte auf den Start durch den Ersteller…",
-            "waiting_room": "Wartet",
-            "create_room": "Raum erstellen",
-            "join_room": "Raum beitreten"
-        },
-        "room": {
-            "title": "WARTERAUM",
-            "code_label": "RAUMCODE",
-            "copy_btn": "Kopieren",
-            "copied": "Kopiert!",
-            "share_hint": "Teile diesen Code mit deinem Gegner",
-            "players_title": "Soldaten",
-            "you": "Du",
-            "waiting_player": "Warte auf den zweiten Soldaten…",
-            "waiting_a_player": "Warte auf einen Soldaten…",
-            "player_leader": "LEADER",
-            "start_btn": "DUELL STARTEN",
-            "leave_btn": "Verlassen",
-            "not_found": "Raum nicht gefunden.",
-            "closed": "Der Raum wurde geschlossen."
-        },
-        "game": {
-            "status_playing": "IM SPIEL",
-            "status_waiting": "WARTEN",
-            "status_countdown": "BEREIT",
-            "hud_mines": "Minen",
-            "hud_score": "Felder",
-            "flag_btn": "Flagge",
-            "reveal_btn": "Aufdecken",
-            "countdown_go": "FEUER!",
-            "result_win": "SIEG",
-            "result_lose": "NIEDERLAGE",
-            "result_draw": "UNENTSCHIEDEN",
-            "result_cleared": "MINENFELD GERÄUMT!",
-            "result_exploded": "EXPLOSION!",
-            "opp_exploded": "Dein Gegner ist auf eine Mine getreten!",
-            "opp_left": "Dein Gegner hat das Spiel verlassen.",
-            "revealedCells": "Aufgedeckte Felder",
-            "opponentCells": "Felder des Gegners",
-            "time_label": "Zeit",
-            "best_time": "Bestzeit",
-            "pause_title": "Pause",
-            "resume_btn": "Fortsetzen",
-            "rematch_btn": "Revanche",
-            "rematch_wait": "Warte auf den Ersteller für die Revanche…",
-            "rematch_error": "Revanche konnte nicht gestartet werden.",
-            "restart_btn": "Neustart",
-            "menu_btn": "Menü",
-            "sound": "TON",
-            "waiting_label": "Verbinde…",
-            "waiting_sub": "Warte auf den Gegner",
-            "connection_lost": "Instabile Verbindung, bitte erneut versuchen."
-        }
+    "categories": {
+      "random": "🎲 MUT",
+      "action": "⚡ Action & Reflexe",
+      "adventure": "🧭 Abenteuer & Erkundung",
+      "puzzle": "🧩 Rätsel & Logik",
+      "multiplayer": "👥 Mehrspieler & Duell",
+      "strategy": "🧠 Strategie & Management",
+      "quiz": "🌍 Quiz & Wissen",
+      "retro": "🕹️ Retro & Arcade",
+      "fun": "⚡ Spaß",
+      "memory": "🧠 Gedächtnis"
     },
-    "hangman": {
-        "meta": {
-            "title": "Galgenmännchen – Errate das Wort | Replay Games",
-            "game_title": "Spiel läuft – Galgenmännchen | Replay Games",
-            "description": "Galgenmännchen: Errate das Wort Buchstabe für Buchstabe vor dem 10. Fehler. Solo offline oder zu zweit online auf Replay Games."
-        },
-        "menu": {
-            "home": "Startseite",
-            "title": "Galgenmännchen",
-            "subtitle": "Errate das Wort Buchstabe für Buchstabe vor dem 10. Fehler!",
-            "tab_solo": "Solo spielen",
-            "tab_multi": "Mehrspieler spielen",
-            "rules_title": "Wie wird gespielt?",
-            "rule_1": "Ein zufälliges <strong>deutsches Wort</strong> wird gezogen: ein Feld pro Buchstabe.",
-            "rule_2": "Wähle Buchstaben: höchstens <strong>10 Fehler</strong>, bevor der Galgenmann vollständig ist.",
-            "rule_3": "Offline? Der Solo-Modus funktioniert ohne Verbindung.",
-            "solo_btn": "Solo starten",
-            "name_label": "Dein Spitzname",
-            "name_placeholder": "Gib deinen Spitznamen ein...",
-            "create_title": "Spiel erstellen",
-            "create_desc": "Du erhältst einen Code, den du mit einem Freund teilen kannst (2 Spieler).",
-            "create_btn": "Raum erstellen",
-            "creating": "Wird erstellt…",
-            "or": "oder",
-            "join_title": "Spiel beitreten",
-            "join_desc": "Gib den Raumcode ein",
-            "code_placeholder": "Raumcode...",
-            "join_btn": "Beitreten",
-            "offline_multi": "Mehrspieler nicht verfügbar (Verbindung erforderlich).",
-            "create_error": "Fehler beim Erstellen des Raums.",
-            "code_invalid": "Ungültiger Code (6 Zeichen)",
-            "searching": "Suche…",
-            "not_found": "❌ Raum nicht gefunden",
-            "room_full": "❌ Raum ist voll",
-            "join_failed": "❌ Beitritt nicht möglich",
-            "left_room": "Du hast den Raum verlassen.",
-            "room_closed": "Der Raum wurde geschlossen."
-        },
-        "room": {
-            "title": "Warteraum",
-            "code_label": "Raumcode",
-            "copy": "📋 Kopieren",
-            "copied": "✅ Kopiert!",
-            "copy_failed": "Kopieren nicht möglich",
-            "hint": "Das Spiel startet, sobald der 2. Spieler beitritt.",
-            "leave": "Raum verlassen",
-            "you": "(du)",
-            "player": "Spieler"
-        },
-        "game": {
-            "menu_title": "Spielmenü",
-            "rules_title": "Spielregeln",
-            "pause_title": "Pause",
-            "gallows": "Galgenmännchen",
-            "errors": "Fehler",
-            "loading": "Wird geladen…",
-            "retry": "Erneut versuchen",
-            "pick_title": "Wähle ein Wort",
-            "pick_title_for": "Wähle ein Wort für {other}",
-            "pick_placeholder": "Buchstaben, Leerzeichen, Bindestriche",
-            "pick_aria": "Zu erratendes Wort",
-            "validate": "Bestätigen",
-            "quit": "Beenden",
-            "close": "Schließen",
-            "rules_heading": "Regeln",
-            "rule_1": "Errate das Wort <strong>Buchstabe für Buchstabe</strong>: ein Feld pro Buchstabe.",
-            "rule_2": "Höchstens <strong>10 Fehler</strong>: beim 10. ist der Galgenmann vollständig und du hast verloren.",
-            "rule_3": "Umlaute und Akzente werden mit dem Grundbuchstaben aufgedeckt: <strong>A</strong> deckt auch ä auf, <strong>S</strong> auch ß.",
-            "rule_4": "Leerzeichen und Bindestriche sind schon sichtbar.",
-            "rule_5": "Im Mehrspielermodus wechseln die Rollen: Ein Spieler wählt ein Wort, der andere errät es.",
-            "pause": "Pause",
-            "resume": "Fortsetzen",
-            "new_game": "Neues Spiel",
-            "continue": "Weiter",
-            "err_chars": "Nur Buchstaben, Leerzeichen und Bindestriche.",
-            "err_min": "Mindestens 2 Buchstaben.",
-            "err_max": "Höchstens {max} Zeichen.",
-            "err_latin": "Nur lateinische Buchstaben.",
-            "sync_error": "Synchronisierung fehlgeschlagen, versuche es erneut.",
-            "connecting": "Verbindung zum Raum…",
-            "connect_failed": "Verbindung zum Raum nicht möglich.",
-            "absent": " (abwesend)",
-            "info_wait": "Warte auf den anderen Spieler… Code: {code}",
-            "info_pick_done": "{other}{off} wartet auf dein nächstes Wort.",
-            "info_pick": "Du bist dran: Wähle ein Wort für {other}{off}.",
-            "info_idle": "{other}{off} wählt ein Wort…",
-            "info_play": "Du errätst das Wort von {other}{off}.",
-            "info_watch_done": "{other}{off} wählt das nächste Wort…",
-            "info_watch": "{other}{off} errät dein Wort.",
-            "win_solo": "🎉 Gewonnen!",
-            "lose_solo": "💀 Verloren! Das Wort war „{word}“",
-            "win_guesser": "🎉 Gewonnen! Es war „{word}“",
-            "lose_guesser": "💀 Verloren! Es war „{word}“",
-            "win_other_found": "😕 {other} hat „{word}“ erraten",
-            "win_other_failed": "🎉 {other} hat „{word}“ nicht erraten"
-        }
-    },
-    "feedback": {
-        "title": "Deine Meinung ist uns wichtig!",
-        "subtitle": "Bereits {min}+ Spielminute(n). Teile deine Erfahrung, um uns zu helfen, die Plattform zu verbessern!",
-        "score_default": "Wähle eine Bewertung",
-        "score_1": "1/5 — Verbesserungsbedürftig 😕",
-        "score_2": "2/5 — Ausreichend 😐",
-        "score_3": "3/5 — Gut 🙂",
-        "score_4": "4/5 — Sehr gut! 😄",
-        "score_5": "5/5 — Meisterwerk! 🤩",
-        "label_message": "Deine Nachricht oder dein Vorschlag",
-        "placeholder": "Sag uns, was dir gefällt, deine Anmerkungen oder Ideen für Neues...",
-        "error_required": "Bitte wähle eine Bewertung und gib deine Nachricht ein.",
-        "btn_submit": "Mein Feedback senden",
-        "btn_submitting": "Wird gesendet...",
-        "btn_later": "Später erinnern",
-        "btn_later_title": "Erinnerung in {min} Spielminute(n)",
-        "btn_never": "Nicht mehr fragen",
-        "btn_never_title": "Diese Anfrage nicht mehr anzeigen",
-        "saved": "Gespeichert...",
-        "close_aria": "Schließen",
-        "star_aria": "{n} Stern(e)",
-        "success_title": "Vielen Dank für dein Feedback!",
-        "success_desc": "Deine Bewertung und Vorschläge wurden erfolgreich übermittelt. Dank dir wird die Plattform jeden Tag besser!"
-    },
-    "chat": {
-        "title": "Livechat",
-        "live": "Live",
-        "close_title": "Chat schließen",
-        "bubble_title": "Livechat - Live-Gespräche",
-        "tab_general": "💬 Allgemein",
-        "tab_lfg": "👥 Duelle & Multi",
-        "input_placeholder": "Schreibe eine Nachricht...",
-        "send_title": "Nachricht senden",
-        "guideline": "Regeln: Respekt & Höflichkeit.",
-        "empty_welcome_general": "Willkommen im allgemeinen Chat!",
-        "empty_welcome_lfg": "Herausforderungen- & Multiplayer-Chat.",
-        "empty_welcome_default": "Willkommen im Livechat!<br>Chatte live mit anderen Spielern.",
-        "empty_no_messages": "Noch keine Nachrichten.",
-        "challenge_join": "Beitreten",
-        "challenge_code": "Code:",
-        "toast_cooldown": "Warte noch {seconds}s, bevor du eine Nachricht sendest.",
-        "toast_empty": "Die Nachricht darf nicht leer sein.",
-        "toast_too_long": "Die Nachricht darf maximal 140 Zeichen enthalten.",
-        "toast_unauthorized": "Nicht erlaubte Nachricht.",
-        "toast_network_error": "Verbindung zum Server fehlgeschlagen. Offline-Modus?",
-        "toast_send_error": "Senden fehlgeschlagen. Überprüfe deine Internetverbindung.",
-        "toast_warning": "⚠️ Inhalte maskiert. Verwarnung {count}/5 (läuft in 5 Tagen ab).",
-        "toast_banned": "⛔ Du hast 5 Verwarnungen erhalten. Du bist für 7 Tage gesperrt.",
-        "ban_placeholder": "⛔ Gesperrt bis {date}",
-        "ban_toast": "🚫 Du bist bis zum {date} gesperrt (5 Verwarnungen erreicht).",
-        "offline_tooltip": "Offline - Livechat nicht verfügbar"
+    "tags": {
+      "real-time": "⚡ Echtzeit",
+      "strategy": "🧠 Strategie",
+      "multiplayer": "👥 Mehrspieler",
+      "survival": "🔦 Überleben",
+      "exploration": "🧗 Erkundung",
+      "space": "🚀 Weltraum",
+      "construction": "🔧 Bau",
+      "physics": "🧪 Physik",
+      "money": "💰 Geld",
+      "random": "🎲 Zufall",
+      "games": "🎮 Spiele",
+      "solo": "👤 Solo",
+      "tickets": "🎟️ Tickets",
+      "skill": "🎯 Geschick",
+      "arcade": "🕹️ Arcade",
+      "reflexes": "⚡ Reflexe",
+      "classic": "🎮 Klassiker",
+      "precision": "🎯 Präzision",
+      "speed": "⚡ Geschwindigkeit",
+      "logic": "🧠 Logik",
+      "puzzle": "🧪 Puzzle",
+      "reflexion": "🧩 Nachdenken",
+      "fast": "⚡ Schnell",
+      "creativity": "✏️ Kreativität",
+      "geography": "🌍 Geografie",
+      "culture": "🎓 Kultur",
+      "clicker": "🎮 Clicker",
+      "digger": "🪏 Gräber",
+      "snow": "❄️ Schnee",
+      "flipping": "🥞 Wurf",
+      "racing": "🚗 Rennen",
+      "platformer": "🏃 Plattform",
+      "traps": "🎯 Fallen",
+      "vocabulary": "📖 Vokabular",
+      "colors": "🎨 Farben",
+      "memory": "🧠 Gedächtnis",
+      "numbers": "🔢 Zahlen",
+      "observation": "🔍 Observation",
+      "shapes": "🔷 Formen",
+      "quiz": "📚 Quiz",
+      "sports": "🏆 Sports",
+      "2d": "📏 2D",
+      "music": "🎵 Musik",
+      "cards": "🃏 Karten",
+      "infinite": "♾️ Endlos",
+      "programming": "💻 Programmieren",
+      "idle": "⏳ Idle"
     }
+  },
+  "about": {
+    "back": "Zurück",
+    "online": "Online",
+    "offline": "Offline",
+    "title": "Über Replay Games",
+    "subtitle": "Eine Leidenschaft für Spiele, eine Plattform für alle",
+    "mission_title": "Unsere Mission",
+    "mission_p1": "Replay Games entstand aus einer einfachen Leidenschaft: <strong>unterhaltsame und zugängliche Spiele für alle zu schaffen</strong>. Wir glauben, dass die besten Spielmomente die sind, die man teilt – ob für ein paar Minuten Entspannung oder stundenlange Herausforderungen.",
+    "mission_p2": "Jedes Spiel ist kostenlos zugänglich und kommt ohne Pay-to-Win-Mechaniken aus. Um unsere Server zu finanzieren und weiterhin neue Herausforderungen zu entwickeln, binden wir einige Werbeanzeigen ein. Wir bemühen uns um eine ausgewogene Balance, damit dein Spielvergnügen unsere oberste Priorität bleibt.",
+    "story": "Unsere Geschichte & Entwicklung",
+    "milestone_1_badge": "Phase 1 • Ursprung",
+    "milestone_1_title": "Die Anfänge & Web-Arcade",
+    "milestone_1_desc": "Start von Replay Games mit einem klaren Versprechen: sofort spielbare, kostenlose Spiele ohne aufdringliche Mechaniken. Einführung der ersten Klassiker wie <strong>Snow Digger</strong> und <strong>Tic Tac Toe</strong>, basierend auf einer <strong>PWA</strong>-Architektur für 100% Offline-Spielbarkeit.",
+    "milestone_1_tag1": "PWA & Offline-Modus",
+    "milestone_1_tag2": "Retro-Arcade",
+    "milestone_1_tag3": "Ohne Download",
+    "milestone_2_badge": "Phase 2 • Immersion",
+    "milestone_2_title": "Mehrspieler & Klangwelten",
+    "milestone_2_desc": "Ein großer technologischer Meilenstein: Einführung eines <strong>Echtzeit-Mehrspieler-Raumsystems</strong> (Lost Below, Schiffe versenken). Das Erlebnis wird durch <strong>dynamische Hintergrundmusik</strong> und <strong>Weltrekorde</strong> für die Community noch immersiver.",
+    "milestone_2_tag1": "Echtzeit-Mehrspieler",
+    "milestone_2_tag2": "Dynamische Soundtracks",
+    "milestone_2_tag3": "Weltrekorde",
+    "milestone_3_badge": "Phase 3 • Community",
+    "milestone_3_title": "Fortschritt, XP & Internationalisierung",
+    "milestone_3_desc": "Ein vollständiges Community-Ökosystem entsteht: <strong>benutzerdefinierte Profile</strong>, ein <strong>Level- und XP-System</strong>, <strong>tägliche Herausforderungen</strong> und freischaltbare Designs. Zudem wurde die Plattform vollständig <strong>mehrsprachig</strong> gestaltet.",
+    "milestone_3_tag1": "Level & XP",
+    "milestone_3_tag2": "Tägliche Quests",
+    "milestone_3_tag3": "Mehrsprachig FR / EN / DE",
+    "milestone_4_badge": "Phase 4 • Revolution",
+    "milestone_4_title": "3D-Ära, Simulationen & 25+ Spiele",
+    "milestone_4_desc": "Große Expansion mit innovativen Gameplay-Konzepten: anspruchsvolle Simulationen wie <strong>The Race Manager</strong> (Rennstall-Management, Wetter, Verträge), Raumfahrtphysik in <strong>Rocketeer</strong>, 3D-Erkundung mit <strong>3D-Labyrinth</strong> und beliebte Klassiker (Snake, Ball Rush, Sudoku, Kreuzworträtsel). Die Plattform umfasst nun über <strong>25 Originalspiele</strong>.",
+    "milestone_4_tag1": "25+ Mini-Spiele",
+    "milestone_4_tag2": "3D-Engine & Simulationen",
+    "milestone_4_tag3": "Hybrides Gameplay",
+    "milestone_5_badge": "Phase 5 • Blütezeit",
+    "milestone_5_title": "Der 50-Spiele-Meilenstein & Vielfalt",
+    "milestone_5_desc": "Ein historischer Meilenstein ist erreicht: Die Plattform knackt offiziell die Marke von <strong>50 kostenlosen Spielen</strong>! Bedeutende Genre-Erweiterungen mit der Gehirnjogging-Reihe <strong>Mindplay</strong>, realistischer 3D-Physik und Mehrspieler im <strong>Billard</strong> (Snooker & Karambolage), Quiz-Herausforderungen (CultureQuiz, Page Mystère) sowie dynamischer Arcade- und Rhythmus-Action (Beatfall, Fruchtschneider, 2048, Orbit).",
+    "milestone_5_tag1": "50 Mini-Spiele",
+    "milestone_5_tag2": "Mindplay-Reihe",
+    "milestone_5_tag3": "3D-Billard & Wissen",
+    "milestone_6_badge": "Phase 6 • Zukunft",
+    "milestone_6_title": "Blick in die Zukunft",
+    "milestone_6_desc": "Replay Games entwickelt sich unermüdlich weiter! Wir arbeiten an neuen Spielkonzepten, optimieren die Performance auf allen Geräten und bereiten neue kompetitive und kooperative Spielmodi vor. Die Reise hat gerade erst begonnen.",
+    "milestone_6_tag1": "Neue Spiele in Arbeit",
+    "milestone_6_tag2": "Kompetitive Modi",
+    "milestone_6_tag3": "Ständige Innovation",
+    "tech_title": "Technologien",
+    "tech_intro": "Alle unsere Spiele werden mit modernen Webtechnologien entwickelt, um optimale Leistung auf allen Geräten zu gewährleisten.",
+    "tech_js": "Leistungsstarke Spiellogik",
+    "tech_canvas": "Flüssiges Grafik-Rendering",
+    "tech_responsive": "Mobil & Desktop kompatibel",
+    "tech_optimized": "Optimiert",
+    "tech_optimized_p": "Ultraschnelles Laden",
+    "stats_title": "Statistiken",
+    "stat_games": "Verfügbare Spiele",
+    "stat_players": "Spieler",
+    "stat_hours": "Gespielte Stunden",
+    "stat_minutes": "Gespielte Minuten",
+    "stat_free": "% Kostenlos",
+    "contact_title": "In Verbindung bleiben",
+    "contact_p": "Einen Bug melden? Einen Vorschlag? Zögere nicht, uns zu kontaktieren!",
+    "contact_btn": "E-Mail senden",
+    "privacy_title": "Datenschutz",
+    "privacy_p": "Wir respektieren Ihre Privatsphäre. Um mehr zu erfahren, lesen Sie unsere Datenschutzerklärung.",
+    "footer": "Made with ❤️ in Switzerland · © 2026 Replay Games · Version :"
+  },
+  "privacy": {
+    "button": "Datenschutz"
+  },
+  "morpion": {
+    "title": "Tic Tac Toe",
+    "win": "Sieg!",
+    "draw": "Unentschieden"
+  },
+  "rocketeer": {
+    "menu": {
+      "manual": "Handbuch",
+      "restart": "Neustart",
+      "back_to_menu": "Menü",
+      "parts_catalog": "TEILEKATALOG",
+      "rocket_stats": "RAKETEN-STATS",
+      "part_info": "Teilinfo",
+      "select_part_hint": "Teil auswählen, um Specs zu analysieren",
+      "build_hint": "Rechtsklick oder Entf zum Entfernen · Ziehen zum Verschieben · Leerfläche ziehen zum Schwenken",
+      "drag_hint": "Teile hierher ziehen, um deine Rakete zu bauen",
+      "drag_hint2": "← Aus der Teileliste auswählen",
+      "stat_cost": "Kosten",
+      "stat_mass": "Masse",
+      "stat_dv": "ΔV",
+      "stat_parts": "Teile",
+      "stat_twr": "SWV",
+      "stat_thrust": "Schub",
+      "btn_clear": "Löschen",
+      "btn_remove": "Entfernen",
+      "btn_launch": "STARTEN",
+      "menu_parts": "Teile",
+      "menu_stats": "Stats",
+      "menu_config": "Konfiguration",
+      "menu_build": "Konstruktion",
+      "menu_launch": "Start",
+      "build_mode": "Konstruktionsmodus",
+      "tip": "Tipp",
+      "pro_tip": "Profi-Tipp",
+      "optimize_mass_dv": "Optimisiere Masse ↓ / ΔV ↑",
+      "tools": "Werkzeuge",
+      "select_part": "Teil auswählen",
+      "tape_rocket": "Auf die Rakete tippen, um sie zu platzieren",
+      "selection_active": "Die Auswahl bleibt aktiv, bis sie platziert wird",
+      "add_title": "Fehlend :",
+      "add_cockpit": "Cockpit",
+      "add_engine": "Motor",
+      "add_fuel": "Treibstoff",
+      "ready": "✓ Darlehen — Verbleibendes Budget: {budget} ¢"
+    },
+    "game": {
+      "hud_altitude": "Höhe",
+      "hud_speed": "Geschw.",
+      "hud_dist_max": "Max. Dist.",
+      "hud_twr": "SWV",
+      "hud_credits": "Credits",
+      "hud_time": "Zeit",
+      "hud_throttle": "TRB",
+      "fuel_countdown": "⚠ KEIN TREIBSTOFF — Ende in {count}s",
+      "fuel_empty": "⚠ KRAFTSTOFF AUFGEGEBEN",
+      "landing_countdown": "LANDUNG — Bestätigt in {count}s",
+      "landing_success": "LANDUNG ERFOLGREICH!",
+      "stage_activated": "STUFE {stage} AKTIVIERT",
+      "time_scale": "Zeitskala:",
+      "btn_stage": "STUFE",
+      "btn_center": "ZENTRIEREN",
+      "btn_start": "STARTEN",
+      "btn_stop": "STOPPEN",
+      "btn_builder": "BUILDER",
+      "paused": "PAUSE",
+      "resume": "Fortsetzen",
+      "flight_manual": "Flughandbuch",
+      "back_to_builder": "Zurück zum Builder",
+      "mission_failed": "KABOOM — Mission fehlgeschlagen",
+      "mission_success": "Mission erfolgreich",
+      "max_distance": "MAX. DISTANZ",
+      "research_grant": "Forschungsförderung",
+      "ship_recovery": "Schiffsbergung",
+      "total_credits": "Credits gesamt",
+      "btn_retry": "Wiederholen",
+      "btn_builder_end": "Builder",
+      "back_to_flight": "Zurück zum Flug"
+    },
+    "modals": {
+      "restart_title": "Neustart",
+      "restart_body": "Möchtest du das Spiel wirklich neu starten?",
+      "restart_warning": "Aller aktuelle Fortschritt geht verloren",
+      "btn_cancel": "✕ Abbrechen",
+      "btn_restart": "Neustart",
+      "preflight_title": "Vor-Flug-Checkliste",
+      "preflight_mass": "Gesamtmasse",
+      "preflight_thrust": "Gesamtschub",
+      "preflight_twr": "SWV",
+      "preflight_dv": "Gesamt-ΔV",
+      "btn_ignition": "Zündung",
+      "modal_subtitle_default": "ROCKETEER OS",
+      "modal_dismiss": "Schließen"
+    },
+    "warnings": {
+      "twr_too_low": "SWV < 1 — Rakete hebt nicht ab!",
+      "twr_low": "Niedriger SWV — langsamer Aufstieg",
+      "ready": "Startbereit!",
+      "insufficient_funds": "UNZUREICHENDE MITTEL: {amount} ¢ fehlen",
+      "no_money_rd": "Nicht genug Geld für F&E! {amount} ¢ fehlen",
+      "rd_failed": "F&E FEHLGESCHLAGENE",
+      "overlap": "Überlappung — Teil zurückgesetzt",
+      "need_cockpit": "Cockpit benötigt",
+      "need_engine": "Triebwerk benötigt",
+      "need_fuel": "Treibstoff benötigt",
+      "clear_blueprint": "PLAN RESETTEN?",
+      "clear_blueprint_body": "Das Zurücksetzen des Layouts ist kostenlos. Alle Teile werden entfernt.",
+      "unlock_title": "{partName} FREISCHALTEN?",
+      "unlock_body": "{description} <br/> Forschungskosten : {price} ¢ <br/> Baukosten : {buildCost} ¢",
+      "rd_approval": "FORSCHUNGSGENEHMIGUNG ERFORDERLICH",
+      "rebuild": "Nicht genügend Credits, um die Rakete wieder aufzubauen! Benötige {amount} ¢ mehr."
+    },
+    "parts": {
+      "categories": {
+        "cockpit": "Cockpits",
+        "tank": "Treibstofftanks",
+        "engine": "Triebwerke",
+        "decoupler": "Entkoppler",
+        "fin": "Flossen",
+        "nosecone": "Nasenspitzen",
+        "bonus": "Bonusmodule"
+      },
+      "build_cost": "Bau: {amount} ¢",
+      "rd_cost": "F&E: {amount} ¢",
+      "cockpit_basic": {
+        "name": "Mk1-Kapsel",
+        "description": "Grundlegende Besatzungskapsel mit Standardausstattung."
+      },
+      "cockpit_advanced": {
+        "name": "Mk2-Kommandokapsel",
+        "description": "Stromlinienförmige Fortgeschrittenenkapsel für den Tiefraum."
+      },
+      "tank_small": {
+        "name": "FL-T100-Tank",
+        "description": "Kleiner Treibstofftank."
+      },
+      "tank_medium": {
+        "name": "FL-T400-Tank",
+        "description": "Mittlerer Treibstofftank."
+      },
+      "tank_long": {
+        "name": "FL-T800-Tank",
+        "description": "Langer vertikaler Tank für mehrstufige Raketen."
+      },
+      "tank_large": {
+        "name": "Jumbo-64-Tank",
+        "description": "Großer oranger Treibstofftank."
+      },
+      "tank_wide": {
+        "name": "X200-32-Tank",
+        "description": "Breiter Schwertank für Hochschubstufen."
+      },
+      "tank_side": {
+        "name": "Oscar-B-Tank",
+        "description": "Kompakter seitlich montierbarer Treibstofftank."
+      },
+      "engine_spark": {
+        "name": "Spark-Triebwerk",
+        "description": "Kleines leichtes Triebwerk für Oberstufen."
+      },
+      "engine_vacuum": {
+        "name": "Poodle-Vakuumtriebwerk",
+        "description": "Effizientes Triebwerk für das Weltall."
+      },
+      "engine_reliant": {
+        "name": "LV-T45 Reliant",
+        "description": "Hochschubtriebwerk ohne Schwenkdüse."
+      },
+      "engine_swivel": {
+        "name": "LV-T30 Swivel",
+        "description": "Zuverlässiges Triebwerk mit Schwenkdüse."
+      },
+      "engine_mainsail": {
+        "name": "RE-M3 Mainsail",
+        "description": "Riesiges Hochschubtriebwerk."
+      },
+      "engine_side": {
+        "name": "Thud-Booster",
+        "description": "Seitlich montierbares Boostertriebwerk."
+      },
+      "booster_srb": {
+        "name": "RT-10-Feststoffbooster",
+        "description": "Feststoffraketen-Booster. Kann nicht gedrosselt werden."
+      },
+      "decoupler_small": {
+        "name": "TR-18A-Entkoppler",
+        "description": "Stufentrenner."
+      },
+      "decoupler_radial": {
+        "name": "TT-70-Radialentkoppler",
+        "description": "Trennt seitlich montierte Teile ab."
+      },
+      "fin_small": {
+        "name": "Mini-Stabilisator",
+        "description": "Kleine Flosse zur Feinsteuerung."
+      },
+      "fin_basic": {
+        "name": "AV-R8-Winglet",
+        "description": "Grundlegende aerodynamische Flosse."
+      },
+      "fin_large": {
+        "name": "AV-T1 Schwerflosse",
+        "description": "Große Stabilisierungsflosse."
+      },
+      "nosecone_basic": {
+        "name": "AE-FF1-Verkleidung",
+        "description": "Aerodynamische Nasenspitze."
+      },
+      "bonus_science": {
+        "name": "Wissenschaftsmodul",
+        "description": "Schwere wissenschaftliche Nutzlast. Gewährt +25% Missionsbonus."
+      },
+      "bonus_cargo": {
+        "name": "Laderaum XL",
+        "description": "Riesiger Laderaum. Anfangs schwer, gewährt aber +25% Treibstoffkapazität."
+      },
+      "bonus_thruster_boost": {
+        "name": "Nachbrennerpaket",
+        "description": "Experimenteller Verbrennungsverbesserer. Erhöht den Schub aller Triebwerke um 25%."
+      }
+    },
+    "part_info": {
+      "thrust": "Schub",
+      "isp": "ISP",
+      "fuel_cap": "Tankkapazität",
+      "mass_wet": "Masse (voll)",
+      "fuel_amt": "Treibstoffmenge",
+      "configuration": "KONFIGURATION",
+      "set_as_primary": "ALS PRIMÄR SETZEN",
+      "primary_cockpit": "⭐ PRIMÄRES COCKPIT",
+      "rd_upgrades": "F&E-UPGRADES (Stufe {level})",
+      "current_bonus": "Aktueller Bonus",
+      "construction": "Konstruktion",
+      "next_upgrade": "NÄCHSTES UPGRADE:",
+      "new_bonus": "Neuer Bonus",
+      "new_construction": "Neue Konstr.",
+      "btn_upgrade": "🚀 F&E UPGRADEN ({amount} ¢)",
+      "ignite": "Zünden",
+      "detach": "Trennen"
+    },
+    "staging": {
+      "title": "MANUELLE STUFUNG",
+      "btn_add_stage": "+ Stufe hinzufügen",
+      "btn_remove_stage": "Entfernen",
+      "stage_label": "Stufe {n}",
+      "stage_empty": "Triebwerke oder Entkoppler hierher ziehen"
+    },
+    "manual": {
+      "page1_title": "1. Montage",
+      "page1_content": "<p>Teile aus dem Katalog ziehen. Sie rasten an Verbindungsknoten ein.</p><ul><li><b>Basis:</b> Jede Rakete braucht ein Cockpit, Treibstoff und ein Triebwerk.</li><li><b>Stufung:</b> Entkoppler verwenden, um leere Tanks abzutrennen und die nächste Phase zu zünden.</li><li><b>SWV:</b> Das Schub-Gewichts-Verhältnis muss > 1,0 sein, um abheben zu können.</li></ul>",
+      "page2_title": "2. Flugsteuerung",
+      "page2_content": "<ul><li><span class=\"key\">Shift</span> / <span class=\"key\">Strg</span> Schubkontrolle</li><li><span class=\"key\">Leertaste</span> Nächste Stufe / Entkoppeln</li><li><span class=\"key\">T</span> Zeitskala wechseln (1x, 2x, 4x, 8x, 15x)</li><li><span class=\"key\">C</span> Kamera zentrieren</li><li><b>Hinweis:</b> Manuelle Rotation ist deaktiviert. Gleichgewicht durch Design!</li></ul>",
+      "page3_title": "3. Wirtschaft",
+      "page3_content": "<ul><li><b>Distanz:</b> 1¢ pro 100m Reichweite.</li><li><b>Geschwindigkeitsbonus:</b> Schnellere Missionen bringen bis zu +10% extra!</li><li><b>Meilensteine:</b> Große Förderungen für das Erreichen von 100km, 500km usw.</li><li><b>F&E:</b> Credits ausgeben, um ISP, Schub und Wissenschaft zu verbessern.</li></ul>",
+      "page4_title": "4. Realismus & Physik",
+      "page4_content": "<ul><li><b>Drehmoment:</b> Wenn der Schub vom Schwerpunkt versetzt ist, neigt sich die Rakete.</li><li><b>Aerodynamik:</b> Die Luftdichte nimmt mit der Höhe ab. Flossen stabilisieren in der unteren Atmosphäre.</li><li><b>Hitze:</b> Schneller Abstieg in der Atmosphäre ist gefährlich!</li></ul>"
+    },
+    "bonus_descriptions": {
+      "thrustBoost": "Erhöht den Schub aller Triebwerke um {percent}%.",
+      "fuelBonus": "Gewährt +{percent}% Gesamttreibstoffkapazität.",
+      "sasBoost": "Verbessert SAS um {percent}%.",
+      "rewardMultiplier": "Gewährt +{percent}% Missionsbelohnung."
+    }
+  },
+  "pancake": {
+    "menu": {
+      "title": "Pancake",
+      "play": "Spielen",
+      "level": "Level",
+      "levels": "Level",
+      "completed": "Abgeschlossen",
+      "total_levels": "Level",
+      "progress": "Fortschritt",
+      "back": "Menü",
+      "description": "Wirf einen Pfannkuchen aus einer Pfanne und lasse ihn auf unwahrscheinlichen Objekten landen!"
+    },
+    "game": {
+      "tap_to_flip": "Tippen zum Werfen!",
+      "success": "Super!",
+      "fail": "Daneben!",
+      "next_level": "Nächstes Level",
+      "retry": "Nochmal",
+      "all_done": "Glückwunsch!",
+      "all_done_sub": "Du hast alle Level abgeschlossen!"
+    }
+  },
+  "profile": {
+    "last_session_played": "Letzte Sitzung: {date}",
+    "username_placeholder": "Dein Name",
+    "username_edit_title": "Name bearbeiten",
+    "title_stats": "Statistiken",
+    "title_badges": "Abzeichen",
+    "title_settings": "Einstellungen",
+    "time_played": "Spielzeit",
+    "games_tested": "Getestete Spiele",
+    "streak": "Serie",
+    "sessions": "Sitzung",
+    "favorite_game": "Lieblingsspiel",
+    "daily_challenges": "Tagesziele",
+    "badges_unlocked": "Freigeschaltete Abzeichen",
+    "theme": "Thema",
+    "theme_default": "Standard",
+    "theme_sunset": "Sonnenuntergang",
+    "theme_ocean": "Ozean",
+    "theme_forest": "Wald",
+    "theme_fire": "Feuer",
+    "theme_dark": "Dunkel",
+    "theme_cyberpunk": "Cyberpunk",
+    "theme_lavender": "Lavendel",
+    "theme_midnight": "Mitternacht",
+    "display_mode": "Spielansicht",
+    "display_grid": "Gitter",
+    "display_compact": "Kompakt",
+    "display_list": "Liste",
+    "display_showcase": "Vitrine",
+    "cloud_save": "Cloud-Speicherung",
+    "cloud_id_label": "Deine Speicher-ID",
+    "cloud_id_hint": "Bewahre diese ID auf, um deinen Fortschritt auf einem anderen Gerät wiederherzustellen.",
+    "cloud_import_placeholder": "Speicher-ID einfügen...",
+    "cloud_btn_import": "Importieren",
+    "level": "Stufe",
+    "xp_hint": "Verdiene XP durch tägliche Herausforderungen",
+    "xp_to_next": "{xp} XP bis Stufe {level}",
+    "level_up_title": "Stufe aufgestiegen!",
+    "eco_mode": "Sparmodus (Akku)",
+    "eco_mode_desc": "Deaktiviert schwere Hintergrundanimationen, um Akku zu sparen",
+    "auto_theme": "Automatisches System-Design",
+    "auto_theme_desc": "Passt sich automatisch an den Hell-/Dunkelmodus deines Geräts an",
+    "refresh_cache_title": "App & Cache",
+    "refresh_cache_desc": "Leert den Cache und installiert die neueste Version der Seite neu, ohne deine Spielstände oder Punkte zu löschen.",
+    "refresh_cache": "Aktualisieren & Cache leeren"
+  },
+  "badges": {
+    "unlocked_title": "Abzeichen freigeschaltet!"
+  },
+  "minesweeper": {
+    "meta": {
+      "title": "Minensuchboot – Solo & Mehrspieler | Replay Games",
+      "description": "Minensuchboot solo oder in Echtzeit mit Gegner. Deckt Felder auf, setzt Flaggen und beherrscht das Feld vor deinem Gegner!",
+      "og_title": "Minensuchboot Mehrspieler | Replay Games.ch",
+      "og_description": "Tritt in Echtzeit auf demselben Minenfeld gegen einen Gegner an. Wer überlebt am längsten?",
+      "game_name": "MiNENSUCHBOOT"
+    },
+    "menu": {
+      "mode_title": "Spielmodus",
+      "mode_solo": "Solo",
+      "mode_solo_sub": "Einzelmission — schlage deine Bestzeit",
+      "mode_multi": "2 Spieler",
+      "mode_multi_sub": "Duell in Echtzeit",
+      "config_title": "Einstellungen",
+      "name_label": "Soldatenname",
+      "name_placeholder": "z. B. Ghost",
+      "difficulty_label": "Schwierigkeit",
+      "diff_easy": "Leicht",
+      "diff_medium": "Mittel",
+      "diff_hard": "Schwer",
+      "diff_extreme": "Extrem",
+      "custom_btn": "Anpassen",
+      "custom_cols": "Spalten",
+      "custom_rows": "Zeilen",
+      "custom_mines": "Minen",
+      "custom_hint_ok": "{mines} Minen auf {total} Feldern — Dichte {pct}%",
+      "custom_hint_warn": "⚠ Zu viele Minen! Maximal {max} für dieses Feld",
+      "join_title": "Spiel beitreten",
+      "join_code_label": "Raumcode",
+      "join_code_placeholder": "z. B. AB3X7Z",
+      "join_btn": "Beitreten",
+      "tab_create": "Raum erstellen",
+      "tab_join": "Beitreten",
+      "start_btn": "Spiel starten",
+      "start_btn_create": "Raum erstellen",
+      "start_btn_join": "Raum beitreten",
+      "error_name": "Gib einen Soldatennamen ein, um fortzufahren.",
+      "error_code": "Gib einen gültigen Raumcode ein (6 Zeichen).",
+      "error_room_full": "Dieser Raum ist bereits voll.",
+      "error_room_not_found": "Raum nicht gefunden. Prüfe den Code.",
+      "error_started": "Das Spiel hat bereits begonnen.",
+      "error_offline": "Mehrspieler nicht verfügbar: keine Verbindung.",
+      "error_firebase": "Mehrspieler nicht verfügbar (Firebase).",
+      "connecting": "Verbindung wird aufgebaut, bitte gleich erneut versuchen.",
+      "creating_room": "Raum wird erstellt…",
+      "joining_room": "Verbindung zum Raum…",
+      "create_error": "Fehler beim Erstellen des Raums.",
+      "join_error": "Fehler beim Beitreten des Raums.",
+      "launch_error": "Spiel konnte nicht gestartet werden, bitte erneut versuchen.",
+      "need_two": "Zum Starten werden 2 Soldaten benötigt.",
+      "left_room": "Du hast den Raum verlassen.",
+      "offline_tag": "OFFLINE",
+      "waiting_leader": "Warte auf den Start durch den Ersteller…",
+      "waiting_room": "Wartet",
+      "create_room": "Raum erstellen",
+      "join_room": "Raum beitreten"
+    },
+    "room": {
+      "title": "WARTERAUM",
+      "code_label": "RAUMCODE",
+      "copy_btn": "Kopieren",
+      "copied": "Kopiert!",
+      "share_hint": "Teile diesen Code mit deinem Gegner",
+      "players_title": "Soldaten",
+      "you": "Du",
+      "waiting_player": "Warte auf den zweiten Soldaten…",
+      "waiting_a_player": "Warte auf einen Soldaten…",
+      "player_leader": "LEADER",
+      "start_btn": "DUELL STARTEN",
+      "leave_btn": "Verlassen",
+      "not_found": "Raum nicht gefunden.",
+      "closed": "Der Raum wurde geschlossen."
+    },
+    "game": {
+      "status_playing": "IM SPIEL",
+      "status_waiting": "WARTEN",
+      "status_countdown": "BEREIT",
+      "hud_mines": "Minen",
+      "hud_score": "Felder",
+      "flag_btn": "Flagge",
+      "reveal_btn": "Aufdecken",
+      "countdown_go": "FEUER!",
+      "result_win": "SIEG",
+      "result_lose": "NIEDERLAGE",
+      "result_draw": "UNENTSCHIEDEN",
+      "result_cleared": "MINENFELD GERÄUMT!",
+      "result_exploded": "EXPLOSION!",
+      "opp_exploded": "Dein Gegner ist auf eine Mine getreten!",
+      "opp_left": "Dein Gegner hat das Spiel verlassen.",
+      "revealedCells": "Aufgedeckte Felder",
+      "opponentCells": "Felder des Gegners",
+      "time_label": "Zeit",
+      "best_time": "Bestzeit",
+      "pause_title": "Pause",
+      "resume_btn": "Fortsetzen",
+      "rematch_btn": "Revanche",
+      "rematch_wait": "Warte auf den Ersteller für die Revanche…",
+      "rematch_error": "Revanche konnte nicht gestartet werden.",
+      "restart_btn": "Neustart",
+      "menu_btn": "Menü",
+      "sound": "TON",
+      "waiting_label": "Verbinde…",
+      "waiting_sub": "Warte auf den Gegner",
+      "connection_lost": "Instabile Verbindung, bitte erneut versuchen."
+    }
+  },
+  "hangman": {
+    "meta": {
+      "title": "Galgenmännchen – Errate das Wort | Replay Games",
+      "game_title": "Spiel läuft – Galgenmännchen | Replay Games",
+      "description": "Galgenmännchen: Errate das Wort Buchstabe für Buchstabe vor dem 10. Fehler. Solo offline oder zu zweit online auf Replay Games."
+    },
+    "menu": {
+      "home": "Startseite",
+      "title": "Galgenmännchen",
+      "subtitle": "Errate das Wort Buchstabe für Buchstabe vor dem 10. Fehler!",
+      "tab_solo": "Solo spielen",
+      "tab_multi": "Mehrspieler spielen",
+      "rules_title": "Wie wird gespielt?",
+      "rule_1": "Ein zufälliges <strong>deutsches Wort</strong> wird gezogen: ein Feld pro Buchstabe.",
+      "rule_2": "Wähle Buchstaben: höchstens <strong>10 Fehler</strong>, bevor der Galgenmann vollständig ist.",
+      "rule_3": "Offline? Der Solo-Modus funktioniert ohne Verbindung.",
+      "solo_btn": "Solo starten",
+      "name_label": "Dein Spitzname",
+      "name_placeholder": "Gib deinen Spitznamen ein...",
+      "create_title": "Spiel erstellen",
+      "create_desc": "Du erhältst einen Code, den du mit einem Freund teilen kannst (2 Spieler).",
+      "create_btn": "Raum erstellen",
+      "creating": "Wird erstellt…",
+      "or": "oder",
+      "join_title": "Spiel beitreten",
+      "join_desc": "Gib den Raumcode ein",
+      "code_placeholder": "Raumcode...",
+      "join_btn": "Beitreten",
+      "offline_multi": "Mehrspieler nicht verfügbar (Verbindung erforderlich).",
+      "create_error": "Fehler beim Erstellen des Raums.",
+      "code_invalid": "Ungültiger Code (6 Zeichen)",
+      "searching": "Suche…",
+      "not_found": "❌ Raum nicht gefunden",
+      "room_full": "❌ Raum ist voll",
+      "join_failed": "❌ Beitritt nicht möglich",
+      "left_room": "Du hast den Raum verlassen.",
+      "room_closed": "Der Raum wurde geschlossen."
+    },
+    "room": {
+      "title": "Warteraum",
+      "code_label": "Raumcode",
+      "copy": "📋 Kopieren",
+      "copied": "✅ Kopiert!",
+      "copy_failed": "Kopieren nicht möglich",
+      "hint": "Das Spiel startet, sobald der 2. Spieler beitritt.",
+      "leave": "Raum verlassen",
+      "you": "(du)",
+      "player": "Spieler"
+    },
+    "game": {
+      "menu_title": "Spielmenü",
+      "rules_title": "Spielregeln",
+      "pause_title": "Pause",
+      "gallows": "Galgenmännchen",
+      "errors": "Fehler",
+      "loading": "Wird geladen…",
+      "retry": "Erneut versuchen",
+      "pick_title": "Wähle ein Wort",
+      "pick_title_for": "Wähle ein Wort für {other}",
+      "pick_placeholder": "Buchstaben, Leerzeichen, Bindestriche",
+      "pick_aria": "Zu erratendes Wort",
+      "validate": "Bestätigen",
+      "quit": "Beenden",
+      "close": "Schließen",
+      "rules_heading": "Regeln",
+      "rule_1": "Errate das Wort <strong>Buchstabe für Buchstabe</strong>: ein Feld pro Buchstabe.",
+      "rule_2": "Höchstens <strong>10 Fehler</strong>: beim 10. ist der Galgenmann vollständig und du hast verloren.",
+      "rule_3": "Umlaute und Akzente werden mit dem Grundbuchstaben aufgedeckt: <strong>A</strong> deckt auch ä auf, <strong>S</strong> auch ß.",
+      "rule_4": "Leerzeichen und Bindestriche sind schon sichtbar.",
+      "rule_5": "Im Mehrspielermodus wechseln die Rollen: Ein Spieler wählt ein Wort, der andere errät es.",
+      "pause": "Pause",
+      "resume": "Fortsetzen",
+      "new_game": "Neues Spiel",
+      "continue": "Weiter",
+      "err_chars": "Nur Buchstaben, Leerzeichen und Bindestriche.",
+      "err_min": "Mindestens 2 Buchstaben.",
+      "err_max": "Höchstens {max} Zeichen.",
+      "err_latin": "Nur lateinische Buchstaben.",
+      "sync_error": "Synchronisierung fehlgeschlagen, versuche es erneut.",
+      "connecting": "Verbindung zum Raum…",
+      "connect_failed": "Verbindung zum Raum nicht möglich.",
+      "absent": " (abwesend)",
+      "info_wait": "Warte auf den anderen Spieler… Code: {code}",
+      "info_pick_done": "{other}{off} wartet auf dein nächstes Wort.",
+      "info_pick": "Du bist dran: Wähle ein Wort für {other}{off}.",
+      "info_idle": "{other}{off} wählt ein Wort…",
+      "info_play": "Du errätst das Wort von {other}{off}.",
+      "info_watch_done": "{other}{off} wählt das nächste Wort…",
+      "info_watch": "{other}{off} errät dein Wort.",
+      "win_solo": "🎉 Gewonnen!",
+      "lose_solo": "💀 Verloren! Das Wort war „{word}“",
+      "win_guesser": "🎉 Gewonnen! Es war „{word}“",
+      "lose_guesser": "💀 Verloren! Es war „{word}“",
+      "win_other_found": "😕 {other} hat „{word}“ erraten",
+      "win_other_failed": "🎉 {other} hat „{word}“ nicht erraten"
+    }
+  },
+  "feedback": {
+    "title": "Deine Meinung ist uns wichtig!",
+    "subtitle": "Bereits {min}+ Spielminute(n). Teile deine Erfahrung, um uns zu helfen, die Plattform zu verbessern!",
+    "score_default": "Wähle eine Bewertung",
+    "score_1": "1/5 — Verbesserungsbedürftig 😕",
+    "score_2": "2/5 — Ausreichend 😐",
+    "score_3": "3/5 — Gut 🙂",
+    "score_4": "4/5 — Sehr gut! 😄",
+    "score_5": "5/5 — Meisterwerk! 🤩",
+    "label_message": "Deine Nachricht oder dein Vorschlag",
+    "placeholder": "Sag uns, was dir gefällt, deine Anmerkungen oder Ideen für Neues...",
+    "error_required": "Bitte wähle eine Bewertung und gib deine Nachricht ein.",
+    "btn_submit": "Mein Feedback senden",
+    "btn_submitting": "Wird gesendet...",
+    "btn_later": "Später erinnern",
+    "btn_later_title": "Erinnerung in {min} Spielminute(n)",
+    "btn_never": "Nicht mehr fragen",
+    "btn_never_title": "Diese Anfrage nicht mehr anzeigen",
+    "saved": "Gespeichert...",
+    "close_aria": "Schließen",
+    "star_aria": "{n} Stern(e)",
+    "success_title": "Vielen Dank für dein Feedback!",
+    "success_desc": "Deine Bewertung und Vorschläge wurden erfolgreich übermittelt. Dank dir wird die Plattform jeden Tag besser!"
+  },
+  "chat": {
+    "title": "Livechat",
+    "live": "Live",
+    "close_title": "Chat schließen",
+    "bubble_title": "Livechat - Live-Gespräche",
+    "tab_general": "💬 Allgemein",
+    "tab_lfg": "👥 Duelle & Multi",
+    "input_placeholder": "Schreibe eine Nachricht...",
+    "send_title": "Nachricht senden",
+    "guideline": "Regeln: Respekt & Höflichkeit.",
+    "empty_welcome_general": "Willkommen im allgemeinen Chat!",
+    "empty_welcome_lfg": "Herausforderungen- & Multiplayer-Chat.",
+    "empty_welcome_default": "Willkommen im Livechat!<br>Chatte live mit anderen Spielern.",
+    "empty_no_messages": "Noch keine Nachrichten.",
+    "challenge_join": "Beitreten",
+    "challenge_code": "Code:",
+    "toast_cooldown": "Warte noch {seconds}s, bevor du eine Nachricht sendest.",
+    "toast_empty": "Die Nachricht darf nicht leer sein.",
+    "toast_too_long": "Die Nachricht darf maximal 140 Zeichen enthalten.",
+    "toast_unauthorized": "Nicht erlaubte Nachricht.",
+    "toast_network_error": "Verbindung zum Server fehlgeschlagen. Offline-Modus?",
+    "toast_send_error": "Senden fehlgeschlagen. Überprüfe deine Internetverbindung.",
+    "toast_warning": "⚠️ Inhalte maskiert. Verwarnung {count}/5 (läuft in 5 Tagen ab).",
+    "toast_banned": "⛔ Du hast 5 Verwarnungen erhalten. Du bist für 7 Tage gesperrt.",
+    "ban_placeholder": "⛔ Gesperrt bis {date}",
+    "ban_toast": "🚫 Du bist bis zum {date} gesperrt (5 Verwarnungen erreicht).",
+    "offline_tooltip": "Offline - Livechat nicht verfügbar"
+  }
 }

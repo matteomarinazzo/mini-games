@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.77.2026-12-01.1";
+const CACHE_NAME = "mini-games-cache-v1.78.2026-12-02.3";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -160,7 +160,7 @@ const ASSETS_TO_CACHE = [
     // Game: ball-sort
     'games/ball-sort/index.html',
     'games/ball-sort/game.html',
-    'games/ball-sort/css/style.css',
+    'games/ball-sort/css/menu.css',
     'games/ball-sort/css/game.css',
     'games/ball-sort/js/menu.js',
     'games/ball-sort/js/game.js',
@@ -168,15 +168,16 @@ const ASSETS_TO_CACHE = [
     // Game: casino
     'games/casino/index.html',
     'games/casino/game.html',
-    'games/casino/css/style.css',
+    'games/casino/css/menu.css',
     'games/casino/css/game.css',
     'games/casino/js/menu.js',
     'games/casino/js/game.js',
+    'games/casino/js/core/audioControls.js',
 
     // Game: casse-briques
     'games/casse-briques/index.html',
     'games/casse-briques/game.html',
-    'games/casse-briques/css/style.css',
+    'games/casse-briques/css/menu.css',
     'games/casse-briques/css/game.css',
     'games/casse-briques/js/menu.js',
     'games/casse-briques/js/game.js',
@@ -185,10 +186,11 @@ const ASSETS_TO_CACHE = [
     // Game: funfair
     'games/funfair/index.html',
     'games/funfair/game.html',
-    'games/funfair/css/style.css',
+    'games/funfair/css/menu.css',
     'games/funfair/css/game.css',
     'games/funfair/js/menu.js',
     'games/funfair/js/game.js',
+    'games/funfair/js/core/audioControls.js',
 
     // Game: morpion
     'games/morpion/index.html',
@@ -209,29 +211,26 @@ const ASSETS_TO_CACHE = [
     // Game: Block Puzzle
     'games/block-puzzle/index.html',
     'games/block-puzzle/game.html',
-    'games/block-puzzle/lobby.html',
-    'games/block-puzzle/room.html',
-    'games/block-puzzle/css/style.css',
+    'games/block-puzzle/css/menu.css',
     'games/block-puzzle/css/game.css',
     'games/block-puzzle/js/menu.js',
     'games/block-puzzle/js/game.js',
-    'games/block-puzzle/js/lobby.js',
-    'games/block-puzzle/js/room.js',
+    'games/block-puzzle/js/net.js',
 
     // Game: battleship
     'games/battleship/index.html',
     'games/battleship/game.html',
-    'games/battleship/room.html',
-    'games/battleship/css/style.css',
+    'games/battleship/css/menu.css',
     'games/battleship/css/game.css',
     'games/battleship/js/menu.js',
     'games/battleship/js/game.js',
-    'games/battleship/js/room.js',
+    'games/battleship/js/net.js',
+    'games/battleship/js/core/ai.js',
 
     // Game: pong
     'games/pong/index.html',
     'games/pong/game.html',
-    'games/pong/css/style.css',
+    'games/pong/css/menu.css',
     'games/pong/css/game.css',
     'games/pong/js/menu.js',
     'games/pong/js/game.js',
@@ -250,15 +249,13 @@ const ASSETS_TO_CACHE = [
     // Game: lostBelow
     'games/lostBelow/index.html',
     'games/lostBelow/game.html',
-    'games/lostBelow/room.html',
-    'games/lostBelow/setup.html',
-    'games/lostBelow/css/style.css',
+    'games/lostBelow/css/menu.css',
     'games/lostBelow/css/game.css',
     'games/lostBelow/js/menu.js',
     'games/lostBelow/js/game.js',
-    'games/lostBelow/js/lobby.js',
-    'games/lostBelow/js/room.js',
-    'games/lostBelow/js/setup.js',
+    'games/lostBelow/js/net.js',
+    'games/lostBelow/js/core/render.js',
+    'games/lostBelow/js/core/rules.js',
 
     // Game: Layer Pile
     'games/layer-pile/index.html',
@@ -800,7 +797,6 @@ const ASSETS_TO_CACHE = [
     'games/fill-it-all/js/game.js',
     'games/fill-it-all/js/core/art.js',
     'games/fill-it-all/js/core/fx.js',
-    'games/fill-it-all/js/core/maps.js',
     'games/fill-it-all/js/core/level.js',
     'games/fill-it-all/js/core/shop.js',
     'games/fill-it-all/js/core/state.js',
@@ -814,7 +810,7 @@ const ASSETS_TO_CACHE = [
     'games/traffic-jam/js/core/generate.js',
     'games/traffic-jam/js/core/records.js',
     'games/traffic-jam/js/core/rules.js',
-    'games/traffic-jam/js/core/slover.js',
+    'games/traffic-jam/js/core/solver.js',
     'games/traffic-jam/js/core/storage.js',
 
     // Game: Horizon

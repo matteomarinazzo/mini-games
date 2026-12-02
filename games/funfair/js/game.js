@@ -1,35 +1,17 @@
-import { initSettingsUI } from '../../../js/utils/settingsUI.js';
-import { startFunfairMusic, playFunfairSound } from '../../../js/utils/audio.js';
+import { playFunfairSound } from '../../../js/utils/audio.js';
 import { checkDailyChallenge } from '../../../js/utils/dailyChallenge.js';
+import { initAudioControls } from './core/audioControls.js';
 
-initSettingsUI('funfair');
+initAudioControls();
 
-let musicStarted = false;
-const startInitialMusic = () => {
-  if (!musicStarted) {
-    musicStarted = true;
-    startFunfairMusic();
-    document.removeEventListener('mousedown', startInitialMusic);
-    document.removeEventListener('keydown', startInitialMusic);
-    document.removeEventListener('touchstart', startInitialMusic);
-  }
-};
-document.addEventListener('mousedown', startInitialMusic);
-document.addEventListener('keydown', startInitialMusic);
-document.addEventListener('touchstart', startInitialMusic);
-
-// ========================================
-// STORAGE KEYS
-// ========================================
 const STORAGE_KEYS = {
   MONEY: 'global_money',
   TICKETS: 'funfair_tickets',
-  STATS: 'funfair_stats'
+  STATS: 'funfair_stats',
+  GAME_STATS: 'funfair_stats_by_game'
 };
+let currentGameType = null;
 
-// ========================================
-// GAME CONFIGURATION
-// ========================================
 const GAMES_CONFIG = {
   cups: { name: 'Pyramide de Gobelets', price: 1, tries: 3, reward: 2 },
   shooting: { name: 'Tir à la Cible', price: 5, tries: 5, maxReward: 15 },
@@ -38,20 +20,16 @@ const GAMES_CONFIG = {
   coverspot: { name: 'Couvre-Tout', price: 3, maxReward: 5 },
   highstriker: { name: 'Marteau de Force', price: 3, maxReward: 5 },
   balloonpop: { name: 'Ballons à Éclater', price: 5, maxReward: 8 },
-  ringtoss: { name: 'Anneaux sur Piquets', price: 10, maxReward: 15 }
+  ringtoss: { name: 'Anneaux sur Piquets', price: 10, maxReward: 15 },
+  fishing: { name: 'Pêche aux poissons', price: 3, tries: 3, maxReward: 7 }
 };
 
-// ========================================
-// POPUP SYSTEM
-// ========================================
-function showPopup(icon, title, message) {
+function showPopup(title, message) {
   const overlay = document.getElementById('popupOverlay');
-  const iconEl = document.getElementById('popupIcon');
   const titleEl = document.getElementById('popupTitle');
   const messageEl = document.getElementById('popupMessage');
   const button = document.getElementById('popupButton');
 
-  iconEl.textContent = icon;
   titleEl.textContent = title;
   messageEl.textContent = message;
 
@@ -72,9 +50,6 @@ function showPopup(icon, title, message) {
   });
 }
 
-// ========================================
-// STORAGE HELPERS
-// ========================================
 function getTickets() {
   const tickets = localStorage.getItem(STORAGE_KEYS.TICKETS);
   return tickets !== null ? parseInt(tickets) : 0;
@@ -93,6 +68,10 @@ function addTickets(amount) {
     gameId: 'funfair',
     totalTickets: getTickets(),
   });
+}
+
+function ticketsLabel(n) {
+  return `${n} ticket${n > 1 ? 's' : ''}`;
 }
 
 function removeTickets(amount) {
@@ -130,7 +109,20 @@ function updateStats(won, ticketsWon) {
 
   localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(statsObj));
 
-  // ── Daily Challenge ──
+  if (currentGameType) {
+    let byGame = {};
+    try { byGame = JSON.parse(localStorage.getItem(STORAGE_KEYS.GAME_STATS)) || {}; } catch (e) {}
+    const gs = byGame[currentGameType] || { totalGames: 0, totalWins: 0, totalTicketsWon: 0, biggestWin: 0 };
+    gs.totalGames++;
+    if (won) gs.totalWins++;
+    if (ticketsWon > 0) {
+      gs.totalTicketsWon += ticketsWon;
+      gs.biggestWin = Math.max(gs.biggestWin || 0, ticketsWon);
+    }
+    byGame[currentGameType] = gs;
+    localStorage.setItem(STORAGE_KEYS.GAME_STATS, JSON.stringify(byGame));
+  }
+
   if (won) {
     checkDailyChallenge({
       gameId: 'funfair',
@@ -139,31 +131,28 @@ function updateStats(won, ticketsWon) {
   }
 }
 
-// ========================================
-// INITIALIZE
-// ========================================
 function init() {
   let gameType = sessionStorage.getItem('funfair_current_game');
   if (gameType) gameType = gameType.trim();
 
   if (!gameType || !GAMES_CONFIG[gameType]) {
-    showPopup('⚠️', 'Erreur', 'Type de jeu invalide !').then(() => {
+    showPopup('Erreur', 'Type de jeu invalide !').then(() => {
       window.location.href = 'index.html';
     });
     return;
   }
+  currentGameType = gameType;
 
   const config = GAMES_CONFIG[gameType];
 
-  // Update header
   document.getElementById('gameTitle').textContent = config.name;
-  document.getElementById('priceAmount').textContent = `${config.price}🎟️`;
+  document.getElementById('priceAmount').textContent = ticketsLabel(config.price);
   updateTicketsDisplay();
 
-  // Show correct game zone
   document.getElementById(`${gameType}Game`).style.display = 'block';
+  document.querySelector(`.rules-block[data-game="${gameType}"]`).hidden = false;
+  document.getElementById('rulesTitle').textContent = `Règles : ${config.name}`;
 
-  // Initialize game
   switch (gameType) {
     case 'cups':
       initCupsGame();
@@ -189,12 +178,12 @@ function init() {
     case 'ringtoss':
       initRingTossGame();
       break;
+    case 'fishing':
+      initFishingGame();
+      break;
   }
 }
 
-// ========================================
-// GAME 1: PYRAMIDE DE GOBELETS (First Person View) - MOBILE FIXED
-// ========================================
 let cupsGameState = {
   cups: [],
   cupStructure: [],
@@ -209,7 +198,6 @@ function initCupsGame() {
   const canvas = document.getElementById('cupsCanvas');
   const ctx = canvas.getContext('2d');
 
-  // Initialize cups pyramid (21 cups) - RIGHT SIDE UP, 6-5-4-3-2-1 from bottom to top
   cupsGameState.cups = [];
   cupsGameState.cupStructure = [];
 
@@ -219,7 +207,6 @@ function initCupsGame() {
   const spacing = 52;
   const spacingY = 65;
 
-  // Build pyramid from bottom (row 0 = 6 cups) to top (row 5 = 1 cup)
   for (let row = 0; row < rows; row++) {
     const cupsInRow = rows - row;
     for (let col = 0; col < cupsInRow; col++) {
@@ -246,7 +233,6 @@ function initCupsGame() {
 
   drawCupsGame(ctx, canvas);
 
-  // Fonction helper pour obtenir les coordonnées précises
   function getCanvasCoordinates(e, canvas) {
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
@@ -271,7 +257,6 @@ function initCupsGame() {
     };
   }
 
-  // Desktop: Click to aim and shoot
   canvas.onclick = (e) => {
     if (!cupsGameState.shooting && !cupsGameState.finished) {
       const coords = getCanvasCoordinates(e, canvas);
@@ -280,7 +265,6 @@ function initCupsGame() {
     }
   };
 
-  // Desktop: Hover effect
   canvas.onmousemove = (e) => {
     if (!cupsGameState.shooting && !cupsGameState.finished) {
       const coords = getCanvasCoordinates(e, canvas);
@@ -289,7 +273,6 @@ function initCupsGame() {
     }
   };
 
-  // Mobile: Touch to aim and shoot
   canvas.addEventListener('touchstart', (e) => {
     e.preventDefault();
     if (!cupsGameState.shooting && !cupsGameState.finished) {
@@ -299,7 +282,6 @@ function initCupsGame() {
     }
   }, { passive: false });
 
-  // Mobile: Touch move for aiming preview
   canvas.addEventListener('touchmove', (e) => {
     e.preventDefault();
     if (!cupsGameState.shooting && !cupsGameState.finished) {
@@ -309,7 +291,6 @@ function initCupsGame() {
     }
   }, { passive: false });
 
-  // Prevent context menu on long press
   canvas.addEventListener('contextmenu', (e) => {
     e.preventDefault();
   });
@@ -320,7 +301,7 @@ function initCupsGame() {
   document.getElementById('cupsNewGameBtn').onclick = () => {
     const tickets = getTickets();
     if (tickets < 1) {
-      showPopup('🎟️', 'Tickets insuffisants', 'Vous n\'avez pas assez de tickets !');
+      showPopup('Tickets insuffisants', 'Vous n\'avez pas assez de tickets !');
       return;
     }
     removeTickets(1);
@@ -334,7 +315,6 @@ function initCupsGame() {
 function drawCupsGame(ctx, canvas) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Background - perspective floor
   const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
   gradient.addColorStop(0, '#87ceeb');
   gradient.addColorStop(0.4, '#fef3c7');
@@ -342,7 +322,6 @@ function drawCupsGame(ctx, canvas) {
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Draw table surface with perspective
   ctx.fillStyle = '#8b4513';
   ctx.beginPath();
   ctx.moveTo(0, 350);
@@ -352,10 +331,8 @@ function drawCupsGame(ctx, canvas) {
   ctx.closePath();
   ctx.fill();
 
-  // Sort cups by depth (draw far ones first)
   const sortedCups = [...cupsGameState.cups].sort((a, b) => (b.depth || 0) - (a.depth || 0));
 
-  // Draw cups - RIGHT SIDE UP (opening at top)
   sortedCups.forEach((cup) => {
     if (!cup.fallen) {
       const w = cup.width;
@@ -381,7 +358,6 @@ function drawCupsGame(ctx, canvas) {
           cup.falling = false;
         }
       } else {
-        // Cup body (trapezoid - wider at top)
         ctx.fillStyle = '#dc2626';
         ctx.beginPath();
         ctx.moveTo(cup.x - w / 2 + 3, cup.y + h);
@@ -391,22 +367,18 @@ function drawCupsGame(ctx, canvas) {
         ctx.closePath();
         ctx.fill();
 
-        // Cup rim (at top)
         ctx.fillStyle = '#b91c1c';
         ctx.fillRect(cup.x - w / 2 - 2, cup.y - 4, w + 4, 4);
 
-        // Cup shine
         ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
         ctx.fillRect(cup.x - w / 2 + 4, cup.y + 5, 6, 20);
       }
     }
   });
 
-  // Draw crosshair/aim indicator
   if (!cupsGameState.shooting && cupsGameState.clickTarget) {
     const target = cupsGameState.clickTarget;
 
-    // Crosshair
     ctx.strokeStyle = '#10b981';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -421,7 +393,6 @@ function drawCupsGame(ctx, canvas) {
     ctx.arc(target.x, target.y, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Trajectory line from center bottom
     ctx.strokeStyle = 'rgba(16, 185, 129, 0.3)';
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 5]);
@@ -432,12 +403,11 @@ function drawCupsGame(ctx, canvas) {
     ctx.setLineDash([]);
   }
 
-  // Draw hint
   if (!cupsGameState.shooting && !cupsGameState.finished) {
     ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
     ctx.font = 'bold 16px Poppins';
     ctx.textAlign = 'center';
-    ctx.fillText('👆 Touchez pour lancer la balle', 300, 30);
+    ctx.fillText('Touchez pour lancer la balle', 300, 30);
   }
 }
 
@@ -591,7 +561,7 @@ function finishShot(ctx, canvas) {
     addTickets(2);
     updateStats(true, 2);
     playFunfairSound('win');
-    showResult('cupsResult', 'win', '🎉 Victoire ! Tous les gobelets sont tombés ! +2🎟️');
+    showResult('cupsResult', 'win', `Victoire ! Tous les gobelets sont tombés ! +${ticketsLabel(2)}`);
     document.getElementById('cupsNewGameBtn').style.display = 'block';
     createConfetti();
   } else if (cupsGameState.tries === 0) {
@@ -599,15 +569,12 @@ function finishShot(ctx, canvas) {
     updateStats(false, 0);
     playFunfairSound('lose');
     const fallen = cupsGameState.cups.filter(c => c.fallen).length;
-    showResult('cupsResult', 'lose', `😢 Perdu ! ${fallen}/21 gobelets tombés.`);
+    showResult('cupsResult', 'lose', `Perdu ! ${fallen}/21 gobelets tombés.`);
     document.getElementById('cupsNewGameBtn').style.display = 'block';
   }
 
   drawCupsGame(ctx, canvas);
 }
-// ========================================
-// GAME 2: TIR À LA CIBLE
-// ========================================
 let shootingGameState = {
   tries: 5,
   score: 0,
@@ -616,7 +583,7 @@ let shootingGameState = {
   targetVelocity: 5,
   shooting: false,
   animationId: null,
-  startTime: 0 // To track time for breathing effect
+  startTime: 0
 };
 
 function initShootingGame() {
@@ -634,7 +601,6 @@ function initShootingGame() {
     impacts: []
   };
 
-  // Animate moving target & breathing crosshair
   function animateGame() {
     if (!shootingGameState.finished) {
       if (!shootingGameState.shooting) {
@@ -652,11 +618,6 @@ function initShootingGame() {
 
   animateGame();
 
-  const shootBtn = document.getElementById('shootingShootBtn');
-  shootBtn.disabled = false;
-  shootBtn.onclick = () => shootTarget(ctx, canvas);
-
-  // Canvas interaction for Shooting
   canvas.onclick = () => shootTarget(ctx, canvas);
   canvas.ontouchstart = (e) => {
     e.preventDefault();
@@ -666,7 +627,7 @@ function initShootingGame() {
   document.getElementById('shootingNewGameBtn').onclick = () => {
     const tickets = getTickets();
     if (tickets < 5) {
-      showPopup('🎟️', 'Tickets insuffisants', 'Vous n\'avez pas assez de tickets !');
+      showPopup('Tickets insuffisants', 'Vous n\'avez pas assez de tickets !');
       return;
     }
     removeTickets(5);
@@ -679,9 +640,8 @@ function initShootingGame() {
 
 function getCrosshairPosition() {
   const time = (Date.now() - shootingGameState.startTime) / 1000;
-  // Breathing effect: slight figure-8 movement
-  const offsetX = Math.sin(time * 1.5) * 15; // Horizontal sway
-  const offsetY = Math.sin(time * 3) * 10;   // Vertical heave (faster)
+  const offsetX = Math.sin(time * 1.5) * 15;
+  const offsetY = Math.sin(time * 3) * 10;
 
   return {
     x: 300 + offsetX,
@@ -692,15 +652,12 @@ function getCrosshairPosition() {
 function drawShootingGame(ctx, canvas) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Background - far away
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Target far away (passes through center view)
   const centerX = shootingGameState.targetX;
-  const centerY = 300; // Aligned with crosshair center height (User set crosshair to 300)
+  const centerY = 300;
 
-  // Target circles - SMALLER
   const circles = [
     { radius: 30, color: '#ffffff' },
     { radius: 22, color: '#dc2626' },
@@ -716,49 +673,38 @@ function drawShootingGame(ctx, canvas) {
     ctx.fill();
   });
 
-  // Draw bullet impacts
   shootingGameState.impacts.forEach(impact => {
-    ctx.fillStyle = '#1e293b'; // Dark impact mark
+    ctx.fillStyle = '#1e293b';
     ctx.beginPath();
     ctx.arc(centerX + impact.dx, centerY + impact.dy, 3, 0, Math.PI * 2);
     ctx.fill();
   });
 
-  // Current crosshair position (with breathing)
   const crosshair = getCrosshairPosition();
 
-  // Scope overlay (moves with crosshair)
-  // Draw a giant rectangle with a hole in the middle using winding rule (even-odd not needed if drawn counter-clockwise)
   ctx.fillStyle = 'rgba(0, 0, 0, 0.95)';
   ctx.beginPath();
-  // Outer rectangle (screen)
   ctx.rect(0, 0, canvas.width, canvas.height);
-  // Inner circle (hole) - drawn counter-clockwise ensures it subtracts
   ctx.arc(crosshair.x, crosshair.y, 150, 0, Math.PI * 2, true);
   ctx.fill();
 
-  // Crosshair lines
   ctx.strokeStyle = '#10b981';
-  ctx.lineWidth = 1; // Thinner lines for precision
+  ctx.lineWidth = 1;
   ctx.beginPath();
 
-  // Horizontal line
   ctx.moveTo(crosshair.x - 150, crosshair.y);
   ctx.lineTo(crosshair.x + 150, crosshair.y);
 
-  // Vertical line
   ctx.moveTo(crosshair.x, crosshair.y - 150);
   ctx.lineTo(crosshair.x, crosshair.y + 150);
 
   ctx.stroke();
 
-  // Center dot
-  ctx.fillStyle = '#ef4444'; // Red dot for better contrast
+  ctx.fillStyle = '#ef4444';
   ctx.beginPath();
   ctx.arc(crosshair.x, crosshair.y, 2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Distance indicator
   ctx.fillStyle = '#10b981';
   ctx.font = 'bold 14px Poppins';
   ctx.textAlign = 'right';
@@ -769,38 +715,28 @@ function shootTarget(ctx, canvas) {
   if (shootingGameState.finished || shootingGameState.shooting) return;
 
   shootingGameState.shooting = true;
-  document.getElementById('shootingShootBtn').disabled = true;
   playFunfairSound('shoot');
 
-  // Get current crosshair position (where aim is right now)
   const crosshair = getCrosshairPosition();
   const targetX = shootingGameState.targetX;
-  const targetY = 300; // Fixed height now
+  const targetY = 300;
 
-  // Calculate distance from crosshair center to target center
   const dx = targetX - crosshair.x;
   const dy = targetY - crosshair.y;
   const distance = Math.sqrt(dx * dx + dy * dy);
 
-  // Flash effect
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  //setTimeout(() => {
   shootingGameState.tries--;
 
-  // Check hit - target is radius 30 total
   let hit = false;
   let points = 0;
 
-  // Hit zones
-  if (distance <= 4) { // Bullseye
+  if (distance <= 4) {
     points = 3;
     hit = true;
-  } else if (distance <= 15) { // Inner ring
+  } else if (distance <= 15) {
     points = 2;
     hit = true;
-  } else if (distance <= 30) { // Outer ring
+  } else if (distance <= 30) {
     points = 1;
     hit = true;
   }
@@ -820,7 +756,7 @@ function shootTarget(ctx, canvas) {
   }
 
   document.getElementById('shootingTriesDisplay').textContent = `Tirs restants : ${shootingGameState.tries}`;
-  document.getElementById('shootingScoreDisplay').textContent = `Score : ${shootingGameState.score}🎟️`;
+  document.getElementById('shootingScoreDisplay').textContent = `Score : ${ticketsLabel(shootingGameState.score)}`;
 
   if (shootingGameState.tries === 0) {
     shootingGameState.finished = true;
@@ -828,33 +764,28 @@ function shootTarget(ctx, canvas) {
     if (shootingGameState.score > 0) {
       addTickets(shootingGameState.score);
       updateStats(true, shootingGameState.score);
-      showResult('shootingResult', 'win', `🎯 Bien joué ! Vous gagnez ${shootingGameState.score}🎟️`);
+      showResult('shootingResult', 'win', `Bien joué ! Vous gagnez ${ticketsLabel(shootingGameState.score)}`);
       if (shootingGameState.score >= 5) createConfetti();
     } else {
       updateStats(false, 0);
-      showResult('shootingResult', 'lose', '😢 Cible manquée ! Trop dur ?');
+      showResult('shootingResult', 'lose', 'Cible manquée ! Trop dur ?');
     }
 
     document.getElementById('shootingNewGameBtn').style.display = 'block';
   } else {
     shootingGameState.shooting = false;
-    document.getElementById('shootingShootBtn').disabled = false;
   }
-  //}, 50);
 }
 
-// ========================================
-// GAME 3: BEER PONG
-// ========================================
 let beerpongGameState = {
   cups: [],
   tries: 10,
   score: 0,
-  phase: 'AIMING', // AIMING, POWER, SHOOTING
-  angle: 90,       // 90 is center
+  phase: 'AIMING',
+  angle: 90,
   angleSpeed: 1.5,
   angleDir: 1,
-  power: 50,        // 0 to 100
+  power: 50,
   powerSpeed: 2,
   powerDir: 1,
   ball: null,
@@ -866,7 +797,6 @@ function initBeerpongGame() {
   const canvas = document.getElementById('beerpongCanvas');
   const ctx = canvas.getContext('2d');
 
-  // Initialize game state
   beerpongGameState = {
     cups: [],
     tries: 10,
@@ -883,30 +813,26 @@ function initBeerpongGame() {
     animationId: null
   };
 
-  // Initialize cups in 3D pyramid (4-3-2-1)
-  // z represents depth (0 is close, 100 is far)
   const rows = 4;
   const cupSpacingX = 40;
-  const cupSpacingZ = 30; // Close spacing in depth
-  const startZ = 250;     // Distance from player
+  const cupSpacingZ = 30;
+  const startZ = 250;
 
   for (let row = 0; row < rows; row++) {
-    const cupsInRow = 4 - row; // 4, 3, 2, 1
-    // Center rows
+    const cupsInRow = 4 - row;
     const rowWidth = (cupsInRow - 1) * cupSpacingX;
 
     for (let col = 0; col < cupsInRow; col++) {
       beerpongGameState.cups.push({
-        x: -rowWidth / 2 + col * cupSpacingX, // Centered at x=0
+        x: -rowWidth / 2 + col * cupSpacingX,
         z: startZ + row * cupSpacingZ,
-        y: 0, // Table height level
+        y: 0,
         hit: false,
-        ballInside: null // Store ball object if hit
+        ballInside: null
       });
     }
   }
 
-  // Animation Loop
   function animateGame() {
     if (!beerpongGameState.finished) {
       updateBeerpongLogic(canvas);
@@ -917,26 +843,15 @@ function initBeerpongGame() {
 
   animateGame();
 
-  // Setup Buttons
-  const lockBtn = document.getElementById('beerpongLockBtn');
-  lockBtn.innerHTML = "🎯 Viser (Clic 1: Angle, Clic 2: Force)";
-  lockBtn.style.display = 'block';
-  lockBtn.disabled = false;
-  lockBtn.onclick = () => handleBeerpongClick(ctx, canvas);
-
-  // Canvas interaction for Beer Pong
   canvas.onclick = () => handleBeerpongClick(ctx, canvas);
   canvas.ontouchstart = (e) => {
     e.preventDefault();
     handleBeerpongClick(ctx, canvas);
   };
 
-  // Hide unused elements from previous version
-  document.getElementById('beerpongShootBtn').style.display = 'none';
   document.getElementById('beerpongAngleDisplay').style.display = 'none';
   document.getElementById('beerpongPowerDisplay').style.display = 'none';
 
-  // Helper to show tries
   const updateUI = () => {
     document.getElementById('beerpongTriesDisplay').textContent = `Lancers restants : ${beerpongGameState.tries}`;
     document.getElementById('beerpongScoreDisplay').textContent = `Gobelets touchés : ${beerpongGameState.score}/10`;
@@ -946,7 +861,7 @@ function initBeerpongGame() {
   document.getElementById('beerpongNewGameBtn').onclick = () => {
     const tickets = getTickets();
     if (tickets < 5) {
-      showPopup('🎟️', 'Tickets insuffisants', 'Vous n\'avez pas assez de tickets !');
+      showPopup('Tickets insuffisants', 'Vous n\'avez pas assez de tickets !');
       return;
     }
     removeTickets(5);
@@ -958,77 +873,60 @@ function initBeerpongGame() {
 }
 
 function updateBeerpongLogic(canvas) {
-  // Phase 1: Oscillate Angle (Left/Right)
   if (beerpongGameState.phase === 'AIMING') {
     beerpongGameState.angle += beerpongGameState.angleSpeed * beerpongGameState.angleDir;
     if (beerpongGameState.angle <= 10 || beerpongGameState.angle >= 170) {
       beerpongGameState.angleDir *= -1;
     }
   }
-  // Phase 2: Oscillate Power (Weak/Strong)
   else if (beerpongGameState.phase === 'POWER') {
     beerpongGameState.power += beerpongGameState.powerSpeed * beerpongGameState.powerDir;
     if (beerpongGameState.power <= 1 || beerpongGameState.power >= 100) {
       beerpongGameState.powerDir *= -1;
     }
   }
-  // Phase 3: Simulate Ball Physics
   else if (beerpongGameState.phase === 'SHOOTING' && beerpongGameState.ball) {
     const ball = beerpongGameState.ball;
 
-    // Store previous height to detect rim crossing
     const prevHeight = ball.height;
 
-    // Physics Step
     ball.x += ball.vx;
     ball.height += ball.vy;
     ball.z += ball.vz;
-    ball.vy -= 0.5; // Gravity
+    ball.vy -= 0.5;
 
-    // 3D CUP COLLISION
-    // Logical Cup Dimensions
     const CUP_H = 60;
-    const CUP_R = 25;     // Outer radius
-    const CUP_INNER_R = 15; // Inner radius (hole)
+    const CUP_R = 25;
+    const CUP_INNER_R = 15;
 
-    // Only check cup interactions if ball is potentially interacting (above ground, low enough)
     if (ball.height < CUP_H + 10 && ball.height > 0) {
       let hitCup = null;
 
       for (const cup of beerpongGameState.cups) {
-        if (cup.hit) continue; // Skip filled cups
+        if (cup.hit) continue;
 
         const dx = ball.x - cup.x;
         const dz = ball.z - cup.z;
         const dist = Math.sqrt(dx * dx + dz * dz);
 
         if (dist < CUP_R) {
-          // Horizontal Collision Candidate
 
-          // Case 1: Entering from Top (Rim Crossing)
           if (prevHeight >= CUP_H && ball.height < CUP_H) {
             if (dist < CUP_INNER_R) {
-              // SCORED!
               hitCup = cup;
               playFunfairSound('pongSplash');
-              // ... handle score below
             } else {
-              // RIM HIT (Edge of cup)
-              // Bounce up and randomly away
-              ball.height = CUP_H + 1; // Keep above
-              ball.vy *= -0.6; // Lossy bounce
-              ball.vx += (Math.random() - 0.5) * 5; // Random deflection
+              ball.height = CUP_H + 1;
+              ball.vy *= -0.6;
+              ball.vx += (Math.random() - 0.5) * 5;
               ball.vz += (Math.random() - 0.5) * 5;
               playFunfairSound('pongBounce');
             }
           }
-          // Case 2: Hitting Side (Was already below rim)
           else if (ball.height < CUP_H) {
-            // Side impact
-            // Stop horizontal momentum and fall
-            ball.vx *= -0.2; // Dead bounce
+            ball.vx *= -0.2;
             ball.vz *= -0.2;
-            ball.x += dx * 0.1; // Push out slightly
+            ball.x += dx * 0.1;
             ball.z += dz * 0.1;
           }
 
@@ -1042,29 +940,24 @@ function updateBeerpongLogic(canvas) {
         beerpongGameState.score++;
         beerpongGameState.ball = null;
         finishThrow();
-        return; // Exit physics loop
+        return;
       }
     }
 
-    // GROUND / TABLE COLLISION
     if (ball.height <= 0) {
-      // Hit Table or Floor (Missed cups)
 
       if (Math.abs(ball.vy) > 2) {
-        // Bounce
         ball.height = 0;
-        ball.vy *= -0.5; // Damping
+        ball.vy *= -0.5;
         ball.vx *= 0.8;
         ball.vz *= 0.8;
         playFunfairSound('pongBounce');
       } else {
-        // Stop completely
         beerpongGameState.ball = null;
         finishThrow();
       }
     }
 
-    // Safety kill
     if (ball.z > 800 || ball.height < -100) {
       beerpongGameState.ball = null;
       finishThrow();
@@ -1090,10 +983,12 @@ function finishThrow() {
     }
     document.getElementById('beerpongNewGameBtn').style.display = 'block';
   } else {
-    // Reset for next throw
     beerpongGameState.phase = 'AIMING';
-    document.getElementById('beerpongLockBtn').innerHTML = "🎯 Viser (Clic 1: Angle, Clic 2: Force)";
-    document.getElementById('beerpongLockBtn').disabled = false;
+    const lockBtn = document.getElementById('beerpongLockBtn');
+    if (lockBtn) {
+      lockBtn.innerHTML = "Viser (Clic 1: Angle, Clic 2: Force)";
+      lockBtn.disabled = false;
+    }
   }
 }
 
@@ -1104,30 +999,28 @@ function handleBeerpongClick(ctx, canvas) {
 
   if (beerpongGameState.phase === 'AIMING') {
     beerpongGameState.phase = 'POWER';
-    btn.innerHTML = "💪 Force ! (Clic pour tirer)";
+    if (btn) btn.innerHTML = "Force ! (Clic pour tirer)";
   } else if (beerpongGameState.phase === 'POWER') {
     beerpongGameState.phase = 'SHOOTING';
-    btn.disabled = true;
-    btn.innerHTML = "🚀 Tir en cours...";
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = "Tir en cours...";
+    }
 
     playFunfairSound('throw');
 
-    // Launch Ball
-    // Calculate 3D velocity vector
-    const angleRad = (beerpongGameState.angle - 90) * Math.PI / 180; // Deviation from center
-    const powerFactor = beerpongGameState.power / 12; // Adjusted power
+    const angleRad = (beerpongGameState.angle - 90) * Math.PI / 180;
+    const powerFactor = beerpongGameState.power / 12;
 
-    // Calculate total horizontal speed based on power
-    // Previously vz was approx 5 + power*0.8
     const horizontalSpeed = 5 + (powerFactor * 0.8);
 
     beerpongGameState.ball = {
-      x: 0,        // Start center
-      height: 40,  // Start slightly above table
-      z: 0,        // Start at player position
-      vx: Math.sin(angleRad) * horizontalSpeed, // X component
-      vy: 6 + (powerFactor * 0.5), // Upward arc
-      vz: Math.cos(angleRad) * horizontalSpeed  // Z component
+      x: 0,
+      height: 40,
+      z: 0,
+      vx: Math.sin(angleRad) * horizontalSpeed,
+      vy: 6 + (powerFactor * 0.5),
+      vz: Math.cos(angleRad) * horizontalSpeed
     };
   }
 }
@@ -1135,12 +1028,10 @@ function handleBeerpongClick(ctx, canvas) {
 function drawBeerpongGame(ctx, canvas) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Perspective params
   const centerX = canvas.width / 2;
   const horizonY = 150;
   const groundY = 600;
 
-  // Draw Room/Background
   const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
   gradient.addColorStop(0, '#1e293b');
   gradient.addColorStop(0.5, '#334155');
@@ -1148,33 +1039,25 @@ function drawBeerpongGame(ctx, canvas) {
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Draw Table (Trapezoid perspective)
-  ctx.fillStyle = '#16a34a'; // Green felt
+  ctx.fillStyle = '#16a34a';
   ctx.beginPath();
-  ctx.moveTo(centerX - 150, horizonY + 50); // Far left
-  ctx.lineTo(centerX + 150, horizonY + 50); // Far right
-  ctx.lineTo(centerX + 300, groundY);       // Near right
-  ctx.lineTo(centerX - 300, groundY);       // Near left
+  ctx.moveTo(centerX - 150, horizonY + 50);
+  ctx.lineTo(centerX + 150, horizonY + 50);
+  ctx.lineTo(centerX + 300, groundY);
+  ctx.lineTo(centerX - 300, groundY);
   ctx.closePath();
   ctx.fill();
 
-  // Table Border
   ctx.strokeStyle = '#fff';
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  // 3D Projection Helper
   const project = (x, y, z) => {
-    // Simple perspective projection
-    // z=0 is near (scale 1), z=large is far (scale small)
     const scale = 300 / (300 + z);
-    const px = centerX + x * scale * 2.5; // X spread
-    const py = groundY - 50 - y * scale;  // Y height (reversed, up is -y) - z depth also moves up slightly in 2D
-    // Actually, on a flat table:
-    // ScreenY = TableBaseY - (Z * perspective) - (Height * perspective)
-    // Let's approximate:
+    const px = centerX + x * scale * 2.5;
+    const py = groundY - 50 - y * scale;
     const tableDepthY = (groundY - (horizonY + 50));
-    const zProgress = z / 400; // 0 to 1
+    const zProgress = z / 400;
     const tableY = groundY - (zProgress * tableDepthY);
 
     return {
@@ -1184,9 +1067,6 @@ function drawBeerpongGame(ctx, canvas) {
     };
   };
 
-  // Draw Cups - Sort by Z (far to near) so near cups overlap far ones
-  // But actually, far cups should be drawn first (Painter's algorithm)
-  // Reversing Z sort
   const sortedCups = [...beerpongGameState.cups].sort((a, b) => b.z - a.z);
 
   sortedCups.forEach(cup => {
@@ -1194,7 +1074,6 @@ function drawBeerpongGame(ctx, canvas) {
     const radius = 25 * p.scale;
     const height = 60 * p.scale;
 
-    // Cup Body (Trapezoid with rounded bottom)
     ctx.fillStyle = '#dc2626';
     ctx.beginPath();
 
@@ -1202,65 +1081,53 @@ function drawBeerpongGame(ctx, canvas) {
     ctx.lineTo(p.x + radius, p.y - height);
     ctx.lineTo(p.x + radius * 0.7, p.y);
 
-    // COURBE pour le bas du gobelet
     ctx.quadraticCurveTo(p.x, p.y + 4, p.x - radius * 0.7, p.y);
 
     ctx.closePath();
     ctx.fill();
 
-
-    // Cup Rim (Ellipse)
-    ctx.fillStyle = '#b91c1c'; // Dark Inside
+    ctx.fillStyle = '#b91c1c';
     ctx.beginPath();
     ctx.ellipse(p.x, p.y - height, radius, radius * 0.4, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#fff'; // Rim loop
+    ctx.strokeStyle = '#fff';
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    // Ball inside?
     if (cup.hit) {
-      ctx.fillStyle = '#fbbf24'; // Ping pong ball
+      ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
-      // Draw ball "in" the cup
       ctx.arc(p.x, p.y - height + 5 * p.scale, 8 * p.scale, 0, Math.PI * 2);
       ctx.fill();
     }
   });
 
-  // Draw Active Ball
   if (beerpongGameState.ball) {
     const b = beerpongGameState.ball;
     const p = project(b.x, b.height, b.z);
 
-    // Shadow
-    const pShadow = project(b.x, 0, b.z); // Height 0
+    const pShadow = project(b.x, 0, b.z);
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     ctx.beginPath();
     ctx.ellipse(pShadow.x, pShadow.y, 10 * pShadow.scale, 5 * pShadow.scale, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Ball
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
     ctx.arc(p.x, p.y, 10 * p.scale, 0, Math.PI * 2);
     ctx.fill();
-    // Highlight
     ctx.fillStyle = 'rgba(255,255,255,0.8)';
     ctx.beginPath();
     ctx.arc(p.x - 3 * p.scale, p.y - 3 * p.scale, 3 * p.scale, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Draw UI Overlays (Angle / Power)
   if (beerpongGameState.phase !== 'SHOOTING' && !beerpongGameState.finished) {
-    // Draw Launch Origin
     ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
     ctx.beginPath();
     ctx.arc(centerX, groundY - 20, 20, 0, Math.PI * 2);
     ctx.fill();
 
-    // Angle Indicator
     const angleRad = (beerpongGameState.angle - 90) * Math.PI / 180;
     const length = 100;
     const endX = centerX + Math.sin(angleRad) * length;
@@ -1273,21 +1140,17 @@ function drawBeerpongGame(ctx, canvas) {
     ctx.lineTo(endX, endY);
     ctx.stroke();
 
-    // Power Indicator (Bar on right)
     const barX = canvas.width - 50;
     const barY = canvas.height - 50;
     const barW = 20;
     const barH = 200;
 
-    // Background
     ctx.fillStyle = '#334155';
     ctx.fillRect(barX, barY - barH, barW, barH);
 
-    // Fill
     const fillH = (beerpongGameState.power / 100) * barH;
 
-    // Color gradient based on power
-    const hue = (1 - beerpongGameState.power / 100) * 120; // Green to Red
+    const hue = (1 - beerpongGameState.power / 100) * 120;
     ctx.fillStyle = `hsl(${hue}, 70%, 50%)`;
     ctx.fillRect(barX, barY - fillH, barW, fillH);
 
@@ -1295,7 +1158,6 @@ function drawBeerpongGame(ctx, canvas) {
     ctx.lineWidth = 2;
     ctx.strokeRect(barX, barY - barH, barW, barH);
 
-    // Label
     ctx.fillStyle = '#fff';
     ctx.font = '12px Poppins';
     ctx.textAlign = 'center';
@@ -1303,11 +1165,6 @@ function drawBeerpongGame(ctx, canvas) {
   }
 }
 
-
-
-// ========================================
-// GAME 4: FLÉCHETTES
-// ========================================
 let dartsGameState = {
   tries: 3,
   totalScore: 0,
@@ -1337,7 +1194,6 @@ function initDartsGame() {
     shooting: false
   };
 
-  // Animate crosshair
   function animateCrosshair() {
     if (!dartsGameState.shooting && !dartsGameState.finished) {
       dartsGameState.crosshairX += dartsGameState.velocityX;
@@ -1357,11 +1213,6 @@ function initDartsGame() {
 
   animateCrosshair();
 
-  const throwBtn = document.getElementById('dartsThrowBtn');
-  throwBtn.disabled = false;
-  throwBtn.onclick = () => throwDart(ctx, canvas);
-
-  // Canvas interaction for Darts
   canvas.onclick = () => throwDart(ctx, canvas);
   canvas.ontouchstart = (e) => {
     e.preventDefault();
@@ -1371,7 +1222,7 @@ function initDartsGame() {
   document.getElementById('dartsNewGameBtn').onclick = () => {
     const tickets = getTickets();
     if (tickets < 2) {
-      showPopup('🎟️', 'Tickets insuffisants', 'Vous n\'avez pas assez de tickets !');
+      showPopup('Tickets insuffisants', 'Vous n\'avez pas assez de tickets !');
       return;
     }
     removeTickets(2);
@@ -1385,25 +1236,22 @@ function initDartsGame() {
 function drawDartsGame(ctx, canvas) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Background
   ctx.fillStyle = '#1e293b';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   const centerX = 300;
   const centerY = 300;
 
-  // Board background (slightly larger than max radius)
   ctx.fillStyle = '#1f2937';
   ctx.beginPath();
   ctx.arc(centerX, centerY, 200, 0, Math.PI * 2);
   ctx.fill();
 
-  // Zones Radii
-  const R5 = 180; // Outer Ring
-  const R4 = 135; // Middle Ring
-  const R3 = 105; // Inner Ring
-  const R2 = 35;  // Outer Bull
-  const R1 = 15;  // Bullseye
+  const R5 = 180;
+  const R4 = 135;
+  const R3 = 105;
+  const R2 = 35;
+  const R1 = 15;
 
   const sections = 20;
 
@@ -1411,52 +1259,39 @@ function drawDartsGame(ctx, canvas) {
     const angle1 = (i / sections) * Math.PI * 2 - Math.PI / 2;
     const angle2 = ((i + 1) / sections) * Math.PI * 2 - Math.PI / 2;
 
-    // Draw from outside in (Painter's algorithm)
-
-    // Zone 5: Outer Ring (135-180)
-    // White (Odd) / Black (Even) -> User said: "blancs: 1pt, noirs: 0pt"
-    // Usually standard board alternates. Let's assume i%2==0 is Black.
     ctx.beginPath();
     ctx.moveTo(centerX, centerY);
     ctx.arc(centerX, centerY, R5, angle1, angle2);
-    ctx.fillStyle = i % 2 === 0 ? '#000000' : '#f8fafc'; // Black / White
+    ctx.fillStyle = i % 2 === 0 ? '#000000' : '#f8fafc';
     ctx.fill();
 
-    // Zone 4: Middle Ring (105-135)
-    // Green (Odd) / Red (Even) -> "vert: 10, rouges: 5"
     ctx.beginPath();
     ctx.moveTo(centerX, centerY);
     ctx.arc(centerX, centerY, R4, angle1, angle2);
-    ctx.fillStyle = i % 2 === 0 ? '#dc2626' : '#10b981'; // Red / Green
+    ctx.fillStyle = i % 2 === 0 ? '#dc2626' : '#10b981';
     ctx.fill();
 
-    // Zone 3: Inner Ring (35-105)
-    // White (Odd) / Black (Even) -> "blancs: 20, noirs: 15"
     ctx.beginPath();
     ctx.moveTo(centerX, centerY);
     ctx.arc(centerX, centerY, R3, angle1, angle2);
-    ctx.fillStyle = i % 2 === 0 ? '#000000' : '#f8fafc'; // Black / White
+    ctx.fillStyle = i % 2 === 0 ? '#000000' : '#f8fafc';
     ctx.fill();
   }
 
-  // Zone 2: Outer Bull (15-35) -> Green 35pts
   ctx.beginPath();
   ctx.arc(centerX, centerY, R2, 0, Math.PI * 2);
   ctx.fillStyle = '#10b981';
   ctx.fill();
-  // Stroke to separate
   ctx.strokeStyle = '#fff';
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Zone 1: Bullseye (0-15) -> Red 50pts
   ctx.beginPath();
   ctx.arc(centerX, centerY, R1, 0, Math.PI * 2);
   ctx.fillStyle = '#dc2626';
   ctx.fill();
   ctx.stroke();
 
-  // Wireframe lines for segments (optional but looks better)
   ctx.beginPath();
   for (let i = 0; i < sections; i++) {
     const angle = (i / sections) * Math.PI * 2 - Math.PI / 2;
@@ -1467,38 +1302,28 @@ function drawDartsGame(ctx, canvas) {
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Draw thrown darts
   dartsGameState.darts.forEach((dart, index) => {
-    // 3D Perspective Logic
-    // Vanishing Point shifted down by 100px (looking from below)
     const vpX = centerX;
     const vpY = centerY + 100;
 
-    // Angle pointing towards VP
     const angleToVP = Math.atan2(vpY - dart.y, vpX - dart.x);
 
-    // Distance to VP determines foreshortening (closer = shorter/more head-on)
     const distToVP = Math.sqrt((vpX - dart.x) ** 2 + (vpY - dart.y) ** 2);
-    const maxDist = 450; // Approx max diagonal
-    const minLen = 5;    // Very short if hitting exactly VP
-    const maxLen = 70;   // Long if hitting far away
+    const maxDist = 450;
+    const minLen = 5;
+    const maxLen = 70;
 
-    // Clamp length
     const length = minLen + (Math.min(distToVP, maxDist) / maxDist) * (maxLen - minLen);
 
-    // Tail coordinates (projected towards VP)
     const tailX = dart.x + Math.cos(angleToVP) * length;
     const tailY = dart.y + Math.sin(angleToVP) * length;
 
-    // Shadow (offset on ground) -> Scaled by perspective too? 
-    // Just keep simple shadow
     ctx.shadowColor = 'rgba(0,0,0,0.5)';
     ctx.shadowBlur = 5;
     ctx.shadowOffsetX = 5;
     ctx.shadowOffsetY = 5;
 
-    // Dart Shaft (Grey/Silver)
-    ctx.strokeStyle = '#94a3b8'; // Slate 400
+    ctx.strokeStyle = '#94a3b8';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -1506,24 +1331,16 @@ function drawDartsGame(ctx, canvas) {
     ctx.lineTo(tailX, tailY);
     ctx.stroke();
 
-    // Remove shadow for details
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 0;
 
-    // Dart Flights (at tail)
-    // Draw a small cross/'X' perspective
-    // Scale flights slightly by distance? (Farther = smaller flights visually?)
-    // Actually, tail is closer to camera (usually), so flights should be larger?
-    // But since we fake it, constant size is fine. Maybe scale with length?
     const flightSize = 10 + (length / maxLen) * 5;
 
-    ctx.fillStyle = index % 2 === 0 ? '#ef4444' : '#3b82f6'; // Red or Blue flights
+    ctx.fillStyle = index % 2 === 0 ? '#ef4444' : '#3b82f6';
 
     ctx.beginPath();
-    // Wing 1 (Perpendicular to shaft direction)
-    // We need normal vector to shaft
     const normAngle = angleToVP + Math.PI / 2;
 
     ctx.moveTo(tailX, tailY);
@@ -1531,37 +1348,30 @@ function drawDartsGame(ctx, canvas) {
     ctx.lineTo(tailX - Math.cos(angleToVP) * 10, tailY - Math.sin(angleToVP) * 10);
     ctx.fill();
 
-    // Wing 2
     ctx.beginPath();
     ctx.moveTo(tailX, tailY);
     ctx.lineTo(tailX - Math.cos(normAngle) * flightSize, tailY - Math.sin(normAngle) * flightSize);
     ctx.lineTo(tailX - Math.cos(angleToVP) * 10, tailY - Math.sin(angleToVP) * 10);
     ctx.fill();
 
-
-    // Dart Tip (Gold) - The scoring point
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
     ctx.arc(dart.x, dart.y, 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Score popup text
     if (dart.scoreText) {
       ctx.font = 'bold 16px Poppins';
       ctx.textAlign = 'center';
 
-      // Text Stroke (Black outline)
       ctx.strokeStyle = '#000';
       ctx.lineWidth = 3;
       ctx.strokeText(dart.scoreText, dart.x, dart.y - 20);
 
-      // Text Fill (Bright Cyan)
       ctx.fillStyle = '#22d3ee';
       ctx.fillText(dart.scoreText, dart.x, dart.y - 20);
     }
   });
 
-  // Draw crosshair
   if (!dartsGameState.shooting) {
     ctx.strokeStyle = '#10b981';
     ctx.lineWidth = 3;
@@ -1583,7 +1393,6 @@ function throwDart(ctx, canvas) {
   if (dartsGameState.finished || dartsGameState.shooting) return;
 
   dartsGameState.shooting = true;
-  document.getElementById('dartsThrowBtn').disabled = true;
   playFunfairSound('dartThrow');
 
   const x = dartsGameState.crosshairX;
@@ -1593,34 +1402,27 @@ function throwDart(ctx, canvas) {
   const centerY = 300;
   const distance = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
 
-  // Scoring Logic based on Distance and Angle/Color
   let score = 0;
 
-  // Calculate Section Index (0-19) for alternating colors
-  // Angle relative to vertical -PI/2
-  let angle = Math.atan2(y - centerY, x - centerX); // -PI to PI
-  angle += Math.PI / 2; // Shift so top is 0
+  let angle = Math.atan2(y - centerY, x - centerX);
+  angle += Math.PI / 2;
   if (angle < 0) angle += Math.PI * 2;
 
   const sectionIndex = Math.floor((angle / (Math.PI * 2)) * 20);
   const isEven = sectionIndex % 2 === 0;
-  // Map: Even -> Black/Red, Odd -> White/Green (based on drawing logic)
 
   if (distance <= 15) {
-    score = 50; // Bullseye (Red)
+    score = 50;
   } else if (distance <= 35) {
-    score = 35; // Outer Bull (Green)
+    score = 35;
   } else if (distance <= 105) {
-    // Zone 3: White (Odd) vs Black (Even)
     score = isEven ? 15 : 20;
   } else if (distance <= 135) {
-    // Zone 4: Green (Odd) vs Red (Even)
     score = isEven ? 5 : 10;
   } else if (distance <= 180) {
-    // Zone 5: White (Odd) vs Black (Even)
     score = isEven ? 0 : 1;
   } else {
-    score = 0; // Miss
+    score = 0;
   }
 
   playFunfairSound('dartThud');
@@ -1637,14 +1439,6 @@ function throwDart(ctx, canvas) {
     if (dartsGameState.tries === 0) {
       dartsGameState.finished = true;
 
-      // Conversion Score -> Tickets
-      // Example: 20 pts = 1 ticket? 50 pts = 3 tickets?
-      // Let's simpler logic: Score / 20 = tickets, max 5?
-      // User didn't specify conversion rate, previous was min(3, score/20)
-      // Max score possible = 3 * 50 = 150.
-      // Let's give 1 ticket per 30 points?
-      // Or tiers: > 100 -> 5 tickets, > 70 -> 3 tickets, > 40 -> 2 tickets, > 10 -> 1 ticket
-
       let ticketsWon = 0;
       if (dartsGameState.totalScore >= 100) ticketsWon = 5;
       else if (dartsGameState.totalScore >= 70) ticketsWon = 3;
@@ -1655,20 +1449,18 @@ function throwDart(ctx, canvas) {
         addTickets(ticketsWon);
         updateStats(true, ticketsWon);
         playFunfairSound('win');
-        showResult('dartsResult', 'win', `🎯 Bravo ! ${dartsGameState.totalScore}pts = ${ticketsWon}🎟️`);
+        showResult('dartsResult', 'win', `Bravo ! ${dartsGameState.totalScore}pts = ${ticketsLabel(ticketsWon)}`);
         if (ticketsWon >= 3) createConfetti();
       } else {
         updateStats(false, 0);
         playFunfairSound('lose');
-        showResult('dartsResult', 'lose', `😢 Score : ${dartsGameState.totalScore} pts. Visez mieux !`);
+        showResult('dartsResult', 'lose', `Score : ${dartsGameState.totalScore} pts. Visez mieux !`);
       }
 
       document.getElementById('dartsNewGameBtn').style.display = 'block';
     } else {
       dartsGameState.shooting = false;
-      document.getElementById('dartsThrowBtn').disabled = false;
 
-      // Restart animation
       function animateCrosshair() {
         if (!dartsGameState.shooting && !dartsGameState.finished) {
           dartsGameState.crosshairX += dartsGameState.velocityX;
@@ -1690,9 +1482,6 @@ function throwDart(ctx, canvas) {
   }, 500);
 }
 
-// ========================================
-// GAME 5: COUVRE-TOUT (Cover the Spot)
-// ========================================
 let coverspotGameState = {
   discs: [],
   target: { x: 300, y: 220, r: 100 },
@@ -1706,7 +1495,6 @@ function initCoverSpotGame() {
   const canvas = document.getElementById('coverspotCanvas');
   const ctx = canvas.getContext('2d');
 
-  // Detect mobile
   const isSmallScreen = window.innerWidth < 600 || ('ontouchstart' in window);
   const targetRadius = isSmallScreen ? 120 : 100;
   const discRadius = isSmallScreen ? 65 : 55;
@@ -1720,7 +1508,6 @@ function initCoverSpotGame() {
     coverage: 0
   };
 
-  // Initialize 6 discs at the bottom
   for (let i = 0; i < 6; i++) {
     coverspotGameState.discs.push({
       x: canvas.width / 2,
@@ -1752,7 +1539,6 @@ function initCoverSpotGame() {
     if (coverspotGameState.finished) return;
     const pos = getMousePos(e);
 
-    // Check discs from top to bottom (last drawn is top)
     for (let i = coverspotGameState.discs.length - 1; i >= 0; i--) {
       const disc = coverspotGameState.discs[i];
       const dist = Math.sqrt((pos.x - disc.x) ** 2 + (pos.y - disc.y) ** 2);
@@ -1760,7 +1546,6 @@ function initCoverSpotGame() {
         coverspotGameState.draggingIndex = i;
         coverspotGameState.dragOffset.x = pos.x - disc.x;
         coverspotGameState.dragOffset.y = pos.y - disc.y;
-        // Move to top of array to draw on top
         const dragged = coverspotGameState.discs.splice(i, 1)[0];
         coverspotGameState.discs.push(dragged);
         coverspotGameState.draggingIndex = coverspotGameState.discs.length - 1;
@@ -1786,26 +1571,30 @@ function initCoverSpotGame() {
   };
 
   canvas.onmousedown = handleStart;
-  window.onmousemove = handleMove; // Global move for better dragging
+  window.onmousemove = handleMove;
   window.onmouseup = handleEnd;
 
   canvas.addEventListener('touchstart', handleStart, { passive: false });
   window.addEventListener('touchmove', handleMove, { passive: false });
   window.addEventListener('touchend', handleEnd);
 
-  document.getElementById('coverspotCheckBtn').onclick = () => validateCoverSpot(ctx, canvas);
+  const checkBtn = document.getElementById('coverspotCheckBtn');
+  checkBtn.style.display = 'block';
+  checkBtn.disabled = false;
+  checkBtn.onclick = () => validateCoverSpot(ctx, canvas);
   document.getElementById('coverspotNewGameBtn').style.display = 'none';
 
   document.getElementById('coverspotNewGameBtn').onclick = () => {
     const tickets = getTickets();
     if (tickets < 3) {
-      showPopup('🎟️', 'Tickets insuffisants', 'Il vous faut 3 tickets !');
+      showPopup('Tickets insuffisants', 'Il vous faut 3 tickets !');
       return;
     }
     removeTickets(3);
     initCoverSpotGame();
     document.getElementById('coverspotResult').className = 'result-message';
-    document.getElementById('coverspotCheckBtn').disabled = false;
+    checkBtn.style.display = 'block';
+    checkBtn.disabled = false;
   };
 
   drawCoverSpotGame(ctx, canvas);
@@ -1820,16 +1609,13 @@ function initCoverSpotGame() {
 function drawCoverSpotGame(ctx, canvas) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Background
-  ctx.fillStyle = '#f3f4f6';
+  ctx.fillStyle = '#1f1916';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Draw target circle shadow
   ctx.shadowBlur = 10;
-  ctx.shadowColor = 'rgba(0,0,0,0.1)';
+  ctx.shadowColor = 'rgba(0,0,0,0.35)';
 
-  // Target circle
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#3b302a';
   ctx.beginPath();
   ctx.arc(coverspotGameState.target.x, coverspotGameState.target.y, coverspotGameState.target.r, 0, Math.PI * 2);
   ctx.fill();
@@ -1839,9 +1625,7 @@ function drawCoverSpotGame(ctx, canvas) {
 
   ctx.shadowBlur = 0;
 
-  // Draw discs
   coverspotGameState.discs.forEach((disc, index) => {
-    // Disc shadow
     ctx.shadowBlur = 5;
     ctx.shadowOffsetY = 2;
     ctx.shadowColor = 'rgba(0,0,0,0.2)';
@@ -1851,7 +1635,6 @@ function drawCoverSpotGame(ctx, canvas) {
     ctx.arc(disc.x, disc.y, disc.r, 0, Math.PI * 2);
     ctx.fill();
 
-    // Disc highlight
     ctx.shadowBlur = 0;
     ctx.fillStyle = 'rgba(255,255,255,0.2)';
     ctx.beginPath();
@@ -1875,7 +1658,6 @@ function countWhitePixels(imageData) {
     const g = data[i + 1];
     const b = data[i + 2];
 
-    // Pixel vraiment blanc (anti-aliasing filtré)
     if (r > 240 && g > 240 && b > 240) {
       count++;
     }
@@ -1887,13 +1669,11 @@ function countWhitePixels(imageData) {
 function validateCoverSpot(ctx, canvas) {
   if (coverspotGameState.finished) return;
 
-  // Canvas temporaire
   const tempCanvas = document.createElement('canvas');
   tempCanvas.width = canvas.width;
   tempCanvas.height = canvas.height;
   const tctx = tempCanvas.getContext('2d');
 
-  // 1. Cible blanche sur fond noir
   tctx.fillStyle = '#000000';
   tctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
   tctx.fillStyle = '#ffffff';
@@ -1907,7 +1687,6 @@ function validateCoverSpot(ctx, canvas) {
   );
   tctx.fill();
 
-  // 2. On "perce" avec les disques (destination-out)
   tctx.globalCompositeOperation = 'destination-out';
   coverspotGameState.discs.forEach(disc => {
     tctx.beginPath();
@@ -1915,11 +1694,9 @@ function validateCoverSpot(ctx, canvas) {
     tctx.fill();
   });
 
-  // 3. Pixels blancs restants (cible non couverte)
   const imageData = tctx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
   const remainingPixels = countWhitePixels(imageData);
 
-  // 4. Recalcule la cible seule pour avoir le total de pixels de la cible
   tctx.globalCompositeOperation = 'source-over';
   tctx.fillStyle = '#000000';
   tctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
@@ -1937,10 +1714,9 @@ function validateCoverSpot(ctx, canvas) {
   const totalImageData = tctx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
   const totalTargetPixels = countWhitePixels(totalImageData);
 
-  // 5. Couverture précise
   const coverageRaw = Math.max(0, 100 - (remainingPixels / totalTargetPixels) * 100);
-  const coverage = coverageRaw;              // pour la logique
-  const coverageDisplay = coverageRaw.toFixed(1) // pour l'affichage
+  const coverage = coverageRaw;
+  const coverageDisplay = coverageRaw.toFixed(1)
 
   coverspotGameState.coverage = coverage;
   coverspotGameState.finished = true;
@@ -1952,7 +1728,6 @@ function validateCoverSpot(ctx, canvas) {
     tickets = 5;
     resType = 'win';
 
-    // ── Daily Challenge ──
     checkDailyChallenge({
       gameId: 'funfair',
       perfectMinigame: 'couvre_tout',
@@ -1976,7 +1751,7 @@ function validateCoverSpot(ctx, canvas) {
     showResult(
       'coverspotResult',
       resType,
-      `✨ Couverture : ${coverageDisplay}% ! Vous gagnez ${tickets}🎟️`
+      `Couverture : ${coverageDisplay}% ! Vous gagnez ${ticketsLabel(tickets)}`
     );
     if (tickets >= 4) createConfetti();
   } else {
@@ -1985,19 +1760,18 @@ function validateCoverSpot(ctx, canvas) {
     showResult(
       'coverspotResult',
       'lose',
-      `😢 Couverture : ${coverageDisplay}%. Trop de blanc visible !`
+      `Couverture : ${coverageDisplay}%. Trop de blanc visible !`
     );
   }
 
   document.getElementById('coverspotScoreDisplay').textContent =
     `Couverture : ${coverageDisplay}%`;
   document.getElementById('coverspotNewGameBtn').style.display = 'block';
-  document.getElementById('coverspotCheckBtn').disabled = true;
+  const checkBtn = document.getElementById('coverspotCheckBtn');
+  checkBtn.disabled = true;
+  checkBtn.style.display = 'none';
 }
 
-// ========================================
-// GAME 6: MARTEAU DE FORCE (High Striker)
-// ========================================
 let highstrikerGameState = {
   power: 0,
   powerDir: 1,
@@ -2016,7 +1790,7 @@ function initHighStrikerGame() {
   highstrikerGameState = {
     power: 0,
     powerDir: 1,
-    powerSpeed: 0.05, // 0 to 1
+    powerSpeed: 0.05,
     puckY: 500,
     targetPuckY: 500,
     isHitting: false,
@@ -2024,19 +1798,13 @@ function initHighStrikerGame() {
     animationId: null
   };
 
-  const hitBtn = document.getElementById('highstrikerHitBtn');
-  hitBtn.disabled = false;
-  hitBtn.style.display = 'block';
-  hitBtn.onclick = () => strikeHammer(ctx, canvas);
-
-  // Canvas interaction
   canvas.onclick = () => strikeHammer(ctx, canvas);
   canvas.ontouchstart = (e) => { e.preventDefault(); strikeHammer(ctx, canvas); };
 
   document.getElementById('highstrikerNewGameBtn').onclick = () => {
     const tickets = getTickets();
     if (tickets < 3) {
-      showPopup('🎟️', 'Tickets insuffisants', 'Il vous faut 3 tickets !');
+      showPopup('Tickets insuffisants', 'Il vous faut 3 tickets !');
       return;
     }
     removeTickets(3);
@@ -2048,13 +1816,11 @@ function initHighStrikerGame() {
   function animateHighStriker() {
     if (!highstrikerGameState.finished) {
       if (!highstrikerGameState.isHitting) {
-        // Oscillate power
         highstrikerGameState.power += highstrikerGameState.powerSpeed * highstrikerGameState.powerDir;
         if (highstrikerGameState.power >= 1 || highstrikerGameState.power <= 0) {
           highstrikerGameState.powerDir *= -1;
         }
       } else {
-        // Move puck towards target
         const diff = highstrikerGameState.targetPuckY - highstrikerGameState.puckY;
         if (Math.abs(diff) > 2) {
           highstrikerGameState.puckY += diff * 0.1;
@@ -2081,11 +1847,9 @@ function drawHighStrikerGame(ctx, canvas) {
   const topY = 100;
   const trackHeight = bottomY - topY;
 
-  // Draw Machine
   ctx.fillStyle = '#1e293b';
   ctx.fillRect(centerX - 40, topY - 40, 80, trackHeight + 60);
 
-  // Draw Scale
   ctx.strokeStyle = '#334155';
   ctx.lineWidth = 4;
   ctx.beginPath();
@@ -2093,7 +1857,6 @@ function drawHighStrikerGame(ctx, canvas) {
   ctx.lineTo(centerX, bottomY);
   ctx.stroke();
 
-  // Draw ticks
   ctx.strokeStyle = '#64748b';
   ctx.lineWidth = 2;
   for (let i = 0; i <= 10; i++) {
@@ -2104,24 +1867,20 @@ function drawHighStrikerGame(ctx, canvas) {
     ctx.stroke();
   }
 
-  // Draw Bell
   ctx.fillStyle = '#fbbf24';
   ctx.beginPath();
   ctx.arc(centerX, topY - 10, 25, 0, Math.PI, true);
   ctx.fill();
 
-  // Draw Puck
   ctx.fillStyle = '#ef4444';
   ctx.shadowBlur = 10;
   ctx.shadowColor = 'rgba(239, 68, 68, 0.5)';
   ctx.fillRect(centerX - 20, highstrikerGameState.puckY - 10, 40, 20);
   ctx.shadowBlur = 0;
 
-  // Draw Base/Hammer Target
   ctx.fillStyle = '#475569';
   ctx.fillRect(centerX - 60, bottomY - 10, 120, 30);
 
-  // Power bar (Indicator)
   const barX = 320;
   const barY = bottomY;
   const barH = 200;
@@ -2130,7 +1889,6 @@ function drawHighStrikerGame(ctx, canvas) {
   ctx.fillStyle = '#334155';
   ctx.fillRect(barX, barY - barH, barW, barH);
 
-  // Power indicator
   const displayPower = 1 - highstrikerGameState.power;
   const fillH = displayPower * barH;
   const hue = (1 - displayPower) * 120;
@@ -2140,7 +1898,6 @@ function drawHighStrikerGame(ctx, canvas) {
   ctx.strokeStyle = '#fff';
   ctx.strokeRect(barX, barY - barH, barW, barH);
 
-  // Label
   ctx.fillStyle = '#000';
   ctx.font = '12px Poppins';
   ctx.textAlign = 'center';
@@ -2149,7 +1906,7 @@ function drawHighStrikerGame(ctx, canvas) {
   if (!highstrikerGameState.isHitting && !highstrikerGameState.finished) {
     ctx.fillStyle = '#000';
     ctx.font = 'bold 16px Poppins';
-    ctx.fillText('👆 Touchez pour frapper !', centerX, 50);
+    ctx.fillText('Touchez pour frapper !', centerX, 50);
   }
 }
 
@@ -2157,18 +1914,14 @@ function strikeHammer(ctx, canvas) {
   if (highstrikerGameState.isHitting || highstrikerGameState.finished) return;
 
   highstrikerGameState.isHitting = true;
-  document.getElementById('highstrikerHitBtn').disabled = true;
   playFunfairSound('hammerHit');
 
-  // User: "hit when lowest" -> lowest power = highest hit
-  // power is 0 to 1.
-  const strength = 1 - highstrikerGameState.power; // 0 (bad) to 1 (perfect)
+  const strength = 1 - highstrikerGameState.power;
 
   const bottomY = 520;
   const topY = 100;
   const trackHeight = bottomY - topY;
 
-  // Target puck height
   highstrikerGameState.targetPuckY = bottomY - (strength * trackHeight);
 }
 
@@ -2187,22 +1940,22 @@ function finishStrike(ctx, canvas) {
   if (finalStrength == 1) {
     tickets = 5;
     resType = 'win';
-    message = '🔔 DING DING DING ! Sommet atteint ! +5🎟️';
+    message = `DING DING DING ! Sommet atteint ! +${ticketsLabel(5)}`;
     playFunfairSound('bellRing');
     setTimeout(() => playFunfairSound('win'), 800);
     createConfetti();
   } else if (finalStrength >= 0.6) {
     tickets = 3;
     resType = 'partial';
-    message = '💪 Belle force ! +3🎟️';
+    message = `Belle force ! +${ticketsLabel(3)}`;
   } else if (finalStrength >= 0.3) {
     tickets = 1;
     resType = 'partial';
-    message = '🔨 Pas mal, mais peut mieux faire. +1🎟️';
+    message = `Pas mal, mais peut mieux faire. +${ticketsLabel(1)}`;
   } else {
     tickets = 0;
     resType = 'lose';
-    message = '😢 Un peu faiblard... Réessayez !';
+    message = 'Un peu faiblard... Réessayez !';
   }
 
   if (tickets > 0) {
@@ -2218,9 +1971,6 @@ function finishStrike(ctx, canvas) {
   document.getElementById('highstrikerNewGameBtn').style.display = 'block';
 }
 
-// ========================================
-// GAME 7: BALLONS À ÉCLATER (Balloon Pop)
-// ========================================
 let balloonpopGameState = {
   balloons: [],
   score: 0,
@@ -2255,7 +2005,7 @@ function initBalloonPopGame() {
   document.getElementById('balloonpopNewGameBtn').onclick = () => {
     const tickets = getTickets();
     if (tickets < 5) {
-      showPopup('🎟️', 'Tickets insuffisants', 'Il vous faut 5 tickets !');
+      showPopup('Tickets insuffisants', 'Il vous faut 5 tickets !');
       return;
     }
     removeTickets(5);
@@ -2283,7 +2033,6 @@ function initBalloonPopGame() {
     }
     const pos = getMousePos(e);
 
-    // Check balloons from top to bottom
     for (let i = balloonpopGameState.balloons.length - 1; i >= 0; i--) {
       const b = balloonpopGameState.balloons[i];
       if (b.popped) continue;
@@ -2338,7 +2087,6 @@ function startBalloonPop() {
 }
 
 function updateBalloonPhysics(canvas) {
-  // Spawn balloons
   const now = Date.now();
   if (now - balloonpopGameState.lastSpawnTime > 400 + Math.random() * 600) {
     balloonpopGameState.lastSpawnTime = now;
@@ -2356,7 +2104,6 @@ function updateBalloonPhysics(canvas) {
     });
   }
 
-  // Move balloons
   balloonpopGameState.balloons.forEach((b, index) => {
     if (!b.popped) {
       b.y -= b.speed;
@@ -2366,7 +2113,6 @@ function updateBalloonPhysics(canvas) {
     }
   });
 
-  // Remove off-screen or finished pop balloons
   balloonpopGameState.balloons = balloonpopGameState.balloons.filter(b =>
     b.y > -100 && (b.popAnim < 1)
   );
@@ -2375,20 +2121,17 @@ function updateBalloonPhysics(canvas) {
 function drawBalloonPopGame(ctx, canvas) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Background
   const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
   grad.addColorStop(0, '#bae6fd');
   grad.addColorStop(1, '#e0f2fe');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Draw balloons
   balloonpopGameState.balloons.forEach(b => {
     if (!b.popped) {
       ctx.save();
       ctx.translate(b.x, b.y);
 
-      // Balloon thread
       ctx.strokeStyle = '#94a3b8';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -2396,13 +2139,11 @@ function drawBalloonPopGame(ctx, canvas) {
       ctx.quadraticCurveTo(5, b.r + 10, 0, b.r + 30);
       ctx.stroke();
 
-      // Balloon body
       ctx.fillStyle = b.color;
       ctx.beginPath();
       ctx.ellipse(0, 0, b.r * 0.9, b.r, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Highlight
       ctx.fillStyle = 'rgba(255,255,255,0.3)';
       ctx.beginPath();
       ctx.ellipse(-b.r / 3, -b.r / 3, b.r / 4, b.r / 3, Math.PI / 4, 0, Math.PI * 2);
@@ -2410,7 +2151,6 @@ function drawBalloonPopGame(ctx, canvas) {
 
       ctx.restore();
     } else {
-      // Pop animation
       ctx.strokeStyle = b.color;
       ctx.lineWidth = 2;
       for (let i = 0; i < 8; i++) {
@@ -2424,12 +2164,11 @@ function drawBalloonPopGame(ctx, canvas) {
     }
   });
 
-  // UI Hint
   if (!balloonpopGameState.isActive && !balloonpopGameState.finished) {
     ctx.fillStyle = 'rgba(0,0,0,0.6)';
     ctx.font = 'bold 20px Poppins';
     ctx.textAlign = 'center';
-    ctx.fillText('🚀 Cliquez sur Commencer pour jouer !', canvas.width / 2, canvas.height / 2);
+    ctx.fillText('Cliquez sur Commencer pour jouer !', canvas.width / 2, canvas.height / 2);
   }
 }
 
@@ -2450,20 +2189,17 @@ function finishBalloonPop(ctx, canvas) {
     addTickets(tickets);
     updateStats(true, tickets);
     playFunfairSound('win');
-    showResult('balloonpopResult', 'win', `🎈 Bravo ! ${score} points = ${tickets}🎟️ gagnés !`);
+    showResult('balloonpopResult', 'win', `Bravo ! ${score} points = ${ticketsLabel(tickets)} gagnés !`);
     if (tickets >= 5) createConfetti();
   } else {
     updateStats(false, 0);
     playFunfairSound('lose');
-    showResult('balloonpopResult', 'lose', `😢 ${score} points... Pas assez pour des tickets !`);
+    showResult('balloonpopResult', 'lose', `${score} points... Pas assez pour des tickets !`);
   }
 
   document.getElementById('balloonpopNewGameBtn').style.display = 'block';
 }
 
-// ========================================
-// GAME 8: ANNEAUX SUR PIQUETS (Ring Toss)
-// ========================================
 let ringtossGameState = {
   pegs: [],
   rings: [],
@@ -2488,11 +2224,10 @@ function initRingTossGame() {
     animationId: null
   };
 
-  // Define pegs (x, y, value, name)
   const rows = [
-    { y: 120, count: 4, val: 5, color: '#dc2626' }, // Far
-    { y: 220, count: 5, val: 2, color: '#3b82f6' }, // Mid
-    { y: 320, count: 6, val: 1, color: '#10b981' }  // Near
+    { y: 120, count: 4, val: 5, color: '#dc2626' },
+    { y: 220, count: 5, val: 2, color: '#3b82f6' },
+    { y: 320, count: 6, val: 1, color: '#10b981' }
   ];
 
   rows.forEach(row => {
@@ -2508,18 +2243,10 @@ function initRingTossGame() {
     }
   });
 
-  const throwBtn = document.getElementById('ringtossThrowBtn');
-  throwBtn.disabled = false;
-  throwBtn.style.display = 'block';
-  throwBtn.onclick = () => {
-    // Hint: click on canvas to throw
-    showPopup('⭕', 'Ring Toss', 'Cliquez sur le plateau pour lancer un anneau vers cet endroit !');
-  };
-
   document.getElementById('ringtossNewGameBtn').onclick = () => {
     const tickets = getTickets();
     if (tickets < 8) {
-      showPopup('🎟️', 'Tickets insuffisants', 'Il vous faut 10 tickets !');
+      showPopup('Tickets insuffisants', 'Il vous faut 10 tickets !');
       return;
     }
     removeTickets(8);
@@ -2555,7 +2282,7 @@ function initRingTossGame() {
 
 function updateRingUI() {
   document.getElementById('ringtossTriesDisplay').textContent = `Anneaux : ${ringtossGameState.tries}`;
-  document.getElementById('ringtossScoreDisplay').textContent = `Gains : ${ringtossGameState.score}🎟️`;
+  document.getElementById('ringtossScoreDisplay').textContent = `Gains : ${ticketsLabel(ringtossGameState.score)}`;
 }
 
 function launchRing(tx, ty, ctx, canvas) {
@@ -2576,7 +2303,6 @@ function launchRing(tx, ty, ctx, canvas) {
       ringtossGameState.activeRing.progress += ringtossGameState.activeRing.speed;
       const p = ringtossGameState.activeRing.progress;
 
-      // Arc movement
       const start = { x: ringtossGameState.activeRing.startX, y: ringtossGameState.activeRing.startY };
       const target = { x: ringtossGameState.activeRing.targetX, y: ringtossGameState.activeRing.targetY };
 
@@ -2615,7 +2341,6 @@ function checkRingLanding() {
   if (hit) playFunfairSound('ringClink');
   else playFunfairSound('thud');
 
-  // Store ring anyway for visual
   ringtossGameState.rings.push({ x: ring.targetX, y: ring.targetY, hit: hit });
 
   updateRingUI();
@@ -2628,7 +2353,6 @@ function checkRingLanding() {
 function drawRingTossGame(ctx, canvas) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Background (Perspective floor)
   ctx.fillStyle = '#475569';
   ctx.beginPath();
   ctx.moveTo(0, 100);
@@ -2637,22 +2361,18 @@ function drawRingTossGame(ctx, canvas) {
   ctx.lineTo(-100, canvas.height);
   ctx.fill();
 
-  // Draw Pegs
   ringtossGameState.pegs.forEach(peg => {
-    // Peg Shadow
     ctx.fillStyle = 'rgba(0,0,0,0.2)';
     ctx.beginPath();
     ctx.ellipse(peg.x, peg.y + 5, 10, 5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Peg Body
     ctx.fillStyle = peg.color;
     ctx.fillRect(peg.x - 4, peg.y - 40, 8, 40);
     ctx.beginPath();
     ctx.arc(peg.x, peg.y - 40, 4, 0, Math.PI * 2);
     ctx.fill();
 
-    // If has ring
     if (peg.hasRing) {
       ctx.strokeStyle = '#fde047';
       ctx.lineWidth = 4;
@@ -2662,7 +2382,6 @@ function drawRingTossGame(ctx, canvas) {
     }
   });
 
-  // Draw Missed Rings
   ringtossGameState.rings.forEach(ring => {
     if (!ring.hit) {
       ctx.strokeStyle = 'rgba(253, 224, 71, 0.5)';
@@ -2673,7 +2392,6 @@ function drawRingTossGame(ctx, canvas) {
     }
   });
 
-  // Draw Active Ring
   if (ringtossGameState.activeRing) {
     const ring = ringtossGameState.activeRing;
     const scale = 1 + (1 - ring.progress);
@@ -2684,12 +2402,11 @@ function drawRingTossGame(ctx, canvas) {
     ctx.stroke();
   }
 
-  // UI Hint
   if (!ringtossGameState.finished && ringtossGameState.tries > 0 && !ringtossGameState.activeRing) {
     ctx.fillStyle = '#000';
     ctx.font = '16px Poppins';
     ctx.textAlign = 'center';
-    ctx.fillText('👆 Touchez le plateau pour lancer un anneau', canvas.width / 2, 40);
+    ctx.fillText('Touchez le plateau pour lancer un anneau', canvas.width / 2, 40);
   }
 }
 
@@ -2701,30 +2418,325 @@ function finishRingToss() {
     addTickets(score);
     updateStats(true, score);
     playFunfairSound('win');
-    showResult('ringtossResult', 'win', `⭕ Bien joué ! Vous gagnez ${score}🎟️ !`);
+    showResult('ringtossResult', 'win', `Bien joué ! Vous gagnez ${ticketsLabel(score)} !`);
     if (score >= 5) createConfetti();
   } else {
     updateStats(false, 0);
     playFunfairSound('lose');
-    showResult('ringtossResult', 'lose', `😢 Aucun piquet touché... Réessayez !`);
+    showResult('ringtossResult', 'lose', `Aucun piquet touché... Réessayez !`);
   }
 
   document.getElementById('ringtossNewGameBtn').style.display = 'block';
-  document.getElementById('ringtossThrowBtn').disabled = true;
 }
 
-// ========================================
-// RESULT DISPLAY
-// ========================================
+const FISH_LENGTHS = [6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2];
+const FISH_CENTER = { x: 300, y: 392 };
+const FISH_SHOW = { x: 300, y: 228 };
+const FISH_REST = { x: 480, y: 190 };
+const FISH_BASE = { x: 565, y: 150 };
+const FISH_TIME = { rod: 350, rise: 450, open: 100, hold: 900, send: 450, reveal: 1500 };
+const FISH_SIZE = { head: 1.2, slot: 0.5, mini: 0.46, hole: 44 };
+const FISH_COLOR = { body: '#b5dc2e', shine: 'rgba(255, 255, 255, 0.45)', line: '#4d6b0a', teal: '#19b7b9', tealLine: '#0b7a80' };
+let fishingGameState = null;
+
+const fishLerp = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+const fishClamp = (v) => Math.min(1, Math.max(0, v));
+const fishSlot = (i) => ({ x: 115 + i * 185, y: 62 });
+const fishSlotHead = (i) => ({ x: fishSlot(i).x - 32, y: fishSlot(i).y - 35 });
+const fishMouth = (p, sc) => ({ x: p.x, y: p.y + 14 * sc });
+
+function fishOpen(p, len) {
+  if (p <= 0) return 0;
+  if (p >= len) return len;
+  const n = Math.floor(p);
+  return n + fishClamp((p - n) / 0.4);
+}
+
+function fishingGain(total) {
+  return total < 10 ? 0 : total < 12 ? 2 : total < 14 ? 4 : total < 16 ? 6 : 7;
+}
+
+function initFishingGame() {
+  const canvas = document.getElementById('fishingCanvas');
+  const ctx = canvas.getContext('2d');
+
+  document.querySelector('.hud-center').classList.add('fish');
+  document.querySelectorAll('.hud-fish').forEach((el) => { el.hidden = false; });
+
+  const lengths = FISH_LENGTHS.slice();
+  for (let i = lengths.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [lengths[i], lengths[j]] = [lengths[j], lengths[i]];
+  }
+
+  const holes = lengths.map((len, i) => {
+    const inner = i < 5;
+    const k = inner ? i : i - 5;
+    const angle = -Math.PI / 2 + (k / (inner ? 5 : 10)) * Math.PI * 2 + (inner ? 0 : Math.PI / 10);
+    const radius = inner ? 80 : 190;
+    return {
+      x: FISH_CENTER.x + Math.cos(angle) * radius,
+      y: FISH_CENTER.y + Math.sin(angle) * radius,
+      len,
+      taken: false
+    };
+  });
+
+  fishingGameState = { holes, slots: [], total: 0, catches: 0, anim: null, reveal: 0, finished: false, raf: 0 };
+
+  document.getElementById('fishingNewGameBtn').onclick = () => {
+    if (getTickets() < 3) {
+      showPopup('Tickets insuffisants', 'Il vous faut 3 tickets !');
+      return;
+    }
+    removeTickets(3);
+    initFishingGame();
+    document.getElementById('fishingResult').className = 'result-message';
+    document.getElementById('fishingNewGameBtn').style.display = 'none';
+  };
+
+  canvas.onpointerdown = (e) => {
+    const s = fishingGameState;
+    if (s.finished || s.anim || s.catches >= 3) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * canvas.width / rect.width;
+    const y = (e.clientY - rect.top) * canvas.height / rect.height;
+    const hole = s.holes.find((h) => !h.taken && Math.hypot(h.x - x, h.y - y) < 47);
+    if (!hole) return;
+    const now = performance.now();
+    s.anim = { hole, t0: now, o: 0 };
+    playFunfairSound('ringThrow');
+    canvas.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    fishingFrame(now);
+  };
+
+  updateFishingUI();
+  drawFishing(ctx, canvas, null, FISH_REST, 0);
+}
+
+function updateFishingUI() {
+  document.getElementById('fishingTotal').textContent = fishingGameState.total;
+  document.getElementById('fishingCatches').textContent = fishingGameState.catches;
+}
+
+function fishingFrame(now) {
+  const s = fishingGameState;
+  const canvas = document.getElementById('fishingCanvas');
+  const ctx = canvas.getContext('2d');
+  const T = FISH_TIME;
+  const a = s.anim;
+  let fish = null;
+  let tip = FISH_REST;
+
+  if (a) {
+    const h = a.hole;
+    const e = now - a.t0;
+    const shown = T.rod + T.rise;
+    const full = shown + h.len * T.open;
+    const sent = full + T.hold;
+    if (e >= T.rod) h.taken = true;
+    if (e >= sent + T.send) {
+      s.anim = null;
+      s.slots.push(h.len);
+      s.total += h.len;
+      s.catches++;
+      updateFishingUI();
+      playFunfairSound('coverDrop');
+      if (s.catches >= 3) s.reveal = now;
+    } else if (e < T.rod) {
+      tip = fishLerp(FISH_REST, fishMouth(h, FISH_SIZE.head), e / T.rod);
+    } else {
+      const i = s.slots.length;
+      const rise = fishClamp((e - T.rod) / T.rise);
+      const k = fishClamp((e - sent) / T.send);
+      const pos = fishLerp(fishLerp(h, FISH_SHOW, rise * rise * (3 - 2 * rise)), fishSlotHead(i), k);
+      const sc = FISH_SIZE.head + (FISH_SIZE.slot - FISH_SIZE.head) * k;
+      const open = fishOpen((e - shown) / T.open, h.len);
+      const drop = 46 * (1 - fishClamp((e - full + T.open * 0.6) / 160)) ** 2;
+      const num = open >= h.len
+        ? { ...fishLerp({ x: FISH_SHOW.x, y: FISH_SHOW.y - 82 - drop }, { x: fishSlot(i).x + 38, y: fishSlot(i).y }, k), size: 54 - 14 * k }
+        : null;
+      if (Math.floor(open) > a.o) {
+        a.o = Math.floor(open);
+        playFunfairSound('ringClink');
+      }
+      fish = { x: pos.x, y: pos.y, sc, len: h.len, open, num };
+      tip = fishMouth(pos, sc);
+    }
+  }
+
+  const done = s.reveal && now - s.reveal >= T.reveal;
+  if (done) {
+    s.reveal = 0;
+    s.finished = true;
+  }
+  drawFishing(ctx, canvas, fish, tip, now);
+
+  if (done) finishFishing();
+  else if (s.anim || s.reveal) s.raf = requestAnimationFrame(fishingFrame);
+}
+
+function drawFish(ctx, x, y, sc, len, open) {
+  const C = FISH_COLOR;
+  const ellipse = (cx, cy, rx, ry, rot = 0) => ctx.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2);
+  const blob = (fill, stroke, shape) => {
+    ctx.beginPath();
+    shape();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    }
+  };
+  const bottom = 40 + 20 * (len - 1) * fishClamp(open - (len - 1)) ** 2;
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(sc, sc);
+  ctx.lineWidth = 2;
+  ctx.lineJoin = 'round';
+
+  if (open > len - 1) {
+    blob(C.teal, C.tealLine, () => {
+      ctx.moveTo(-8, bottom - 4);
+      ctx.lineTo(-17, bottom + 18);
+      ctx.lineTo(0, bottom + 11);
+      ctx.lineTo(17, bottom + 18);
+      ctx.lineTo(8, bottom - 4);
+      ctx.closePath();
+    });
+  }
+
+  for (let i = len - 1; i >= 0; i--) {
+    const f = fishClamp(open - i);
+    if (!f) continue;
+    const w = 52 - 3.6 * i;
+    const top = 16 + 20 * i * f * f;
+    blob(C.body, C.line, () => ctx.roundRect(-w / 2, top, w, 24, 8));
+    blob(C.shine, null, () => ctx.roundRect(-w / 2 + 4, top + 4, 5, 16, 2.5));
+  }
+
+  [-1, 1].forEach((d) => blob(C.teal, C.tealLine, () => ellipse(d * 28, 6, 6, 10, d * 0.5)));
+  blob(C.body, C.line, () => ellipse(0, 0, 30, 26));
+  blob(C.shine, null, () => ellipse(-8, -15, 10, 4.5, -0.4));
+  [-1, 1].forEach((d) => {
+    blob('#ffffff', C.line, () => ellipse(d * 12, -4, 8, 8));
+    blob('#080403', null, () => ellipse(d * 12, -3, 4.6, 4.6));
+    blob('#ffffff', null, () => ellipse(d * 10.5, -4.8, 1.6, 1.6));
+  });
+  blob(C.teal, C.tealLine, () => ellipse(0, 15, 12.5, 8));
+  blob('#2a0f08', null, () => ellipse(0, 13, 9, 5.5));
+
+  ctx.restore();
+}
+
+function drawFishNumber(ctx, n, x, y, size) {
+  ctx.font = `bold ${size}px Poppins`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = size / 5;
+  ctx.strokeStyle = '#2b130d';
+  ctx.strokeText(n, x, y);
+  ctx.fillStyle = '#fdf0d5';
+  ctx.fillText(n, x, y);
+}
+
+function drawFishing(ctx, canvas, fish, tip, now) {
+  const s = fishingGameState;
+  const re = s.reveal ? now - s.reveal : 0;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < 3; i++) {
+    const c = fishSlot(i);
+    ctx.fillStyle = '#2b130d';
+    ctx.strokeStyle = '#4a2218';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(c.x - 85, c.y - 56, 170, 112, 12);
+    ctx.fill();
+    ctx.stroke();
+    if (s.slots[i]) {
+      const p = fishSlotHead(i);
+      drawFish(ctx, p.x, p.y, FISH_SIZE.slot, s.slots[i], s.slots[i]);
+      drawFishNumber(ctx, s.slots[i], c.x + 38, c.y, 40);
+    }
+  }
+
+  ctx.fillStyle = '#fde047';
+  ctx.strokeStyle = '#d4b106';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(FISH_CENTER.x, FISH_CENTER.y, 262, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(FISH_CENTER.x, FISH_CENTER.y, 135, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1e0c09';
+  s.holes.forEach((h) => {
+    ctx.beginPath();
+    ctx.arc(h.x, h.y, FISH_SIZE.hole, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  s.holes.filter((h) => !h.taken).forEach((h, j) => {
+    const sc = s.finished
+      ? FISH_SIZE.mini
+      : FISH_SIZE.head + (FISH_SIZE.mini - FISH_SIZE.head) * fishClamp((re - j * 45) / 100);
+    const open = s.finished ? h.len : fishOpen((re - j * 45 - 100) / 50, h.len);
+    drawFish(ctx, h.x, h.y, sc, h.len, open);
+    if (open >= h.len) drawFishNumber(ctx, h.len, h.x, h.y - 28, 24);
+  });
+
+  if (fish) {
+    ctx.fillStyle = 'rgba(20, 8, 6, 0.55)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawFish(ctx, fish.x, fish.y, fish.sc, fish.len, fish.open);
+    if (fish.num) drawFishNumber(ctx, fish.len, fish.num.x, fish.num.y, fish.num.size);
+  }
+
+  ctx.strokeStyle = FISH_COLOR.teal;
+  ctx.fillStyle = FISH_COLOR.teal;
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(FISH_BASE.x, FISH_BASE.y);
+  ctx.lineTo(tip.x, tip.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(tip.x, tip.y, 6, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function finishFishing() {
+  const total = fishingGameState.total;
+  const gain = fishingGain(total);
+
+  if (gain > 0) {
+    addTickets(gain);
+    updateStats(true, gain);
+    playFunfairSound('win');
+    showResult('fishingResult', 'win', `Bien joué ! Total ${total} : vous gagnez ${ticketsLabel(gain)} !`);
+    if (gain >= 6) createConfetti();
+  } else {
+    updateStats(false, 0);
+    playFunfairSound('lose');
+    showResult('fishingResult', 'lose', `Total ${total}... Il faut au moins 10 pour gagner. Réessayez !`);
+  }
+
+  document.getElementById('fishingNewGameBtn').style.display = 'block';
+}
+
 function showResult(elementId, type, message) {
   const resultEl = document.getElementById(elementId);
   resultEl.textContent = message;
   resultEl.className = `result-message ${type} show`;
 }
 
-// ========================================
-// CONFETTI EFFECT
-// ========================================
 function createConfetti() {
   for (let i = 0; i < 50; i++) {
     setTimeout(() => {
@@ -2740,7 +2752,70 @@ function createConfetti() {
   }
 }
 
-// ========================================
-// START
-// ========================================
+const rulesOverlay = document.getElementById('rulesOverlay');
+const statsOverlay = document.getElementById('statsOverlay');
+
+function closeOverlays() {
+  rulesOverlay.classList.remove('open');
+  statsOverlay.classList.remove('open');
+}
+
+function openRules() {
+  closeOverlays();
+  rulesOverlay.classList.add('open');
+}
+
+function openStats() {
+  let byGame = {};
+  try {
+    byGame = JSON.parse(localStorage.getItem(STORAGE_KEYS.GAME_STATS)) || {};
+  } catch (e) { }
+  const stats = (currentGameType && byGame[currentGameType]) || {};
+  const titleEl = document.getElementById('statsTitle');
+  if (titleEl && currentGameType && GAMES_CONFIG[currentGameType]) {
+    titleEl.textContent = `Statistiques : ${GAMES_CONFIG[currentGameType].name}`;
+  }
+  document.getElementById('statTotalGames').textContent = stats.totalGames || 0;
+  document.getElementById('statTotalWins').textContent = stats.totalWins || 0;
+  document.getElementById('statTotalTicketsWon').textContent = stats.totalTicketsWon || 0;
+  document.getElementById('statBiggestWin').textContent = ticketsLabel(stats.biggestWin || 0);
+  closeOverlays();
+  statsOverlay.classList.add('open');
+}
+
+document.getElementById('rulesBtn').addEventListener('click', openRules);
+document.getElementById('statsBtn').addEventListener('click', openStats);
+document.getElementById('rulesClose').addEventListener('click', closeOverlays);
+document.getElementById('statsClose').addEventListener('click', closeOverlays);
+[rulesOverlay, statsOverlay].forEach((overlay) => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeOverlays();
+  });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeOverlays();
+});
+
+function fitFunfairViewport() {
+  const container = document.querySelector('.game-container');
+  if (!container) return;
+  container.style.zoom = '1';
+  container.style.paddingBottom = '14px';
+  const neededH = container.scrollHeight + 52;
+  const availH = window.innerHeight - 6;
+  if (neededH > availH && availH > 200) {
+    const scale = Math.max(0.65, Math.min(1, availH / neededH));
+    container.style.zoom = scale.toFixed(3);
+  }
+}
+
+let fitRaf = 0;
+function scheduleFit() {
+  cancelAnimationFrame(fitRaf);
+  fitRaf = requestAnimationFrame(fitFunfairViewport);
+}
+
+window.addEventListener('resize', scheduleFit);
+
 init();
+scheduleFit();

@@ -7,14 +7,7 @@ import {
   canvasWidth,
   config,
 } from "./common.js";
-import { checkDailyChallenge } from '../../../js/utils/dailyChallenge.js';
 
-const isMobile =
-  "ontouchstart" in window ||
-  navigator.maxTouchPoints > 0 ||
-  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-// Paramètres de difficulté
 const difficultySettings = {
   easy: { ballSpeed: 4, paddleWidth: 120, paddleSpeed: 8 },
   medium: { ballSpeed: 6, paddleWidth: 100, paddleSpeed: 10 },
@@ -25,27 +18,41 @@ const difficultySettings = {
 const settings = difficultySettings[config.difficulty];
 const TARGET_FRAME_MS = 1000 / 60;
 const MAX_FRAME_SCALE = 2;
+const MAX_DPR = 3;
+const TAP_MAX_DURATION = 200;
+const TAP_MAX_MOVE = 10;
+const START_HINT = "Espace, clic ou tap pour lancer la balle";
+const HEART_PATH =
+  "M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3.2 5 6.6 5c2 0 3.5 1.1 5.4 3.2C13.9 6.1 15.4 5 17.4 5c3.4 0 5.5 3.4 4.1 6.8C19.5 16.4 12 21 12 21z";
+const FONT = "'Fredoka', 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif";
 
-// Canvas
-const canvas = document.getElementById("gameCanvas");
+const $ = (id) => document.getElementById(id);
+
+const canvas = $("gameCanvas");
 const ctx = canvas.getContext("2d");
+const court = $("court");
+const board = $("board");
+const stage = $("stage");
+const statusLine = $("statusLine");
+const pauseOverlay = $("pauseOverlay");
+const rulesOverlay = $("rulesOverlay");
+const gameOverOverlay = $("gameOverOverlay");
 
-// Resize canvas pour s'adapter à la fenêtre
-function resizeCanvas() {
-  const canvas = document.getElementById("gameCanvas");
-  const hud = document.querySelector(".hud");
-  const controls = document.querySelector(".controls-info");
+const W = canvasWidth;
+let H = 600;
+let viewScale = 1;
 
-  // hauteur disponible
-  const availableHeight =
-    window.innerHeight - hud.offsetHeight - controls.offsetHeight - 40;
+board.style.setProperty("--cw", W + "px");
 
-  canvas.width = canvasWidth;
-  canvas.height = availableHeight;
-}
+const brickColors = [
+  { bg: "#ff9696", dark: "#e07878" },
+  { bg: "#ffe273", dark: "#e0c458" },
+  { bg: "#96e2c4", dark: "#78c4a6" },
+  { bg: "#86d0f4", dark: "#68b2d6" },
+  { bg: "#b9a6f5", dark: "#9b88d7" },
+];
 
-// Game state
-let gameState = {
+const newState = () => ({
   score: 0,
   lives: 3,
   bricks: [],
@@ -55,74 +62,69 @@ let gameState = {
   isGameOver: false,
   isWin: false,
   ballLaunched: false,
-};
+});
 
-// Couleurs des briques selon leur vie
-const brickColors = [
-  { bg: "#ff6b6b", border: "#ee5a52" }, // 1 vie
-  { bg: "#ffd43b", border: "#fcc419" }, // 2 vies
-  { bg: "#51cf66", border: "#40c057" }, // 3 vies
-  { bg: "#4facfe", border: "#00f2fe" }, // 4 vies
-  { bg: "#a855f7", border: "#9333ea" }, // 5 vies
-];
+let gameState = newState();
 
-// Paddle
+const pixelScale = () => canvas.width / W;
+
+function roundedRect(x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) {
+    ctx.roundRect(x, y, w, h, r);
+  } else {
+    ctx.rect(x, y, w, h);
+  }
+}
+
 class Paddle {
   constructor() {
     this.width = settings.paddleWidth;
     this.height = 15;
-    this.x = canvas.width / 2 - this.width / 2;
-    this.y = canvas.height - 30;
+    this.x = W / 2 - this.width / 2;
+    this.y = H - 30;
     this.speed = settings.paddleSpeed;
     this.dx = 0;
   }
 
   draw() {
-    // Gradient pour la raquette
     const gradient = ctx.createLinearGradient(
       this.x,
       this.y,
       this.x + this.width,
       this.y + this.height,
     );
-    gradient.addColorStop(0, "#667eea");
-    gradient.addColorStop(1, "#764ba2");
+    gradient.addColorStop(0, "#a8e4fb");
+    gradient.addColorStop(1, "#5bc8f5");
 
+    ctx.save();
+    ctx.shadowColor = "#5bc8f5";
+    ctx.shadowBlur = 14 * pixelScale();
     ctx.fillStyle = gradient;
-    ctx.fillRect(this.x, this.y, this.width, this.height);
-
-    // Reflet
-    ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
-    ctx.fillRect(this.x, this.y, this.width, this.height / 3);
-
-    // Bordure
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(this.x, this.y, this.width, this.height);
+    roundedRect(this.x, this.y, this.width, this.height, 6);
+    ctx.fill();
+    ctx.restore();
   }
 
   move(frameScale = 1) {
     this.x += this.dx * frameScale;
 
-    // Limites
     if (this.x < 0) this.x = 0;
-    if (this.x + this.width > canvas.width) this.x = canvas.width - this.width;
+    if (this.x + this.width > W) this.x = W - this.width;
   }
 }
 
-// Ball
 class Ball {
   constructor() {
     this.radius = 8;
-    this.x = canvas.width / 2;
-    this.y = canvas.height - 55;
+    this.x = W / 2;
+    this.y = H - 55;
     this.dx = 0;
     this.dy = 0;
     this.speed = settings.ballSpeed;
   }
 
   draw() {
-    // Gradient radial pour la balle
     const gradient = ctx.createRadialGradient(
       this.x - this.radius / 3,
       this.y - this.radius / 3,
@@ -132,23 +134,20 @@ class Ball {
       this.radius,
     );
     gradient.addColorStop(0, "#ffffff");
-    gradient.addColorStop(0.3, "#ffd43b");
-    gradient.addColorStop(1, "#ff6b6b");
+    gradient.addColorStop(1, "#bfe9fb");
 
+    ctx.save();
+    ctx.shadowColor = "rgba(224, 244, 255, 0.9)";
+    ctx.shadowBlur = 16 * pixelScale();
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fillStyle = gradient;
     ctx.fill();
-    ctx.closePath();
-
-    // Bordure
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.restore();
   }
 
   launch() {
-    const angle = -Math.PI / 3 + (Math.random() * Math.PI) / 3; // Angle aléatoire vers le haut
+    const angle = -Math.PI / 3 + (Math.random() * Math.PI) / 3;
     this.dx = Math.sin(angle) * this.speed;
     this.dy = -Math.cos(angle) * this.speed;
   }
@@ -157,43 +156,36 @@ class Ball {
     this.x += this.dx * frameScale;
     this.y += this.dy * frameScale;
 
-    // Collision avec les murs
-    if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) {
+    if (this.x - this.radius < 0 || this.x + this.radius > W) {
       this.dx = -this.dx;
-      this.x =
-        this.x < canvas.width / 2 ? this.radius : canvas.width - this.radius;
+      this.x = this.x < W / 2 ? this.radius : W - this.radius;
     }
 
-    // Collision avec le haut
     if (this.y - this.radius < 0) {
       this.dy = -this.dy;
       this.y = this.radius;
     }
 
-    // Collision avec la raquette
     if (
       this.y + this.radius > gameState.paddle.y &&
       this.y - this.radius < gameState.paddle.y + gameState.paddle.height &&
       this.x > gameState.paddle.x &&
       this.x < gameState.paddle.x + gameState.paddle.width
     ) {
-      // Calculer l'angle de rebond selon où la balle touche la raquette
       const hitPos = (this.x - gameState.paddle.x) / gameState.paddle.width;
-      const angle = (hitPos - 0.5) * (Math.PI * 0.6); // -54° à +54°
+      const angle = (hitPos - 0.5) * (Math.PI * 0.6);
 
       this.dx = Math.sin(angle) * this.speed;
       this.dy = -Math.abs(Math.cos(angle) * this.speed);
       this.y = gameState.paddle.y - this.radius;
     }
 
-    // Balle perdue
-    if (this.y - this.radius > canvas.height) {
+    if (this.y - this.radius > H) {
       loseLife();
     }
   }
 }
 
-// Brick
 class Brick {
   constructor(x, y, lives) {
     this.x = x;
@@ -211,23 +203,20 @@ class Brick {
     const colorIndex = Math.min(this.lives - 1, brickColors.length - 1);
     const colors = brickColors[colorIndex];
 
-    // Fond de la brique
     ctx.fillStyle = colors.bg;
-    ctx.fillRect(this.x, this.y, this.width, this.height);
+    roundedRect(this.x, this.y, this.width, this.height, 4);
+    ctx.fill();
 
-    // Reflet
-    ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
-    ctx.fillRect(this.x, this.y, this.width, this.height / 3);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+    roundedRect(this.x, this.y, this.width, this.height / 3, 4);
+    ctx.fill();
 
-    // Bordure
-    ctx.strokeStyle = colors.border;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(this.x, this.y, this.width, this.height);
+    ctx.fillStyle = colors.dark;
+    ctx.fillRect(this.x + 2, this.y + this.height - 2, this.width - 4, 2);
 
-    // Afficher les vies restantes si > 1
     if (this.maxLives > 1) {
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 12px Arial";
+      ctx.fillStyle = "#1d2b44";
+      ctx.font = `700 ${Math.min(12, this.height - 2)}px ${FONT}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(
@@ -243,18 +232,20 @@ class Brick {
     if (this.lives <= 0) {
       this.visible = false;
       gameState.score += 10 * this.maxLives;
+      updateHUD();
       checkWin();
     } else {
       gameState.score += 5;
+      updateHUD();
     }
   }
 }
 
-// Initialisation
 function init() {
   createBricks();
   gameState.paddle = new Paddle();
   gameState.ball = new Ball();
+  setStatus(START_HINT);
   updateHUD();
 }
 
@@ -270,7 +261,6 @@ function createBricks() {
   }
 }
 
-// Collisions avec les briques
 function checkBrickCollisions() {
   gameState.bricks.forEach((brick) => {
     if (!brick.visible) return;
@@ -283,7 +273,6 @@ function checkBrickCollisions() {
       ball.y + ball.radius > brick.y &&
       ball.y - ball.radius < brick.y + brick.height
     ) {
-      // Déterminer le côté de collision
       const overlapLeft = ball.x + ball.radius - brick.x;
       const overlapRight = brick.x + brick.width - (ball.x - ball.radius);
       const overlapTop = ball.y + ball.radius - brick.y;
@@ -307,18 +296,25 @@ function checkBrickCollisions() {
   });
 }
 
-// Mise à jour du HUD
-function updateHUD() {
-  document.getElementById("score").textContent = gameState.score;
-
-  const heartsContainer = document.getElementById("hearts");
-  heartsContainer.innerHTML = "❤️".repeat(gameState.lives);
-
-  const bricksRemaining = gameState.bricks.filter((b) => b.visible).length;
-  document.getElementById("bricksRemaining").textContent = bricksRemaining;
+function setStatus(text) {
+  statusLine.textContent = text;
 }
 
-// Perdre une vie
+function heartsMarkup(count) {
+  const on = Math.max(0, Math.min(3, count));
+  const heart = (cls) =>
+    `<svg class="heart${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_PATH}"/></svg>`;
+  return heart("").repeat(on) + heart(" off").repeat(3 - on);
+}
+
+function updateHUD() {
+  $("score").textContent = gameState.score;
+  $("hearts").innerHTML = heartsMarkup(gameState.lives);
+  $("bricksRemaining").textContent = gameState.bricks.filter(
+    (b) => b.visible,
+  ).length;
+}
+
 function loseLife() {
   gameState.lives--;
   gameState.ballLaunched = false;
@@ -327,6 +323,7 @@ function loseLife() {
     gameOver();
   } else {
     resetBall();
+    setStatus(START_HINT);
   }
 
   updateHUD();
@@ -336,7 +333,6 @@ function resetBall() {
   gameState.ball = new Ball();
 }
 
-// Victoire
 function checkWin() {
   const remaining = gameState.bricks.filter((b) => b.visible).length;
   if (remaining === 0) {
@@ -344,47 +340,78 @@ function checkWin() {
   }
 }
 
+function showEnd(emoji, title, button) {
+  $("goEmoji").textContent = emoji;
+  $("goTitle").textContent = title;
+  $("retryBtn").textContent = button;
+  $("finalScore").textContent = gameState.score;
+  setStatus("");
+  gameOverOverlay.classList.add("open");
+}
+
 function win() {
   gameState.isWin = true;
-  document.getElementById("winScore").textContent = gameState.score;
-  document.getElementById("winOverlay").style.display = "flex";
+  showEnd("🎉", "Victoire !", "Rejouer");
 
   const noLifeLost = gameState.lives === 3;
 
-  checkDailyChallenge({
-    gameId: 'casse-brique',
-    score: gameState.score,
-    noLifeLost,
-    brickResistance: config.brickLives,
-    difficulty: config.difficulty,
-  }).catch(console.error);
+  import("../../../js/utils/dailyChallenge.js")
+    .then((m) =>
+      m.checkDailyChallenge({
+        gameId: "casse-brique",
+        score: gameState.score,
+        noLifeLost,
+        brickResistance: config.brickLives,
+        difficulty: config.difficulty,
+      }),
+    )
+    .catch(() => {});
 }
 
-// Game Over
 function gameOver() {
   gameState.isGameOver = true;
-  document.getElementById("finalScore").textContent = gameState.score;
-  document.getElementById("gameOverOverlay").style.display = "flex";
+  showEnd("💀", "Game Over", "Réessayer");
 }
 
-// Pause
-function togglePause() {
-  if (gameState.isGameOver || gameState.isWin) return;
-
-  gameState.isPaused = !gameState.isPaused;
-  document.getElementById("pauseOverlay").style.display = gameState.isPaused
-    ? "flex"
-    : "none";
+function launchBall() {
+  if (
+    gameState.ballLaunched ||
+    gameState.isPaused ||
+    gameState.isGameOver ||
+    gameState.isWin
+  ) {
+    return;
+  }
+  gameState.ball.launch();
+  gameState.ballLaunched = true;
+  setStatus("");
 }
 
-// Controls
+function pauseGame(showMenu = true) {
+  if (gameState.isPaused || gameState.isGameOver || gameState.isWin) return;
+  gameState.isPaused = true;
+  if (showMenu) pauseOverlay.classList.add("open");
+}
+
+function resumeGame() {
+  if (!gameState.isPaused) return;
+  gameState.isPaused = false;
+  pauseOverlay.classList.remove("open");
+  rulesOverlay.classList.remove("open");
+}
+
+function restartGame() {
+  gameState = newState();
+  pauseOverlay.classList.remove("open");
+  rulesOverlay.classList.remove("open");
+  gameOverOverlay.classList.remove("open");
+  init();
+}
+
 let keys = {};
 let touchStartX = 0;
 let touchStartTime = 0;
 let isDragging = false;
-
-const TAP_MAX_DURATION = 200; // ms
-const TAP_MAX_MOVE = 10; // px
 const touchListenerOptions = { passive: false };
 
 document.addEventListener("keydown", (e) => {
@@ -392,55 +419,34 @@ document.addEventListener("keydown", (e) => {
 
   if (e.key === " ") {
     e.preventDefault();
-    if (!gameState.ballLaunched && !gameState.isPaused) {
-      gameState.ball.launch();
-      gameState.ballLaunched = true;
+    launchBall();
+  } else if (e.key === "Escape") {
+    if (gameState.isPaused) {
+      resumeGame();
     } else {
-      togglePause();
+      pauseGame();
     }
   }
 });
 
-function updateControlsText() {
-  const controlItems = document.querySelectorAll(
-    ".controls-info .control-item",
-  );
-
-  if (!controlItems.length) return;
-
-  if (isMobile) {
-    // Raquette
-    controlItems[0].innerHTML = `
-      <span class="touch-icon">👆</span>
-      <span>Glisser pour déplacer la raquette</span>
-    `;
-
-    // Lancer / Pause
-    controlItems[1].innerHTML = `
-      <span class="touch-icon">👆</span>
-      <span>Taper pour lancer / mettre en pause</span>
-    `;
-
-    // Supprimer la ligne souris inutile sur mobile
-    if (controlItems[2]) {
-      controlItems[2].style.display = "none";
-    }
-  }
-}
-
 document.addEventListener("keyup", (e) => {
   keys[e.key] = false;
+  if (e.key === " ") e.preventDefault();
+});
+
+window.addEventListener("blur", () => {
+  keys = {};
 });
 
 function getCanvasX(clientX) {
   const rect = canvas.getBoundingClientRect();
-  return (clientX - rect.left) * (canvas.width / rect.width);
+  return ((clientX - rect.left) / rect.width) * W;
 }
 
 function clampPaddle() {
   if (gameState.paddle.x < 0) gameState.paddle.x = 0;
-  if (gameState.paddle.x + gameState.paddle.width > canvas.width) {
-    gameState.paddle.x = canvas.width - gameState.paddle.width;
+  if (gameState.paddle.x + gameState.paddle.width > W) {
+    gameState.paddle.x = W - gameState.paddle.width;
   }
 }
 
@@ -449,79 +455,104 @@ function movePaddleTo(x) {
   clampPaddle();
 }
 
-// Mouse control
 canvas.addEventListener("mousemove", (e) => {
   movePaddleTo(getCanvasX(e.clientX));
 });
 
-// Buttons
-document.getElementById("resumeBtn").addEventListener("click", togglePause);
-document
-  .getElementById("restartBtn")
-  .addEventListener("click", () => location.reload());
-document
-  .getElementById("retryBtn")
-  .addEventListener("click", () => location.reload());
-document
-  .getElementById("playAgainBtn")
-  .addEventListener("click", () => location.reload());
+stage.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" && e.button === 0) launchBall();
+});
 
-[
-  document.getElementById("menuBtn"),
-  document.getElementById("menuBtn2"),
-  document.getElementById("menuBtn3"),
-].forEach((btn) => {
+canvas.addEventListener(
+  "touchstart",
+  (e) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+
+    touchStartX = getCanvasX(touch.clientX);
+    touchStartTime = Date.now();
+    isDragging = false;
+  },
+  touchListenerOptions,
+);
+
+canvas.addEventListener(
+  "touchmove",
+  (e) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const x = getCanvasX(touch.clientX);
+
+    if (Math.abs(x - touchStartX) > TAP_MAX_MOVE) {
+      isDragging = true;
+    }
+
+    movePaddleTo(x);
+  },
+  touchListenerOptions,
+);
+
+canvas.addEventListener(
+  "touchend",
+  (e) => {
+    e.preventDefault();
+    const duration = Date.now() - touchStartTime;
+
+    if (!isDragging && duration < TAP_MAX_DURATION) {
+      launchBall();
+    }
+  },
+  touchListenerOptions,
+);
+
+canvas.addEventListener(
+  "touchcancel",
+  (e) => {
+    e.preventDefault();
+    isDragging = false;
+  },
+  touchListenerOptions,
+);
+
+$("pauseBtn").addEventListener("click", () => pauseGame());
+$("rulesBtn").addEventListener("click", () => {
+  pauseGame(false);
+  rulesOverlay.classList.add("open");
+});
+$("rulesClose").addEventListener("click", resumeGame);
+rulesOverlay.addEventListener("click", (e) => {
+  if (e.target === rulesOverlay) resumeGame();
+});
+$("resumeBtn").addEventListener("click", resumeGame);
+$("restartBtn").addEventListener("click", restartGame);
+$("retryBtn").addEventListener("click", restartGame);
+
+[$("menuBtn"), $("menuBtn2")].forEach((btn) => {
   btn.addEventListener("click", () => (window.location.href = "index.html"));
 });
 
-/* Touch controls */
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("button");
+  if (button) button.blur();
+});
 
-canvas.addEventListener("touchstart", (e) => {
-  e.preventDefault();
-  const touch = e.touches[0];
-
-  touchStartX = getCanvasX(touch.clientX);
-  touchStartTime = Date.now();
-  isDragging = false;
-}, touchListenerOptions);
-
-canvas.addEventListener("touchmove", (e) => {
-  e.preventDefault();
-  const touch = e.touches[0];
-  const x = getCanvasX(touch.clientX);
-
-  if (Math.abs(x - touchStartX) > TAP_MAX_MOVE) {
-    isDragging = true;
+function fitCanvas() {
+  const rect = court.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+  viewScale = rect.width / W;
+  H = rect.height / viewScale;
+  const w = Math.max(1, Math.round(rect.width * dpr));
+  const h = Math.max(1, Math.round(rect.height * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
   }
+  if (gameState.paddle) gameState.paddle.y = H - 30;
+}
 
-  // Déplacer la raquette
-  movePaddleTo(x);
-}, touchListenerOptions);
+new ResizeObserver(fitCanvas).observe(court);
 
-canvas.addEventListener("touchend", (e) => {
-  e.preventDefault();
-  const duration = Date.now() - touchStartTime;
-
-  // TAP = lancer / pause
-  if (!isDragging && duration < TAP_MAX_DURATION) {
-    if (!gameState.ballLaunched && !gameState.isPaused) {
-      gameState.ball.launch();
-      gameState.ballLaunched = true;
-    } else {
-      togglePause();
-    }
-  }
-}, touchListenerOptions);
-
-canvas.addEventListener("touchcancel", (e) => {
-  e.preventDefault();
-  isDragging = false;
-}, touchListenerOptions);
-
-// resize quand la fenêtre change
-window.addEventListener("resize", resizeCanvas);
-
-// Game Loop
 let lastUpdateTime = null;
 
 function update(timestamp) {
@@ -539,7 +570,6 @@ function update(timestamp) {
     return;
   }
 
-  // Mouvement du paddle avec les flèches
   if (keys["ArrowLeft"]) {
     gameState.paddle.dx = -gameState.paddle.speed;
   } else if (keys["ArrowRight"]) {
@@ -552,31 +582,20 @@ function update(timestamp) {
 
   if (gameState.ballLaunched) {
     gameState.ball.move(frameScale);
-    checkBrickCollisions();
+    if (gameState.ballLaunched) checkBrickCollisions();
   } else {
-    // La balle suit la raquette
     gameState.ball.x = gameState.paddle.x + gameState.paddle.width / 2;
     gameState.ball.y = gameState.paddle.y - gameState.ball.radius - 5;
   }
 
-  updateHUD();
   requestAnimationFrame(update);
 }
 
 function draw() {
-  // Clear
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const s = pixelScale();
+  ctx.setTransform(s, 0, 0, s, 0, 0);
+  ctx.clearRect(0, 0, W, H + 1);
 
-  // Background pattern
-  ctx.fillStyle = "rgba(255, 255, 255, 0.02)";
-  for (let i = 0; i < canvas.width; i += 20) {
-    ctx.fillRect(i, 0, 1, canvas.height);
-  }
-  for (let i = 0; i < canvas.height; i += 20) {
-    ctx.fillRect(0, i, canvas.width, 1);
-  }
-
-  // Draw
   gameState.bricks.forEach((brick) => brick.draw());
   gameState.paddle.draw();
   gameState.ball.draw();
@@ -584,9 +603,7 @@ function draw() {
   requestAnimationFrame(draw);
 }
 
-// Start
-resizeCanvas();
+fitCanvas();
 init();
 update();
 draw();
-updateControlsText();

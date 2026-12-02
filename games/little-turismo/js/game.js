@@ -599,7 +599,7 @@ const tagsEl = $('tags'), tagPool = new Map(), TAG_MAX = 140; let tagFrame = 0;
 function updateTags(ex, ey, ez, tx, ty, tz) {
   if (!tagsEl) return;
   tagFrame++;
-  if (tagsOn && !shown && !liveShown && race.phase !== 'intro') {
+  if (tagsOn && !race.qualifying && !shown && !liveShown && race.phase !== 'intro') {
     let fx = tx - ex, fy = ty - ey, fz = tz - ez; const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
     let rx = -fz, rz = fx; const rl = Math.hypot(rx, rz) || 1; rx /= rl; rz /= rl;   // droite = avant × haut
     const ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;                       // haut = droite × avant

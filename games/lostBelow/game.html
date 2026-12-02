@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
 
 <head>
@@ -9,8 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="css/game.css" />
 
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔦</text></svg>" />
+  <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
   <!-- Script Google Adsense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
@@ -28,34 +27,129 @@
 </head>
 
 <body>
+  <canvas id="board"></canvas>
 
-  <!-- HUD -->
-  <div class="hud">
+  <div class="overlay" id="rulesOverlay">
+    <div class="modal">
+      <button class="modal-close" id="rulesClose">✕</button>
+      <h2>Règles de Lost Below</h2>
+      <section>
+        <h3>Objectif</h3>
+        <ul>
+          <li>Explore la grotte et trouve une <strong>sortie</strong> avant que le paquet d’évènements ne soit épuisé.
+          </li>
+          <li>Tous les joueurs encore <strong>vivants</strong> doivent atteindre une sortie.</li>
+          <li>À <strong>0 PV</strong>, un joueur meurt : il ne joue plus et ne bloque pas la victoire.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Exploration</h3>
+        <ul>
+          <li>Chaque tour, tu reçois des <strong>points d’action</strong> (PA).</li>
+          <li>Toucher une case sombre à côté de toi pose une tuile (<strong>1 PA</strong>) et t’y déplace si le passage
+            est ouvert.</li>
+          <li>Toucher une case déjà révélée t’y déplace (<strong>1 PA</strong>). Plusieurs joueurs peuvent partager une
+            case.</li>
+          <li>Les escaliers relient deux étages.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Évènements</h3>
+        <ul>
+          <li>À la fin de chaque tour complet, une carte est tirée : <strong>Séisme</strong>,
+            <strong>Effondrement</strong>, <strong>Obscurité</strong>, <strong>Éboulement</strong> ou
+            <strong>Courant d’air</strong>.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h3>Commandes</h3>
+        <ul>
+          <li>Clic ou tap sur une case adjacente, ou sur <strong>Fin de tour</strong>.</li>
+          <li>Molette, pincement ou boutons + et − pour zoomer. <strong>Échap</strong> ouvre la pause.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="overlay" id="pauseOverlay">
+    <div class="modal">
+      <h2>Pause</h2>
+      <div class="pause-menu">
+        <button class="btn-sky" id="resumeBtn">Reprendre</button>
+        <button class="btn-sky secondary" id="restartBtn">Recommencer</button>
+        <button class="btn-sky secondary" id="menuBtn">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="hazardOverlay">
+    <div class="modal">
+      <h2 id="hazardTitle"></h2>
+      <p class="go-winner" id="hazardLoc"></p>
+      <ul>
+        <li id="hazardDesc"></li>
+      </ul>
+      <div class="pause-menu">
+        <button class="btn-sky" id="hazardOk">Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="waitOverlay">
+    <div class="modal">
+      <h2>Expédition</h2>
+      <p class="go-winner" id="waitText">En attente du lancement…</p>
+      <div class="pause-menu">
+        <button class="btn-sky secondary" id="waitMenuBtn">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="gameOverOverlay">
+    <div class="modal">
+      <div class="gameover-title" id="winnerTitle">Victoire !</div>
+      <p class="go-winner" id="winnerText"></p>
+      <div class="final-stats">
+        <div class="stat-row">
+          <span>Sortis</span>
+          <span class="stat-val" id="exitedList"></span>
+        </div>
+        <div class="stat-row">
+          <span>Morts</span>
+          <span class="stat-val" id="deadList"></span>
+        </div>
+      </div>
+      <div class="pause-menu">
+        <button class="btn-sky" id="retryBtn">Rejouer</button>
+        <button class="btn-sky secondary" id="menuBtn2">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud" id="hud">
     <div class="hud-left">
-      <button class="icon-button" id="rulesBtn" title="Règles">
+      <a href="./index.html" class="icon-btn" id="backBtn" title="Retour à l'accueil">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </a>
+      <button class="icon-btn" id="rulesBtn" title="Règles du jeu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
           <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
         </svg>
       </button>
-      <div class="round-display">
-        <span class="hud-label">Tour</span>
-        <span class="hud-value" id="roundNum">1</span>
-      </div>
-      <div class="layer-display">
-        <span class="hud-label">Niveau</span>
-        <span class="hud-value" id="layerNum">0</span>
-      </div>
     </div>
-
     <div class="hud-center">
-      <div id="playersHud" class="players-hud"></div>
+      <div class="players" id="players"></div>
     </div>
-
     <div class="hud-right">
-      <button class="icon-button" id="pauseBtn" title="Pause">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <button class="icon-btn" id="pauseBtn" title="Pause">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
           <rect x="6" y="4" width="4" height="16" />
           <rect x="14" y="4" width="4" height="16" />
         </svg>
@@ -63,177 +157,23 @@
     </div>
   </div>
 
-  <!-- TURN BANNER -->
-  <div class="turn-banner" id="turnBanner"></div>
+  <div class="level-nav" id="levelNav"></div>
 
-  <!-- GAME AREA -->
-  <!-- Level Navigation Sidebar -->
-  <div id="levelNav" class="level-nav"></div>
-
-  <div class="game-area">
-    <div class="cave-grid" id="caveGrid"></div>
+  <div class="bhud" id="bhud">
+    <span>Tour <b id="roundNum">1</b></span>
+    <span>Évènements <b id="cardsLeft">–</b></span>
+    <span>Tuiles <b id="tilesLeft">–</b></span>
   </div>
 
-  <!-- ACTION BAR -->
-  <div class="action-bar">
-    <div class="action-info" id="actionInfo">Chargement…</div>
-    <div class="action-buttons" id="actionButtons"></div>
+  <div class="log" id="log"></div>
+
+  <div class="dock" id="dock">
+    <button class="round" id="zoomOut" type="button" aria-label="Dézoomer">−</button>
+    <button class="round" id="zoomIn" type="button" aria-label="Zoomer">+</button>
+    <button class="btn-sky" id="endBtn" type="button">Fin de tour</button>
   </div>
 
-  <!-- LOG -->
-  <div class="log-panel" id="logPanel">
-    <div class="log-entries" id="logEntries"></div>
-  </div>
-
-  <!-- OVERLAYS -->
-  <div class="overlay" id="pauseOverlay" style="display:none;">
-    <div class="overlay-box">
-      <div class="overlay-icon">⏸</div>
-      <h2>Pause</h2>
-      <button class="btn-primary" id="resumeBtn">Reprendre</button>
-      <button class="btn-secondary" id="restartBtn">Recommencer</button>
-      <button class="btn-secondary" id="menuBtn">Menu principal</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="rulesOverlay" style="display:none;">
-    <div class="overlay-box">
-      <div class="overlay-icon">📖</div>
-      <h2>Règles du jeu</h2>
-      <div class="rules-tabs">
-        <button class="rules-tab-btn active">Mission</button>
-        <button class="rules-tab-btn">Exploration</button>
-        <button class="rules-tab-btn">Survie</button>
-        <button class="rules-tab-btn">Évènements</button>
-        <button class="rules-tab-btn">Difficultés</button>
-      </div>
-      <div class="rules-content">
-        <div id="rules-mission" class="rules-page active">
-          <p><strong>Objectif :</strong> Explorer la grotte et trouver la ou les <strong>SORTIES</strong>
-            avant
-            que le paquet de cartes ne soit épuisé.</p>
-          <p><strong>Conditions :</strong> Tous les joueurs encore vivants doivent atteindre <strong>UNE</strong> des
-            sorties pour
-            gagner.</p>
-          <p><strong>Évènements :</strong> À chaque fin de tour, une carte évènement est tirée (Séisme, Effondrement,
-            Obscurité...).
-          </p>
-        </div>
-        <div id="rules-exploration" class="rules-page">
-          <p><strong>Points d'Action (AP) :</strong> Chaque tour, vous recevez des points d'action (🟠 dans le HUD).
-          </p>
-          <p><strong>Révéler :</strong> Cliquez sur une tuile à côté d'un point doré (🟠) pour poser une nouvelle tuile
-            (1
-            AP). Si un
-            passage est ouvert, vous vous y déplacez automatiquement !</p>
-          <p><strong>Déplacement :</strong> Cliquez sur une case déjà révélée pour vous y rendre
-            (1 AP).</p>
-        </div>
-        <div id="rules-survie" class="rules-page">
-          <p><strong>Santé (HP) :</strong> Les traits rouges indiquent votre vie. À 0, vous mourez...</p>
-          <p><strong>Étages (Layer) :</strong> Certaines tuiles sont des escaliers (⬆️/⬇️). Elles permettent de changer
-            de
-            niveau. Le niveau actuel est affiché dans le HUD.</p>
-          <p><strong>Coopération :</strong> Plusieurs joueurs peuvent occuper la même case. L'entraide est la clé !</p>
-        </div>
-        <div id="rules-évènements" class="rules-page">
-          <p><strong>Séisme :</strong> Les secousses font s'écrouler les murs. Certains passages peuvent s'ouvrir ou se
-            fermer.</p>
-          <p><strong>Effondrement :</strong> Des rochers tombent du plafond. Les joueurs dans la zone perdent 1 HP ou un
-            nouveau passage s'ouvre !</p>
-          <p><strong>Obscurité :</strong> Les lampes vacillent. Seule la zone autour des joueurs reste visible pendant 2
-            tours.</p>
-          <p><strong>Éboulement :</strong> Un amas de pierres bloque un ou plusieurs passages de la tuile.</p>
-          <p><strong>Courant d'Air :</strong> Un vent glacial souffle dans les tunnels. Les joueurs dans la zone perdent
-            1 AP à leur prochain tour.</p>
-        </div>
-        <div id="rules-difficultés" class="rules-page">
-          <table class="rules-table">
-            <thead>
-              <tr>
-                <th>Mode</th>
-                <th>❤️</th>
-                <th>🟠</th>
-                <th>🗺️ Tuiles</th>
-                <th>⚠️ Dangers</th>
-                <th>🚪 Sorties</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Facile</td>
-                <td>5</td>
-                <td>5</td>
-                <td>50</td>
-                <td>30</td>
-                <td>3</td>
-              </tr>
-              <tr>
-                <td>Normal</td>
-                <td>3</td>
-                <td>3</td>
-                <td>75</td>
-                <td>22</td>
-                <td>3</td>
-              </tr>
-              <tr>
-                <td>Difficile</td>
-                <td>2</td>
-                <td>2</td>
-                <td>100</td>
-                <td>18</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td>Extrême</td>
-                <td>1</td>
-                <td>2</td>
-                <td>150</td>
-                <td>14</td>
-                <td>1</td>
-              </tr>
-            </tbody>
-          </table>
-          <p style="font-size: 0.85em; margin-top: 10px; opacity: 0.8;">❤️ Points de vie · 🟠 Points d'action par tour
-          </p>
-        </div>
-      </div>
-      <button class="btn-primary" id="closeRulesBtn" style="margin-top: 15px;">Fermer</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="hazardOverlay" style="display:none;">
-    <div class="hazard-card">
-      <div class="hazard-icon" id="hazardIcon">⚡</div>
-      <h2 id="hazardTitle">Danger !</h2>
-      <p id="hazardDesc">Quelque chose se prépare dans l'ombre...</p>
-      <div class="hazard-location" id="hazardLoc"></div>
-      <button class="btn-primary" id="hazardOkBtn">Continuer</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="winOverlay" style="display:none;">
-    <div class="overlay-box win">
-      <div class="overlay-icon">🎉</div>
-      <h2>Expédition réussie !</h2>
-      <p class="overlay-sub">L'équipe a trouvé la sortie.</p>
-      <div class="final-stats" id="finalStats"></div>
-      <button class="btn-primary" id="playAgainBtn">Rejouer</button>
-      <button class="btn-secondary" id="configBtn1">Configuration</button>
-      <button class="btn-secondary" id="menuBtn2">Menu principal</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="loseOverlay" style="display:none;">
-    <div class="overlay-box lose">
-      <div class="overlay-icon">💀</div>
-      <h2>Expédition échouée</h2>
-      <p class="overlay-sub" id="loseReason">L'équipe n'a pas survécu.</p>
-      <button class="btn-primary" id="retryBtn">Réessayer</button>
-      <button class="btn-secondary" id="configBtn2">Configuration</button>
-      <button class="btn-secondary" id="menuBtn3">Menu principal</button>
-    </div>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script type="module" src="js/game.js"></script>
   <script type="module" src="../../js/countPlayedTime.js"></script>

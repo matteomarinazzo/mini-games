@@ -1,129 +1,217 @@
-/* ========================================
-   GAME CONTAINER
-======================================== */
-.game-container {
-  max-width: 1000px;
+:root {
+  --ui-bg: rgba(5, 12, 8, 0.92);
+  --ui-border: rgba(201, 162, 74, 0.22);
+  --ui-text: #efe9d6;
+  --ui-pale: #a3ae9f;
+  --ui-accent: #c9a24a;
+  --ui-danger: #e0665a;
+  --ui-ok: #5fbf86;
+  --ink: #050806;
+  --felt: #0a1710;
+  --felt-mid: #0f2217;
+  --felt-soft: #14301f;
+  --felt-muted: #244533;
+  --gold: #c9a24a;
+  --gold-deep: #8f7230;
+  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 
-/* ========================================
-   GAME HEADER
-======================================== */
-.game-header {
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font);
+  background-color: var(--ink);
+  background-image: radial-gradient(ellipse at 50% 0%, #11271a 0%, #0a1710 55%, #050806 100%);
+  background-attachment: fixed;
+  color: var(--ui-text);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 52px;
+  background: var(--ui-bg);
+  border-bottom: 1px solid var(--ui-border);
+  backdrop-filter: blur(12px);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 80px;
+}
+
+.hud-right {
+  justify-content: flex-end;
+}
+
+.hud-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 20px;
-  margin-bottom: 30px;
-  padding: 20px 0;
-  animation: slideDown 0.8s ease-out;
 }
 
-.money-display-game {
-  flex: 1;
-  background: white;
-  border-radius: 12px;
-  padding: 15px 20px;
-  box-shadow: var(--shadow);
+.hud-stat {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  gap: 1px;
 }
 
-.money-display-game .money-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-light);
+.score-label {
+  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: var(--ui-pale);
+  letter-spacing: 0.6px;
 }
 
-.money-display-game .money-amount {
-  font-size: 28px;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--success) 0%, #38d9a9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.game-title {
-  flex: 2;
-  text-align: center;
-  font-size: 28px;
-  font-weight: 800;
-  color: white;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-}
-
-.bet-display {
-  flex: 1;
-  background: white;
-  border-radius: 12px;
-  padding: 15px 20px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  text-align: right;
-}
-
-.bet-display .bet-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.bet-display .bet-amount {
-  font-size: 28px;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ========================================
-   GAME ZONE
-======================================== */
-.game-zone {
-  animation: fadeInUp 0.8s ease-out 0.2s both;
-}
-
-/* ========================================
-   SCRATCH CARD
-======================================== */
-.scratch-card {
-  background: white;
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-}
-
-.scratch-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.scratch-header h2 {
-  font-size: 32px;
+.score-value {
+  font-size: 18px;
   font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
+  color: var(--ui-accent);
+  line-height: 1.1;
+  transition: color 0.2s;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.scratch-header p {
-  font-size: 16px;
-  color: var(--text-light);
+.hud-title .score-value {
+  color: var(--ui-text);
+}
+
+.icon-btn {
+  background: rgba(201, 162, 74, 0.12);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.icon-btn:hover {
+  background: rgba(201, 162, 74, 0.25);
+}
+
+.icon-btn svg {
+  pointer-events: none;
+}
+
+.game-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 76px 20px 88px;
+}
+
+.game-zone {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scratch-card,
+.slots-machine,
+.card-game,
+.wheel-game,
+.crash-game,
+.blackjack-game,
+.plinko-game,
+.hilo-game,
+.game-over-card {
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.scratch-header,
+.slots-header,
+.card-header,
+.wheel-header,
+.crash-header,
+.blackjack-header,
+.plinko-header,
+.hilo-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.scratch-header h2,
+.slots-header h2,
+.card-header h2,
+.wheel-header h2,
+.crash-header h2,
+.blackjack-header h2,
+.plinko-header h2,
+.hilo-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ui-accent);
+  margin-bottom: 8px;
+}
+
+.scratch-header p,
+.slots-header p,
+.card-header p,
+.wheel-header p,
+.crash-header p,
+.blackjack-header p,
+.plinko-header p,
+.hilo-header p {
+  font-size: 15px;
+  color: var(--ui-pale);
 }
 
 .scratch-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  max-width: 500px;
-  margin: 0 auto 30px;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto 24px;
 }
 
 .scratch-cell {
@@ -136,7 +224,7 @@
 }
 
 .scratch-cell:hover:not(.revealed) {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .scratch-back {
@@ -145,19 +233,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 64px;
-  background: var(--light);
+  font-size: 56px;
+  background: var(--felt-soft);
 }
 
 .scratch-front {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 48px;
+  color: var(--ink);
+  font-size: 40px;
   font-weight: 700;
   transition: opacity 0.3s ease;
 }
@@ -172,7 +260,6 @@
 }
 
 @keyframes pulse {
-
   0%,
   100% {
     transform: scale(1);
@@ -183,57 +270,70 @@
   }
 }
 
-.scratch-controls {
+.scratch-controls,
+.slots-controls,
+.card-controls,
+.wheel-controls,
+.crash-controls,
+.blackjack-controls,
+.plinko-controls,
+.hilo-controls {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   justify-content: center;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
 
 .action-button {
   padding: 14px 28px;
-  background: white;
-  color: var(--primary);
-  border: 2px solid var(--primary);
-  border-radius: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ui-text);
+  font-family: var(--font);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: var(--transition);
 }
 
 .action-button:hover {
-  background: var(--primary);
-  color: white;
+  filter: brightness(1.12);
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.action-button:active {
+  transform: translateY(0);
 }
 
 .action-button.primary {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: white;
+  background: var(--gold);
   border: none;
-}
-
-.action-button.primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(201, 162, 74, 0.3);
 }
 
 .action-button:disabled {
-  opacity: 0.5;
+  background: var(--felt-soft);
+  border: 1px solid var(--felt-muted);
+  color: var(--ui-pale);
+  box-shadow: none;
   cursor: not-allowed;
+  filter: none;
   transform: none;
 }
 
-/* ========================================
-   RESULT MESSAGE
-======================================== */
+.spin-button {
+  padding: 18px 56px;
+  font-size: 18px;
+}
+
 .result-message {
   text-align: center;
   padding: 20px;
   border-radius: 12px;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   min-height: 70px;
   display: flex;
@@ -242,14 +342,14 @@
 }
 
 .result-message.win {
-  background: linear-gradient(135deg, rgba(81, 207, 102, 0.1), rgba(56, 217, 169, 0.1));
-  color: var(--success);
+  background: rgba(95, 191, 134, 0.12);
+  color: var(--ui-ok);
   animation: resultAppear 0.5s ease-out;
 }
 
 .result-message.lose {
-  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(245, 87, 108, 0.1));
-  color: var(--danger);
+  background: rgba(224, 102, 90, 0.12);
+  color: var(--ui-danger);
   animation: resultAppear 0.5s ease-out;
 }
 
@@ -270,7 +370,6 @@
 }
 
 @keyframes shake {
-
   0%,
   100% {
     transform: translateX(0);
@@ -285,44 +384,18 @@
   }
 }
 
-/* ========================================
-   SLOT MACHINE
-======================================== */
-.slots-machine {
-  background: white;
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-}
-
-.slots-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.slots-header h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-.slots-header p {
-  font-size: 16px;
-  color: var(--text-light);
-}
-
 .slots-display {
-  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+  background: linear-gradient(135deg, var(--ink) 0%, var(--felt) 100%);
+  border: 1px solid var(--felt-muted);
   border-radius: 16px;
-  padding: 40px;
-  margin-bottom: 30px;
-  box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .slots-reels {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   justify-content: center;
   align-items: center;
 }
@@ -330,11 +403,11 @@
 .reel {
   width: 120px;
   height: 120px;
-  background: white;
+  background: #f4efe0;
   border-radius: 12px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
 .reel-strip {
@@ -370,109 +443,60 @@
   }
 }
 
-.slots-controls {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-.spin-button {
-  padding: 20px 60px;
-  font-size: 20px;
-  border-radius: 16px;
-}
-
-.spin-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* ========================================
-   PAYTABLE
-======================================== */
 .paytable {
-  background: var(--light);
-  border-radius: 12px;
-  padding: 25px;
-  margin-top: 30px;
+  background: var(--felt-mid);
+  border: 1px solid var(--felt-muted);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-top: 24px;
 }
 
 .paytable h3 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
-  color: var(--text);
-  margin-bottom: 20px;
+  color: var(--ui-accent);
+  margin-bottom: 16px;
   text-align: center;
 }
 
 .paytable-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .paytable-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
-  background: white;
-  border-radius: 8px;
-  transition: var(--transition);
-}
-
-.paytable-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--felt);
+  border: 1px solid var(--felt-muted);
+  border-radius: 10px;
 }
 
 .paytable-symbols {
-  font-size: 20px;
-  letter-spacing: 4px;
+  font-size: 18px;
+  letter-spacing: 3px;
 }
 
 .paytable-win {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--success);
-}
-
-/* ========================================
-   CARD GAME
-======================================== */
-.card-game {
-  background: white;
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-}
-
-.card-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.card-header h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-.card-header p {
-  font-size: 16px;
-  color: var(--text-light);
+  color: var(--ui-accent);
+  white-space: nowrap;
 }
 
 .card-display {
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .card-deck {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 300px;
+  min-height: 260px;
   gap: 20px;
   flex-wrap: wrap;
 }
@@ -510,16 +534,17 @@
   align-items: center;
   justify-content: center;
   font-size: 72px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
 .card-front {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .card-back {
-  background: white;
+  background: #f4efe0;
   transform: rotateY(180deg);
   padding: 20px;
 }
@@ -527,7 +552,7 @@
 .card-value {
   font-size: 24px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--ink);
   margin-top: 10px;
 }
 
@@ -536,48 +561,15 @@
 }
 
 .card-suit.red {
-  color: #ff0000;
+  color: #c0392b;
 }
 
 .card-suit.black {
-  color: #000000;
-}
-
-.card-controls {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-/* ========================================
-   WHEEL OF FORTUNE
-======================================== */
-.wheel-game {
-  background: white;
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-}
-
-.wheel-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.wheel-header h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-.wheel-header p {
-  font-size: 16px;
-  color: var(--text-light);
+  color: #050806;
 }
 
 .wheel-display {
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .wheel-container {
@@ -596,68 +588,34 @@
   left: 50%;
   transform: translateX(-50%);
   font-size: 40px;
-  color: var(--danger);
+  color: var(--ui-danger);
   z-index: 10;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 #wheelCanvas {
   max-width: 100%;
   height: auto;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.2));
-}
-
-.wheel-controls {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5));
 }
 
 .wheel-prizes {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 
-/* ========================================
-   CRASH ROCKET STYLES
-======================================== */
-.crash-game {
-  background: white;
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-}
-
-.crash-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.crash-header h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-.crash-header p {
-  font-size: 16px;
-  color: var(--text-light);
-}
-
 .crash-display {
   position: relative;
-  margin: 2rem 0;
+  margin: 24px 0;
   border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--felt-muted);
 }
 
 #crashCanvas {
   display: block;
   width: 100%;
   height: auto;
-  background: #1a1a2e;
-  border-radius: 15px;
+  background: var(--ink);
 }
 
 .crash-multiplier {
@@ -666,14 +624,13 @@
   left: 50%;
   transform: translateX(-50%);
   font-size: 3rem;
-  font-weight: bold;
-  color: #4facfe;
-  text-shadow: 0 0 20px rgba(79, 172, 254, 0.8);
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(201, 162, 74, 0.6);
   animation: crashPulse 1s infinite;
 }
 
 @keyframes crashPulse {
-
   0%,
   100% {
     transform: translateX(-50%) scale(1);
@@ -684,82 +641,48 @@
   }
 }
 
-.crash-controls {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-
-/* ========================================
-   BLACKJACK STYLES
-======================================== */
-.blackjack-game {
-  background: white;
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-}
-
-.blackjack-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.blackjack-header h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-.blackjack-header p {
-  font-size: 16px;
-  color: var(--text-light);
-}
-
 .blackjack-table {
-  background: linear-gradient(135deg, #1a472a 0%, #0d3320 100%);
+  background: linear-gradient(135deg, var(--felt-soft) 0%, var(--felt) 100%);
+  border: 1px solid var(--felt-muted);
   border-radius: 20px;
-  padding: 2rem;
-  margin: 2rem 0;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  margin: 24px 0;
 }
 
 .dealer-area,
 .player-area {
-  margin: 1.5rem 0;
+  margin: 16px 0;
 }
 
 .dealer-area h3,
 .player-area h3 {
-  color: #ffd43b;
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
+  color: var(--ui-accent);
+  font-size: 1.2rem;
+  margin-bottom: 12px;
   text-align: center;
 }
 
 .cards-hand {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  gap: 12px;
   flex-wrap: wrap;
-  min-height: 140px;
+  min-height: 130px;
   align-items: center;
 }
 
 .bj-card {
   width: 80px;
   height: 120px;
-  background: white;
+  background: #f4efe0;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
   font-size: 1.5rem;
-  font-weight: bold;
+  font-weight: 700;
   position: relative;
   transition: transform 0.3s;
   animation: dealCard 0.5s ease-out;
@@ -782,17 +705,17 @@
 }
 
 .bj-card.red {
-  color: #e63946;
+  color: #c0392b;
 }
 
 .bj-card.black {
-  color: #1d3557;
+  color: #050806;
 }
 
 .bj-card.hidden {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: white;
-  font-size: 3rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  color: var(--ink);
+  font-size: 2.5rem;
 }
 
 .bj-card-value {
@@ -804,112 +727,43 @@
   font-size: 1.5rem;
 }
 
-.blackjack-controls {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 1.5rem;
-  flex-wrap: wrap;
-}
-
-/* ========================================
-   PLINKO STYLES
-======================================== */
-.plinko-game {
-  background: white;
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-}
-
-.plinko-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.plinko-header h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-.plinko-header p {
-  font-size: 16px;
-  color: var(--text-light);
-}
-
 .plinko-display {
-  margin: 2rem 0;
+  margin: 24px 0;
   border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--felt-muted);
 }
 
 #plinkoCanvas {
   display: block;
   width: 100%;
   height: auto;
-  background: #1a1a2e;
-  border-radius: 15px;
-}
-
-.plinko-controls {
-  display: flex;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-
-/* ========================================
-   HI-LO STYLES
-======================================== */
-.hilo-game {
-  background: white;
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: var(--shadow-lg);
-}
-
-.hilo-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.hilo-header h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-.hilo-header p {
-  font-size: 16px;
-  color: var(--text-light);
+  background: var(--ink);
 }
 
 .hilo-display {
-  margin: 2rem 0;
+  margin: 24px 0;
 }
 
 .hilo-card-area {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 24px;
 }
 
 .hilo-card {
   width: 150px;
   height: 220px;
-  background: white;
+  background: #f4efe0;
   border-radius: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   font-size: 4rem;
-  font-weight: bold;
-  color: #1d3557;
+  font-weight: 700;
+  color: var(--ink);
   position: relative;
   transition: all 0.5s;
   transform: rotateY(0deg);
@@ -938,81 +792,174 @@
 }
 
 .hilo-streak {
-  background: rgba(102, 126, 234, 0.1);
-  backdrop-filter: blur(10px);
-  padding: 1rem 2rem;
+  background: var(--felt-mid);
+  padding: 16px 32px;
   border-radius: 15px;
-  font-size: 1.2rem;
-  color: var(--text);
+  font-size: 1.1rem;
+  color: var(--ui-text);
   text-align: center;
-  border: 1px solid rgba(102, 126, 234, 0.2);
+  border: 1px solid var(--felt-muted);
 }
 
 .hilo-streak span {
-  color: var(--primary);
-  font-weight: bold;
-  font-size: 1.4rem;
-}
-
-.hilo-controls {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 1.5rem;
-  flex-wrap: wrap;
-}
-
-/* ========================================
-   GAME OVER
-======================================== */
-.game-over {
-  animation: fadeInUp 0.8s ease-out 0.2s both;
+  color: var(--ui-accent);
+  font-weight: 700;
+  font-size: 1.3rem;
 }
 
 .game-over-card {
-  background: white;
-  border-radius: var(--radius);
-  padding: 60px 40px;
-  box-shadow: var(--shadow-lg);
   text-align: center;
-}
-
-.game-over-icon {
-  font-size: 80px;
-  margin-bottom: 20px;
+  padding: 48px 32px;
 }
 
 .game-over-card h2 {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 700;
-  color: var(--text);
-  margin-bottom: 15px;
+  color: var(--ui-accent);
+  margin-bottom: 12px;
 }
 
 .game-over-card p {
-  font-size: 18px;
-  color: var(--text-light);
-  margin-bottom: 30px;
+  font-size: 17px;
+  color: var(--ui-pale);
+  margin-bottom: 28px;
 }
 
-/* ========================================
-   RESPONSIVE
-======================================== */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(1, 6, 4, 0.87);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.overlay.open {
+  display: flex;
+}
+
+.modal {
+  position: relative;
+  background: linear-gradient(160deg, #0f2217, #050806);
+  border: 1px solid var(--ui-border);
+  border-radius: 22px;
+  padding: 30px 26px;
+  max-width: 380px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--ui-pale);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal h2 {
+  font-size: 22px;
+  color: var(--ui-accent);
+  margin-bottom: 18px;
+  padding-right: 28px;
+}
+
+.modal h3 {
+  font-size: 15px;
+  color: var(--ui-accent);
+  margin: 14px 0 6px;
+}
+
+.modal section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+}
+
+.modal ul {
+  padding-left: 18px;
+}
+
+.modal li {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 4px;
+  color: var(--ui-pale);
+}
+
+.modal li strong {
+  color: var(--ui-text);
+}
+
+.final-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.stat-val {
+  font-weight: 700;
+  color: var(--ui-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: var(--ui-accent);
+}
+
+@media (max-width: 640px) {
+  .hud-title {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .hud-center {
+    gap: 12px;
+  }
+
+  .score-value {
+    font-size: 14px;
+  }
+}
+
 @media (max-aspect-ratio: 1/1) {
-  .game-header {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .money-display-game,
-  .bet-display,
-  .game-title {
-    width: 100%;
-    text-align: center;
-  }
-
-  .bet-display {
-    align-items: center;
+  .game-container {
+    padding: 72px 14px 88px;
   }
 
   .scratch-card,
@@ -1023,7 +970,7 @@
   .blackjack-game,
   .plinko-game,
   .hilo-game {
-    padding: 25px;
+    padding: 22px;
   }
 
   .scratch-header h2,
@@ -1034,7 +981,7 @@
   .blackjack-header h2,
   .plinko-header h2,
   .hilo-header h2 {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .scratch-grid {
@@ -1046,7 +993,7 @@
   }
 
   .scratch-back {
-    font-size: 48px;
+    font-size: 44px;
   }
 
   .slots-display {
@@ -1090,6 +1037,7 @@
   .action-button {
     padding: 12px 20px;
     font-size: 14px;
+    width: 100%;
   }
 
   .scratch-controls,
@@ -1101,10 +1049,6 @@
   .plinko-controls,
   .hilo-controls {
     flex-direction: column;
-  }
-
-  .action-button {
-    width: 100%;
   }
 
   .playing-card {
@@ -1120,28 +1064,16 @@
     font-size: 20px;
   }
 
-  #wheelCanvas {
-    width: 100%;
-    height: auto;
-  }
-
   .wheel-pointer {
     font-size: 30px;
-  }
-
-  /* Crash responsive */
-  #crashCanvas {
-    max-width: 100%;
-    height: 250px;
   }
 
   .crash-multiplier {
     font-size: 2rem;
   }
 
-  /* Blackjack responsive */
   .blackjack-table {
-    padding: 1rem;
+    padding: 14px;
   }
 
   .bj-card {
@@ -1157,13 +1089,6 @@
     font-size: 1.2rem;
   }
 
-  /* Plinko responsive */
-  #plinkoCanvas {
-    max-width: 100%;
-    height: 400px;
-  }
-
-  /* Hi-Lo responsive */
   .hilo-card {
     width: 120px;
     height: 180px;
@@ -1172,10 +1097,236 @@
 
   .hilo-streak {
     font-size: 1rem;
-    padding: 0.8rem 1.5rem;
+    padding: 12px 20px;
   }
 
   .hilo-streak span {
     font-size: 1.2rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crash-multiplier {
+    animation: none;
+  }
+}
+
+.audio-controls {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 150;
+  display: flex;
+  gap: 8px;
+}
+
+.audio-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  backdrop-filter: blur(12px);
+  color: var(--ui-pale);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.audio-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.audio-btn:active {
+  transform: translateY(0);
+}
+
+.audio-btn.active {
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
+  background: rgba(201, 162, 74, 0.12);
+}
+
+.audio-btn:not(.active)::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 22px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.audio-btn:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.plinko-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.plinko-mult-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.plinko-mult-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ui-pale);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.plinko-mult-btn:hover:not(:disabled) {
+  border-color: var(--ui-accent);
+}
+
+.plinko-mult-btn.active {
+  background: linear-gradient(135deg, #c9a24a, #9e7c2f);
+  border-color: #c9a24a;
+  color: #050806;
+}
+
+.plinko-mult-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.roulette-game {
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.roulette-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.roulette-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.roulette-wheel-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#rouletteCanvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.roulette-number-pill {
+  min-width: 96px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--ui-pale);
+  font-weight: 800;
+  font-size: 16px;
+  text-align: center;
+}
+
+.roulette-number-pill.is-red { background: #991b1b; border-color: #ef4444; color: #fff; }
+.roulette-number-pill.is-black { background: #171717; border-color: #737373; color: #fff; }
+.roulette-number-pill.is-green { background: #15803d; border-color: #22c55e; color: #fff; }
+
+.roulette-table-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 280px;
+  max-width: 520px;
+}
+
+.roulette-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roulette-main-row {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 4px;
+}
+
+.roulette-grid-nums {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 4px;
+}
+
+.roulette-dozens,
+.roulette-chances {
+  display: grid;
+  gap: 4px;
+}
+
+.roulette-dozens { grid-template-columns: repeat(3, 1fr); }
+.roulette-chances { grid-template-columns: repeat(6, 1fr); }
+
+.r-btn {
+  padding: 8px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ui-pale);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.r-btn.r-red { background: #991b1b; color: #fff; }
+.r-btn.r-black { background: #18181b; color: #fff; }
+.r-btn.r-green { background: #15803d; color: #fff; }
+.r-btn:hover:not(:disabled) { filter: brightness(1.18); }
+.r-btn.active {
+  outline: 2px solid #f5c842;
+  outline-offset: -1px;
+  box-shadow: 0 0 12px rgba(245, 200, 66, 0.55);
+}
+.r-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.roulette-selected {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ui-accent);
+}
+
+.roulette-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
 }

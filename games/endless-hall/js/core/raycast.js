@@ -26,7 +26,7 @@ export function createView(W, H, B = 180000) {
 }
 
 export function render(v, p) {
-    const { rw, rh, img, z, F } = v, d = img.data, hor = rh >> 1;
+    const { rw, rh, img, z, F } = v, d = img.data, hor = Math.round(rh / 2 + (p.pitch || 0) * rh * 0.65);
     const dx = Math.cos(p.a), dy = Math.sin(p.a), plx = -dy * PLANE, ply = dx * PLANE;
     const e0 = TH.entry - TH.thick, e1 = TH.entry, f0 = TH.far, f1 = TH.far + TH.thick;
     const { carpet, band, brass, ceil } = TEX;

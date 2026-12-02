@@ -80,7 +80,7 @@ export function wallDists(S, y, x, o) {
 
 export const canWall = (S, s, y, x, o) => S.wl[s] > 0 && wallFree(S, y, x, o) && !!wallDists(S, y, x, o);
 
-const canAct = (T, s) => moves(T, s).length > 0 || (T.wl[s] > 0 && ALL.some(([y, x, o]) => canWall(T, s, y, x, o)));
+const canAct = (T, s) => !T.done[s] && (moves(T, s).length > 0 || (T.wl[s] > 0 && ALL.some(([y, x, o]) => canWall(T, s, y, x, o))));
 
 function nextTurn(T) {
   const n = T.order.length;

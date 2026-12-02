@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ch.minigames.app",
+      "sha256_cert_fingerprints": [
+        "AE:4E:B2:60:77:C3:E4:9B:8E:04:08:22:34:90:1B:CD:9D:FB:34:1F:E1:54:B7:E1:24:7D:07:3E:3F:D7:5A:F2"
+      ]
+    }
+  }
+]

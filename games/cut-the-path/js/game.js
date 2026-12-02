@@ -19,41 +19,71 @@ const persist = () => (C.mode === 'solo'
   : St.patch({ state: S }));
 
 /* ───────── IA ───────── */
+const aiHist = [[], [], [], []];
+let aiLastK = -1;
+function trackAiPos(St0, s) {
+  if (St0.k <= 1 || St0.k < aiLastK) for (let i = 0; i < 4; i++) aiHist[i].length = 0;
+  aiLastK = St0.k;
+  const p = St0.pos[s];
+  if (!p) return;
+  const key = p[0] * 9 + p[1], h = aiHist[s];
+  if (h[h.length - 1] !== key) { h.push(key); if (h.length > 6) h.shift(); }
+}
+function repeatPenalty(s, r, c) {
+  const key = r * 9 + c, h = aiHist[s];
+  if (!h.length) return 0;
+  let pen = 0;
+  if (h.length >= 2 && h[h.length - 2] === key) pen += 2.5;
+  for (let i = 0; i < h.length; i++) if (h[i] === key) pen += 0.7;
+  return pen;
+}
 function ev(St0, me, d) {
   const tm = St0.mode === 'teams' ? R.teamOf(me) : -1, o = [];
   let a = 0, na = 0;
   for (const s of St0.order) { if (s === me || R.teamOf(s) === tm) { a += d[s]; na++; } else o.push(d[s]); }
-  return (Math.min(...o) + o.reduce((x, y) => x + y, 0) / o.length) / 2 - a / na;
+  const minO = Math.min(...o), avgO = o.reduce((x, y) => x + y, 0) / o.length;
+  return (0.75 * minO + 0.25 * avgO) - a / na;
 }
 const res = (St0, s, c) => c.T || (c.T = R.withWall(St0, s, c.a[1], c.a[2], c.a[3]));
 function cands(St0, s, k) {
-  const out = [], E = R.edges(St0.walls);
+  const out = [], E = R.edges(St0.walls), baseD = R.dists(St0, E), baseV = ev(St0, s, baseD);
   for (const [r, c] of R.moves(St0, s, E)) {
     const Tn = R.apply(St0, ['m', r, c], s), d = R.dists(Tn);
-    out.push({ a: ['m', r, c], T: Tn, d, v: Tn.win ? 1e3 : ev(St0, s, d) });
+    const v = Tn.win ? 1e3 : ev(St0, s, d) - repeatPenalty(s, r, c) + (baseD[s] - d[s]) * 0.05;
+    out.push({ a: ['m', r, c], T: Tn, d, v });
   }
-  if (St0.wl[s] > 0) for (const w of R.ALL) {
-    if (!R.wallFree(St0, ...w)) continue;
-    const d = R.wallDists(St0, ...w);
-    if (d) out.push({ a: ['w', ...w], d, v: ev(St0, s, d) });
+  if (St0.wl[s] > 0) {
+    const conserve = St0.wl[s] <= 2 ? 0.35 : 0.12;
+    for (const w of R.ALL) {
+      if (!R.wallFree(St0, ...w)) continue;
+      const d = R.wallDists(St0, ...w);
+      if (!d) continue;
+      const v = ev(St0, s, d);
+      if (v <= baseV + 0.35) continue;
+      const selfHurt = Math.max(0, d[s] - baseD[s]) * 0.4;
+      out.push({ a: ['w', ...w], d, v: v - conserve - selfHurt });
+    }
   }
   return out.sort((x, y) => y.v - x.v).slice(0, k);
 }
 function aiEasy(St0, s) {
-  if (St0.wl[s] > 0 && Math.random() < .1) {
+  if (St0.wl[s] > 0 && Math.random() < .15) {
     for (let i = 0; i < 30; i++) { const w = R.ALL[Math.random() * 128 | 0]; if (R.canWall(St0, s, ...w)) return ['w', ...w]; }
   }
   const E = R.edges(St0.walls), D = R.field(E, s), mv = R.moves(St0, s, E);
   if (!mv.length) return aiNormal(St0, s);
-  mv.sort((p, q) => D[p[0] * 9 + p[1]] - D[q[0] * 9 + q[1]] || Math.random() - .5);
+  mv.sort((p, q) => (D[p[0] * 9 + p[1]] + repeatPenalty(s, p[0], p[1])) - (D[q[0] * 9 + q[1]] + repeatPenalty(s, q[0], q[1])) || Math.random() - .5);
   return ['m', ...mv[0]];
 }
 function aiNormal(St0, s) {
-  const L = cands(St0, s, 999), mv = L.find(c => c.a[0] === 'm'), w = L.find(c => c.a[0] === 'w');
-  return (w && (!mv || w.v > mv.v) ? w : mv || L[0]).a;
+  const L = cands(St0, s, 999);
+  if (L.length) return L[0].a;
+  if (St0.wl[s] > 0) for (const w of R.ALL) if (R.canWall(St0, s, ...w)) return ['w', ...w];
+  return ['x'];
 }
 function aiHard(St0, s) {
-  const L = cands(St0, s, 9);
+  const L = cands(St0, s, 10);
+  if (!L.length) return aiNormal(St0, s);
   let best = L[0], bv = -1e9;
   for (const c of L) {
     const Tn = res(St0, s, c);
@@ -68,7 +98,7 @@ function aiHard(St0, s) {
   }
   return best.a;
 }
-const pick = (St0, s, d) => (d === 'easy' ? aiEasy : d === 'hard' ? aiHard : aiNormal)(St0, s);
+const pick = (St0, s, d) => { trackAiPos(St0, s); return (d === 'easy' ? aiEasy : d === 'hard' ? aiHard : aiNormal)(St0, s); };
 
 function pump() {
   clearTimeout(aiT);
@@ -185,7 +215,7 @@ function showEnd(delay) {
   const run = () => {
     const w = S.win, me = mine(), tm = w.team >= 0;
     const ok = tm ? R.teamOf(me) === w.team : w.seat === me;
-    if (C.mode === 'solo' && ok) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'cut-the-path', wonVsAi: true })).catch(() => {});
+    if (C.mode === 'solo' && ok) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'cut-the-path', wonVsAi: true })).catch(() => { });
     let t = w.seat < 0 ? 'Égalité' : tm ? (ok ? 'Victoire de ton équipe !' : `Équipe ${w.team + 1} gagne`) : ok ? 'Victoire !' : `${nm(w.seat)} gagne`;
     $('endTitle').textContent = t; $('endTitle').classList.toggle('bad', !ok && w.seat >= 0);
     $('endInfo').textContent = tm ? S.order.filter(s => R.teamOf(s) === w.team).map(nm).join(' + ') : '';
@@ -235,8 +265,10 @@ function initSolo() {
   } else {
     const n = Math.min(4, Math.max(2, +Q.get('n') || 2)), tm = n === 4 && Q.get('m') === 'teams' ? 'teams' : 'ffa';
     let me = ''; try { me = localStorage.getItem(NAME_KEY) || ''; } catch { /* ignore */ }
-    C = { mode: 'solo', diff: ['easy', 'normal', 'hard'].includes(Q.get('d')) ? Q.get('d') : 'normal', n, tm,
-      names: tm === 'teams' ? [me || 'Toi', 'Allié', 'IA 1', 'IA 2'] : [me || 'Toi', 'IA 1', 'IA 2', 'IA 3'] };
+    C = {
+      mode: 'solo', diff: ['easy', 'normal', 'hard'].includes(Q.get('d')) ? Q.get('d') : 'normal', n, tm,
+      names: tm === 'teams' ? [me || 'Toi', 'Allié', 'IA 1', 'IA 2'] : [me || 'Toi', 'IA 1', 'IA 2', 'IA 3']
+    };
     S = R.newGame(n, tm);
   }
   C.ai = s => s !== 0;

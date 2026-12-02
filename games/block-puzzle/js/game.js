@@ -1,54 +1,49 @@
-
 import { playGameSound, startBpMusic, stopBpMusic, toggleBpMusic, toggleSound, getSoundEnabled, getMusicEnabled } from "../../../js/utils/audio.js";
-import { auth, firebaseReady } from "../../../js/config/firebase-config.js";
-import { updateRoom, listenToRoomChanges, deleteRoom, setFirebaseLeaderboard, getFirebaseLeaderboard, getFirebaseRecordData } from "../../../js/firebaseWrk.js";
+import { firebaseReady } from "../../../js/config/firebase-config.js";
+import { setFirebaseLeaderboard, getFirebaseLeaderboard, getFirebaseRecordData } from "../../../js/firebaseWrk.js";
 import { checkRealConnection } from "../../../js/network.js";
-import { checkDailyChallenge } from '../../../js/utils/dailyChallenge.js';
+import { checkDailyChallenge } from "../../../js/utils/dailyChallenge.js";
+import * as Net from "./net.js";
 
-let best_score_ever = 0;
-
-// ─────────────────────────────────────────────
-// CONFIG
-// ─────────────────────────────────────────────
 const GRID_SIZE = 10;
+const CELL_GAP = 3;
+const MESSAGE_MAX = 50;
 
 const BLOCK_COLORS = [
-  '#FF7043', // Orange-ish
-  '#FFA726', // Orange
-  '#FFEE58', // Yellow
-  '#66BB6A', // Green
-  '#26C6DA', // Cyan
-  '#42A5F5', // Blue
-  '#AB47BC', // Purple
-  '#EF5350', // Red
-  '#FF6090', // Pink
-  '#FFCA28', // Amber
+  "#FF7043",
+  "#FFA726",
+  "#FFEE58",
+  "#66BB6A",
+  "#26C6DA",
+  "#42A5F5",
+  "#AB47BC",
+  "#EF5350",
+  "#FF6090",
+  "#FFCA28",
 ];
 
-// Layout utilities
 function rotateLayout(layout) {
   const rows = layout.length;
   const cols = layout[0].length;
-  const newLayout = Array.from({ length: cols }, () => Array(rows).fill(0));
+  const out = Array.from({ length: cols }, () => Array(rows).fill(0));
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      newLayout[c][rows - 1 - r] = layout[r][c];
+      out[c][rows - 1 - r] = layout[r][c];
     }
   }
-  return newLayout;
+  return out;
 }
 
 function flipLayout(layout) {
-  return layout.map(row => [...row].reverse());
+  return layout.map((row) => [...row].reverse());
 }
 
 function getUniqueOrientations(baseLayout) {
   const variants = [];
   const seen = new Set();
-
   let current = baseLayout;
   for (let i = 0; i < 4; i++) {
-    [current, flipLayout(current)].forEach(bits => {
+    [current, flipLayout(current)].forEach((bits) => {
       const str = JSON.stringify(bits);
       if (!seen.has(str)) {
         seen.add(str);
@@ -61,471 +56,242 @@ function getUniqueOrientations(baseLayout) {
 }
 
 const BASE_SHAPES = [
-  { name: '1x1', layout: [[1]] },
-  { name: '1x2', layout: [[1, 1]] },
-  { name: '1x3', layout: [[1, 1, 1]] },
-  { name: '1x4', layout: [[1, 1, 1, 1]] },
-  { name: '1x5', layout: [[1, 1, 1, 1, 1]] },
-  { name: '2x2', layout: [[1, 1], [1, 1]] },
-  { name: '2x3', layout: [[1, 1, 1], [1, 1, 1]] },
-  { name: '3x3', layout: [[1, 1, 1], [1, 1, 1], [1, 1, 1]] },
-  { name: 'L', layout: [[1, 0], [1, 0], [1, 1]] },
-  { name: 'Big-L', layout: [[1, 1, 1], [1, 0, 0], [1, 0, 0]] },
-  { name: 'T', layout: [[1, 1, 1], [0, 1, 0]] },
-  { name: 'S', layout: [[0, 1, 1], [1, 1, 0]] },
-  { name: 'Z', layout: [[1, 1, 0], [0, 1, 1]] },
-  { name: 'Diag', layout: [[1, 0], [0, 1]] },
+  { name: "1x1", layout: [[1]] },
+  { name: "1x2", layout: [[1, 1]] },
+  { name: "1x3", layout: [[1, 1, 1]] },
+  { name: "1x4", layout: [[1, 1, 1, 1]] },
+  { name: "1x5", layout: [[1, 1, 1, 1, 1]] },
+  { name: "2x2", layout: [[1, 1], [1, 1]] },
+  { name: "2x3", layout: [[1, 1, 1], [1, 1, 1]] },
+  { name: "3x3", layout: [[1, 1, 1], [1, 1, 1], [1, 1, 1]] },
+  { name: "L", layout: [[1, 0], [1, 0], [1, 1]] },
+  { name: "Big-L", layout: [[1, 1, 1], [1, 0, 0], [1, 0, 0]] },
+  { name: "T", layout: [[1, 1, 1], [0, 1, 0]] },
+  { name: "S", layout: [[0, 1, 1], [1, 1, 0]] },
+  { name: "Z", layout: [[1, 1, 0], [0, 1, 1]] },
+  { name: "Diag", layout: [[1, 0], [0, 1]] },
+  { name: "Angle", layout: [[1, 0], [1, 1]] },
+  { name: "C", layout: [[1, 1], [1, 0], [1, 1]] },
+  { name: "Diag3", layout: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] },
 ];
 
-const ALL_VARIANTS = [];
-BASE_SHAPES.forEach(base => {
+const SHAPES = [];
+BASE_SHAPES.forEach((base) => {
   const orientations = getUniqueOrientations(base.layout);
   orientations.forEach((layout, i) => {
-    ALL_VARIANTS.push({
+    SHAPES.push({
       name: orientations.length > 1 ? `${base.name}-${i}` : base.name,
-      layout: layout
+      layout,
     });
   });
 });
 
-// Alias for compatibility during transition if needed
-const SHAPES = ALL_VARIANTS;
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+const stageEl = $("stage");
+const gridEl = $("grid");
+const scoreEl = $("score");
+const timerEl = $("timer");
+const timerLabel = $("timerLabel");
+const piecesContainer = $("piecesContainer");
+const gameOverOverlay = $("gameOverOverlay");
+const pauseOverlay = $("pauseOverlay");
+const rulesOverlay = $("rulesOverlay");
+const recordsOverlay = $("recordsOverlay");
+const recordPopup = $("recordMessagePopup");
+const retryBtn = $("retryBtn");
+const soundBtn = $("soundBtn");
+const musicBtn = $("musicBtn");
+const opponentStat = $("opponentStat");
+const scoreStat = $("scoreStat");
+const recordMsgInput = $("recordMsgInput");
+const saveRecordBtn = $("saveRecordMsgBtn");
 
+const cells = [];
 
-// ─────────────────────────────────────────────
-// STATE
-// ─────────────────────────────────────────────
 let grid = makeEmptyGrid();
 let score = 0;
-let bestScore = parseInt(localStorage.getItem('blockPuzzleBest_v2') || '0');
+let bestScore = parseInt(localStorage.getItem("blockPuzzleBest_v2") || "0");
 let sessionStartBest = bestScore;
-let gameMode = 'libre';
+let bestScoreEver = 0;
+let gameMode = "libre";
+let duo = false;
+let duration = 60;
 let timeLeft = 0;
 let timerInterval = null;
-let timerStarted = false; // garde pour ne pas relancer le timer à chaque update Firebase
 let currentPieces = [null, null, null];
 let isGameOver = false;
+let isPaused = false;
+let resumeAfterInfo = false;
+let pendingRecord = null;
+let cellSize = 38;
+let drag = null;
+let lit = [];
 
-// Multiplayer
-let roomID = null;
+let code = null;
 let myUid = null;
 let opponentUid = null;
 let isMyTurn = true;
-let lastRoomData = null;
-let isLocalGridUpdate = false;
-
-// Drag
-let drag = null;
+let lastRoom = null;
+let startStamp = null;
+let dcTimer = null;
+let rematchSent = false;
+let rematchStarting = false;
 
 function makeEmptyGrid() {
   return Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(0));
 }
 
-// ─────────────────────────────────────────────
-// DOM
-// ─────────────────────────────────────────────
-const gridEl = document.getElementById('grid');
-const scoreEl = document.getElementById('score');
-const timerEl = document.getElementById('timer');
-const timerLabel = document.getElementById('timerLabel');
-const piecesContainer = document.getElementById('piecesContainer');
-const gameOverOverlay = document.getElementById('gameOverOverlay');
-const finalScoreEl = document.getElementById('finalScore');
-const finalBestEl = document.getElementById('finalBest');
-const endTitle = document.getElementById('endTitle');
-const retryBtn = document.getElementById('retryBtn');
-const menuBtn = document.getElementById('menuBtn');
-const menuBtn2 = document.getElementById('menuBtn2');
-const soundBtn = document.getElementById('soundBtn');
-const musicBtn = document.getElementById('musicBtn');
-const pauseBtn = document.getElementById('pauseBtn');
-const pauseOverlay = document.getElementById('pauseOverlay');
-const resumeBtn = document.getElementById('resumeBtn');
-const restartBtn = document.getElementById('restartBtn');
-const opponentHudEl = document.getElementById('opponentHud');
-const opponentNameEl = document.getElementById('opponentName');
-const opponentScoreEl = document.getElementById('opponentScore');
-
-const recordsOverlay = document.getElementById('recordsOverlay');
-const recordsClose = document.getElementById('recordsClose');
-const recordsBtn = document.getElementById('recordsBtn');
-const recPersonalScore = document.getElementById('recPersonalScore');
-const recGlobalScore = document.getElementById('recGlobalScore');
-const recStatus = document.getElementById('recStatus');
-
-// 🏆 Popup Record
-const recordMessagePopup = document.getElementById('recordMessagePopup');
-const recordMsgInput = document.getElementById('recordMsgInput');
-const saveRecordMsgBtn = document.getElementById('saveRecordMsgBtn');
-const recordCharCounter = document.getElementById('recordCharCounter');
-
-// ─────────────────────────────────────────────
-// MULTIPLAYER
-// ─────────────────────────────────────────────
-function setupMultiplayer() {
-  opponentHudEl.style.display = 'flex';
-  timerLabel.textContent = 'RESTANT';
-
-  listenToRoomChanges(roomID, (room) => {
-    if (!room || isGameOver) return;
-    lastRoomData = room;
-
-    // ── Fin de partie ──
-    if (room.state === 'finished') {
-      const won = room.winner === myUid;
-      triggerGameOver(won ? '🏆 VICTOIRE !' : '💀 DÉFAITE…');
-      return;
-    }
-
-    // ── Reconstruire la grille (Firebase renvoie parfois des objets) ──
-    if (room.grid) {
-      if (isLocalGridUpdate) {
-        isLocalGridUpdate = false;
-      } else {
-        const newGrid = makeEmptyGrid();
-        for (let r = 0; r < GRID_SIZE; r++) {
-          const rowData = room.grid[r];
-          if (rowData) {
-            for (let c = 0; c < GRID_SIZE; c++) {
-              if (rowData[c] !== undefined) newGrid[r][c] = rowData[c];
-            }
-          }
-        }
-        grid = newGrid;
-        renderGrid();
-        if (gameMode !== 'confrontation') playGameSound('bp_place');
-      }
-    }
-
-    // ── Infos adversaire ──
-    const pIds = Object.keys(room.players || {});
-    opponentUid = pIds.find(id => id !== myUid);
-    if (opponentUid) {
-      opponentNameEl.textContent = room.players[opponentUid].name;
-      opponentScoreEl.textContent = room.players[opponentUid].score || 0;
-    }
-
-    // ── Tour ──
-    isMyTurn = (room.currentTurn === myUid);
-    updateTurnUI();
-
-    // ── Pièces : s'affichent dès que currentTurn est défini (partie lancée) ──
-    // On ne conditionne PAS sur room.state === 'playing' car la room peut rester 'waiting'
-    if (room.currentTurn) {
-      const myPiecesData = room.players?.[myUid]?.pieces;
-
-      if (myPiecesData && isMyTurn) {
-        // Firebase a les pièces (format {s, c})
-        const shapes = myPiecesData.map(p => {
-          if (p === -1 || p === null) return null;
-          // Support transition: si p est un nombre, on prend une couleur par défaut
-          const sIdx = (typeof p === 'object') ? p.s : p;
-          const cIdx = (typeof p === 'object') ? p.c : 0;
-          return {
-            ...SHAPES[sIdx],
-            color: BLOCK_COLORS[cIdx],
-            shapeIndex: sIdx,
-            colorIndex: cIdx
-          };
-        });
-
-        const localIdStr = JSON.stringify(currentPieces.map(p => p ? `${p.shapeIndex}-${p.colorIndex}` : null));
-        const fbIdStr = JSON.stringify(shapes.map(p => p ? `${p.shapeIndex}-${p.colorIndex}` : null));
-
-        if (localIdStr !== fbIdStr) {
-          currentPieces = shapes;
-          renderPieces();
-          checkGameOver();
-        }
-      } else if (!myPiecesData && isMyTurn) {
-        // Pas encore de pièces en DB → spawn local
-        if (currentPieces.every(p => p === null)) {
-          spawnPieces();
-        }
-      } else if (!isMyTurn) {
-        piecesContainer.innerHTML = '<div class="waiting-turn">Tour de l\'adversaire…</div>';
-        currentPieces = [null, null, null];
-      }
-    }
-
-
-    // ── Le leader initialise quand les 2 joueurs sont là ──
-    const playerCount = Object.keys(room.players || {}).length;
-    if (room.leaderId === myUid && !room.currentTurn && opponentUid && playerCount >= 2) {
-      const p1 = Array.from({ length: 3 }, () => ({
-        s: Math.floor(Math.random() * SHAPES.length),
-        c: Math.floor(Math.random() * BLOCK_COLORS.length)
-      }));
-      const p2 = Array.from({ length: 3 }, () => ({
-        s: Math.floor(Math.random() * SHAPES.length),
-        c: Math.floor(Math.random() * BLOCK_COLORS.length)
-      }));
-      updateRoom(roomID, {
-        currentTurn: myUid,
-        grid: makeEmptyGrid(),
-        roundStep: 0,
-        [`players/${myUid}/pieces`]: p1,
-        [`players/${opponentUid}/pieces`]: p2,
-      });
-    }
-
-
-    // ── Le leader génère de nouvelles pièces quand les 2 ont joué ──
-    if (room.leaderId === myUid && (room.roundStep || 0) >= 2) {
-      generateNewPiecesForRound();
-    }
-
-    // ── Timer : lancé une seule fois dès que la partie démarre ──
-    if (room.currentTurn && !timerStarted) {
-      timerStarted = true;
-      const dur = room.duration || 600;
-      const savedKey = `blockPuzzle_timer_${roomID}`;
-      const savedTime = parseInt(localStorage.getItem(savedKey) || '0');
-      timeLeft = (savedTime > 0 && savedTime <= dur) ? savedTime : dur;
-      updateTimerDisplay();
-      startCountdown(
-        () => {
-          // Fin du temps
-          localStorage.removeItem(savedKey);
-          if (room.leaderId === myUid) {
-            const oppScore = parseInt(opponentScoreEl.textContent) || 0;
-            updateRoom(roomID, {
-              state: 'finished',
-              winner: score >= oppScore ? myUid : opponentUid,
-            });
-          }
-        },
-        () => {
-          // Chaque seconde : sauvegarde
-          localStorage.setItem(savedKey, String(timeLeft));
-        }
-      );
-    }
-
-    // ── Vérification de fin de partie (Centralisée) ──
-    // On ne vérifie que si c'est notre tour et que la partie est en cours
-    if (gameMode === 'confrontation' && isMyTurn && room.state === 'playing') {
-      checkGameOver();
-    }
-  }); // ← ferme listenToRoomChanges
-} // ← ferme setupMultiplayer
-
-function generateNewPiecesForRound() {
-  if (!roomID || !opponentUid) return;
-  const p1 = Array.from({ length: 3 }, () => ({
-    s: Math.floor(Math.random() * SHAPES.length),
-    c: Math.floor(Math.random() * BLOCK_COLORS.length)
-  }));
-  const p2 = Array.from({ length: 3 }, () => ({
-    s: Math.floor(Math.random() * SHAPES.length),
-    c: Math.floor(Math.random() * BLOCK_COLORS.length)
-  }));
-  updateRoom(roomID, {
-    [`players/${myUid}/pieces`]: p1,
-    [`players/${opponentUid}/pieces`]: p2,
-    roundStep: 0,
-  });
+function open(el) {
+  el.classList.add("open");
 }
 
+function close(el) {
+  el.classList.remove("open");
+}
+
+function randomPieces() {
+  return Array.from({ length: 3 }, () => ({
+    s: Math.floor(Math.random() * SHAPES.length),
+    c: Math.floor(Math.random() * BLOCK_COLORS.length),
+  }));
+}
+
+function makePiece(sIdx, cIdx) {
+  return {
+    ...SHAPES[sIdx],
+    color: BLOCK_COLORS[cIdx],
+    shapeIndex: sIdx,
+    colorIndex: cIdx,
+  };
+}
+
+function computeLayout() {
+  const w = stageEl.clientWidth - 24;
+  const h = stageEl.clientHeight - 20;
+  const land = false;
+  document.body.classList.toggle("land", land);
+  const pad = 16;
+  const gaps = (GRID_SIZE - 1) * CELL_GAP;
+  let cs;
+  let pc;
+  if (land) {
+    const side = 150;
+    cs = Math.min(
+      Math.floor((h - pad - gaps) / GRID_SIZE),
+      Math.floor((w - pad - gaps - side - 12) / GRID_SIZE),
+      44,
+    );
+    cs = Math.max(cs, 14);
+    const slotH = (h - 20) / 3;
+    pc = Math.max(10, Math.min(Math.round(cs * 0.72), 22, Math.floor((slotH - 24) / 4)));
+  } else {
+    const slotW = Math.min(130, (w - 20) / 3);
+    const pcMax = Math.max(10, Math.floor((slotW - 24) / 5));
+    cs = Math.min(Math.floor((w - pad - gaps) / GRID_SIZE), 44);
+    for (; cs > 14; cs--) {
+      pc = Math.min(Math.round(cs * 0.72), pcMax);
+      if (GRID_SIZE * cs + gaps + pad + 12 + (5 * pc + 32) <= h) break;
+    }
+    pc = Math.min(Math.round(cs * 0.72), pcMax);
+    root.style.setProperty("--pieces-h", 5 * pc + 32 + "px");
+  }
+  cellSize = cs;
+  root.style.setProperty("--cs", cs + "px");
+  root.style.setProperty("--piece-cell", pc + "px");
+}
+
+function buildGrid() {
+  gridEl.innerHTML = "";
+  cells.length = 0;
+  for (let r = 0; r < GRID_SIZE; r++) {
+    for (let c = 0; c < GRID_SIZE; c++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      gridEl.appendChild(cell);
+      cells.push(cell);
+    }
+  }
+}
+
+const cellAt = (r, c) => cells[r * GRID_SIZE + c];
+
+function renderGrid() {
+  if (!Array.isArray(grid)) return;
+  for (let r = 0; r < GRID_SIZE; r++) {
+    const row = grid[r];
+    for (let c = 0; c < GRID_SIZE; c++) {
+      const cell = cellAt(r, c);
+      if (cell.classList.contains("clearing")) continue;
+      const val = row ? row[c] : 0;
+      if (val) {
+        cell.classList.add("filled");
+        cell.style.setProperty("--c", val);
+      } else {
+        cell.classList.remove("filled");
+        cell.style.removeProperty("--c");
+      }
+    }
+  }
+}
 
 function renderPieces() {
-  piecesContainer.innerHTML = '';
+  piecesContainer.innerHTML = "";
   currentPieces.forEach((shape, i) => {
     piecesContainer.appendChild(createPieceSlot(i, shape));
   });
 }
 
-function updateTurnUI() {
-  const on = isMyTurn;
-  piecesContainer.style.opacity = on ? '1' : '0.5';
-  piecesContainer.style.pointerEvents = on ? 'auto' : 'none';
-}
-
-function endTurn() {
-  if (!roomID || !lastRoomData || lastRoomData.currentTurn !== myUid) return;
-
-  const nextStep = (lastRoomData.roundStep || 0) + 1;
-  const piecesData = currentPieces.map(p => (p ? { s: p.shapeIndex, c: p.colorIndex } : -1));
-
-  const updates = {
-    currentTurn: opponentUid,
-    roundStep: nextStep,
-    grid: grid,
-    [`players/${myUid}/score`]: score,
-    [`players/${myUid}/pieces`]: piecesData,
-  };
-
-  if (nextStep >= 2 && lastRoomData.leaderId === myUid) {
-    const p1 = Array.from({ length: 3 }, () => ({
-      s: Math.floor(Math.random() * SHAPES.length),
-      c: Math.floor(Math.random() * BLOCK_COLORS.length)
-    }));
-    const p2 = Array.from({ length: 3 }, () => ({
-      s: Math.floor(Math.random() * SHAPES.length),
-      c: Math.floor(Math.random() * BLOCK_COLORS.length)
-    }));
-    updates.roundStep = 0;
-    updates[`players/${myUid}/pieces`] = p1;
-    updates[`players/${opponentUid}/pieces`] = p2;
-  }
-
-  updateRoom(roomID, updates);
-
-}
-
-// ─────────────────────────────────────────────
-// GRILLE & LAYOUT
-// ─────────────────────────────────────────────
-function computeAndSetCellSize() {
-  const availH = window.innerHeight - 60 - 140 - 40;
-  const availW = window.innerWidth - 36;
-  const cs = Math.min(
-    Math.floor((availH - (GRID_SIZE - 1) * 3) / GRID_SIZE),
-    Math.floor((availW - (GRID_SIZE - 1) * 3) / GRID_SIZE),
-    44
-  );
-  document.documentElement.style.setProperty('--cs', cs + 'px');
-  document.documentElement.style.setProperty('--piece-cell', Math.round(cs * 0.72) + 'px');
-  gridEl.style.gridTemplateColumns = `repeat(${GRID_SIZE}, ${cs}px)`;
-  gridEl.style.gridTemplateRows = `repeat(${GRID_SIZE}, ${cs}px)`;
-}
-
-function buildGrid() {
-  gridEl.innerHTML = '';
-  for (let r = 0; r < GRID_SIZE; r++) {
-    for (let c = 0; c < GRID_SIZE; c++) {
-      const cell = document.createElement('div');
-      cell.className = 'cell';
-      cell.dataset.r = r;
-      cell.dataset.c = c;
-      gridEl.appendChild(cell);
-    }
-  }
-}
-
-function renderGrid() {
-  if (!grid || !Array.isArray(grid)) return;
-
-  for (let r = 0; r < GRID_SIZE; r++) {
-    const row = grid[r];
-    for (let c = 0; c < GRID_SIZE; c++) {
-      const cell = gridEl.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
-      if (!cell) continue;
-      if (cell.classList.contains('clearing')) continue; // ← ne jamais couper l'anim
-      const val = row ? row[c] : 0;
-      cell.classList.remove('clearing');
-      if (val) {
-        cell.classList.add('filled');
-        cell.style.backgroundColor = val;
-      } else {
-        cell.classList.remove('filled');
-        cell.style.backgroundColor = '';
-      }
-    }
-  }
-}
-
-// ─────────────────────────────────────────────
-// PIÈCES
-// ─────────────────────────────────────────────
 function spawnPieces() {
-  piecesContainer.innerHTML = '';
-  currentPieces = [];
-  for (let i = 0; i < 3; i++) {
-    const sIdx = Math.floor(Math.random() * SHAPES.length);
-    const cIdx = Math.floor(Math.random() * BLOCK_COLORS.length);
-    const pieceInstance = {
-      ...SHAPES[sIdx],
-      color: BLOCK_COLORS[cIdx],
-      shapeIndex: sIdx,
-      colorIndex: cIdx
-    };
-    currentPieces.push(pieceInstance);
-    piecesContainer.appendChild(createPieceSlot(i, pieceInstance));
-  }
-  // En mode confrontation, la vérification est centralisée dans setupMultiplayer
-  if (gameMode !== 'confrontation') {
-    checkGameOver();
-  }
+  currentPieces = randomPieces().map((p) => makePiece(p.s, p.c));
+  renderPieces();
+  if (!duo) checkGameOver();
 }
-
 
 function createPieceSlot(index, shape) {
-  const slot = document.createElement('div');
-  slot.className = 'piece-slot';
-  slot.dataset.slot = index;
-  if (!shape) {
-    slot.classList.add('empty');
-  } else {
-    const pieceEl = createPieceEl(shape, index);
-    slot.appendChild(pieceEl);
-  }
+  const slot = document.createElement("div");
+  slot.className = "piece-slot";
+  if (!shape) slot.classList.add("empty");
+  else slot.appendChild(createPieceEl(shape, index));
   return slot;
 }
 
 function createPieceEl(shape, index) {
-  const cols = shape.layout[0].length;
-  const rows = shape.layout.length;
-  const piece = document.createElement('div');
-  piece.className = 'piece';
-  piece.dataset.index = index;
-  piece.style.display = 'grid';
-  piece.style.gridTemplateColumns = `repeat(${cols}, var(--piece-cell))`;
-  piece.style.gridTemplateRows = `repeat(${rows}, var(--piece-cell))`;
-  piece.style.gap = '2px';
+  const piece = document.createElement("div");
+  piece.className = "piece";
+  piece.style.setProperty("--cols", shape.layout[0].length);
+  piece.style.setProperty("--rows", shape.layout.length);
+  piece.style.setProperty("--c", shape.color);
   shape.layout.forEach((row) => {
     row.forEach((val) => {
-      const b = document.createElement('div');
-      b.className = val ? 'piece-block' : 'piece-block empty-block';
-      if (val) {
-        b.style.backgroundColor = shape.color;
-        b.style.boxShadow = `inset 2px 2px 0 rgba(255,255,255,0.25), inset -1px -1px 0 rgba(0,0,0,0.2)`;
-      }
+      const b = document.createElement("div");
+      b.className = val ? "piece-block" : "piece-block empty-block";
       piece.appendChild(b);
     });
   });
-  attachDrag(piece, shape, index);
+  piece.addEventListener("pointerdown", (e) => startDrag(e, piece, shape, index));
   return piece;
 }
 
-// ─────────────────────────────────────────────
-// DRAG & DROP
-// ─────────────────────────────────────────────
-function getCellSize() {
-  const cell = gridEl.querySelector('.cell');
-  return cell ? cell.getBoundingClientRect().width : 40;
-}
-
-function getGridRect() {
+function gridRect() {
   return gridEl.getBoundingClientRect();
 }
 
+function overGrid(x, y) {
+  const rect = gridRect();
+  return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+}
+
 function createGhost(shape) {
-  const cs = getCellSize();
-  const cols = shape.layout[0].length;
-  const rows = shape.layout.length;
-  const ghost = document.createElement('div');
-  ghost.className = 'drag-ghost';
-  Object.assign(ghost.style, {
-    position: 'fixed',
-    pointerEvents: 'none',
-    zIndex: '9999',
-    display: 'grid',
-    gridTemplateColumns: `repeat(${cols}, ${cs}px)`,
-    gridTemplateRows: `repeat(${rows}, ${cs}px)`,
-    gap: '3px',
-    opacity: '0.85',
-  });
+  const ghost = document.createElement("div");
+  ghost.className = "drag-ghost";
+  ghost.style.setProperty("--cols", shape.layout[0].length);
+  ghost.style.setProperty("--rows", shape.layout.length);
+  ghost.style.setProperty("--c", shape.color);
   shape.layout.forEach((row) => {
     row.forEach((val) => {
-      const b = document.createElement('div');
-      if (val) {
-        Object.assign(b.style, {
-          backgroundColor: shape.color,
-          borderRadius: '4px',
-          boxShadow: 'inset 2px 2px 0 rgba(255,255,255,0.3), inset -1px -1px 0 rgba(0,0,0,0.25)',
-        });
-      }
+      const b = document.createElement("div");
+      if (val) b.className = "ghost-block";
       ghost.appendChild(b);
     });
   });
@@ -533,10 +299,9 @@ function createGhost(shape) {
   return ghost;
 }
 
-function snapGhostToGrid(gx, gy, shape) {
-  const rect = getGridRect();
-  const cs = getCellSize();
-  const step = cs + 3;
+function snapToGrid(gx, gy, shape) {
+  const rect = gridRect();
+  const step = cellSize + CELL_GAP;
   let lx = gx - rect.left;
   let ly = gy - rect.top;
   lx = Math.max(0, Math.min(lx, (GRID_SIZE - shape.layout[0].length) * step));
@@ -546,206 +311,98 @@ function snapGhostToGrid(gx, gy, shape) {
   return { x: rect.left + c * step, y: rect.top + r * step, r, c };
 }
 
-function attachDrag(pieceEl, shape, index) {
-  let grabX = 0, grabY = 0, active = false;
-  const slotEl = pieceEl.closest('.piece-slot'); // Récupérer le slot
-
-  const getPtr = (e) => e.type.startsWith('touch')
-    ? (e.touches[0] || e.changedTouches[0])
-    : e;
-
-  const onStart = (e) => {
-    if (isGameOver || !isMyTurn) return;
-    if (e.type === 'touchstart') e.preventDefault();
-    const ptr = getPtr(e);
-
-    // CACHER la pièce dans le menu
-    pieceEl.style.opacity = '0';
-    pieceEl.style.visibility = 'hidden'; // Pour qu'elle prenne plus de place
-
-    const rect = pieceEl.getBoundingClientRect();
-    const fx = (ptr.clientX - rect.left) / rect.width;
-    const fy = (ptr.clientY - rect.top) / rect.height;
-    const step = getCellSize() + 3;
-    grabX = fx * (shape.layout[0].length * step - 3);
-    grabY = fy * (shape.layout.length * step - 3);
-    active = true;
-    drag = { shape, index, ghost: createGhost(shape), grabX, grabY };
-    positionGhost(ptr.clientX, ptr.clientY);
+function startDrag(e, pieceEl, shape, index) {
+  if (drag || isGameOver || isPaused || !isMyTurn) return;
+  if (e.button !== undefined && e.button > 0) return;
+  e.preventDefault();
+  const rect = pieceEl.getBoundingClientRect();
+  const step = cellSize + CELL_GAP;
+  const fx = (e.clientX - rect.left) / rect.width;
+  const fy = (e.clientY - rect.top) / rect.height;
+  pieceEl.classList.add("dragging");
+  drag = {
+    shape,
+    index,
+    pieceEl,
+    pointerId: e.pointerId,
+    ghost: createGhost(shape),
+    grabX: fx * (shape.layout[0].length * step - CELL_GAP),
+    grabY: fy * (shape.layout.length * step - CELL_GAP),
   };
-
-  const onMove = (e) => {
-    if (!active || !drag) return;
-    if (e.type === 'touchmove') e.preventDefault();
-    const ptr = getPtr(e);
-    positionGhost(ptr.clientX, ptr.clientY);
-
-    // Ajouter effet visuel sur le ghost selon la validité
-    const rect = getGridRect();
-    const overGrid = ptr.clientX >= rect.left && ptr.clientX <= rect.right &&
-      ptr.clientY >= rect.top && ptr.clientY <= rect.bottom;
-
-    if (overGrid) {
-      const { r, c } = snapGhostToGrid(ptr.clientX - drag.grabX, ptr.clientY - drag.grabY, shape);
-      const valid = canPlace(r, c, shape);
-      if (!valid) {
-        drag.ghost.classList.add('invalid-ghost');
-      } else {
-        drag.ghost.classList.remove('invalid-ghost');
-      }
-    } else {
-      drag.ghost.classList.remove('invalid-ghost');
-    }
-  };
-
-  const onEnd = async (e) => {
-    if (!active || !drag) return;
-    if (e.type === 'touchend') e.preventDefault();
-    const ptr = getPtr(e);
-
-    // Vérifier si on est dans la grille
-    const rect = getGridRect();
-    const isInGrid = ptr.clientX >= rect.left && ptr.clientX <= rect.right &&
-      ptr.clientY >= rect.top && ptr.clientY <= rect.bottom;
-
-    let placed = false;
-
-    if (isInGrid) {
-      const { r, c } = snapGhostToGrid(ptr.clientX - drag.grabX, ptr.clientY - drag.grabY, shape);
-      placed = await tryPlace(r, c, shape, index);
-    }
-
-    // Nettoyer le ghost
-    if (drag.ghost) {
-      drag.ghost.remove();
-    }
-    drag = null;
-    active = false;
-
-    if (placed) {
-      if (slotEl && slotEl.parentNode) {
-        slotEl.classList.add('empty');
-      }
-      if (pieceEl && pieceEl.parentNode) {
-        pieceEl.remove();
-      }
-
-      if (gameMode === 'confrontation') {
-        endTurn();
-      }
-
-    } else {
-      if (pieceEl && pieceEl.parentNode) {
-        pieceEl.style.opacity = '1';
-        pieceEl.style.visibility = 'visible';
-        pieceEl.style.filter = '';
-      }
-    }
-
-    clearHighlight();
-  };
-
-  pieceEl.addEventListener('mousedown', onStart);
-  pieceEl.addEventListener('touchstart', onStart, { passive: false });
-  window.addEventListener('mousemove', onMove);
-  window.addEventListener('mouseup', onEnd);
-  window.addEventListener('touchmove', onMove, { passive: false });
-  window.addEventListener('touchend', onEnd, { passive: false });
+  positionGhost(e.clientX, e.clientY);
 }
 
 function positionGhost(cx, cy) {
   if (!drag) return;
-  const rect = getGridRect();
-  const overGrid = cx >= rect.left && cx <= rect.right && cy >= rect.top && cy <= rect.bottom;
-  if (overGrid) {
-    const { x, y, r, c } = snapGhostToGrid(cx - drag.grabX, cy - drag.grabY, drag.shape);
-    drag.ghost.style.left = x + 'px';
-    drag.ghost.style.top = y + 'px';
-    highlightCells(r, c, drag.shape, canPlace(r, c, drag.shape));
+  if (overGrid(cx, cy)) {
+    const { x, y, r, c } = snapToGrid(cx - drag.grabX, cy - drag.grabY, drag.shape);
+    drag.ghost.style.left = x + "px";
+    drag.ghost.style.top = y + "px";
+    const valid = canPlace(r, c, drag.shape);
+    highlightCells(r, c, drag.shape, valid);
+    drag.ghost.classList.toggle("invalid-ghost", !valid);
   } else {
-    drag.ghost.style.left = (cx - drag.grabX) + 'px';
-    drag.ghost.style.top = (cy - drag.grabY) + 'px';
+    drag.ghost.style.left = cx - drag.grabX + "px";
+    drag.ghost.style.top = cy - drag.grabY + "px";
     clearHighlight();
+    drag.ghost.classList.remove("invalid-ghost");
   }
 }
 
 function clearHighlight() {
-  // Enlever tous les highlights
-  gridEl.querySelectorAll('.cell[data-highlighted]').forEach(cell => {
-    if (cell.dataset.highlighted === 'conflict') {
-      cell.classList.remove('conflict');
-    }
-
-    // On ne touche PAS au background des cellules remplies
-    if (!cell.classList.contains('filled')) {
-      cell.style.backgroundColor = '';
-    }
-
-    delete cell.dataset.highlighted;
-  });
+  lit.forEach((cell) => cell.classList.remove("hl-valid", "hl-invalid", "conflict"));
+  lit = [];
 }
 
 function highlightCells(r, c, shape, valid) {
   clearHighlight();
-
   shape.layout.forEach((row, ri) => {
     row.forEach((val, ci) => {
       if (!val) return;
-
       const nr = r + ri;
       const nc = c + ci;
-      const cell = gridEl.querySelector(`.cell[data-r="${nr}"][data-c="${nc}"]`);
-      if (!cell) return;
-
-      if (cell.classList.contains('filled')) {
-        // Cellule déjà occupée - highlight rouge
-        cell.classList.add('conflict');
-        cell.dataset.highlighted = 'conflict';
-      } else if (!valid) {
-        // Hors limites ou autre raison - highlight rouge/orange
-        cell.style.backgroundColor = 'rgba(255, 100, 100, 0.4)';
-        cell.dataset.highlighted = 'invalid';
-      } else {
-        // Placement valide - highlight vert
-        cell.style.backgroundColor = 'rgba(100, 255, 100, 0.2)';
-        cell.dataset.highlighted = 'valid';
-      }
+      if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE) return;
+      const cell = cellAt(nr, nc);
+      if (cell.classList.contains("filled")) cell.classList.add("conflict");
+      else cell.classList.add(valid ? "hl-valid" : "hl-invalid");
+      lit.push(cell);
     });
   });
+}
 
-  // Ghost
-  if (drag && drag.ghost) {
-    if (valid && !hasConflicts(r, c, shape)) {
-      drag.ghost.classList.remove('invalid-ghost');
-    } else {
-      drag.ghost.classList.add('invalid-ghost');
-    }
+async function endDrag(e) {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const d = drag;
+  drag = null;
+  let placed = false;
+  if (e.type !== "pointercancel" && overGrid(e.clientX, e.clientY)) {
+    const { r, c } = snapToGrid(e.clientX - d.grabX, e.clientY - d.grabY, d.shape);
+    placed = await tryPlace(r, c, d.shape, d.index);
+  }
+  d.ghost.remove();
+  clearHighlight();
+  if (placed) {
+    const slot = d.pieceEl.closest(".piece-slot");
+    if (slot) slot.classList.add("empty");
+    d.pieceEl.remove();
+    if (duo) endTurn();
+  } else {
+    d.pieceEl.classList.remove("dragging");
   }
 }
 
+window.addEventListener("pointermove", (e) => {
+  if (drag && e.pointerId === drag.pointerId) positionGhost(e.clientX, e.clientY);
+});
+window.addEventListener("pointerup", endDrag);
+window.addEventListener("pointercancel", endDrag);
 
-// Nouvelle fonction pour vérifier les conflits
-function hasConflicts(r, c, shape) {
-  for (let ri = 0; ri < shape.layout.length; ri++) {
-    for (let ci = 0; ci < shape.layout[ri].length; ci++) {
-      if (!shape.layout[ri][ci]) continue;
-      const nr = r + ri;
-      const nc = c + ci;
-      if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE) return true;
-      if (grid[nr] && grid[nr][nc] !== 0) return true;
-    }
-  }
-  return false;
-}
-
-// ─────────────────────────────────────────────
-// LOGIQUE DE JEU
-// ─────────────────────────────────────────────
 function canPlace(r, c, shape) {
   for (let ri = 0; ri < shape.layout.length; ri++) {
     for (let ci = 0; ci < shape.layout[ri].length; ci++) {
       if (!shape.layout[ri][ci]) continue;
-      const nr = r + ri, nc = c + ci;
+      const nr = r + ri;
+      const nc = c + ci;
       if (nr < 0 || nr >= GRID_SIZE || nc < 0 || nc >= GRID_SIZE || grid[nr][nc] !== 0) return false;
     }
   }
@@ -754,88 +411,72 @@ function canPlace(r, c, shape) {
 
 async function tryPlace(r, c, shape, index) {
   if (!canPlace(r, c, shape)) return false;
+  if (!duo) playGameSound("bp_place");
 
-  if (gameMode !== 'confrontation') playGameSound('bp_place');
-
-  // Ajouter la pièce
   shape.layout.forEach((row, ri) => {
     row.forEach((val, ci) => {
       if (val) grid[r + ri][c + ci] = shape.color;
     });
   });
 
-  // Mettre à jour le score
   score += shape.layout.flat().filter(Boolean).length * 10;
-
-  // Afficher la pièce posée
   renderGrid();
 
-  // Vérifier les lignes complètes - ATTENDRE que l'animation finisse
-  const cleared = await clearLines();
-
-  if (cleared > 0) {
-    score += (cleared * 100 * cleared) + (cleared >= 2 ? 150 : 0);
-  }
+  const cleared = clearLines();
+  if (cleared > 0) score += cleared * 100 * cleared + (cleared >= 2 ? 150 : 0);
 
   updateScore();
-
-  // Marquer la pièce comme utilisée
   currentPieces[index] = null;
 
-  // Vérifier si toutes les pièces sont posées
-  if (currentPieces.every(p => p === null)) {
-    setTimeout(() => {
-      spawnPieces();
-    }, 100);
-  } else {
-    // En mode confrontation, la vérification est centralisée dans setupMultiplayer
-    if (gameMode !== 'confrontation') {
-      checkGameOver();
-    }
+  if (currentPieces.every((p) => p === null)) {
+    if (!duo) setTimeout(spawnPieces, 100);
+  } else if (!duo) {
+    checkGameOver();
   }
-
   return true;
 }
 
 function clearLines() {
-  const rowsToClear = [], colsToClear = [];
-  for (let r = 0; r < GRID_SIZE; r++) if (grid[r].every(v => v !== 0)) rowsToClear.push(r);
-  for (let c = 0; c < GRID_SIZE; c++) if (grid.every(row => row[c] !== 0)) colsToClear.push(c);
-  if (!rowsToClear.length && !colsToClear.length) return 0;
+  const rows = [];
+  const cols = [];
+  for (let r = 0; r < GRID_SIZE; r++) if (grid[r].every((v) => v !== 0)) rows.push(r);
+  for (let c = 0; c < GRID_SIZE; c++) if (grid.every((row) => row[c] !== 0)) cols.push(c);
+  if (!rows.length && !cols.length) return 0;
 
-  // Collecter sans doublons
-  const seen = new Set(), clearingCells = [];
-  const addCell = (r, c) => {
-    const key = `${r},${c}`; if (seen.has(key)) return; seen.add(key);
-    const cell = gridEl.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
-    if (cell) { cell.classList.add('clearing'); clearingCells.push(cell); }
+  const seen = new Set();
+  const clearing = [];
+  const add = (r, c) => {
+    const key = `${r},${c}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const cell = cellAt(r, c);
+    cell.classList.add("clearing");
+    clearing.push(cell);
   };
-  rowsToClear.forEach(r => { for (let c = 0; c < GRID_SIZE; c++) addCell(r, c); });
-  colsToClear.forEach(c => { for (let r = 0; r < GRID_SIZE; r++) addCell(r, c); });
+  rows.forEach((r) => { for (let c = 0; c < GRID_SIZE; c++) add(r, c); });
+  cols.forEach((c) => { for (let r = 0; r < GRID_SIZE; r++) add(r, c); });
 
-  // Vider la grille mémoire immédiatement
-  rowsToClear.forEach(r => { grid[r] = Array(GRID_SIZE).fill(0); });
-  colsToClear.forEach(c => { for (let r = 0; r < GRID_SIZE; r++) grid[r][c] = 0; });
+  rows.forEach((r) => { grid[r] = Array(GRID_SIZE).fill(0); });
+  cols.forEach((c) => { for (let r = 0; r < GRID_SIZE; r++) grid[r][c] = 0; });
 
-  // Nettoyer visuellement APRÈS l'animation, SANS appeler renderGrid
   setTimeout(() => {
-    clearingCells.forEach(cell => {
-      cell.classList.remove('clearing', 'filled');
-      cell.style.backgroundColor = '';
+    clearing.forEach((cell) => {
+      cell.classList.remove("clearing", "filled");
+      cell.style.removeProperty("--c");
     });
   }, 400);
 
-  const cleared = rowsToClear.length + colsToClear.length;
-  if (gameMode !== 'confrontation') {
-    if (cleared === 1) playGameSound('bp_clear1');
-    else if (cleared > 1) playGameSound('bp_clear_multi');
+  const n = rows.length + cols.length;
+  if (!duo) {
+    if (n === 1) playGameSound("bp_clear1");
+    else if (n > 1) playGameSound("bp_clear_multi");
   }
-  return cleared;
+  return n;
 }
 
 function checkGameOver() {
-  if (currentPieces.every(s => s === null)) return;
-  const canMove = currentPieces.some(shape => {
+  if (isGameOver || currentPieces.every((s) => s === null)) return;
+  const canMove = currentPieces.some((shape) => {
     if (!shape) return false;
     for (let r = 0; r <= GRID_SIZE - shape.layout.length; r++) {
       for (let c = 0; c <= GRID_SIZE - shape.layout[0].length; c++) {
@@ -844,391 +485,550 @@ function checkGameOver() {
     }
     return false;
   });
-  if (!canMove) {
-    if (gameMode === 'confrontation') updateRoom(roomID, { state: 'finished', winner: opponentUid });
-    else triggerGameOver('Plus de mouvements !');
-  }
+  if (canMove) return;
+  if (duo) Net.write(code, { state: "finished", winner: opponentUid });
+  else triggerGameOver("Plus de mouvements !", "🧱", false);
 }
 
 function updateScore() {
   scoreEl.textContent = score;
   if (score > bestScore) {
     bestScore = score;
-    localStorage.setItem('blockPuzzleBest_v2', bestScore);
+    localStorage.setItem("blockPuzzleBest_v2", bestScore);
   }
 }
 
-async function triggerGameOver(reason) {
+async function triggerGameOver(title, emoji, won) {
   if (isGameOver) return;
   isGameOver = true;
-
-  const beatPersonalBestFree = score > sessionStartBest && gameMode === 'libre';
-
-  if (gameMode !== 'confrontation') {
-    stopBpMusic();
-    playGameSound('bp_gameover');
-  }
   clearInterval(timerInterval);
   timerInterval = null;
-  if (roomID) localStorage.removeItem(`blockPuzzle_timer_${roomID}`);
+  clearTimeout(dcTimer);
+  close(pauseOverlay);
 
-  let $isOnline = await checkRealConnection();
-  let isGlobalScoreBroken = false;
+  const beatPersonalBestFree = score > sessionStartBest && gameMode === "libre";
 
-  if (score > (best_score_ever || 0) && $isOnline && gameMode !== 'confrontation') {
-    isGlobalScoreBroken = true;
-    best_score_ever = score;
+  if (!duo) {
+    stopBpMusic();
+    playGameSound("bp_gameover");
+  }
+
+  const online = await checkRealConnection();
+  let worldBroken = false;
+  if (!duo && online && score > (bestScoreEver || 0)) {
+    worldBroken = true;
+    bestScoreEver = score;
   }
 
   checkDailyChallenge({
-    gameId: 'block-puzzle',
+    gameId: "block-puzzle",
     score,
-    mode: gameMode === 'libre' ? 'free'
-      : gameMode === 'defi' ? `challenge_${parseInt(new URLSearchParams(window.location.search).get('duration') || '60')}s`
+    mode: gameMode === "libre"
+      ? "free"
+      : gameMode === "defi"
+        ? `challenge_${duration}s`
         : gameMode,
-    beatWorldRecordScore: isGlobalScoreBroken,
+    beatWorldRecordScore: worldBroken,
     beatPersonalBest: beatPersonalBestFree,
-    wonDuo: gameMode === 'confrontation' && reason.includes('VICTOIRE'),
+    wonDuo: duo && won,
   });
 
+  $("goEmoji").textContent = emoji;
+  $("endTitle").textContent = title;
+  $("finalScore").textContent = score;
+  $("finalBest").textContent = bestScore;
 
-  endTitle.textContent = reason;
-  finalScoreEl.textContent = score;
-  finalBestEl.textContent = bestScore;
+  if (duo) refreshRematchUI();
 
-  // En mode confrontation, ajouter le bouton "Revanche"
-  if (gameMode === 'confrontation' && roomID) {
-    // Modifier le bouton Rejouer pour demander une revanche
-    retryBtn.textContent = 'DEMANDER REVANCHE';
-    retryBtn.disabled = false;
-
-    // Vérifier si l'autre joueur a déjà demandé
-    if (lastRoomData?.rematch?.[opponentUid]) {
-      retryBtn.textContent = 'REVANCHE ACCEPTÉE';
-      retryBtn.disabled = true;
-      // Lancer directement la revanche
-      startRematch();
-    }
-
-    // Écouter les changements de rematch
-    listenToRematchStatus();
-  }
-
-  if (window.pendingRecordData) {
-    recordMessagePopup.style.display = 'flex';
-    recordMsgInput.value = '';
-    recordCharCounter.textContent = '0/50';
+  if (worldBroken && score > 0) {
+    pendingRecord = { score };
+    recordMsgInput.value = "";
+    $("recordCharCounter").textContent = `0/${MESSAGE_MAX}`;
+    saveRecordBtn.disabled = false;
+    saveRecordBtn.textContent = "Sauvegarder";
+    open(recordPopup);
     setTimeout(() => recordMsgInput.focus(), 100);
   } else {
-    gameOverOverlay.style.display = 'flex';
+    open(gameOverOverlay);
   }
 }
 
-async function requestRematch() {
-  if (!roomID || !opponentUid) return;
-
-  await updateRoom(roomID, {
-    [`rematch/${myUid}`]: true
-  });
-
-  retryBtn.textContent = 'EN ATTENTE...';
-  retryBtn.disabled = true;
-}
-
-function listenToRematchStatus() {
-  if (!roomID) return;
-
-  // Important : utiliser une référence unique pour éviter les boucles
-  const rematchListener = listenToRoomChanges(roomID, (room) => {
-    if (!room) return;
-
-    const opponentRematch = room.rematch?.[opponentUid];
-    const myRematch = room.rematch?.[myUid];
-
-    if (opponentRematch && myRematch) {
-      // Les deux veulent rejouer → on lance direct !
-      startRematch();
-    } else if (opponentRematch && !myRematch) {
-      // L'adversaire a demandé
-      retryBtn.textContent = 'ACCEPTER REVANCHE';
-      retryBtn.disabled = false;
-    }
-  });
-}
-
-async function startRematch() {
-  if (!roomID) return;
-
-  // Réinitialiser la partie
-  grid = makeEmptyGrid();
-  score = 0;
-  currentPieces = [null, null, null];
-  isGameOver = false;
-  timerStarted = false;
-
-  // Générer nouvelles pièces
-  const p1 = Array.from({ length: 3 }, () => ({
-    s: Math.floor(Math.random() * SHAPES.length),
-    c: Math.floor(Math.random() * BLOCK_COLORS.length)
-  }));
-  const p2 = Array.from({ length: 3 }, () => ({
-    s: Math.floor(Math.random() * SHAPES.length),
-    c: Math.floor(Math.random() * BLOCK_COLORS.length)
-  }));
-
-  // Mettre à jour Firebase
-  await updateRoom(roomID, {
-    grid: makeEmptyGrid(),
-    currentTurn: myUid, // Le leader commence
-    roundStep: 0,
-    rematch: null, // Effacer les demandes
-    state: 'playing',
-    winner: null,
-    [`players/${myUid}/score`]: 0,
-    [`players/${myUid}/pieces`]: p1,
-    [`players/${opponentUid}/score`]: 0,
-    [`players/${opponentUid}/pieces`]: p2,
-  });
-
-  // Cacher l'overlay
-  gameOverOverlay.style.display = 'none';
-
-  // Re-rendre
-  renderGrid();
-  updateScore();
-}
-
-// ─────────────────────────────────────────────
-// SOLO SETUP
-// ─────────────────────────────────────────────
-function setupSinglePlayer(duration) {
-  if (gameMode === 'defi') {
-    timeLeft = duration;
-    timerLabel.textContent = 'RESTANT';
-    updateTimerDisplay();
-    startCountdown(() => triggerGameOver('⏱️ Temps écoulé !'));
-  } else {
-    timeLeft = 0;
-    timerLabel.textContent = 'TEMPS';
-    updateTimerDisplay();
-    startChrono();
+function parseWorld(raw) {
+  if (raw && typeof raw === "object") {
+    return { value: Number(raw.value) || 0, message: typeof raw.message === "string" ? raw.message.slice(0, MESSAGE_MAX) : "" };
   }
-  spawnPieces();
+  return { value: Number(raw) || 0, message: "" };
 }
 
-// ─────────────────────────────────────────────
-// TIMERS
-// ─────────────────────────────────────────────
-function startChrono() {
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => { timeLeft++; updateTimerDisplay(); }, 1000);
-}
-
-function startCountdown(onEnd, onTick) {
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    updateTimerDisplay();
-    if (onTick) onTick();
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      if (onEnd) onEnd();
+async function saveWorldRecord() {
+  if (!pendingRecord || saveRecordBtn.disabled) return;
+  const rec = pendingRecord;
+  saveRecordBtn.disabled = true;
+  saveRecordBtn.textContent = "Enregistrement...";
+  try {
+    const cur = parseWorld(await getFirebaseRecordData("block_puzzle", "score"));
+    if (rec.score > cur.value) {
+      await setFirebaseLeaderboard("block_puzzle", "score", {
+        value: rec.score,
+        message: recordMsgInput.value.trim().slice(0, MESSAGE_MAX),
+        timestamp: Date.now(),
+      });
     }
-  }, 1000);
+  } catch { }
+  pendingRecord = null;
+  close(recordPopup);
+  open(gameOverOverlay);
+}
+
+async function fillRecords() {
+  $("recPersonalScore").textContent = bestScore;
+  const status = $("recStatus");
+  const valueEl = $("recGlobalScore");
+  const card = valueEl.closest(".record-card");
+  status.textContent = "Synchronisation...";
+  try {
+    if (await checkRealConnection()) {
+      const rec = parseWorld(await getFirebaseRecordData("block_puzzle", "score"));
+      valueEl.textContent = rec.value;
+      card.querySelectorAll(".rc-message").forEach((m) => m.remove());
+      if (rec.message) {
+        const m = document.createElement("span");
+        m.className = "rc-message";
+        m.textContent = `« ${rec.message} »`;
+        card.appendChild(m);
+      }
+      status.textContent = "À jour (Cloud)";
+    } else {
+      valueEl.textContent = bestScoreEver || 0;
+      status.textContent = "Hors ligne (dernier record connu)";
+    }
+  } catch {
+    status.textContent = "Erreur de connexion";
+  }
 }
 
 function updateTimerDisplay() {
   const abs = Math.abs(timeLeft);
-  const m = Math.floor(abs / 60).toString().padStart(2, '0');
-  const s = (abs % 60).toString().padStart(2, '0');
+  const m = Math.floor(abs / 60).toString().padStart(2, "0");
+  const s = (abs % 60).toString().padStart(2, "0");
   timerEl.textContent = `${m}:${s}`;
-  if (gameMode === 'defi' && timeLeft <= 10 && timeLeft > 0) {
-    timerEl.style.color = '#EF5350';
-    timerEl.style.animation = 'pulse 0.5s ease-in-out infinite alternate';
+  timerEl.classList.toggle("urgent", gameMode === "defi" && timeLeft <= 10 && timeLeft > 0);
+}
+
+function startChrono() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft++;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function startCountdown(onEnd) {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      onEnd();
+    }
+  }, 1000);
+}
+
+function runSoloClock() {
+  if (gameMode === "defi") startCountdown(() => triggerGameOver("Temps écoulé !", "⏱️", false));
+  else startChrono();
+}
+
+function setupSinglePlayer() {
+  if (gameMode === "defi") {
+    timeLeft = duration;
+    timerLabel.textContent = "Restant";
   } else {
-    timerEl.style.color = '';
-    timerEl.style.animation = '';
+    timeLeft = 0;
+    timerLabel.textContent = "Temps";
+  }
+  updateTimerDisplay();
+  runSoloClock();
+  spawnPieces();
+}
+
+function pauseGame() {
+  if (isPaused || isGameOver) return;
+  isPaused = true;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  stopBpMusic();
+}
+
+function resumeGame() {
+  if (!isPaused) return;
+  isPaused = false;
+  startBpMusic();
+  runSoloClock();
+}
+
+function setPauseMenu(openIt) {
+  if (openIt === pauseOverlay.classList.contains("open")) return;
+  pauseOverlay.classList.toggle("open", openIt);
+  if (duo) return;
+  if (openIt) pauseGame();
+  else resumeGame();
+}
+
+const infoOpen = () => rulesOverlay.classList.contains("open") || recordsOverlay.classList.contains("open");
+
+function openInfo(el) {
+  if (!duo && !isPaused && !isGameOver) {
+    pauseGame();
+    resumeAfterInfo = true;
+  }
+  open(el);
+}
+
+function closeInfo() {
+  close(rulesOverlay);
+  close(recordsOverlay);
+  if (resumeAfterInfo) {
+    resumeAfterInfo = false;
+    resumeGame();
   }
 }
 
-// ─────────────────────────────────────────────
-// ÉVÉNEMENTS
-// ─────────────────────────────────────────────
+async function leaveToMenu() {
+  if (duo && code) {
+    try { await Net.close(code); } catch { }
+  }
+  window.location.href = "./index.html";
+}
+
 function setupEventListeners() {
-  retryBtn?.addEventListener('click', () => {
-    if (gameMode === 'confrontation' && roomID) {
-      // En mode confrontation, demander une revanche
-      requestRematch();
-    } else {
-      // Mode solo : reload direct
-      window.location.reload();
-    }
+  retryBtn.addEventListener("click", () => {
+    if (duo) requestRematch();
+    else window.location.reload();
+  });
+  $("restartBtn").addEventListener("click", () => window.location.reload());
+  $("resumeBtn").addEventListener("click", () => setPauseMenu(false));
+  $("pauseBtn").addEventListener("click", () => setPauseMenu(!pauseOverlay.classList.contains("open")));
+  $("menuBtn").addEventListener("click", leaveToMenu);
+  $("menuBtn2").addEventListener("click", leaveToMenu);
+  $("backBtn").addEventListener("click", (e) => {
+    if (!duo) return;
+    e.preventDefault();
+    leaveToMenu();
   });
 
-  restartBtn?.addEventListener('click', () => {
-    if (roomID) {
-      deleteRoom(roomID);
-      localStorage.removeItem(`blockPuzzle_timer_${roomID}`);
-    }
-    window.location.reload();
+  $("rulesBtn").addEventListener("click", () => openInfo(rulesOverlay));
+  $("rulesClose").addEventListener("click", closeInfo);
+  $("recordsBtn").addEventListener("click", () => {
+    openInfo(recordsOverlay);
+    fillRecords();
   });
-
-  [menuBtn, menuBtn2].forEach(b => b?.addEventListener('click', () => {
-    if (roomID) {
-      deleteRoom(roomID);
-      localStorage.removeItem(`blockPuzzle_timer_${roomID}`);
-    }
-    window.location.href = 'index.html';
+  $("recordsClose").addEventListener("click", closeInfo);
+  [rulesOverlay, recordsOverlay].forEach((o) => o.addEventListener("click", (e) => {
+    if (e.target === o) closeInfo();
   }));
 
-  pauseBtn?.addEventListener('click', togglePause);
-  resumeBtn?.addEventListener('click', togglePause);
+  saveRecordBtn.addEventListener("click", saveWorldRecord);
+  recordMsgInput.addEventListener("input", () => {
+    $("recordCharCounter").textContent = `${recordMsgInput.value.length}/${MESSAGE_MAX}`;
+  });
+  recordMsgInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") saveWorldRecord();
+  });
 
-  recordsBtn?.addEventListener('click', async () => {
-    const opening = recordsOverlay.style.display !== 'flex';
-    recordsOverlay.style.display = opening ? 'flex' : 'none';
+  soundBtn.addEventListener("click", () => soundBtn.classList.toggle("active", toggleSound()));
+  musicBtn.addEventListener("click", () => musicBtn.classList.toggle("active", toggleBpMusic()));
 
-    if (opening) {
-      recPersonalScore.textContent = bestScore;
-      recStatus.textContent = "Synchronisation...";
-      try {
-        let isOnline = await checkRealConnection();
-        if (isOnline) {
-          const scoreData = await getFirebaseRecordData("block_puzzle", "score");
-          const scoreVal = (scoreData && typeof scoreData === 'object') ? (scoreData.value || 0) : (scoreData || 0);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (e.target.closest && e.target.closest("input, textarea")) return;
+    e.preventDefault();
+    if (e.repeat || isGameOver || infoOpen() || recordPopup.classList.contains("open")) return;
+    setPauseMenu(!pauseOverlay.classList.contains("open"));
+  });
 
-          recGlobalScore.textContent = scoreVal;
+  window.addEventListener("resize", () => {
+    computeLayout();
+    renderGrid();
+  });
+}
 
-          // Message Handling
-          const scoreCard = recGlobalScore.closest('.record-card');
-          scoreCard.querySelectorAll('.rc-message').forEach(m => m.remove());
+function updateTurnUI() {
+  piecesContainer.classList.toggle("locked", !isMyTurn);
+  scoreStat.classList.toggle("active-turn", isMyTurn);
+  opponentStat.classList.toggle("active-turn", !isMyTurn);
+}
 
-          if (scoreData?.message) {
-            const m = document.createElement('span');
-            m.className = 'rc-message';
-            m.textContent = `« ${scoreData.message} »`;
-            scoreCard.appendChild(m);
-          }
+function endTurn() {
+  if (!code || !lastRoom || lastRoom.currentTurn !== myUid) return;
+  const nextStep = (lastRoom.roundStep || 0) + 1;
+  const updates = {
+    currentTurn: opponentUid,
+    roundStep: nextStep,
+    grid,
+    [`players/${myUid}/score`]: score,
+    [`players/${myUid}/pieces`]: currentPieces.map((p) => (p ? { s: p.shapeIndex, c: p.colorIndex } : -1)),
+  };
+  if (nextStep >= 2 && lastRoom.leaderId === myUid) {
+    updates.roundStep = 0;
+    updates[`players/${myUid}/pieces`] = randomPieces();
+    updates[`players/${opponentUid}/pieces`] = randomPieces();
+  }
+  Net.write(code, updates);
+}
 
-          recStatus.textContent = "À jour (Cloud)";
-        } else {
-          recStatus.textContent = "Hors ligne (Records locaux)";
-          recGlobalScore.textContent = best_score_ever || 0;
-        }
-      } catch (e) {
-        console.error("Firebase records error:", e);
-        recStatus.textContent = "Erreur de connexion";
-      }
+function startDuoClock() {
+  clearInterval(timerInterval);
+  const tick = () => {
+    const dur = lastRoom?.duration || Net.DURATION;
+    timeLeft = Math.max(0, Math.ceil(dur - (Net.now() - startStamp) / 1000));
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      finishByTime();
     }
-  });
+  };
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
 
-  recordsClose?.addEventListener('click', () => {
-    recordsOverlay.style.display = 'none';
-  });
+function finishByTime() {
+  const r = lastRoom;
+  if (!r || r.state !== "playing" || isGameOver) return;
+  const ids = Object.keys(r.players || {});
+  const scoreOf = (id) => r.players[id]?.score || 0;
+  let winner = r.leaderId;
+  const other = ids.find((id) => id !== r.leaderId);
+  if (other && scoreOf(other) > scoreOf(r.leaderId)) winner = other;
+  Net.write(code, { state: "finished", winner });
+}
 
-  recordsOverlay?.addEventListener('click', (e) => {
-    if (e.target === recordsOverlay) recordsOverlay.style.display = 'none';
-  });
+function endDuoAbandon() {
+  triggerGameOver("Adversaire parti", "🏆", true);
+}
 
-  // 🏆 Popup Record Events
-  saveRecordMsgBtn.addEventListener('click', async () => {
-    const message = recordMsgInput.value.trim().substring(0, 50);
-    const data = window.pendingRecordData;
-    if (!data) return;
+function refreshRematchUI() {
+  const r = lastRoom;
+  if (!r) {
+    retryBtn.textContent = "Adversaire parti";
+    retryBtn.disabled = true;
+    return;
+  }
+  const mine = !!r.rematch?.[myUid];
+  const theirs = !!(opponentUid && r.rematch?.[opponentUid]);
+  if (mine) {
+    retryBtn.textContent = "En attente…";
+    retryBtn.disabled = true;
+  } else if (theirs) {
+    retryBtn.textContent = "Accepter la revanche";
+    retryBtn.disabled = false;
+  } else {
+    retryBtn.textContent = "Demander la revanche";
+    retryBtn.disabled = false;
+  }
+}
 
-    saveRecordMsgBtn.disabled = true;
-    saveRecordMsgBtn.textContent = 'Enregistrement...';
+async function requestRematch() {
+  if (!code || !opponentUid) return;
+  retryBtn.textContent = "En attente…";
+  retryBtn.disabled = true;
+  await Net.write(code, { [`rematch/${myUid}`]: true });
+}
 
-    try {
-      if (data.isScoreBroken) {
-        await setFirebaseLeaderboard("block_puzzle", "score", {
-          value: data.score,
-          message: message,
-          timestamp: Date.now()
+function resetLocal() {
+  grid = makeEmptyGrid();
+  score = 0;
+  currentPieces = [null, null, null];
+  isGameOver = false;
+  startStamp = null;
+  rematchStarting = false;
+  close(gameOverOverlay);
+  scoreEl.textContent = "0";
+  opponentStat.querySelector(".score-value").textContent = "0";
+  renderGrid();
+  renderPieces();
+}
+
+function onRoom(room) {
+  if (!room) {
+    if (!isGameOver) endDuoAbandon();
+    else {
+      lastRoom = null;
+      refreshRematchUI();
+    }
+    return;
+  }
+  lastRoom = room;
+
+  const pIds = Object.keys(room.players || {});
+  opponentUid = pIds.find((id) => id !== myUid) || null;
+  const opp = opponentUid ? room.players[opponentUid] : null;
+  if (opp) {
+    $("opponentName").textContent = opp.name;
+    $("opponentScore").textContent = opp.score || 0;
+  }
+
+  if (opp && opp.connected === false && !isGameOver) {
+    if (!dcTimer) {
+      dcTimer = setTimeout(() => {
+        dcTimer = null;
+        const o = lastRoom?.players?.[opponentUid];
+        if (o && o.connected === false && !isGameOver) Net.write(code, { state: "finished", winner: myUid });
+      }, 10000);
+    }
+  } else {
+    clearTimeout(dcTimer);
+    dcTimer = null;
+  }
+
+  if (room.state === "finished") {
+    if (!isGameOver) {
+      const won = room.winner === myUid;
+      triggerGameOver(won ? "VICTOIRE !" : "DÉFAITE…", won ? "🏆" : "💀", won);
+    } else {
+      refreshRematchUI();
+      const both = room.rematch?.[myUid] && opponentUid && room.rematch?.[opponentUid];
+      if (both && room.leaderId === myUid && !rematchStarting) {
+        rematchStarting = true;
+        Net.write(code, {
+          grid: makeEmptyGrid(),
+          currentTurn: myUid,
+          roundStep: 0,
+          rematch: null,
+          state: "playing",
+          winner: null,
+          startTime: Net.now(),
+          [`players/${myUid}/score`]: 0,
+          [`players/${myUid}/pieces`]: randomPieces(),
+          [`players/${opponentUid}/score`]: 0,
+          [`players/${opponentUid}/pieces`]: randomPieces(),
         });
       }
-    } catch (e) { console.error("Error saving record message:", e); }
-
-    saveRecordMsgBtn.disabled = false;
-    saveRecordMsgBtn.textContent = 'Sauvegarder';
-    recordMessagePopup.style.display = 'none';
-    gameOverOverlay.style.display = 'flex';
-    window.pendingRecordData = null;
-  });
-
-  recordMsgInput.addEventListener('input', () => {
-    recordCharCounter.textContent = `${recordMsgInput.value.length}/50`;
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.code === 'Space') {
-      if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
-      // Empêcher l'espace de faire défiler ou autre si on est dans le jeu (si applicable)
     }
-  });
-
-  soundBtn?.addEventListener('click', () => {
-    const enabled = toggleSound();
-    soundBtn.classList.toggle('muted', !enabled);
-  });
-
-  musicBtn?.addEventListener('click', () => {
-    const enabled = toggleBpMusic();
-    musicBtn.classList.toggle('muted', !enabled);
-  });
-}
-
-function togglePause() {
-  if (isGameOver || gameMode === 'confrontation') return;
-  const paused = pauseOverlay.style.display === 'flex';
-  pauseOverlay.style.display = paused ? 'none' : 'flex';
-  if (paused) {
-    if (gameMode !== 'confrontation') startBpMusic();
-    if (gameMode === 'defi') startCountdown(() => triggerGameOver('⏱️ Temps écoulé !'));
-    else startChrono();
-  } else {
-    clearInterval(timerInterval);
-    if (gameMode !== 'confrontation') stopBpMusic();
-    timerInterval = null;
+    return;
   }
+
+  if (isGameOver) {
+    if (room.state === "playing") resetLocal();
+    else return;
+  }
+
+  if (room.grid) {
+    const next = makeEmptyGrid();
+    for (let r = 0; r < GRID_SIZE; r++) {
+      const rowData = room.grid[r];
+      if (!rowData) continue;
+      for (let c = 0; c < GRID_SIZE; c++) {
+        if (rowData[c] !== undefined && rowData[c] !== null) next[r][c] = rowData[c];
+      }
+    }
+    grid = next;
+    renderGrid();
+  }
+
+  isMyTurn = room.currentTurn === myUid;
+  updateTurnUI();
+
+  if (room.currentTurn) {
+    const mine = room.players?.[myUid]?.pieces;
+    if (isMyTurn && mine) {
+      const shapes = Object.values(mine).map((p) => {
+        if (p === -1 || p === null || p === undefined) return null;
+        return makePiece(typeof p === "object" ? p.s : p, typeof p === "object" ? p.c : 0);
+      });
+      const key = (list) => JSON.stringify(list.map((p) => (p ? `${p.shapeIndex}-${p.colorIndex}` : null)));
+      if (key(currentPieces) !== key(shapes)) {
+        currentPieces = shapes;
+        renderPieces();
+      }
+    } else if (!isMyTurn) {
+      piecesContainer.innerHTML = "<div class=\"waiting-turn\">Tour de l'adversaire…</div>";
+      currentPieces = [null, null, null];
+    }
+  }
+
+  if (room.leaderId === myUid && room.state === "playing" && !room.currentTurn && opponentUid && pIds.length >= 2) {
+    Net.write(code, {
+      currentTurn: myUid,
+      grid: makeEmptyGrid(),
+      roundStep: 0,
+      [`players/${myUid}/pieces`]: randomPieces(),
+      [`players/${opponentUid}/pieces`]: randomPieces(),
+    });
+  }
+
+  if (room.leaderId === myUid && (room.roundStep || 0) >= 2) {
+    Net.write(code, {
+      [`players/${myUid}/pieces`]: randomPieces(),
+      [`players/${opponentUid}/pieces`]: randomPieces(),
+      roundStep: 0,
+    });
+  }
+
+  if (room.currentTurn && room.startTime && room.startTime !== startStamp) {
+    startStamp = room.startTime;
+    startDuoClock();
+  }
+
+  if (isMyTurn && room.state === "playing") checkGameOver();
 }
 
-// ─────────────────────────────────────────────
-// INIT
-// ─────────────────────────────────────────────
+async function setupDuo() {
+  if (!code || !(await Net.init())) {
+    window.location.replace("./index.html");
+    return;
+  }
+  myUid = Net.F.uid;
+  const room = await Net.get(code);
+  if (!room || !room.players?.[myUid]) {
+    window.location.replace("./index.html");
+    return;
+  }
+  await Net.write(code, {
+    [`players/${myUid}/connected`]: true,
+    [`players/${myUid}/seen`]: Net.now(),
+  });
+  Net.attach(code, "play");
+  opponentStat.hidden = false;
+  timerLabel.textContent = "Restant";
+  renderPieces();
+  Net.watch(code, onRoom);
+}
+
 async function init() {
-  await firebaseReady;
-
-  // Récupération non-bloquante du record mondial
-  getFirebaseLeaderboard("block_puzzle", "score")
-    .then(val => { if (val !== undefined) best_score_ever = val; })
-    .catch(() => { });
-
   const p = new URLSearchParams(window.location.search);
-  gameMode = p.get('mode') || 'libre';
-  const rawID = p.get('id');
-  roomID = rawID ? `blockPuzzle_${rawID}` : null;
-  myUid = auth?.currentUser?.uid;
+  const m = p.get("mode");
+  gameMode = ["libre", "defi", "confrontation"].includes(m) ? m : "libre";
+  duo = gameMode === "confrontation";
+  duration = parseInt(p.get("duration") || "60");
+  code = p.get("id");
+  document.body.classList.toggle("duo", duo);
 
-  if (soundBtn) soundBtn.classList.toggle('muted', !getSoundEnabled());
-  if (musicBtn) musicBtn.classList.toggle('muted', !getMusicEnabled());
+  soundBtn.classList.toggle("active", getSoundEnabled());
+  musicBtn.classList.toggle("active", getMusicEnabled());
 
   buildGrid();
-  computeAndSetCellSize();
-  window.addEventListener('resize', () => { computeAndSetCellSize(); renderGrid(); });
-
-  if (gameMode === 'confrontation' && roomID) {
-    pauseBtn.style.display = 'none';
-    if (soundBtn) soundBtn.style.display = 'none';
-    if (musicBtn) musicBtn.style.display = 'none';
-    setupMultiplayer();
-  }
-  else setupSinglePlayer(parseInt(p.get('duration') || '60'));
-
+  computeLayout();
+  renderPieces();
   setupEventListeners();
-  if (gameMode !== 'confrontation') startBpMusic();
 
+  firebaseReady
+    .then(() => getFirebaseLeaderboard("block_puzzle", "score"))
+    .then((val) => {
+      const v = parseWorld(val).value;
+      if (v > bestScoreEver) bestScoreEver = v;
+    })
+    .catch(() => { });
+
+  if (duo) {
+    setupDuo();
+  } else {
+    setupSinglePlayer();
+    startBpMusic();
+  }
   sessionStartBest = bestScore;
 }
 

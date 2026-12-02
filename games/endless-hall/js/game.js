@@ -42,7 +42,7 @@ function cross(c) {
 }
 
 function win(c, oldL0) {
-    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'endless-hall', wins: 1 })).catch(() => {});
+    import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'endless-hall', wins: 1 })).catch(() => { });
     lastMs = Math.round(S.chrono.ms);
     const nb = saveBest(lastMs);
     $('winTime').textContent = fmt(lastMs);
@@ -85,7 +85,7 @@ async function saveWorld() {
 }
 saveBtn.addEventListener('click', saveWorld);
 msgIn.addEventListener('input', () => { $('recordCharCounter').textContent = `${msgIn.value.length}/${MESSAGE_MAX}`; });
-msgIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveWorld(); });
+msgIn.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') saveWorld(); });
 
 let view, budget = matchMedia('(pointer:coarse)').matches ? 150000 : 260000, ema = .0167, slow = 0;
 function resize() {
@@ -100,17 +100,56 @@ const KEYMAP = {
     arrowleft: 'left', q: 'left', a: 'left', arrowright: 'right', d: 'right',
 };
 const keys = {}, pad = {};
-const clearInput = () => { for (const k in keys) keys[k] = false; for (const k in pad) pad[k] = false; document.querySelectorAll('.pad-btn.active').forEach((b) => b.classList.remove('active')); };
+const coarse = matchMedia('(pointer:coarse)').matches;
+let dyaw = 0, dpitch = 0, selfUnlock = false, drag = null;
+const lockCam = () => {
+    if (coarse || !cv.requestPointerLock || overlayOpen()) return;
+    try { const r = cv.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch {}
+};
+const unlockCam = () => {
+    if (document.pointerLockElement === cv) { selfUnlock = true; document.exitPointerLock(); }
+};
+const clearInput = () => { for (const k in keys) keys[k] = false; for (const k in pad) pad[k] = false; dyaw = 0; dpitch = 0; drag = null; document.querySelectorAll('.pad-btn.active').forEach((b) => b.classList.remove('active')); };
 const hideHint = () => hint.classList.add('hidden');
 const overlayOpen = () => busy || [startOv, pauseOv, rulesOv, recOv, winOv, popOv].some((o) => o.classList.contains('open'));
 
-function pause() { clearInput(); pauseOv.classList.add('open'); }
-function resume() { pauseOv.classList.remove('open'); }
-function openRules() { clearInput(); rulesOv.classList.add('open'); }
+function pause() { clearInput(); unlockCam(); pauseOv.classList.add('open'); }
+function resume() { pauseOv.classList.remove('open'); clearInput(); lockCam(); }
+function openRules() { clearInput(); unlockCam(); rulesOv.classList.add('open'); }
 function closeRules() { rulesOv.classList.remove('open'); }
 
+document.addEventListener('mousemove', (e) => {
+    if (document.pointerLockElement !== cv || overlayOpen()) return;
+    dyaw += e.movementX * .0025;
+    dpitch -= e.movementY * .0045;
+    hideHint();
+});
+document.addEventListener('pointerlockchange', () => {
+    if (document.pointerLockElement === cv) return;
+    if (selfUnlock) { selfUnlock = false; return; }
+    if (!overlayOpen()) pause();
+});
+cv.addEventListener('pointerdown', (e) => {
+    if (overlayOpen()) return;
+    if (e.pointerType === 'mouse') {
+        if (e.button === 0 && document.pointerLockElement !== cv) lockCam();
+    } else if (!drag) {
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        try { cv.setPointerCapture(e.pointerId); } catch {}
+    }
+});
+cv.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id || overlayOpen()) return;
+    dyaw += (e.clientX - drag.x) * .006;
+    dpitch += (drag.y - e.clientY) * .012;
+    drag.x = e.clientX; drag.y = e.clientY;
+    hideHint();
+});
+['pointerup', 'pointercancel'].forEach((ev) => cv.addEventListener(ev, (e) => { if (drag && e.pointerId === drag.id) drag = null; }));
+
 document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT') return;
+    const tag = e.target?.tagName;
+    if (e.ctrlKey || e.metaKey || e.altKey || tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable || popOv.classList.contains('open')) return;
     const k = e.key.toLowerCase(), a = KEYMAP[k];
     if (a) { if (!overlayOpen()) { keys[a] = true; hideHint(); } e.preventDefault(); }
     else if (k === 'escape') {
@@ -138,7 +177,7 @@ document.querySelectorAll('.pad-btn').forEach((b) => {
 
 // Modale de départ : la partie ne démarre qu'au clic sur Jouer / Continuer
 $('playBtn').textContent = saved ? 'Continuer' : 'Jouer';
-function play() { startOv.classList.remove('open'); clearInput(); }
+function play() { startOv.classList.remove('open'); clearInput(); lockCam(); }
 $('playBtn').addEventListener('click', play);
 
 // Records (bouton globe du HUD)
@@ -181,7 +220,8 @@ function frame(ts) {
         const move = ((keys.fwd || pad.fwd) ? 1 : 0) - ((keys.back || pad.back) ? 1 : 0);
         if (move) S.chrono.started = true;
         if (S.chrono.started) S.chrono.ms += dt * 1000;
-        if (step(P, { turn, move }, dt)) {
+        const iy = dyaw, ip = dpitch; dyaw = 0; dpitch = 0;
+        if (step(P, { turn, move, dyaw: iy, dpitch: ip }, dt)) {
             const T = HALL.thresholds;
             if (P.x >= T.far + T.thick) cross(1);
             else if (P.x < T.entry - T.thick) cross(-1);

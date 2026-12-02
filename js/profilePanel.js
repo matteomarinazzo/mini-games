@@ -1017,6 +1017,7 @@ export function initProfilePanel(totalGamesCount = 0) {
   initUsername();
   initThemeSettingsUI();
   initEcoAndAutoThemeUI();
+  initRefreshCacheUI();
   checkPremiumReturn();
 
   if (panel.dataset.purchaseListenerReady !== 'true') {
@@ -1051,6 +1052,30 @@ const PLAYER_NAME_KEY = 'mg_player_name';
 
 export function getPlayerName() {
   return localStorage.getItem(PLAYER_NAME_KEY) || 'Joueur';
+}
+
+function initRefreshCacheUI() {
+  const btn = document.getElementById('refreshAppCacheBtn');
+  if (!btn || btn.dataset.bound === 'true') return;
+  btn.dataset.bound = 'true';
+  btn.addEventListener('click', async () => {
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.style.opacity = '0.6';
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+    } catch (e) {
+      console.warn('[Profile] Refresh cache error:', e);
+    }
+    window.location.reload();
+  });
 }
 
 function initUsername() {

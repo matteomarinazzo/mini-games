@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Find the Code – devine les quatre couleurs | Mini‑Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#04122a">
+
+    <meta name="description"
+        content="Find the Code : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/find-the-code/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Find the Code – devine les quatre couleurs | Mini‑Games">
+    <meta property="og:description"
+        content="Find the Code : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/find-the-code/">
+    <meta property="og:image" content="https://mini-games.ch/games/find-the-code/og.webp">
+    <meta property="og:site_name" content="Mini-Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Find the Code – devine les quatre couleurs | Mini‑Games">
+    <meta name="twitter:description"
+        content="Find the Code : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
+    <meta name="twitter:image" content="https://mini-games.ch/games/find-the-code/og.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Find the Code",
+      "url": "https://mini-games.ch/games/find-the-code/",
+      "description": "Trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Puzzle", "Logic"],
+      "inLanguage": "fr",
+      "playMode": ["MultiPlayer", "SinglePlayer"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mini-Games",
+        "url": "https://mini-games.ch"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="studio-body menu-body">
+    <a href="../../index.html" class="home-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Accueil</span>
+    </a>
+    <div class="bg-animation">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
+
+    <div class="container main-menu gs-menu" id="mainMenu">
+        <header class="header animate-up">
+            <div class="logo">
+                <span class="logo-icon">🔐</span>
+                <h1>Find the Code</h1>
+            </div>
+            <p class="subtitle">Devine les quatre couleurs.</p>
+        </header>
+
+        <section class="gs-tabs animate-up">
+            <button class="gs-tab active" id="tabSolo"><span>👤</span> <span>Jouer en local</span></button>
+            <button class="gs-tab" id="tabMulti"><span>👥</span> <span>Jouer en multijoueur</span>
+                <span class="pub-badge" id="multiPubBadge" hidden>0</span></button>
+        </section>
+
+        <section class="gs-options animate-up-2" id="soloOptions">
+            <div class="wc-rules">
+                <h3>Comment jouer ?</h3>
+                <ol>
+                    <li>Le code cache <strong>quatre couleurs</strong> parmi six. Les doublons sont permis.</li>
+                    <li>Tu as <strong>dix essais</strong>. Chaque essai doit avoir quatre couleurs.</li>
+                    <li><strong>Bien placé</strong> : bonne couleur, bonne case. <strong>Mal placé</strong> : bonne
+                        couleur, mauvaise case.</li>
+                    <li>Le jeu donne seulement les deux comptes, jamais quelle case.</li>
+                    <li>En multijoueur, les rôles s’inversent à chaque manche. Trouvé : le devineur marque. Sinon : le
+                        poseur marque.</li>
+                </ol>
+            </div>
+            <button class="btn btn-primary gs-start-btn" id="soloStartBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>Jouer en Solo</span>
+            </button>
+        </section>
+
+        <section class="gs-options animate-up-2" id="multiOptions" style="display:none">
+            <div class="gs-name-row">
+                <label class="gq-option-label" for="playerNameInput">Votre pseudo</label>
+                <input type="text" id="playerNameInput" placeholder="Entrez votre pseudo..." maxlength="15"
+                    class="gs-name-input" autocomplete="nickname" />
+            </div>
+
+            <div class="gs-subtabs">
+                <button type="button" class="gs-subtab active" id="subCreate">🏠 Créer</button>
+                <button type="button" class="gs-subtab" id="subJoin">🚪 Rejoindre <span class="pub-badge" id="pubBadge"
+                        hidden>0</span></button>
+            </div>
+
+            <div class="gs-multi-card" id="createSection">
+                <div class="gs-multi-icon">🏠</div>
+                <h3>Créer une partie</h3>
+                <p>Tu obtiens un code à partager (2 joueurs).</p>
+                <label class="pub-check"><input type="checkbox" id="createPublic"> Room publique (visible par
+                    tous)</label>
+                <button class="btn btn-primary" id="createRoomBtn">Créer la salle</button>
+                <p class="gs-status" id="createStatus"></p>
+            </div>
+
+            <div class="gs-multi-card" id="joinSection" style="display:none">
+                <div class="pub-section">
+                    <div class="pub-header"><span class="pub-label">Rooms publiques</span><span class="pub-count"
+                            id="pubCount">0 en ligne</span></div>
+                    <div class="pub-box">
+                        <div class="pub-list" id="pubList"></div>
+                    </div>
+                    <div class="pub-nav">
+                        <button type="button" class="pub-nav-btn" id="pubPrev" disabled>‹ Précédent</button>
+                        <span class="pub-page" id="pubPage">Page 1 / 1</span>
+                        <button type="button" class="pub-nav-btn" id="pubNext" disabled>Suivant ›</button>
+                    </div>
+                    <p class="gs-status" id="pubStatus"></p>
+                </div>
+
+                <div class="pub-divider"><span>ou avec un code</span></div>
+
+                <h3>Rejoindre avec un code</h3>
+                <div class="gs-join-row">
+                    <input type="text" id="roomCodeInput" placeholder="Code" maxlength="4" class="gs-room-input"
+                        autocomplete="off" autocapitalize="characters" />
+                    <button class="btn btn-secondary" id="joinRoomBtn">Rejoindre</button>
+                </div>
+                <p class="gs-status" id="joinStatus"></p>
+            </div>
+        </section>
+    </div>
+
+    <div class="overlay" id="waitingOverlay" style="display:none">
+        <div class="popup gs-waiting-popup">
+            <h2>Salle d'attente</h2>
+            <div class="gs-room-code-display">
+                <span class="gs-room-label">Code de la salle</span>
+                <div class="gs-room-code" id="displayRoomCode">—</div>
+                <button class="btn btn-outline gs-copy-btn" id="copyCodeBtn">📋 Copier</button>
+            </div>
+            <div class="gs-waiting-players" id="waitingPlayers"></div>
+            <p class="gs-waiting-hint" id="waitingHint">2 joueurs.</p>
+            <p class="gs-status" id="waitingStatus"></p>
+            <button class="btn btn-primary" id="startBtn" hidden>Lancer la partie</button>
+            <button class="btn btn-outline gs-leave-btn" id="leaveRoomBtn">Quitter la salle</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+    <script type="module" src="../../js/core/audioControls.js"></script>
+</body>
+
+</html>

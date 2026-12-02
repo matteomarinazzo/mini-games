@@ -11,9 +11,7 @@ const UPS = [
     { n: 'Frappe', c: 15, max: Infinity },
     { n: 'Critique', c: 50, max: Infinity },
     { n: 'Souffle', c: 100, max: Infinity },
-    { n: 'Marteau autonome', c: 200, max: Infinity },
-    { n: 'Veille', c: 500, max: Infinity },
-    { n: 'Brasero', c: 500, max: Infinity }
+    { n: 'Marteau autonome', c: 200, max: Infinity }
 ];
 const ITEMS = [
     { n: 'Soufflet', c: 15, p: 0.1, t: 0 },
@@ -28,7 +26,7 @@ const ITEMS = [
 
 /* Missions : une seule active, liste fixe dans cet ordre.
    t : clk clics · crt critiques · u niveau d'amélioration (i) · o objets possédés (i) · cv gain par clic
-       pps production/s · tot total gagné · off gain hors ligne encaissé d'un coup · cap déblocage du lingot (to)
+       pps production/s · tot total gagné · cap déblocage du lingot (to)
    r : p prime de pépites (v) · g gains ×2 pendant v secondes · a clics automatiques ×2 pendant v secondes */
 const MAXBUF = 900;
 const LING = ['', 'de bronze', 'd’argent', 'd’or', 'd’émeraude', 'de diamant'];
@@ -49,9 +47,7 @@ const CH = [
     { t: 'o', i: 1, n: 8, r: 'p', v: 8e4 },
     { t: 'u', i: 2, n: 30, r: 'a', v: 90 },
     { t: 'o', i: 3, n: 10, r: 'p', v: 1.2e5 },
-    { t: 'u', i: 4, n: 5, r: 'p', v: 1.5e5 },
     { t: 'pps', n: 1.5e4, r: 'g', v: 90 },
-    { t: 'u', i: 5, n: 4, r: 'p', v: 2e5 },
     { t: 'o', i: 5, n: 18, r: 'a', v: 120 },
     { t: 'crt', n: 500, r: 'p', v: 4e5 },
     { t: 'u', i: 0, n: 66, r: 'p', v: 5e5 },
@@ -66,7 +62,6 @@ const CH = [
     { t: 'crt', n: 1000, r: 'a', v: 150 },
     { t: 'o', i: 7, n: 8, r: 'p', v: 3e6 },
     { t: 'u', i: 3, n: 62, r: 'p', v: 7e6 },
-    { t: 'u', i: 4, n: 10, r: 'g', v: 180 },
     { t: 'o', i: 5, n: 32, r: 'p', v: 8e6 },
     { t: 'tot', n: 4.5e8, r: 'p', v: 1.1e7 },
     { t: 'cap', to: 3, r: 'g', v: 240 },
@@ -75,12 +70,10 @@ const CH = [
     { t: 'u', i: 2, n: 94, r: 'p', v: 1.5e7 },
     { t: 'pps', n: 1.4e6, r: 'a', v: 180 },
     { t: 'crt', n: 1700, r: 'p', v: 1.6e7 },
-    { t: 'u', i: 4, n: 16, r: 'p', v: 1.7e7 },
     { t: 'o', i: 7, n: 30, r: 'g', v: 210 },
     { t: 'clk', n: 3200, r: 'p', v: 1.9e7 },
     { t: 'u', i: 3, n: 77, r: 'a', v: 210 },
     { t: 'tot', n: 2.6e9, r: 'g', v: 210 },
-    { t: 'u', i: 5, n: 10, r: 'p', v: 3e7 },
     { t: 'o', i: 4, n: 54, r: 'p', v: 3e7 },
     { t: 'cap', to: 4, r: 'a', v: 300 },
     // Émeraude
@@ -140,7 +133,7 @@ let S = fresh();
 let tier = 0, acc = 0, lastAutoFx = 0, autoG = 1;
 
 function fresh() {
-    return { pepites: 0, total: 0, lv: [0, 0, 0, 0, 0, 0], cnt: [0, 0, 0, 0, 0, 0, 0, 0], lastTick: Date.now(), tier: 0, mi: 0, clk: 0, crt: 0, offBest: 0, gEnd: 0, aEnd: 0 };
+    return { pepites: 0, total: 0, lv: [0, 0, 0, 0], cnt: [0, 0, 0, 0, 0, 0, 0, 0], lastTick: Date.now(), tier: 0, mi: 0, clk: 0, crt: 0, gEnd: 0, aEnd: 0 };
 }
 
 function load() {
@@ -161,7 +154,6 @@ function load() {
             s.mi = Math.floor(num(o.mi));
             s.clk = Math.floor(num(o.clk));
             s.crt = Math.floor(num(o.crt));
-            s.offBest = num(o.offBest);
             const lim = Date.now() + MAXBUF * 1000;
             s.gEnd = Math.min(num(o.gEnd), lim);
             s.aEnd = Math.min(num(o.aEnd), lim);
@@ -176,7 +168,7 @@ function load() {
 function save() {
     try {
         tick(true);
-        localStorage.setItem(KEY, JSON.stringify({ v: 2, pepites: S.pepites, total: S.total, niveaux: S.lv, comptes: S.cnt, lastTick: S.lastTick, tier: S.tier, mi: S.mi, clk: S.clk, crt: S.crt, offBest: S.offBest, gEnd: S.gEnd, aEnd: S.aEnd }));
+        localStorage.setItem(KEY, JSON.stringify({ v: 2, pepites: S.pepites, total: S.total, niveaux: S.lv, comptes: S.cnt, lastTick: S.lastTick, tier: S.tier, mi: S.mi, clk: S.clk, crt: S.crt, gEnd: S.gEnd, aEnd: S.aEnd }));
     } catch (e) { }
 }
 
@@ -186,8 +178,6 @@ const clickBase = () => (1 + S.lv[0]) * mult();
 const critChance = () => S.lv[1] <= 20 ? 0.02 * S.lv[1] : 0.4 + 0.59 * (1 - 1 / (1 + 0.05 * (S.lv[1] - 20)));
 const souffle = () => 1 + 0.1 * S.lv[2];
 const cps = () => 0.5 * S.lv[3];
-const offPct = () => 0.1 + 0.1 * S.lv[4];
-const offMaxH = () => 1 + S.lv[5];
 const unitProd = (i) => ITEMS[i].p * souffle() * mult();
 const gMul = () => Date.now() < S.gEnd ? 2 : 1;
 function ppsBase() {
@@ -294,7 +284,7 @@ function tick(silent) {
     const now = Date.now();
     let dt = (now - S.lastTick) / 1000;
     if (!(dt > 0)) dt = 0;
-    dt = Math.min(dt, offMaxH() * 3600);
+    dt = Math.min(dt, 1);
     const t0 = now - dt * 1000;
     S.lastTick = now;
     if (dt > 0) {
@@ -382,9 +372,7 @@ function upDesc(i) {
         case 0: return '+1 clic par niveau · clic : ' + fmt(clickBase(), true);
         case 1: return '+2 % par niveau · chance : ' + Math.round(critChance() * 100) + ' % (×10)';
         case 2: return '+10 % de production par niveau · actuel : +' + S.lv[2] * 10 + ' %';
-        case 3: return '+0,5 clic/s par niveau · actuel : ' + fmt(cps(), true) + ' clic/s';
-        case 4: return '+10 % par niveau · hors ligne : ' + Math.round(offPct() * 100) + ' %';
-        default: return '+1 h par niveau · durée max : ' + offMaxH() + ' h';
+        default: return '+0,5 clic/s par niveau · actuel : ' + fmt(cps(), true) + ' clic/s';
     }
 }
 
@@ -407,7 +395,6 @@ function mCur(m) {
         case 'pps': return ppsBase();
         case 'clk': return S.clk;
         case 'crt': return S.crt;
-        case 'off': return S.offBest;
         default: return S.total;
     }
 }
@@ -423,7 +410,6 @@ function mLabel(m) {
         case 'cv': return 'Gain par clic';
         case 'pps': return 'Production par seconde';
         case 'tot': return 'Pépites gagnées au total';
-        case 'off': return 'Hors ligne : quitte la forge, puis reviens';
         default: return 'Débloque le lingot ' + LING[m.to];
     }
 }
@@ -563,39 +549,7 @@ function render() {
     renderMission();
 }
 
-function duration(ms) {
-    if (ms < 60000) return 'moins d’1 min';
-    const m = Math.floor(ms / 60000);
-    if (m < 60) return m + ' min';
-    const h = Math.floor(m / 60);
-    if (h < 24) return m % 60 ? h + ' h ' + String(m % 60).padStart(2, '0') + ' min' : h + ' h';
-    return h % 24 ? Math.floor(h / 24) + ' j ' + (h % 24) + ' h' : Math.floor(h / 24) + ' j';
-}
-
-let pendingTier = null;
-
-function offline() {
-    const now = Date.now();
-    const raw = now - S.lastTick;
-    S.lastTick = now;
-    if (!(raw > 0)) return;
-    const cap = offMaxH() * 3600e3;
-    const gain = ppsBase() * offPct() * Math.min(raw, cap) / 1000;
-    if (!(gain > 0)) return;
-    add(gain);
-    S.offBest = Math.max(S.offBest, gain);
-    const s = fmt(gain, true);
-    setT($('oAway'), duration(raw));
-    setT($('oPct'), Math.round(offPct() * 100) + ' %');
-    setT($('oMax'), offMaxH() + ' h');
-    setT($('oPps'), fmt(ppsBase(), true) + '/s');
-    setT($('oGain'), '+' + (s === '0' ? 'moins de 0,1' : s));
-    $('oCap').hidden = raw <= cap;
-    $('offOverlay').classList.add('open');
-}
-
 function showTier(t) {
-    if ($('offOverlay').classList.contains('open')) { pendingTier = t; return; }
     const cur = TIERS[t], prev = TIERS[t - 1], next = TIERS[t + 1];
     const m = (x) => '×' + String(x[2]).replace('.', ',');
     $('tTitle').textContent = 'Nouvelle matière : ' + cur[0];
@@ -613,11 +567,6 @@ function showTier(t) {
     $('tierOverlay').classList.add('open');
 }
 
-function closeOff() {
-    closeOv('offOverlay');
-    if (pendingTier !== null) { const t = pendingTier; pendingTier = null; showTier(t); }
-}
-
 function openOv(id) { closePanel(); $(id).classList.add('open'); }
 function closeOv(id) { $(id).classList.remove('open'); }
 function closeAll() { ['rulesOverlay', 'resetOverlay'].forEach(closeOv); closePanel(); }
@@ -631,8 +580,6 @@ function reset() {
     mq = [];
     clearTimeout(mTimer);
     mTimer = 0;
-    pendingTier = null;
-    closeOv('offOverlay');
     closeOv('tierOverlay');
     zone.querySelectorAll('.float').forEach((e) => e.remove());
     tier = 0;
@@ -646,7 +593,7 @@ function init() {
     const loaded = load();
     if (loaded) S = loaded;
     tier = S.tier;
-    if (loaded) offline();
+    if (loaded) S.lastTick = Date.now();
     applyTier();
     render();
     if (loaded) save();
@@ -680,12 +627,10 @@ function init() {
     $('resetCancel').addEventListener('click', () => closeOv('resetOverlay'));
     $('resetOk').addEventListener('click', reset);
     $('resetOverlay').addEventListener('click', (e) => { if (e.target.id === 'resetOverlay') closeOv('resetOverlay'); });
-    $('offClose').addEventListener('click', closeOff);
     $('tierClose').addEventListener('click', () => closeOv('tierOverlay'));
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if ($('tierOverlay').classList.contains('open')) closeOv('tierOverlay');
-        else if ($('offOverlay').classList.contains('open')) closeOff();
         else closeAll();
     });
 

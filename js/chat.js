@@ -19,6 +19,10 @@ import { checkBanStatus, handleInappropriateMessage, handleAdminUnbanUrl } from 
 import { checkRealConnection } from "./network.js";
 import { showBMC, hideBMC } from "./BuyMeACoffee.js";
 
+// Durée maximale de conservation des messages en base
+const MESSAGE_MAX_AGE_DAYS = 7;
+const MESSAGE_MAX_AGE_MS = MESSAGE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+
 // État local du chat
 let currentRoom = 'general'; // 'general' | 'lfg'
 let isOpen = false;
@@ -401,6 +405,15 @@ function listenToRoom(roomId) {
     const msgId = snapshot.key;
     const msgData = snapshot.val();
     if (!msgData) return;
+
+    const msgTs = Number(msgData.timestamp) || 0;
+    if (msgTs > 0 && Date.now() - msgTs > MESSAGE_MAX_AGE_MS) {
+      const _set = getSet();
+      if (_set) {
+        _set(_ref(database, `livechat/rooms/${roomId}/${msgId}`), null).catch(() => { });
+      }
+      return;
+    }
 
     // Éviter les doublons par salon
     if (!roomMessages[roomId]) roomMessages[roomId] = [];

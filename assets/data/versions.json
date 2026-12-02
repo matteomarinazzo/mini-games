@@ -1,7 +1,28 @@
 {
-    "currentVersion": "1.77.2026-12-01",
-    "lastUpdate": "2026-12-01",
+    "currentVersion": "1.78.2026-12-02",
+    "lastUpdate": "2026-12-02",
     "history": [
+        {
+            "version": "1.78.2026-12-02",
+            "date": "2026-12-02",
+            "changes": [
+                "Pong : Refonte du design du menu et du jeu",
+                "Casse-briques : Refonte du design du menu et du jeu",
+                "Ball-sort : Refonte du design du menu et du jeu",
+                "Block Puzzle : Refonte du design du menu et du jeu et ajout de 3 nouvelles formes",
+                "Casino : Refonte du design du menu et du jeu",
+                "Funfair : Refonte du design du menu et du jeu",
+                "Ajout du jeu Lost Below : Refonte du design du menu et du jeu",
+                "Ajout du jeu Bataille Navale : Refonte du design du menu et du jeu",
+                "CultureQuiz : Ajout de 1000 questions",
+                "Little Turismo : Tags masqués en qualifications",
+                "Forge Clicker : Suppression des gains hors ligne",
+                "Cut the Path : Amélioration des IAs",
+                "Endless Hall et Escape Game : Lettres 'ASWD' possibles dans message record",
+                "dossier .well-known remis dans le nouvel hébergement",
+                "Livechat : Nettoyage des vieux messages automatiquement (après 7 jours)"
+            ]
+        },
         {
             "version": "1.77.2026-12-01",
             "date": "2026-12-01",

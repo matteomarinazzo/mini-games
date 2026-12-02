@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
 
 <head>
@@ -7,10 +7,8 @@
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://mini-games.ch/games/casino/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/game.css" />
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎰</text></svg>" />
+  <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
   <!-- Script Google Adsense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
@@ -28,96 +26,347 @@
 </head>
 
 <body>
-  <!-- Bouton Retour -->
-  <a href="index.html" class="home-button">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M19 12H5M12 19l-7-7 7-7" />
-    </svg>
-    <span>Retour</span>
-  </a>
 
-  <!-- Animated Background -->
-  <div class="bg-animation">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
+  <div class="overlay" id="rulesOverlay">
+    <div class="modal">
+      <button class="modal-close" id="rulesClose">✕</button>
+      <h2 id="rulesTitle">Règles</h2>
 
-  <!-- Game Container -->
-  <div class="container game-container">
-    <!-- Header avec argent -->
-    <div class="game-header">
-      <div class="money-display-game">
-        <span class="money-label">💰 Solde</span>
-        <span class="money-amount" id="gameMoney">0€</span>
+      <div class="rules-block" data-game="scratch" hidden>
+        <section>
+          <h3>Objectif</h3>
+          <ul>
+            <li>Grattez les <strong>9 cases</strong> et trouvez au moins <strong>3 symboles identiques</strong>.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Chaque ticket coûte <strong>5 jetons</strong>, débités à l'ouverture du ticket.</li>
+            <li>Cliquez ou touchez une case pour la gratter. Après 3 cases, « Tout révéler » devient disponible.</li>
+            <li>Une fois les 9 cases révélées, le gain est ajouté à votre solde et vous pouvez acheter un nouveau ticket.
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li>Le gain dépend du symbole trouvé 3 fois : voir la <strong>table des gains</strong> sous le ticket.</li>
+          </ul>
+        </section>
       </div>
-      <div class="game-title" id="gameTitle">🎮 Jeu</div>
-      <div class="bet-display">
-        <span class="bet-label">Mise</span>
-        <span class="bet-amount" id="betAmount">0€</span>
+
+      <div class="rules-block" data-game="slots" hidden>
+        <section>
+          <h3>Objectif</h3>
+          <ul>
+            <li>Alignez <strong>3 symboles identiques</strong> sur les rouleaux.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Chaque tour coûte <strong>2 jetons</strong>.</li>
+            <li>Appuyez sur <strong>SPIN</strong> : les trois rouleaux s'arrêtent l'un après l'autre.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li>Trois symboles identiques paient selon la <strong>table des gains</strong>. Sinon, la mise est perdue.
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="card" hidden>
+        <section>
+          <h3>Objectif</h3>
+          <ul>
+            <li>Retournez une carte : plus elle est haute, plus le gain est élevé.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Chaque carte coûte <strong>10 jetons</strong>.</li>
+            <li>Cliquez ou touchez la carte pour la retourner, puis demandez une nouvelle carte.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li>As : <strong>30 jetons</strong>, Roi : <strong>20</strong>, Dame : <strong>15</strong>, Valet :
+              <strong>10</strong>.
+            </li>
+            <li>De 10 à 7 : <strong>5 jetons</strong>. De 6 à 2 : aucun gain.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="wheel" hidden>
+        <section>
+          <h3>Objectif</h3>
+          <ul>
+            <li>Faites tourner la roue et tentez le <strong>jackpot de 500 jetons</strong>.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Chaque tour coûte <strong>50 jetons</strong>.</li>
+            <li>Le secteur sous le pointeur à l'arrêt de la roue détermine votre gain.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li>La roue compte 10 secteurs : 500, 100, 50, 30, 20, 10, 5 et 2 jetons, ainsi que deux secteurs
+              <strong>Perdu</strong>.
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="crash" hidden>
+        <section>
+          <h3>Objectif</h3>
+          <ul>
+            <li>Encaissez avant l'explosion de la fusée.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Chaque lancement coûte <strong>20 jetons</strong>.</li>
+            <li>Le multiplicateur monte en continu. Le point d'explosion est inconnu.</li>
+            <li>Appuyez sur <strong>ENCAISSER</strong> à tout moment pour garder vos gains.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li>Gain = mise × multiplicateur, arrondi à l'entier inférieur.</li>
+            <li>Si la fusée explose avant l'encaissement, la mise est perdue.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="blackjack" hidden>
+        <section>
+          <h3>Objectif</h3>
+          <ul>
+            <li>Battez la banque en vous approchant de <strong>21</strong> sans dépasser.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Chaque main coûte <strong>5 jetons</strong>.</li>
+            <li>Les figures valent 10, l'as vaut 11 ou 1. Choisissez <strong>TIRER</strong> ou <strong>RESTER</strong>.
+            </li>
+            <li>La banque tire jusqu'à atteindre au moins 17.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li>Victoire : <strong>2 fois la mise</strong>. Blackjack naturel : <strong>2,5 fois la mise</strong>.</li>
+            <li>Égalité : mise remboursée. Dépassement de 21 : mise perdue.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="plinko" hidden>
+        <section>
+          <h3>Objectif</h3>
+          <ul>
+            <li>Lâchez la bille et visez une case à fort multiplicateur.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Chaque bille coûte <strong>5 jetons</strong>.</li>
+            <li>La bille rebondit sur les piques et tombe dans une case du bas.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li>Les cases des bords paient le plus (jusqu'à <strong>40 jetons</strong>), la case centrale ne paie rien.
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="hilo" hidden>
+        <section>
+          <h3>Objectif</h3>
+          <ul>
+            <li>Devinez si la prochaine carte sera <strong>plus haute</strong> ou <strong>plus basse</strong>.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Chaque partie coûte <strong>5 jetons</strong>.</li>
+            <li>Deux cartes de même valeur comptent comme une bonne réponse.</li>
+            <li>Une erreur met fin à la série et fait perdre le gain en cours.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li>Chaque bonne réponse multiplie le gain par <strong>1,5</strong>.</li>
+            <li>Appuyez sur <strong>ENCAISSER</strong> à tout moment pour garder le gain en cours.</li>
+          </ul>
+        </section>
+      </div>
+      <div class="rules-block" data-game="roulette" hidden>
+        <section>
+          <h3>Déroulement</h3>
+          <ul>
+            <li>Roulette européenne à 37 cases (0 vert, 1 à 36 rouges ou noirs).</li>
+            <li>Choisissez une seule mise par tour (10 jetons) puis lancez la bille.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Gains</h3>
+          <ul>
+            <li><strong>Chances simples</strong> (Rouge, Noir, Pair, Impair, 1 à 18, 19 à 36) : 20 jetons.</li>
+            <li><strong>Douzaines et Colonnes</strong> : 30 jetons.</li>
+            <li><strong>Plein</strong> (un numéro de 0 à 36) : 360 jetons.</li>
+          </ul>
+        </section>
       </div>
     </div>
+  </div>
 
-    <!-- Zone de jeu pour SCRATCH CARD -->
+  <div class="overlay" id="statsOverlay">
+    <div class="modal">
+      <button class="modal-close" id="statsClose">✕</button>
+      <h2 id="statsTitle">Statistiques</h2>
+      <div class="final-stats">
+        <div class="stat-row">
+          <span>Parties jouées</span>
+          <span class="stat-val" id="statTotalGames">0</span>
+        </div>
+        <div class="stat-row">
+          <span>Parties gagnées</span>
+          <span class="stat-val" id="statTotalWins">0</span>
+        </div>
+        <div class="stat-row">
+          <span>Gains totaux</span>
+          <span class="stat-val" id="statTotalEarnings">0 jetons</span>
+        </div>
+        <div class="stat-row">
+          <span>Plus gros gain</span>
+          <span class="stat-val" id="statBiggestWin">0 jetons</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-left">
+      <a href="index.html" class="icon-btn" title="Retour">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </a>
+      <button class="icon-btn" id="rulesBtn" title="Règles du jeu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+      </button>
+    </div>
+    <div class="hud-center">
+      <div class="hud-stat">
+        <span class="score-label">Solde</span>
+        <span class="score-value" id="gameMoney">0 jetons</span>
+      </div>
+      <div class="hud-stat hud-title">
+        <span class="score-label">Jeu</span>
+        <span class="score-value" id="gameTitle">Jeu</span>
+      </div>
+      <div class="hud-stat">
+        <span class="score-label">Mise</span>
+        <span class="score-value" id="betAmount">0 jetons</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <button class="icon-btn" id="statsBtn" title="Statistiques">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" y1="20" x2="6" y2="12" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="18" y1="20" x2="18" y2="9" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <main class="game-container" id="stage">
     <div class="game-zone" id="scratchGame" style="display: none;">
       <div class="scratch-card">
         <div class="scratch-header">
-          <h2>🎫 Ticket à gratter</h2>
+          <h2>Ticket à gratter</h2>
           <p>Grattez les 9 cases et trouvez 3 symboles identiques !</p>
         </div>
 
-        <div class="scratch-grid" id="scratchGrid">
-          <!-- Les cases seront générées par JS -->
-        </div>
+        <div class="scratch-grid" id="scratchGrid"></div>
 
         <div class="scratch-controls">
           <button class="action-button" id="revealAllBtn" style="display: none;">
-            👁️ Tout révéler
+            Tout révéler
           </button>
           <button class="action-button primary" id="newScratchBtn" style="display: none;">
-            🎫 Nouveau ticket (5€)
+            Nouveau ticket (5 jetons)
           </button>
         </div>
 
         <div class="result-message" id="scratchResult"></div>
 
         <div class="paytable">
-          <h3>💰 Table des gains</h3>
+          <h3>Table des gains</h3>
           <div class="paytable-grid">
             <div class="paytable-item">
               <span class="paytable-symbols">💎 × 3</span>
-              <span class="paytable-win">100€</span>
+              <span class="paytable-win">100 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">👑 × 3</span>
-              <span class="paytable-win">50€</span>
+              <span class="paytable-win">50 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">⭐ × 3</span>
-              <span class="paytable-win">25€</span>
+              <span class="paytable-win">25 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">🍒 × 3</span>
-              <span class="paytable-win">15€</span>
+              <span class="paytable-win">15 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">🍋 × 3</span>
-              <span class="paytable-win">10€</span>
+              <span class="paytable-win">10 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">🔔 × 3 ou 💰 × 3</span>
-              <span class="paytable-win">5€</span>
+              <span class="paytable-win">5 jetons</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour SLOT MACHINE -->
     <div class="game-zone" id="slotsGame" style="display: none;">
       <div class="slots-machine">
         <div class="slots-header">
-          <h2>🎰 Machine à sous</h2>
+          <h2>Machine à sous</h2>
           <p>Alignez 3 symboles identiques pour gagner !</p>
         </div>
 
@@ -137,103 +386,99 @@
 
         <div class="slots-controls">
           <button class="action-button primary spin-button" id="spinBtn">
-            🎰 SPIN (2€)
+            SPIN (2 jetons)
           </button>
         </div>
 
         <div class="result-message" id="slotsResult"></div>
 
         <div class="paytable">
-          <h3>💰 Table des gains</h3>
+          <h3>Table des gains</h3>
           <div class="paytable-grid">
             <div class="paytable-item">
               <span class="paytable-symbols">💎 💎 💎</span>
-              <span class="paytable-win">50€</span>
+              <span class="paytable-win">50 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">👑 👑 👑</span>
-              <span class="paytable-win">30€</span>
+              <span class="paytable-win">30 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">⭐ ⭐ ⭐</span>
-              <span class="paytable-win">20€</span>
+              <span class="paytable-win">20 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">🍒 🍒 🍒</span>
-              <span class="paytable-win">10€</span>
+              <span class="paytable-win">10 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">🍋 🍋 🍋</span>
-              <span class="paytable-win">5€</span>
+              <span class="paytable-win">5 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">🔔 🔔 🔔</span>
-              <span class="paytable-win">4€</span>
+              <span class="paytable-win">4 jetons</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour CARD CHANCE -->
     <div class="game-zone" id="cardGame" style="display: none;">
       <div class="card-game">
         <div class="card-header">
-          <h2>🃏 Carte Chance</h2>
+          <h2>Carte Chance</h2>
           <p>Retournez une carte et découvrez votre gain !</p>
         </div>
 
         <div class="card-display">
-          <div class="card-deck" id="cardDeck">
-            <!-- Les cartes seront générées par JS -->
-          </div>
+          <div class="card-deck" id="cardDeck"></div>
         </div>
 
         <div class="card-controls">
           <button class="action-button primary" id="newCardBtn" style="display: none;">
-            🃏 Nouvelle carte (10€)
+            Nouvelle carte (10 jetons)
           </button>
         </div>
 
         <div class="result-message" id="cardResult"></div>
 
         <div class="paytable">
-          <h3>💰 Table des gains</h3>
+          <h3>Table des gains</h3>
           <div class="paytable-grid">
             <div class="paytable-item">
-              <span class="paytable-symbols">🂡 As</span>
-              <span class="paytable-win">30€</span>
+              <span class="paytable-symbols">As</span>
+              <span class="paytable-win">30 jetons</span>
             </div>
             <div class="paytable-item">
-              <span class="paytable-symbols">🂮 Roi</span>
-              <span class="paytable-win">20€</span>
+              <span class="paytable-symbols">Roi</span>
+              <span class="paytable-win">20 jetons</span>
             </div>
             <div class="paytable-item">
-              <span class="paytable-symbols">🂭 Dame</span>
-              <span class="paytable-win">15€</span>
+              <span class="paytable-symbols">Dame</span>
+              <span class="paytable-win">15 jetons</span>
             </div>
             <div class="paytable-item">
-              <span class="paytable-symbols">🂫 Valet</span>
-              <span class="paytable-win">10€</span>
+              <span class="paytable-symbols">Valet</span>
+              <span class="paytable-win">10 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">10 - 7</span>
-              <span class="paytable-win">5€</span>
+              <span class="paytable-win">5 jetons</span>
             </div>
             <div class="paytable-item">
               <span class="paytable-symbols">6 - 2</span>
-              <span class="paytable-win">0€</span>
+              <span class="paytable-win">0 jetons</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour WHEEL OF FORTUNE -->
     <div class="game-zone" id="wheelGame" style="display: none;">
       <div class="wheel-game">
         <div class="wheel-header">
-          <h2>🎡 Roue de la Fortune</h2>
+          <h2>Roue de la Fortune</h2>
           <p>Faites tourner la roue et tentez le jackpot !</p>
         </div>
 
@@ -246,49 +491,48 @@
 
         <div class="wheel-controls">
           <button class="action-button primary spin-button" id="spinWheelBtn">
-            🎡 FAIRE TOURNER (50€)
+            FAIRE TOURNER (50 jetons)
           </button>
         </div>
 
         <div class="result-message" id="wheelResult"></div>
 
         <div class="paytable">
-          <h3>💰 Secteurs de la roue</h3>
+          <h3>Secteurs de la roue</h3>
           <div class="paytable-grid wheel-prizes">
             <div class="paytable-item">
-              <span class="paytable-symbols">💎 JACKPOT</span>
-              <span class="paytable-win">500€</span>
+              <span class="paytable-symbols">JACKPOT</span>
+              <span class="paytable-win">500 jetons</span>
             </div>
             <div class="paytable-item">
-              <span class="paytable-symbols">👑 Super</span>
-              <span class="paytable-win">100€</span>
+              <span class="paytable-symbols">Super</span>
+              <span class="paytable-win">100 jetons</span>
             </div>
             <div class="paytable-item">
-              <span class="paytable-symbols">⭐ Excellent</span>
-              <span class="paytable-win">50€</span>
+              <span class="paytable-symbols">Excellent</span>
+              <span class="paytable-win">50 jetons</span>
             </div>
             <div class="paytable-item">
-              <span class="paytable-symbols">🎁 Bon</span>
-              <span class="paytable-win">30€</span>
+              <span class="paytable-symbols">Bon</span>
+              <span class="paytable-win">30 jetons</span>
             </div>
             <div class="paytable-item">
-              <span class="paytable-symbols">💰 Moyen</span>
-              <span class="paytable-win">20€</span>
+              <span class="paytable-symbols">Moyen</span>
+              <span class="paytable-win">20 jetons</span>
             </div>
             <div class="paytable-item">
-              <span class="paytable-symbols">🍀 Petit</span>
-              <span class="paytable-win">10€</span>
+              <span class="paytable-symbols">Petit</span>
+              <span class="paytable-win">10 jetons</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour CRASH ROCKET -->
     <div class="game-zone" id="crashGame" style="display: none;">
       <div class="crash-game">
         <div class="crash-header">
-          <h2>🚀 Crash Rocket</h2>
+          <h2>Crash Rocket</h2>
           <p>Récupérez vos gains avant l'explosion !</p>
         </div>
 
@@ -299,10 +543,10 @@
 
         <div class="crash-controls">
           <button class="action-button primary" id="crashBetBtn">
-            🚀 LANCER (20€)
+            LANCER (20 jetons)
           </button>
           <button class="action-button" id="crashCashoutBtn" style="display: none;">
-            💰 ENCAISSER
+            ENCAISSER
           </button>
         </div>
 
@@ -310,35 +554,34 @@
       </div>
     </div>
 
-    <!-- Zone de jeu pour BLACKJACK -->
     <div class="game-zone" id="blackjackGame" style="display: none;">
       <div class="blackjack-game">
         <div class="blackjack-header">
-          <h2>🃏 Blackjack 21</h2>
+          <h2>Blackjack 21</h2>
           <p>Battez la banque sans dépasser 21 !</p>
         </div>
 
         <div class="blackjack-table">
           <div class="dealer-area">
-            <h3>🏛️ Banque <span id="dealerScore">0</span></h3>
+            <h3>Banque <span id="dealerScore">0</span></h3>
             <div class="cards-hand" id="dealerHand"></div>
           </div>
 
           <div class="player-area">
-            <h3>👤 Vous <span id="playerScore">0</span></h3>
+            <h3>Vous <span id="playerScore">0</span></h3>
             <div class="cards-hand" id="playerHand"></div>
           </div>
         </div>
 
         <div class="blackjack-controls">
           <button class="action-button primary" id="bjDealBtn">
-            🎴 DISTRIBUER (5€)
+            DISTRIBUER (5 jetons)
           </button>
           <button class="action-button" id="bjHitBtn" style="display: none;">
-            ➕ TIRER
+            TIRER
           </button>
           <button class="action-button" id="bjStandBtn" style="display: none;">
-            ✋ RESTER
+            RESTER
           </button>
         </div>
 
@@ -346,11 +589,10 @@
       </div>
     </div>
 
-    <!-- Zone de jeu pour PLINKO -->
     <div class="game-zone" id="plinkoGame" style="display: none;">
       <div class="plinko-game">
         <div class="plinko-header">
-          <h2>🔴 Plinko Drop</h2>
+          <h2>Plinko Drop</h2>
           <p>Lâchez la bille et regardez-la tomber !</p>
         </div>
 
@@ -359,8 +601,14 @@
         </div>
 
         <div class="plinko-controls">
+          <div class="plinko-mult-row" id="plinkoMultRow" role="group" aria-label="Multiplicateur de mise">
+            <button type="button" class="plinko-mult-btn active" data-mult="1">×1</button>
+            <button type="button" class="plinko-mult-btn" data-mult="2">×2</button>
+            <button type="button" class="plinko-mult-btn" data-mult="5">×5</button>
+            <button type="button" class="plinko-mult-btn" data-mult="10">×10</button>
+          </div>
           <button class="action-button primary" id="plinkoDropBtn">
-            🔴 LÂCHER LA BILLE (5€)
+            LÂCHER LA BILLE (5 jetons)
           </button>
         </div>
 
@@ -368,11 +616,10 @@
       </div>
     </div>
 
-    <!-- Zone de jeu pour HI-LO -->
     <div class="game-zone" id="hiloGame" style="display: none;">
       <div class="hilo-game">
         <div class="hilo-header">
-          <h2>⬆️⬇️ Hi-Lo</h2>
+          <h2>Hi-Lo</h2>
           <p>Plus haut ou plus bas ? Enchaînez les victoires !</p>
         </div>
 
@@ -380,23 +627,23 @@
           <div class="hilo-card-area">
             <div class="hilo-card" id="hiloCurrentCard"></div>
             <div class="hilo-streak">
-              Série: <span id="hiloStreak">0</span> | Gain actuel: <span id="hiloCurrentWin">0€</span>
+              Série: <span id="hiloStreak">0</span> | Gain actuel: <span id="hiloCurrentWin">0 jetons</span>
             </div>
           </div>
         </div>
 
         <div class="hilo-controls">
           <button class="action-button" id="hiloHigherBtn" style="display: none;">
-            ⬆️ PLUS HAUT
+            PLUS HAUT
           </button>
           <button class="action-button" id="hiloLowerBtn" style="display: none;">
-            ⬇️ PLUS BAS
+            PLUS BAS
           </button>
           <button class="action-button primary" id="hiloStartBtn">
-            🎴 COMMENCER (5€)
+            COMMENCER (5 jetons)
           </button>
           <button class="action-button" id="hiloCashoutBtn" style="display: none;">
-            💰 ENCAISSER
+            ENCAISSER
           </button>
         </div>
 
@@ -404,27 +651,62 @@
       </div>
     </div>
 
-    <!-- Message si pas assez d'argent -->
+    <div class="game-zone" id="rouletteGame" style="display: none;">
+      <div class="roulette-game">
+        <div class="roulette-header">
+          <h2>Roulette</h2>
+          <p>Choisissez une mise puis lancez la bille.</p>
+        </div>
+
+        <div class="roulette-layout">
+          <div class="roulette-wheel-wrap">
+            <canvas id="rouletteCanvas" width="320" height="320"></canvas>
+            <div class="roulette-number-pill" id="rouletteNumberPill">—</div>
+          </div>
+
+          <div class="roulette-table-wrap">
+            <div class="roulette-table" id="rouletteTable"></div>
+            <div class="roulette-selected" id="rouletteSelected">Mise choisie : Rouge (20 jetons)</div>
+          </div>
+        </div>
+
+        <div class="roulette-controls">
+          <button class="action-button primary" id="rouletteSpinBtn">
+            LANCER LA BILLE (10 jetons)
+          </button>
+        </div>
+
+        <div class="result-message" id="rouletteResult"></div>
+      </div>
+    </div>
+
     <div class="game-over" id="gameOver" style="display: none;">
       <div class="game-over-card">
-        <div class="game-over-icon">😢</div>
-        <h2>Plus d'argent !</h2>
-        <p>Vous n'avez plus assez d'argent pour jouer.</p>
+        <h2>Plus de jetons !</h2>
+        <p>Vous n'avez plus assez de jetons pour jouer.</p>
         <button class="action-button primary" onclick="window.location.href='index.html'">
-          🔄 Retour au menu
+          Retour au menu
         </button>
       </div>
     </div>
-  </div>
+  </main>
 
-  <!-- Custom Popup -->
-  <div class="popup-overlay" id="popupOverlay">
-    <div class="popup-card">
-      <div class="popup-icon" id="popupIcon">⚠️</div>
-      <h3 class="popup-title" id="popupTitle">Attention</h3>
-      <p class="popup-message" id="popupMessage">Message</p>
-      <button class="popup-button" id="popupButton">OK</button>
-    </div>
+  <div class="audio-controls">
+    <button class="audio-btn" id="musicToggle" title="Musique (M)" aria-label="Musique" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+    </button>
+    <button class="audio-btn" id="soundToggle" title="Son (S)" aria-label="Son" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+      </svg>
+    </button>
   </div>
 
   <script type="module" src="js/game.js"></script>

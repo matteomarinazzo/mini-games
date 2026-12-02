@@ -6,12 +6,17 @@ export function createInput(cv, cb) {
     let drag = null;
 
     document.addEventListener('keydown', (e) => {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = e.target?.tagName;
+        if (e.ctrlKey || e.metaKey || e.altKey || tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
         const k = e.key.toLowerCase(), m = MAP[k];
         if (m) { I[m] = 1; if (cb.active()) e.preventDefault(); }
         else if (k === 'e' && !e.repeat) cb.search();
     });
-    document.addEventListener('keyup', (e) => { const m = MAP[e.key.toLowerCase()]; if (m) I[m] = 0; });
+    document.addEventListener('keyup', (e) => {
+        const tag = e.target?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+        const m = MAP[e.key.toLowerCase()]; if (m) I[m] = 0;
+    });
     document.addEventListener('mousemove', (e) => {
         if (document.pointerLockElement !== cv) return;
         I.dyaw += e.movementX * .0022; I.dpitch -= e.movementY * .0022;

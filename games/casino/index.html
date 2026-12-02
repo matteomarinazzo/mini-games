@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
 
 <head>
@@ -29,7 +29,7 @@
     content="Machines à sous, roulette, blackjack et jeux de hasard gratuits sans argent réel. Jouable sur mobile et PC.">
   <meta name="twitter:image" content="https://mini-games.ch/assets/logos/casino.webp">
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
   <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
   <script type="application/ld+json">
@@ -65,8 +65,7 @@
   </script>
 </head>
 
-<body>
-  <!-- Bouton Accueil -->
+<body class="studio-body menu-body">
   <a href="../../index.html" class="home-button">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -74,239 +73,237 @@
     </svg>
     <span>Accueil</span>
   </a>
-
-  <!-- Animated Background -->
   <div class="bg-animation">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    <div class="blob-3"></div>
   </div>
 
-  <!-- Menu principal -->
-  <div class="container" id="menuContainer">
-    <div class="header">
+  <div class="container main-menu gs-menu" id="menuContainer">
+    <header class="header animate-up">
       <div class="logo">
-        <div class="logo-icon">🎰</div>
+        <span class="logo-icon">🎰</span>
         <h1>Lucky Casino</h1>
       </div>
       <p class="subtitle">Tentez votre chance et remportez le jackpot !</p>
-    </div>
+    </header>
 
-    <!-- Affichage de l'argent actuel -->
     <div class="money-display" id="moneyDisplay" style="display: none;">
       <div class="money-card">
-        <span class="money-label">💰 Votre solde</span>
-        <span class="money-amount" id="currentMoney">0€</span>
+        <span class="money-label">Votre solde</span>
+        <span class="money-amount" id="currentMoney">0 jetons</span>
       </div>
-      <button class="reset-button" id="resetBtn">🔄 Recommencer</button>
+      <button class="btn btn-ghost reset-button" id="resetBtn">Recommencer</button>
     </div>
 
-    <!-- Configuration initiale -->
     <div class="config-container" id="configContainer">
-      <div class="config-card">
-        <div class="config-header">
-          <h2>💵 Choisissez votre budget</h2>
-          <p>Avec combien d'argent voulez-vous commencer ?</p>
+      <section class="gs-options animate-up-2">
+        <div class="gs-head">
+          <h2>Choisissez vos jetons</h2>
+          <p>Avec combien voulez-vous commencer ?</p>
         </div>
 
-        <div class="config-section">
-          <div class="radio-grid budget-grid">
-            <label class="radio-card">
+        <div class="gs-name-row">
+          <div class="gs-subtabs">
+            <label class="gs-choice">
               <input type="radio" name="budget" value="10" />
-              <div class="radio-content">
-                <div class="radio-icon">💵</div>
-                <div class="radio-label">10€</div>
-                <div class="radio-description">Petit budget</div>
-              </div>
+              <span class="gs-subtab">
+                <span class="gs-choice-icon">💵</span>
+                <span class="gs-choice-title">10</span>
+                <small class="gs-choice-desc">Petite pile</small>
+              </span>
             </label>
 
-            <label class="radio-card">
+            <label class="gs-choice">
               <input type="radio" name="budget" value="20" checked />
-              <div class="radio-content">
-                <div class="radio-icon">💰</div>
-                <div class="radio-label">20€</div>
-                <div class="radio-description">Budget normal</div>
-              </div>
+              <span class="gs-subtab">
+                <span class="gs-choice-icon">💰</span>
+                <span class="gs-choice-title">20</span>
+                <small class="gs-choice-desc">Pile normale</small>
+              </span>
             </label>
 
-            <label class="radio-card">
+            <label class="gs-choice">
               <input type="radio" name="budget" value="30" />
-              <div class="radio-content">
-                <div class="radio-icon">💎</div>
-                <div class="radio-label">30€</div>
-                <div class="radio-description">Bon budget</div>
-              </div>
+              <span class="gs-subtab">
+                <span class="gs-choice-icon">💎</span>
+                <span class="gs-choice-title">30</span>
+                <small class="gs-choice-desc">Belle pile</small>
+              </span>
             </label>
 
-            <label class="radio-card">
+            <label class="gs-choice">
               <input type="radio" name="budget" value="50" />
-              <div class="radio-content">
-                <div class="radio-icon">👑</div>
-                <div class="radio-label">50€</div>
-                <div class="radio-description">Gros budget</div>
-              </div>
+              <span class="gs-subtab">
+                <span class="gs-choice-icon">👑</span>
+                <span class="gs-choice-title">50</span>
+                <small class="gs-choice-desc">Grosse pile</small>
+              </span>
             </label>
           </div>
         </div>
 
-        <button class="start-button" id="setBudgetBtn">
-          ✨ Valider mon budget
+        <button class="btn btn-primary gs-start-btn" id="setBudgetBtn">
+          <span>Valider mes jetons</span>
         </button>
-      </div>
+      </section>
     </div>
 
-    <!-- Sélection des jeux -->
     <div class="games-container" id="gamesContainer" style="display: none;">
-      <div class="config-card">
-        <div class="config-header">
-          <h2>🎮 Choisissez votre jeu</h2>
+      <section class="gs-options animate-up-2">
+        <div class="gs-head">
+          <h2>Choisissez votre jeu</h2>
           <p>Sélectionnez un jeu pour tenter votre chance</p>
         </div>
 
         <div class="games-grid">
           <div class="game-card" data-game="scratch">
-            <div class="game-icon">🎫</div>
             <h3>Ticket à gratter</h3>
             <p>Grattez 9 cases et trouvez 3 symboles identiques pour gagner !</p>
             <div class="game-info">
-              <span class="info-badge">Mise : 5€</span>
-              <span class="info-badge">Gain max : 100€</span>
+              <span class="info-badge">Mise : 5 jetons</span>
+              <span class="info-badge">Gain max : 100 jetons</span>
             </div>
-            <button class="play-button">Jouer</button>
+            <button class="btn btn-primary play-button">Jouer</button>
           </div>
 
           <div class="game-card" data-game="slots">
-            <div class="game-icon">🎰</div>
             <h3>Machine à sous</h3>
             <p>Alignez 3 symboles identiques sur les rouleaux pour remporter le jackpot !</p>
             <div class="game-info">
-              <span class="info-badge">Mise : 2€</span>
-              <span class="info-badge">Gain max : 50€</span>
+              <span class="info-badge">Mise : 2 jetons</span>
+              <span class="info-badge">Gain max : 50 jetons</span>
             </div>
-            <button class="play-button">Jouer</button>
+            <button class="btn btn-primary play-button">Jouer</button>
           </div>
 
           <div class="game-card" data-game="card">
-            <div class="game-icon">🃏</div>
             <h3>Carte Chance</h3>
             <p>Retournez une carte ! Plus elle est haute, plus vous gagnez gros !</p>
             <div class="game-info">
-              <span class="info-badge">Mise : 10€</span>
-              <span class="info-badge">Gain max : 30€</span>
+              <span class="info-badge">Mise : 10 jetons</span>
+              <span class="info-badge">Gain max : 30 jetons</span>
             </div>
-            <button class="play-button">Jouer</button>
+            <button class="btn btn-primary play-button">Jouer</button>
           </div>
 
           <div class="game-card" data-game="wheel">
-            <div class="game-icon">🎡</div>
             <h3>Roue de la Fortune</h3>
-            <p>Faites tourner la roue et tentez de décrocher le jackpot de 500€ !</p>
+            <p>Faites tourner la roue et tentez de décrocher le jackpot de 500 jetons !</p>
             <div class="game-info">
-              <span class="info-badge">Mise : 50€</span>
-              <span class="info-badge">Gain max : 500€</span>
+              <span class="info-badge">Mise : 50 jetons</span>
+              <span class="info-badge">Gain max : 500 jetons</span>
             </div>
-            <button class="play-button">Jouer</button>
+            <button class="btn btn-primary play-button">Jouer</button>
           </div>
 
           <div class="game-card" data-game="crash">
-            <div class="game-icon">🚀</div>
             <h3>Crash Rocket</h3>
             <p>Le multiplicateur monte ! Récupérez vos gains avant l'explosion !</p>
             <div class="game-info">
-              <span class="info-badge">Mise : 20€</span>
+              <span class="info-badge">Mise : 20 jetons</span>
               <span class="info-badge">Gain max : Illimité</span>
             </div>
-            <button class="play-button">Jouer</button>
+            <button class="btn btn-primary play-button">Jouer</button>
           </div>
 
           <div class="game-card" data-game="blackjack">
-            <div class="game-icon">🃏</div>
             <h3>Blackjack 21</h3>
             <p>Battez la banque en vous approchant de 21 sans dépasser !</p>
             <div class="game-info">
-              <span class="info-badge">Mise : 5€</span>
-              <span class="info-badge">Gain max : 10€</span>
+              <span class="info-badge">Mise : 5 jetons</span>
+              <span class="info-badge">Gain max : 10 jetons</span>
             </div>
-            <button class="play-button">Jouer</button>
+            <button class="btn btn-primary play-button">Jouer</button>
           </div>
 
           <div class="game-card" data-game="plinko">
-            <div class="game-icon">🔴</div>
             <h3>Plinko Drop</h3>
             <p>Lâchez la bille et regardez-la rebondir vers les multiplicateurs !</p>
             <div class="game-info">
-              <span class="info-badge">Mise : 5€</span>
-              <span class="info-badge">Gain max : 40€</span>
+              <span class="info-badge">Mise : 5 jetons</span>
+              <span class="info-badge">Gain max : 40 jetons</span>
             </div>
-            <button class="play-button">Jouer</button>
+            <button class="btn btn-primary play-button">Jouer</button>
           </div>
 
           <div class="game-card" data-game="hilo">
-            <div class="game-icon">⬆️⬇️</div>
             <h3>Hi-Lo</h3>
             <p>Plus haut ou plus bas ? Devinez et enchaînez les victoires !</p>
             <div class="game-info">
-              <span class="info-badge">Mise : 5€</span>
+              <span class="info-badge">Mise : 5 jetons</span>
               <span class="info-badge">Gain max : Progressif</span>
             </div>
-            <button class="play-button">Jouer</button>
+            <button class="btn btn-primary play-button">Jouer</button>
+          </div>
+
+          <div class="game-card" data-game="roulette">
+            <h3>Roulette</h3>
+            <p>Faites tourner la bille. Couleur, douzaine ou numéro : le plein rapporte le plus gros.</p>
+            <div class="game-info">
+              <span class="info-badge">Mise : 10 jetons</span>
+              <span class="info-badge">Gain max : 360 jetons</span>
+            </div>
+            <button class="btn btn-primary play-button">Jouer</button>
           </div>
         </div>
 
-        <div class="casino-stats-section">
-          <h3>📊 Vos statistiques</h3>
-          <div class="casino-stats-grid">
-            <div class="casino-stat-item">
-              <span class="casino-stat-icon">🎮</span>
-              <div class="casino-stat-info">
-                <span class="casino-stat-label">Parties jouées</span>
-                <span class="casino-stat-value" id="totalGames">0</span>
-              </div>
+        <div class="gs-preview">
+          <h3>Vos statistiques</h3>
+          <div class="preview-info">
+            <div class="info-item">
+              <span class="info-label">Parties jouées</span>
+              <span class="info-value" id="totalGames">0</span>
             </div>
-            <div class="casino-stat-item">
-              <span class="casino-stat-icon">🏆</span>
-              <div class="casino-stat-info">
-                <span class="casino-stat-label">Parties gagnées</span>
-                <span class="casino-stat-value" id="totalWins">0</span>
-              </div>
+            <div class="info-item">
+              <span class="info-label">Parties gagnées</span>
+              <span class="info-value" id="totalWins">0</span>
             </div>
-            <div class="casino-stat-item">
-              <span class="casino-stat-icon">💵</span>
-              <div class="casino-stat-info">
-                <span class="casino-stat-label">Gains totaux</span>
-                <span class="casino-stat-value" id="totalEarnings">0€</span>
-              </div>
+            <div class="info-item">
+              <span class="info-label">Gains totaux</span>
+              <span class="info-value" id="totalEarnings">0 jetons</span>
             </div>
-            <div class="casino-stat-item">
-              <span class="casino-stat-icon">📈</span>
-              <div class="casino-stat-info">
-                <span class="casino-stat-label">Plus gros gain</span>
-                <span class="casino-stat-value" id="biggestWin">0€</span>
-              </div>
+            <div class="info-item">
+              <span class="info-label">Plus gros gain</span>
+              <span class="info-value" id="biggestWin">0 jetons</span>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="footer">
-        <p>Votre argent virtuel est commun à Lucky Casino et Funfair Frenzy : jouez dans l’un, utilisez-le dans l’autre
-          !
-        </p>
-      </div>
+      <p class="menu-footer">Vos jetons virtuels sont communs à Lucky Casino et Funfair Frenzy : jouez dans l’un,
+        utilisez-les dans l’autre !</p>
     </div>
+  </div>
 
-    <!-- Custom Popup -->
-    <div class="popup-overlay" id="popupOverlay">
-      <div class="popup-card">
-        <div class="popup-icon" id="popupIcon">⚠️</div>
-        <h3 class="popup-title" id="popupTitle">Attention</h3>
-        <p class="popup-message" id="popupMessage">Message</p>
-        <button class="popup-button" id="popupButton">OK</button>
-      </div>
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-card">
+      <h3 class="popup-title" id="popupTitle">Attention</h3>
+      <p class="popup-message" id="popupMessage">Message</p>
+      <button class="btn btn-primary popup-button" id="popupButton">OK</button>
     </div>
+  </div>
 
-    <script type="module" src="js/menu.js"></script>
-    <script type="module" src="../../js/countPlayedTime.js"></script>
+  <div class="audio-controls">
+    <button class="audio-btn" id="musicToggle" title="Musique (M)" aria-label="Musique" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+    </button>
+    <button class="audio-btn" id="soundToggle" title="Son (S)" aria-label="Son" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+      </svg>
+    </button>
+  </div>
+
+  <script type="module" src="js/menu.js"></script>
+  <script type="module" src="../../js/countPlayedTime.js"></script>
 </body>
 
 </html>

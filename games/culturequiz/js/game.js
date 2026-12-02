@@ -305,9 +305,26 @@ function updateAvailability() {
 // 5. DÉROULEMENT
 // ─────────────────────────────────────────────
 
+function eligibleQuestions(pool, posees) {
+  if (!game.categories.length) {
+    const fresh = pool.filter(q => !(q.id in posees));
+    return fresh.length >= game.count ? fresh : pool;
+  }
+  const out = [];
+  for (const cat of game.categories) {
+    const catPool = pool.filter(q => q.category === cat);
+    const catFresh = catPool.filter(q => !(q.id in posees));
+    out.push(...(catFresh.length >= game.count ? catFresh : catPool));
+  }
+  return out;
+}
+
 function renderQuestion() {
   const question = game.deck[game.index];
   if (!question) return;
+  const posees = cache.posees && typeof cache.posees === 'object' && !Array.isArray(cache.posees) ? { ...cache.posees } : {};
+  posees[question.id] = Number.isInteger(cache.parties) && cache.parties > 0 ? cache.parties : 1;
+  saveCache({ posees });
   game.questionElapsed = 0;
   game.answered = false;
 
@@ -388,7 +405,7 @@ function renderFeedback(question, ok, points) {
 
   const title = document.createElement('div');
   title.className = 'fb-title';
-  title.textContent = ok ? '✅ Bonne réponse !' : '❌ Mauvaise réponse';
+  title.textContent = ok ? 'Bonne réponse !' : 'Mauvaise réponse';
 
   const line = document.createElement('div');
   line.className = 'fb-line';
@@ -451,11 +468,18 @@ function startGame() {
   const pool = selectedQuestions();
   if (pool.length < game.count) return;
 
+  const parties = (Number.isInteger(cache.parties) && cache.parties >= 0 ? cache.parties : 0) + 1;
+  const posees = cache.posees && typeof cache.posees === 'object' && !Array.isArray(cache.posees) ? { ...cache.posees } : {};
+  for (const id of Object.keys(posees)) {
+    if (parties > Number(posees[id]) + 10) delete posees[id];
+  }
+  saveCache({ parties, posees });
+
   closeOverlays();
   clearFeedback();
   runId += 1;
   pendingRecord = null;
-  game.deck = drawUnique(pool, game.count);
+  game.deck = drawUnique(eligibleQuestions(pool, posees), game.count);
   game.index = 0;
   game.score = 0;
   game.correct = 0;

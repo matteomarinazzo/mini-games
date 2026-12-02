@@ -1,4 +1,4 @@
-/* ── Bataille Navale – game.css ── */
+
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
 
 :root {
@@ -20,8 +20,16 @@
     --grid-gap: 2px;
     --radius: 12px;
     --empty-color: #1a2a44;
-    /* Gris Challenge - Ocean Deep */
+    
     --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --ui-bg: rgba(2, 10, 24, .90);
+    --ui-border: rgba(80, 190, 240, .22);
+    --ui-text: #e0f4ff;
+    --ui-pale: #8dc8e8;
+    --ui-accent: #5bc8f5;
+    --lit-2: #ffd84d;
+    --ui-transition: all .4s cubic-bezier(.4, 0, .2, 1);
+    --font: 'Fredoka', 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
 }
 
 * {
@@ -39,9 +47,10 @@ body {
     color: var(--ocean-foam);
     user-select: none;
     -webkit-user-select: none;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* ─── BACKGROUND ─── */
 body::before {
     content: '';
     position: fixed;
@@ -53,11 +62,89 @@ body::before {
         var(--ocean-deep);
 }
 
-/* ─── ICON-BUTTON (dans HUD) ─── */
-.icon-button {
-    background: rgba(0, 119, 182, .25);
-    border: 1px solid rgba(0, 180, 216, .3);
-    color: var(--ocean-foam);
+[hidden] {
+    display: none !important;
+}
+
+.hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    height: 52px;
+    background: var(--ui-bg);
+    border-bottom: 1px solid var(--ui-border);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+}
+
+.hud-left,
+.hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 80px;
+}
+
+.hud-right {
+    justify-content: flex-end;
+}
+
+.hud-center {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+}
+
+.hud-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 0;
+}
+
+.score-label {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--ui-pale);
+    letter-spacing: .6px;
+}
+
+.score-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ui-accent);
+    line-height: 1;
+    transition: color .2s;
+    font-variant-numeric: tabular-nums;
+}
+
+.score-value span {
+    font-size: 12px;
+    color: var(--ui-pale);
+}
+
+.hud-stat.active-turn .score-value {
+    color: var(--ocean-light);
+}
+
+.icon-btn {
+    background: rgba(91, 200, 245, .12);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
     width: 36px;
     height: 36px;
     border-radius: 10px;
@@ -65,192 +152,252 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: var(--transition);
+    transition: var(--ui-transition);
     flex-shrink: 0;
+    text-decoration: none;
 }
 
-.icon-button:hover {
-    background: rgba(0, 119, 182, .5);
+.icon-btn:hover {
+    background: rgba(91, 200, 245, .25);
 }
 
+.icon-btn svg {
+    pointer-events: none;
+}
 
-/* ─── RULES OVERLAY ─── */
-.rules-overlay {
+.overlay {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 300;
-    background: rgba(1, 11, 31, .85);
-    backdrop-filter: blur(6px);
+    background: rgba(1, 6, 18, .87);
+    backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
     padding: 20px;
 }
 
-.rules-overlay.open {
+.overlay.open {
     display: flex;
 }
 
-/* scrollbar custom */
-.rules-modal::-webkit-scrollbar {
-    width: 6px;
-}
-
-.rules-modal::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, .2);
-    border-radius: 3px;
-}
-
-.rules-modal::-webkit-scrollbar-thumb {
-    background: var(--ocean-blue);
-    border-radius: 3px;
-}
-
-.rules-modal::-webkit-scrollbar-thumb:hover {
-    background: var(--ocean-light);
-}
-
-.rules-modal {
+.modal {
     position: relative;
-    background: var(--ocean-mid);
-    border: 1px solid rgba(0, 180, 216, .3);
-    border-radius: 20px;
-    padding: 30px;
-    max-width: 480px;
+    background: linear-gradient(160deg, #0a1f3a, #030f22);
+    border: 1px solid var(--ui-border);
+    border-radius: 22px;
+    padding: 30px 26px;
+    max-width: 380px;
     width: 100%;
     max-height: 85vh;
     overflow-y: auto;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .7);
 }
 
-.rules-close {
+.modal-close {
     position: absolute;
     top: 14px;
     right: 14px;
     background: none;
     border: none;
-    color: var(--ocean-pale);
+    color: var(--ui-pale);
     font-size: 20px;
     cursor: pointer;
     padding: 4px 8px;
     border-radius: 6px;
-    transition: var(--transition);
+    transition: var(--ui-transition);
 }
 
-.rules-close:hover {
+.modal-close:hover {
     background: rgba(255, 255, 255, .1);
 }
 
-.rules-modal h2 {
+.modal h2 {
     font-size: 22px;
-    margin-bottom: 20px;
-    color: var(--ocean-light);
+    color: var(--ui-accent);
+    margin-bottom: 18px;
 }
 
-.rules-modal h3 {
+.modal h3 {
     font-size: 15px;
-    color: var(--ocean-light);
-    margin: 16px 0 8px;
+    color: var(--ui-accent);
+    margin: 14px 0 6px;
 }
 
-.rules-content section {
+.modal section {
     border-bottom: 1px solid rgba(255, 255, 255, .07);
-    padding-bottom: 14px;
+    padding-bottom: 12px;
+    margin-bottom: 4px;
 }
 
-.rules-content ul,
-.rules-content ol {
+.modal ul {
     padding-left: 18px;
 }
 
-.rules-content li {
-    margin-bottom: 6px;
+.modal li {
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
+    margin-bottom: 4px;
+    color: var(--ui-pale);
 }
 
-.ship-badge {
-    font-family: monospace;
-    letter-spacing: 2px;
-    color: var(--ocean-light);
+.modal li strong {
+    color: var(--ui-text);
 }
 
-.badge-hit {
-    background: rgba(239, 71, 111, .2);
-    color: var(--hit-color);
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-size: 12px;
+.modal::-webkit-scrollbar {
+    width: 5px;
 }
 
-.badge-miss {
-    background: rgba(72, 202, 228, .15);
-    color: var(--miss-color);
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-size: 12px;
+.modal::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, .2);
+    border-radius: 3px;
 }
 
-/* ─── HUD ─── */
-.hud {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    height: 54px;
-    background: rgba(3, 17, 42, .9);
-    border-bottom: 1px solid rgba(0, 180, 216, .2);
-    backdrop-filter: blur(10px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
+.modal::-webkit-scrollbar-thumb {
+    background: var(--ui-accent);
 }
 
-.hud-left {
-    position: absolute;
-    left: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    z-index: 10;
-}
-
-.hud-right {
-    position: absolute;
-    right: 14px;
+.pause-menu {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    /* Aligné à droite */
-    justify-content: center;
-    z-index: 10;
+    gap: 12px;
+    margin-top: 10px;
 }
 
-.hud-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    color: var(--ocean-pale);
-    letter-spacing: .5px;
+#pauseOverlay .modal h2 {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
 }
 
-.hud-score {
-    font-size: 20px;
+#waitingOverlay .modal {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#waitingOverlay .modal h2 {
+    margin-bottom: 0;
+}
+
+#waitingOverlay .modal p {
+    color: var(--ui-pale);
+    font-size: 14px;
+}
+
+.gameover-emoji {
+    font-size: 56px;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.gameover-title {
+    font-size: 28px;
     font-weight: 700;
-    color: var(--ocean-foam);
-    line-height: 1;
+    text-align: center;
+    margin-bottom: 16px;
 }
 
-.hud-score span {
-    font-size: 12px;
-    color: var(--ocean-pale);
+.final-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
 }
 
-.hud-center {
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, .05);
+    border-radius: 10px;
+}
+
+.stat-val {
+    font-weight: 700;
+    color: var(--ui-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.btn-sky {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, #0077b6, #023e8a);
+    box-shadow: 0 6px 18px rgba(0, 119, 182, .4);
+    transition: var(--ui-transition);
+}
+
+.btn-sky:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.btn-sky:active {
+    transform: translateY(0);
+}
+
+.btn-sky:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.btn-sky.secondary {
+    background: rgba(255, 255, 255, .07);
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.btn-sky.secondary:hover {
+    background: rgba(255, 255, 255, .14);
+}
+
+.tertiary-controls {
     display: flex;
     justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.btn-tertiary {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--ui-border);
+    background: rgba(255, 255, 255, .05);
+    color: var(--ui-pale);
+    cursor: pointer;
+    display: flex;
     align-items: center;
+    justify-content: center;
+    opacity: .55;
+    transition: var(--ui-transition);
+}
+
+.btn-tertiary:hover {
+    background: rgba(91, 200, 245, .18);
+    opacity: .9;
+}
+
+.btn-tertiary.active {
+    opacity: 1;
+    background: rgba(91, 200, 245, .15);
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+}
+
+.btn-tertiary svg {
+    pointer-events: none;
 }
 
 .turn-pill {
@@ -261,6 +408,7 @@ body::before {
     font-size: 13px;
     font-weight: 600;
     letter-spacing: .5px;
+    white-space: nowrap;
     transition: var(--transition);
 }
 
@@ -275,18 +423,13 @@ body::before {
     color: var(--ocean-pale);
 }
 
-.hud-player.active-turn .hud-score {
-    color: var(--ocean-light);
-}
-
-/* ─── PLACEMENT OVERLAY ─── */
 .placement-overlay {
     position: fixed;
     inset: 0;
     z-index: 150;
     display: flex;
     flex-direction: column;
-    padding: 60px 14px 14px;
+    padding: 60px 12px calc(14px + env(safe-area-inset-bottom, 0px));
     gap: 12px;
     background: var(--ocean-deep);
     overflow: hidden;
@@ -347,13 +490,12 @@ body::before {
     align-items: flex-start;
 }
 
-/* ─── GRID LABELS ─── */
 .grid-labels-col {
     display: flex;
     flex-direction: column;
     justify-content: space-around;
     padding-top: 18px;
-    /* align with rows */
+    
     gap: 0;
     min-width: 16px;
 }
@@ -394,7 +536,6 @@ body::before {
     gap: 2px;
 }
 
-/* ─── GRID ─── */
 .grid {
     display: grid;
     grid-template-columns: repeat(10, var(--cs));
@@ -409,7 +550,7 @@ body::before {
     width: var(--cs);
     height: var(--cs);
     background: var(--empty-color);
-    /* Gris Challenge */
+    
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 2px;
     transition: background .15s, transform 0.2s;
@@ -417,13 +558,11 @@ body::before {
     cursor: pointer;
 }
 
-/* Bateau intact */
 .cell.boat {
     background: var(--boat-color);
     border-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Tir raté (Miss) */
 .cell.miss {
     background: rgba(72, 202, 228, 0.15) !important;
     border-color: var(--miss-color) !important;
@@ -441,7 +580,6 @@ body::before {
     line-height: 1;
 }
 
-/* Bateau touché (Hit) */
 .cell.hit {
     background: rgba(239, 71, 111, 0.25) !important;
     border-color: var(--hit-color) !important;
@@ -461,13 +599,11 @@ body::before {
     line-height: 1;
 }
 
-/* Tir raté sur bateau (miss+boat dans le cas zones mixtes) */
 .cell.boat.miss {
     background: rgba(72, 202, 228, .18) !important;
     border-color: var(--miss-color) !important;
 }
 
-/* Bateau coulé */
 .cell.sunk {
     background: rgba(255, 107, 53, 0.25) !important;
     border-color: var(--sunk-color) !important;
@@ -517,7 +653,6 @@ body::before {
     }
 }
 
-/* Zone de tir interactive */
 .grid-interactive .cell {
     cursor: crosshair;
 }
@@ -539,13 +674,11 @@ body::before {
     border-color: rgba(0, 180, 216, .12);
 }
 
-/* Conflit placement */
 .cell.conflict {
     background: rgba(239, 71, 111, .3);
     border-color: var(--hit-color);
 }
 
-/* ─── SHIPYARD ─── */
 .shipyard-wrap {
     flex: 1;
     display: flex;
@@ -619,7 +752,6 @@ body::before {
     border-color: var(--hit-color);
 }
 
-/* ─── READY BUTTON ─── */
 .btn-ready-action {
     width: 100%;
     padding: 16px;
@@ -654,11 +786,10 @@ body::before {
     cursor: default;
 }
 
-/* ─── GAME AREA (3D BOARD) ─── */
 .game-area {
     position: fixed;
-    top: 54px;
-    /* Sous le menu */
+    top: 52px;
+    
     bottom: 0;
     left: 0;
     right: 0;
@@ -668,8 +799,8 @@ body::before {
     perspective: 1500px;
     overflow: hidden;
     background: radial-gradient(circle at center, rgba(0, 119, 182, 0.1) 0%, transparent 70%);
-    padding-top: 0px;
-    /* On descend pour voir la ligne A */
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    
 }
 
 .game-board-3d {
@@ -677,7 +808,7 @@ body::before {
     width: 100%;
     max-width: 500px;
     height: auto;
-    /* On ne stretch plus pour ne pas centrer verticalement par défaut */
+    
     transform-style: preserve-3d;
     transition: var(--transition);
     display: flex;
@@ -697,22 +828,19 @@ body::before {
     backface-visibility: hidden;
 }
 
-/* Panneau Haut (Vertical) */
 .panel-top {
     transform: rotateX(0deg) translateZ(0);
     z-index: 2;
     margin-bottom: -4px;
-    /* Jonction */
+    
 }
 
-/* Panneau Bas (Horizontal/Incliné) */
 .panel-bottom {
     transform: rotateX(60deg) translateY(-20px);
     transform-origin: top center;
     z-index: 1;
 }
 
-/* ─── ANIMATION DE TIR (Gris Challenge) ─── */
 .game-board-3d.view-shooting {
     transform: translateY(0);
 }
@@ -724,7 +852,7 @@ body::before {
 }
 
 .game-board-3d.view-shooting .panel-bottom {
-    /* On remonte de 70% pour un centrage "pixel perfect" au milieu de l'écran */
+    
     transform: rotateX(0deg) translateY(-70%) scale(1.15);
     box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
 }
@@ -757,7 +885,6 @@ body::before {
     color: var(--ocean-pale);
 }
 
-/* Labels de grille spécifique 3D */
 .grid-label-top,
 .grid-label-left {
     position: absolute;
@@ -790,7 +917,6 @@ body::before {
     color: var(--ocean-light);
 }
 
-/* ─── POPUPS ─── */
 .shot-popup {
     position: fixed;
     bottom: 30px;
@@ -880,98 +1006,6 @@ body::before {
     font-size: 18px;
 }
 
-/* ─── OVERLAYS ─── */
-.game-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 400;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(1, 11, 31, .88);
-    backdrop-filter: blur(8px);
-    padding: 20px;
-}
-
-.overlay-content {
-    background: var(--ocean-mid);
-    border: 1px solid rgba(0, 180, 216, .25);
-    border-radius: 24px;
-    padding: 36px 28px;
-    max-width: 360px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.overlay-content h2 {
-    font-size: 28px;
-}
-
-.overlay-content p {
-    color: var(--ocean-pale);
-    font-size: 14px;
-}
-
-.end-emoji {
-    font-size: 56px;
-}
-
-.final-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    text-align: left;
-}
-
-.stat-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 15px;
-    padding: 8px 12px;
-    background: rgba(255, 255, 255, .05);
-    border-radius: 10px;
-}
-
-.stat-val {
-    font-weight: 700;
-    color: var(--ocean-light);
-}
-
-.btn-ocean {
-    width: 100%;
-    padding: 14px;
-    border-radius: 14px;
-    border: none;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    color: #fff;
-    cursor: pointer;
-    background: linear-gradient(135deg, var(--ocean-blue), #023e8a);
-    box-shadow: 0 6px 18px rgba(0, 119, 182, .4);
-    transition: var(--transition);
-}
-
-.btn-ocean:hover {
-    filter: brightness(1.1);
-    transform: translateY(-2px);
-}
-
-.btn-ocean.btn-secondary-ocean {
-    background: rgba(255, 255, 255, .07);
-    box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, .12);
-}
-
-.btn-ocean.btn-secondary-ocean:hover {
-    background: rgba(255, 255, 255, .13);
-}
-
-/* ─── SPINNER ─── */
 .spinner {
     width: 48px;
     height: 48px;
@@ -1003,7 +1037,7 @@ body::before {
     }
 
     .boards-wrapper.show-targets {
-        /* Sur desktop, on met juste un highlight au lieu de translater */
+        
         transform: none;
     }
 
@@ -1018,5 +1052,31 @@ body::before {
 
     .boards-wrapper.show-targets .panel-cibles {
         box-shadow: inset 0 0 0 2px rgba(0, 180, 216, .5);
+    }
+}
+@media (max-width: 480px) {
+    .hud {
+        padding: 0 8px;
+    }
+
+    .hud-right {
+        min-width: 36px;
+    }
+
+    .hud-center {
+        gap: 8px;
+    }
+
+    .score-value {
+        font-size: 20px;
+    }
+
+    .score-label {
+        max-width: 52px;
+    }
+
+    .turn-pill {
+        padding: 4px 10px;
+        font-size: 11px;
     }
 }

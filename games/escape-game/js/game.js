@@ -235,7 +235,8 @@ $('padClose').addEventListener('click', closePad);
 
 document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    const tag = e.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable || recordMessagePopup.classList.contains('open')) return;
     const k = e.key;
     if (padObj) {
         if (/^\d$/.test(k)) press(k); else if (k === 'Backspace') erase(); else if (k === 'Enter') submit(); else if (k === 'Escape') closePad(); else return;

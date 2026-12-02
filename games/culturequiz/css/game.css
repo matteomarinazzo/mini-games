@@ -680,6 +680,13 @@ body {
     min-height: 40px;
 }
 
+#countSeg .seg-btn:hover:not(.active),
+#recordsOverlay .rec-tabs .seg-btn:hover:not(.active),
+#recordsOverlay .modal-close:hover,
+#recordsOverlay button:hover:not(.active) {
+    background: rgba(91, 200, 245, .25);
+}
+
 .chips {
     display: flex;
     flex-wrap: wrap;

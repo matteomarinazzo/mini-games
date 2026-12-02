@@ -1,8 +1,6 @@
-// Éléments du DOM
 const colorCountSlider = document.getElementById("colorCount");
 const ballsPerTubeSlider = document.getElementById("ballsPerTube");
 const emptyTubesSlider = document.getElementById("emptyTubes");
-const difficultyInputs = document.querySelectorAll('input[name="difficulty"]');
 
 const colorValue = document.getElementById("colorValue");
 const ballsValue = document.getElementById("ballsValue");
@@ -14,7 +12,6 @@ const totalBalls = document.getElementById("totalBalls");
 
 const startGameBtn = document.getElementById("startGameBtn");
 
-// Mise à jour de la prévisualisation
 colorCountSlider.addEventListener("input", updatePreview);
 ballsPerTubeSlider.addEventListener("input", updatePreview);
 emptyTubesSlider.addEventListener("input", updatePreview);
@@ -24,42 +21,27 @@ function updatePreview() {
   const ballsPerTube = parseInt(ballsPerTubeSlider.value);
   const emptyTubes = parseInt(emptyTubesSlider.value);
 
-  // Mettre à jour les valeurs affichées
   colorValue.textContent = colors;
   ballsValue.textContent = ballsPerTube;
   emptyValue.textContent = emptyTubes;
 
-  // Calculer les stats
-  const tubes = colors + emptyTubes;
-  const balls = colors * ballsPerTube;
-
   totalColors.textContent = colors;
-  totalTubes.textContent = tubes;
-  totalBalls.textContent = balls;
+  totalTubes.textContent = colors + emptyTubes;
+  totalBalls.textContent = colors * ballsPerTube;
 }
 
-// Démarrer le jeu
 startGameBtn.addEventListener("click", startGame);
 
 function startGame() {
-  const colors = parseInt(colorCountSlider.value);
-  const ballsPerTube = parseInt(ballsPerTubeSlider.value);
-  const emptyTubes = parseInt(emptyTubesSlider.value);
-  const difficulty = document.querySelector('input[name="difficulty"]:checked').value;
-
-  // Sauvegarder la configuration
   const config = {
-    colors,
-    ballsPerTube,
-    emptyTubes,
-    difficulty,
+    colors: parseInt(colorCountSlider.value),
+    ballsPerTube: parseInt(ballsPerTubeSlider.value),
+    emptyTubes: parseInt(emptyTubesSlider.value),
+    difficulty: document.querySelector('input[name="difficulty"]:checked').value,
   };
 
   sessionStorage.setItem("ballSortConfig", JSON.stringify(config));
-
-  // Rediriger vers la page de jeu
   window.location.href = "game.html";
 }
 
-// Initialiser la prévisualisation
 updatePreview();

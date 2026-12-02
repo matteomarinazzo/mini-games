@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
 
 <head>
@@ -7,10 +7,9 @@
   <title>Funfair Frenzy – Jeu de fête foraine gratuit en ligne | Replay Games</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://mini-games.ch/games/funfair/" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
   <link rel="stylesheet" href="css/game.css" />
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎪</text></svg>" />
+  <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
   <!-- Script Google Adsense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
@@ -28,41 +27,201 @@
 </head>
 
 <body>
-  <!-- Bouton Retour -->
-  <a href="index.html" class="home-button">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M19 12H5M12 19l-7-7 7-7" />
-    </svg>
-    <span>Retour</span>
-  </a>
 
-  <!-- Animated Background -->
-  <div class="bg-animation">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
+  <div class="overlay" id="rulesOverlay">
+    <div class="modal">
+      <button class="modal-close" id="rulesClose">OK</button>
+      <h2 id="rulesTitle">Règles</h2>
 
-  <!-- Game Container -->
-  <div class="container game-container">
-    <!-- Header avec tickets -->
-    <div class="game-header">
-      <div class="tickets-display-game">
-        <span class="tickets-label">🎟️ Tickets</span>
-        <span class="tickets-amount" id="gameTickets">0</span>
+      <div class="rules-block" data-game="cups" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Vous avez 3 lancers pour faire tomber tous les gobelets</li>
+            <li>Si vous réussissez, vous gagnez 2 tickets</li>
+            <li>Si vous échouez, vous perdez votre ticket</li>
+          </ul>
+        </section>
       </div>
-      <div class="game-title" id="gameTitle">🎮 Jeu</div>
-      <div class="price-display">
-        <span class="price-label">Prix</span>
-        <span class="price-amount" id="priceAmount">0🎟️</span>
+
+      <div class="rules-block" data-game="shooting" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Vous avez 5 tirs pour marquer un maximum de points</li>
+            <li>Centre parfait = 3 tickets</li>
+            <li>Cercle intérieur = 2 tickets</li>
+            <li>Cercle extérieur = 1 ticket</li>
+            <li>Raté = 0 ticket</li>
+            <li>Gains maximum : 15 tickets</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="beerpong" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Vous avez 10 lancers pour toucher un maximum de gobelets</li>
+            <li>Réglez l'angle de tir puis la puissance</li>
+            <li>1 gobelet touché = 1 ticket gagné</li>
+            <li>Gains maximum : 10 tickets</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="darts" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Centre : 50 pts | Cercle Vert : 35 pts</li>
+            <li>Blanc (Moyen) : 20 pts | Noir (Moyen) : 15 pts</li>
+            <li>Vert (Grand) : 10 pts | Rouge (Grand) : 5 pts</li>
+            <li>Blanc (Ext.) : 1 pt | Noir (Ext.) : 0 pt</li>
+            <li>Gains : 10pts=1 ticket, 40pts=2 tickets, 70pts=3 tickets, 100pts=5 tickets</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="coverspot" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Faites glisser les 6 disques rouges sur le cercle blanc</li>
+            <li>Le cercle blanc doit être 100% recouvert pour le gros lot</li>
+            <li>100% = 5 tickets | 95%+ = 3 tickets | 90%+ = 2 tickets | 80%+ = 1 ticket</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="highstriker" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Cliquez quand le curseur est le plus bas possible pour frapper fort</li>
+            <li>Atteignez le sommet (Bonus) pour gagner le maximum</li>
+            <li>Récompenses : Sommet=5 tickets, Haut=3 tickets, Milieu=1 ticket</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="balloonpop" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Éclatez les ballons qui apparaissent (20 secondes)</li>
+            <li>Rouge = 1 pt | Doré = 5 pts</li>
+            <li>Gains : 10 pts = 1 ticket, 30 pts = 3 tickets, 50 pts = 5 tickets, 80 pts = 8 tickets</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="ringtoss" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Lancez 3 anneaux sur les piquets</li>
+            <li>Piquets éloignés = 5 tickets | Piquets moyens = 2 tickets | Piquets proches = 1 ticket</li>
+            <li>Gains maximum : 15 tickets</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rules-block" data-game="fishing" hidden>
+        <section>
+          <h3>Règles du jeu</h3>
+          <ul>
+            <li>Touchez une bouche pour pêcher : 3 prises</li>
+            <li>Seule la longueur compte : de 2 à 6 anneaux</li>
+            <li>Total de 10 ou 11 = 2 tickets | 12 ou 13 = 4 tickets</li>
+            <li>Total de 14 ou 15 = 6 tickets | 16 = 7 tickets</li>
+            <li>Moins de 10 = rien</li>
+          </ul>
+        </section>
       </div>
     </div>
+  </div>
 
-    <!-- Zone de jeu pour PYRAMIDE DE GOBELETS -->
+  <div class="overlay" id="statsOverlay">
+    <div class="modal">
+      <button class="modal-close" id="statsClose">OK</button>
+      <h2 id="statsTitle">Statistiques</h2>
+      <div class="final-stats">
+        <div class="stat-row">
+          <span>Parties jouées</span>
+          <span class="stat-val" id="statTotalGames">0</span>
+        </div>
+        <div class="stat-row">
+          <span>Parties gagnées</span>
+          <span class="stat-val" id="statTotalWins">0</span>
+        </div>
+        <div class="stat-row">
+          <span>Tickets gagnés</span>
+          <span class="stat-val" id="statTotalTicketsWon">0</span>
+        </div>
+        <div class="stat-row">
+          <span>Plus gros gain</span>
+          <span class="stat-val" id="statBiggestWin">0 ticket</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-left">
+      <a href="./index.html" class="icon-btn" title="Retour">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </a>
+      <button class="icon-btn" id="rulesBtn" title="Règles du jeu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+      </button>
+    </div>
+    <div class="hud-center">
+      <div class="hud-stat">
+        <span class="score-label">Tickets</span>
+        <span class="score-value" id="gameTickets">0</span>
+      </div>
+      <div class="hud-stat hud-title">
+        <span class="score-label">Jeu</span>
+        <span class="score-value" id="gameTitle">Jeu</span>
+      </div>
+      <div class="hud-stat">
+        <span class="score-label">Prix</span>
+        <span class="score-value" id="priceAmount">0 ticket</span>
+      </div>
+      <div class="hud-stat hud-fish" hidden>
+        <span class="score-label">Total</span>
+        <span class="score-value" id="fishingTotal">0</span>
+      </div>
+      <div class="hud-stat hud-fish" hidden>
+        <span class="score-label">Prises</span>
+        <span class="score-value" id="fishingCatches">0</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <button class="icon-btn" id="statsBtn" title="Statistiques">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" y1="20" x2="6" y2="12" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="18" y1="20" x2="18" y2="9" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <main class="game-container" id="stage">
     <div class="game-zone" id="cupsGame" style="display: none;">
       <div class="game-card-main">
         <div class="game-header-zone">
-          <h2>🥎 Pyramide de Gobelets</h2>
+          <h2>Pyramide de Gobelets</h2>
           <p>Lancez la balle et faites tomber tous les gobelets !</p>
         </div>
 
@@ -70,32 +229,18 @@
 
         <div class="game-controls">
           <div class="tries-display" id="cupsTriesDisplay">Essais restants : 3</div>
-          <button class="action-button primary" id="cupsShootBtn">
-            🎯 Lancer la balle
-          </button>
-          <button class="action-button" id="cupsNewGameBtn" style="display: none;">
-            🔄 Nouvelle partie (1🎟️)
-          </button>
+          <button class="action-button primary" id="cupsShootBtn">Lancer la balle</button>
+          <button class="action-button primary" id="cupsNewGameBtn" style="display: none;">Nouvelle partie (1 ticket)</button>
         </div>
 
         <div class="result-message" id="cupsResult"></div>
-
-        <div class="game-rules">
-          <h3>📜 Règles du jeu</h3>
-          <ul>
-            <li>Vous avez 3 lancers pour faire tomber tous les gobelets</li>
-            <li>Si vous réussissez, vous gagnez 2🎟️</li>
-            <li>Si vous échouez, vous perdez votre ticket</li>
-          </ul>
-        </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour TIR À LA CIBLE -->
     <div class="game-zone" id="shootingGame" style="display: none;">
       <div class="game-card-main">
         <div class="game-header-zone">
-          <h2>🔫 Tir à la Cible</h2>
+          <h2>Tir à la Cible</h2>
           <p>Visez juste et touchez le centre de la cible !</p>
         </div>
 
@@ -103,36 +248,18 @@
 
         <div class="game-controls">
           <div class="tries-display" id="shootingTriesDisplay">Tirs restants : 5</div>
-          <div class="score-display" id="shootingScoreDisplay">Score : 0🎟️</div>
-          <button class="action-button primary" id="shootingShootBtn">
-            🔫 Tirer !
-          </button>
-          <button class="action-button" id="shootingNewGameBtn" style="display: none;">
-            🔄 Nouvelle partie (5🎟️)
-          </button>
+          <div class="score-display" id="shootingScoreDisplay">Score : 0 ticket</div>
+          <button class="action-button primary" id="shootingNewGameBtn" style="display: none;">Nouvelle partie (5 tickets)</button>
         </div>
 
         <div class="result-message" id="shootingResult"></div>
-
-        <div class="game-rules">
-          <h3>📜 Règles du jeu</h3>
-          <ul>
-            <li>Vous avez 5 tirs pour marquer un maximum de points</li>
-            <li>🎯 Centre parfait = 3🎟️</li>
-            <li>🔴 Cercle intérieur = 2🎟️</li>
-            <li>⚪ Cercle extérieur = 1🎟️</li>
-            <li>❌ Raté = 0🎟️</li>
-            <li>Gains maximum : 15🎟️</li>
-          </ul>
-        </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour BEER PONG -->
     <div class="game-zone" id="beerpongGame" style="display: none;">
       <div class="game-card-main">
         <div class="game-header-zone">
-          <h2>🏓 Beer Pong</h2>
+          <h2>Beer Pong</h2>
           <p>Lancez la balle dans les gobelets !</p>
         </div>
 
@@ -143,36 +270,17 @@
           <div class="score-display" id="beerpongScoreDisplay">Gobelets touchés : 0/10</div>
           <div class="angle-display" id="beerpongAngleDisplay">Angle : 45°</div>
           <div class="power-display" id="beerpongPowerDisplay" style="display: none;">Puissance : 50%</div>
-          <button class="action-button primary" id="beerpongLockBtn">
-            🔒 Verrouiller l'angle
-          </button>
-          <button class="action-button primary" id="beerpongShootBtn" style="display: none;">
-            🎯 Lancer !
-          </button>
-          <button class="action-button" id="beerpongNewGameBtn" style="display: none;">
-            🔄 Nouvelle partie (5🎟️)
-          </button>
+          <button class="action-button primary" id="beerpongNewGameBtn" style="display: none;">Nouvelle partie (5 tickets)</button>
         </div>
 
         <div class="result-message" id="beerpongResult"></div>
-
-        <div class="game-rules">
-          <h3>📜 Règles du jeu</h3>
-          <ul>
-            <li>Vous avez 10 lancers pour toucher un maximum de gobelets</li>
-            <li>Réglez l'angle de tir puis la puissance</li>
-            <li>1 gobelet touché = 1🎟️ gagné</li>
-            <li>Gains maximum : 10🎟️</li>
-          </ul>
-        </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour FLÉCHETTES -->
     <div class="game-zone" id="dartsGame" style="display: none;">
       <div class="game-card-main">
         <div class="game-header-zone">
-          <h2>🎯 Fléchettes</h2>
+          <h2>Fléchettes</h2>
           <p>Trois lancers pour marquer un maximum de points !</p>
         </div>
 
@@ -181,34 +289,17 @@
         <div class="game-controls">
           <div class="tries-display" id="dartsTriesDisplay">Fléchettes restantes : 3</div>
           <div class="score-display" id="dartsScoreDisplay">Score total : 0 points</div>
-          <button class="action-button primary" id="dartsThrowBtn">
-            🎯 Lancer la fléchette
-          </button>
-          <button class="action-button" id="dartsNewGameBtn" style="display: none;">
-            🔄 Nouvelle partie (2🎟️)
-          </button>
+          <button class="action-button primary" id="dartsNewGameBtn" style="display: none;">Nouvelle partie (2 tickets)</button>
         </div>
 
         <div class="result-message" id="dartsResult"></div>
-
-        <div class="game-rules">
-          <h3>📜 Règles du jeu</h3>
-          <ul>
-            <li>🎯 Centre : 50 pts | 🟢 Cercle Vert : 35 pts</li>
-            <li>⚪ Blanc (Moyen) : 20 pts | ⚫ Noir (Moyen) : 15 pts</li>
-            <li>🟢 Vert (Grand) : 10 pts | 🔴 Rouge (Grand) : 5 pts</li>
-            <li>⚪ Blanc (Ext.) : 1 pt | ⚫ Noir (Ext.) : 0 pts</li>
-            <li>🎟️ Gains : 10pts=1🎟️, 40pts=2🎟️, 70pts=3🎟️, 100pts=5🎟️</li>
-          </ul>
-        </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour COUVRE-TOUT -->
     <div class="game-zone" id="coverspotGame" style="display: none;">
       <div class="game-card-main">
         <div class="game-header-zone">
-          <h2>🔴 Couvre-Tout</h2>
+          <h2>Couvre-Tout</h2>
           <p>Recouvrez entièrement le cercle blanc avec les 6 disques rouges !</p>
         </div>
 
@@ -217,64 +308,35 @@
         <div class="game-controls">
           <div class="tries-display" id="coverspotTriesDisplay">Disques : 5</div>
           <div class="score-display" id="coverspotScoreDisplay">Couverture : 0%</div>
-          <button class="action-button primary" id="coverspotCheckBtn">
-            ✅ Valider le placement
-          </button>
-          <button class="action-button" id="coverspotNewGameBtn" style="display: none;">
-            🔄 Nouvelle partie (3🎟️)
-          </button>
+          <button class="action-button primary" id="coverspotCheckBtn">Valider le placement</button>
+          <button class="action-button primary" id="coverspotNewGameBtn" style="display: none;">Nouvelle partie (3 tickets)</button>
         </div>
 
         <div class="result-message" id="coverspotResult"></div>
-
-        <div class="game-rules">
-          <h3>📜 Règles du jeu</h3>
-          <ul>
-            <li>Faites glisser les 6 disques rouges sur le cercle blanc</li>
-            <li>Le cercle blanc doit être 100% recouvert pour le gros lot</li>
-            <li>100% = 5🎟️ | 95%+ = 3🎟️ | 90%+ = 2🎟️ | 80%+ = 1🎟️</li>
-          </ul>
-        </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour MARTEAU DE FORCE -->
     <div class="game-zone" id="highstrikerGame" style="display: none;">
       <div class="game-card-main">
         <div class="game-header-zone">
-          <h2>🔨 Marteau de Force</h2>
+          <h2>Marteau de Force</h2>
           <p>Frappez au bon moment pour atteindre le sommet !</p>
         </div>
 
         <canvas id="highstrikerCanvas" width="400" height="600"></canvas>
 
         <div class="game-controls">
-          <button class="action-button primary" id="highstrikerHitBtn">
-            🔨 FRAPPER !
-          </button>
-          <button class="action-button" id="highstrikerNewGameBtn" style="display: none;">
-            🔄 Nouvelle partie (3🎟️)
-          </button>
+          <button class="action-button primary" id="highstrikerNewGameBtn" style="display: none;">Nouvelle partie (3 tickets)</button>
         </div>
 
         <div class="result-message" id="highstrikerResult"></div>
-
-        <div class="game-rules">
-          <h3>📜 Règles du jeu</h3>
-          <ul>
-            <li>Cliquez quand le curseur est le plus bas possible pour frapper fort</li>
-            <li>Atteignez le sommet (Bonus) pour gagner le maximum</li>
-            <li>Récompenses : Sommet=5🎟️, Haut=3🎟️, Milieu=1🎟️</li>
-          </ul>
-        </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour BALLONS À ÉCLATER -->
     <div class="game-zone" id="balloonpopGame" style="display: none;">
       <div class="game-card-main">
         <div class="game-header-zone">
-          <h2>🎈 Ballons à Éclater</h2>
+          <h2>Ballons à Éclater</h2>
           <p>Éclatez un maximum de ballons avant la fin du temps !</p>
         </div>
 
@@ -282,33 +344,19 @@
 
         <div class="game-controls">
           <div class="tries-display" id="balloonpopTimerDisplay">Temps : 20s</div>
-          <div class="score-display" id="balloonpopScoreDisplay">Score : 0🎟️</div>
-          <button class="action-button primary" id="balloonpopStartBtn">
-            🚀 Commencer !
-          </button>
-          <button class="action-button" id="balloonpopNewGameBtn" style="display: none;">
-            🔄 Nouvelle partie (5🎟️)
-          </button>
+          <div class="score-display" id="balloonpopScoreDisplay">Score : 0 ticket</div>
+          <button class="action-button primary" id="balloonpopStartBtn">Commencer !</button>
+          <button class="action-button primary" id="balloonpopNewGameBtn" style="display: none;">Nouvelle partie (5 tickets)</button>
         </div>
 
         <div class="result-message" id="balloonpopResult"></div>
-
-        <div class="game-rules">
-          <h3>📜 Règles du jeu</h3>
-          <ul>
-            <li>Éclatez les ballons qui apparaissent (20 secondes)</li>
-            <li>🎈 Rouge = 1 pt | 🎈 Doré = 5 pts</li>
-            <li>Gains : 10 pts = 1🎟️, 30 pts = 3🎟️, 50 pts = 5🎟️, 80 pts = 8🎟️</li>
-          </ul>
-        </div>
       </div>
     </div>
 
-    <!-- Zone de jeu pour ANNEAUX SUR PIQUETS -->
     <div class="game-zone" id="ringtossGame" style="display: none;">
       <div class="game-card-main">
         <div class="game-header-zone">
-          <h2>⭕ Anneaux sur Piquets</h2>
+          <h2>Anneaux sur Piquets</h2>
           <p>Visez les piquets pour gagner des tickets !</p>
         </div>
 
@@ -316,33 +364,51 @@
 
         <div class="game-controls">
           <div class="tries-display" id="ringtossTriesDisplay">Anneaux restants : 5</div>
-          <div class="score-display" id="ringtossScoreDisplay">Gains : 0🎟️</div>
-          <button class="action-button primary" id="ringtossThrowBtn">
-            ⭕ Lancer l'anneau
-          </button>
-          <button class="action-button" id="ringtossNewGameBtn" style="display: none;">
-            🔄 Nouvelle partie (10🎟️)
-          </button>
+          <div class="score-display" id="ringtossScoreDisplay">Gains : 0 ticket</div>
+          <button class="action-button primary" id="ringtossNewGameBtn" style="display: none;">Nouvelle partie (10 tickets)</button>
         </div>
 
         <div class="result-message" id="ringtossResult"></div>
-
-        <div class="game-rules">
-          <h3>📜 Règles du jeu</h3>
-          <ul>
-            <li>Lancez 3 anneaux sur les piquets</li>
-            <li>Piquets éloignés = 5🎟️ | Piquets moyens = 2🎟️ | Piquets proches = 1🎟️</li>
-            <li>Gains maximum : 15🎟️</li>
-          </ul>
-        </div>
       </div>
     </div>
+    <div class="game-zone" id="fishingGame" style="display: none;">
+      <div class="game-card-main">
+        <div class="game-header-zone">
+          <h2>Pêche aux poissons</h2>
+          <p>Trois lancers. Seule la longueur compte.</p>
+        </div>
+
+        <canvas id="fishingCanvas" width="600" height="660"></canvas>
+
+        <div class="game-controls">
+          <button class="action-button primary" id="fishingNewGameBtn" style="display: none;">Nouvelle partie (3 tickets)</button>
+        </div>
+
+        <div class="result-message" id="fishingResult"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="audio-controls">
+    <button class="audio-btn" id="musicToggle" title="Musique (M)" aria-label="Musique" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+    </button>
+    <button class="audio-btn" id="soundToggle" title="Son (S)" aria-label="Son" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+      </svg>
+    </button>
   </div>
 
-  <!-- Custom Popup -->
   <div class="popup-overlay" id="popupOverlay">
     <div class="popup-card">
-      <div class="popup-icon" id="popupIcon">⚠️</div>
       <h3 class="popup-title" id="popupTitle">Attention</h3>
       <p class="popup-message" id="popupMessage">Message</p>
       <button class="popup-button" id="popupButton">OK</button>

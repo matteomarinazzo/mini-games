@@ -7,9 +7,8 @@ import {
   getSoundEnabled,
   getMusicEnabled
 } from "../../../js/utils/audio.js";
-import { checkDailyChallenge } from '../../../js/utils/dailyChallenge.js';
+import { checkDailyChallenge } from "../../../js/utils/dailyChallenge.js";
 
-// Récupérer la configuration
 const config = JSON.parse(sessionStorage.getItem("ballSortConfig")) || {
   colors: 5,
   ballsPerTube: 4,
@@ -17,47 +16,64 @@ const config = JSON.parse(sessionStorage.getItem("ballSortConfig")) || {
   difficulty: "medium",
 };
 
-// Palette de couleurs vives
 const COLORS = [
-  "#FF6B6B", // Rouge corail
-  "#4ECDC4", // Turquoise
-  "#FFD93D", // Jaune
-  "#6BCF7F", // Vert
-  "#A78BFA", // Violet
-  "#F472B6", // Rose
-  "#FB923C", // Orange
-  "#60A5FA", // Bleu clair
-  "#C0C0C0", // Silver
-  "#BEF264", // Lime
+  "#FF6B6B",
+  "#4ECDC4",
+  "#FFD93D",
+  "#6BCF7F",
+  "#A78BFA",
+  "#F472B6",
+  "#FB923C",
+  "#60A5FA",
+  "#C0C0C0",
+  "#BEF264",
 ];
 
-const isMobile = window.matchMedia("(max-aspect-ratio: 1/1)").matches;
-const ballsSize = isMobile ? 35 : 50;
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+const area = $("tubesArea");
+const tubesEl = $("tubesContainer");
+const pauseOverlay = $("pauseOverlay");
+const winOverlay = $("gameOverOverlay");
+const rulesOverlay = $("rulesOverlay");
 
-let gameState = {
-  tubes: [],
-  selectedTube: null,
-  moves: 0,
-  time: 0,
-  isPaused: false,
-  isWin: false,
-  history: [],
-  timer: null,
-  isAnimating: false,
-};
+function freshState() {
+  return {
+    tubes: [],
+    selectedTube: null,
+    moves: 0,
+    time: 0,
+    isPaused: false,
+    isWin: false,
+    history: [],
+    timer: null,
+    isAnimating: false,
+  };
+}
 
-function init() {
+let gameState = freshState();
+let rulesOpen = false;
+let winTimeout = null;
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function newGame() {
+  stopTimer();
+  clearTimeout(winTimeout);
+  gameState = freshState();
+  pauseOverlay.classList.remove("open");
+  winOverlay.classList.remove("open");
   createTubes();
   shuffleTubes();
+  fit();
   renderTubes();
   updateHUD();
   startTimer();
-  setupControls();
-  startBsMusic();
 }
 
 function createTubes() {
-  gameState.tubes = [];
   for (let i = 0; i < config.colors; i++) {
     const tube = [];
     for (let j = 0; j < config.ballsPerTube; j++) {
@@ -88,11 +104,36 @@ function shuffleTubes() {
   }
 }
 
+function fit() {
+  const w = area.clientWidth;
+  const h = area.clientHeight;
+  const n = gameState.tubes.length;
+  const k = config.ballsPerTube;
+  const gap = w < 500 ? 8 : 14;
+  const rowGap = w < 500 ? 14 : 20;
+  let best = { size: 0, per: n };
+  for (let r = 1; r <= n; r++) {
+    const per = Math.ceil(n / r);
+    const byW = Math.floor((w - (per - 1) * gap) / per - 14);
+    const byH = Math.floor(
+      (h - 12 - r * (2 * k + 11) - (r - 1) * rowGap) / (1 + r * k),
+    );
+    const size = Math.min(byW, byH, 56);
+    if (size > best.size) best = { size, per };
+  }
+  const size = Math.max(best.size, 16);
+  root.style.setProperty("--ball", size + "px");
+  root.style.setProperty("--k", k);
+  root.style.setProperty("--gap", gap + "px");
+  root.style.setProperty("--row-gap", rowGap + "px");
+  tubesEl.style.width =
+    best.per * (size + 14) + (best.per - 1) * gap + "px";
+}
+
 function renderTubes() {
-  const container = document.getElementById("tubesContainer");
-  container.innerHTML = "";
+  tubesEl.innerHTML = "";
   gameState.tubes.forEach((tube, index) => {
-    container.appendChild(createTubeElement(tube, index));
+    tubesEl.appendChild(createTubeElement(tube, index));
   });
 }
 
@@ -103,12 +144,11 @@ function createTubeElement(tube, index) {
 
   const tubeBody = document.createElement("div");
   tubeBody.className = "tube-body";
-  tubeBody.style.height = config.ballsPerTube * ballsSize + 10 + "px";
 
   tube.forEach((color) => {
     const ball = document.createElement("div");
     ball.className = "ball";
-    ball.style.backgroundColor = color;
+    ball.style.setProperty("--c", color);
     tubeBody.appendChild(ball);
   });
 
@@ -117,8 +157,17 @@ function createTubeElement(tube, index) {
   return tubeEl;
 }
 
+function isLocked() {
+  return (
+    gameState.isPaused ||
+    gameState.isWin ||
+    gameState.isAnimating ||
+    rulesOpen
+  );
+}
+
 async function handleTubeClick(index) {
-  if (gameState.isPaused || gameState.isWin || gameState.isAnimating) return;
+  if (isLocked()) return;
 
   if (gameState.selectedTube === null) {
     if (gameState.tubes[index].length > 0) {
@@ -126,45 +175,38 @@ async function handleTubeClick(index) {
       liftTopBall(index);
       updateTubeSelection();
     }
+  } else if (gameState.selectedTube === index) {
+    lowerTopBall(index);
+    gameState.selectedTube = null;
+    updateTubeSelection();
+  } else if (canPour(gameState.selectedTube, index)) {
+    await simplePour(gameState.selectedTube, index);
+    gameState.selectedTube = null;
+    updateTubeSelection();
+    checkWin();
   } else {
-    if (gameState.selectedTube === index) {
-      lowerTopBall(index);
-      gameState.selectedTube = null;
-      updateTubeSelection();
-    } else {
-      if (canPour(gameState.selectedTube, index)) {
-        await simplePour(gameState.selectedTube, index);
-        gameState.selectedTube = null;
-        updateTubeSelection();
-        checkWin();
-      }
-      else {
-        gameState.selectedTube = index;
-        liftTopBall(index);
-        updateTubeSelection();
-      }
-    }
+    gameState.selectedTube = index;
+    liftTopBall(index);
+    updateTubeSelection();
   }
 }
 
-function liftTopBall(tubeIndex) {
-  const balls = document
-    .querySelectorAll(".tube")
-  [tubeIndex].querySelectorAll(".ball");
+function liftTopBall(tubeIndex, silent) {
+  const balls = tubesEl.children[tubeIndex].querySelectorAll(".ball");
   if (balls.length === 0) return;
-  const heightAnimation =
-    (config.ballsPerTube - balls.length + 1) * ballsSize + 10;
-  balls[balls.length - 1].style.transform = `translateY(-${heightAnimation}px)`;
-  playGameSound('bs_lift');
+  const top = balls[balls.length - 1];
+  const lift =
+    (config.ballsPerTube - balls.length + 1) * (top.offsetWidth + 2) + 9;
+  top.style.setProperty("--lift", lift + "px");
+  top.classList.add("lifted");
+  if (!silent) playGameSound("bs_lift");
 }
 
 function lowerTopBall(tubeIndex) {
-  const balls = document
-    .querySelectorAll(".tube")
-  [tubeIndex].querySelectorAll(".ball");
+  const balls = tubesEl.children[tubeIndex].querySelectorAll(".ball");
   if (balls.length > 0) {
-    balls[balls.length - 1].style.transform = "translateY(0)";
-    playGameSound('bs_lower');
+    balls[balls.length - 1].classList.remove("lifted");
+    playGameSound("bs_lower");
   }
 }
 
@@ -172,77 +214,57 @@ async function simplePour(fromIndex, toIndex) {
   gameState.isAnimating = true;
   saveState();
 
-  const tubes = document.querySelectorAll(".tube");
-  const fromTubeEl = tubes[fromIndex];
-  const toTubeEl = tubes[toIndex];
-
-  const ballsInFromTube = fromTubeEl.querySelectorAll(".ball");
-  const ballToMove = ballsInFromTube[ballsInFromTube.length - 1];
+  const fromTubeEl = tubesEl.children[fromIndex];
+  const toTubeEl = tubesEl.children[toIndex];
+  const balls = fromTubeEl.querySelectorAll(".ball");
+  const ballToMove = balls[balls.length - 1];
 
   if (!ballToMove) {
     gameState.isAnimating = false;
     return;
   }
 
-  // Position actuelle (déjà levée)
+  const size = ballToMove.offsetWidth;
   const startRect = ballToMove.getBoundingClientRect();
-
-  // Positions de destination
   const toTubeRect = toTubeEl.getBoundingClientRect();
-  const toTubeBodyRect = toTubeEl
+  const toBodyRect = toTubeEl
     .querySelector(".tube-body")
     .getBoundingClientRect();
+  const count = gameState.tubes[toIndex].length;
 
-  const targetX = toTubeRect.left + (toTubeRect.width - ballsSize) / 2;
+  const targetX = toTubeRect.left + (toTubeRect.width - size) / 2;
+  const hoverY = toBodyRect.top - size - 6;
+  const finalY = toBodyRect.bottom - 8 - count * (size + 2) - size;
 
-  // Hauteur au-dessus du tube de destination (comme liftTopBall)
-  const ballsInToTube = gameState.tubes[toIndex].length;
-  const heightAboveToTube = ballsSize + 10;
-  const hoverY = toTubeBodyRect.top - heightAboveToTube;
+  const ghost = ballToMove.cloneNode(true);
+  ghost.classList.remove("lifted");
+  ghost.classList.add("ghost-ball");
+  ghost.style.top = startRect.top + "px";
+  ghost.style.left = startRect.left + "px";
+  document.body.appendChild(ghost);
 
-  // Position finale dans le tube
-  const finalY = toTubeBodyRect.bottom - (ballsInToTube + 1) * (ballsSize + 4);
-
-  // Clone animé
-  const ghostBall = ballToMove.cloneNode(true);
-  document.body.appendChild(ghostBall);
-
-  Object.assign(ghostBall.style, {
-    position: "fixed",
-    top: `${startRect.top}px`,
-    left: `${startRect.left}px`,
-    width: `${ballsSize}px`,
-    height: `${ballsSize}px`,
-    margin: "0",
-    zIndex: "1000",
-    transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-    pointerEvents: "none",
-    transform: "none",
-  });
-
-  ballToMove.style.display = "none";
+  ballToMove.hidden = true;
   await new Promise((resolve) => requestAnimationFrame(resolve));
 
-  // ÉTAPE 1 : Mouvement diagonal vers position au-dessus du tube de destination
-  ghostBall.style.left = `${targetX}px`;
-  ghostBall.style.top = `${hoverY}px`;
-  await new Promise((resolve) => setTimeout(resolve, 400));
+  ghost.style.left = targetX + "px";
+  ghost.style.top = hoverY + "px";
+  await wait(400);
 
-  // ÉTAPE 2 : Descente dans le tube
-  ghostBall.style.top = `${finalY}px`;
-  playGameSound('bs_lower');
-  await new Promise((resolve) => setTimeout(resolve, 400));
+  ghost.style.top = finalY + "px";
+  playGameSound("bs_lower");
+  await wait(400);
 
-  // Finalisation
-  ghostBall.remove();
+  ghost.remove();
   gameState.tubes[toIndex].push(gameState.tubes[fromIndex].pop());
   gameState.moves++;
-  playGameSound('bs_move');
+  playGameSound("bs_move");
 
-  // Vérifier si le tube est complété
   const targetTube = gameState.tubes[toIndex];
-  if (targetTube.length === config.ballsPerTube && targetTube.every(b => b === targetTube[0])) {
-    playGameSound('bs_tube_complete');
+  if (
+    targetTube.length === config.ballsPerTube &&
+    targetTube.every((b) => b === targetTube[0])
+  ) {
+    playGameSound("bs_tube_complete");
   }
 
   renderTubes();
@@ -268,7 +290,7 @@ function saveState() {
 }
 
 function undo() {
-  if (gameState.history.length === 0 || gameState.isAnimating) return;
+  if (isLocked() || gameState.history.length === 0) return;
   const lastState = gameState.history.pop();
   gameState.tubes = lastState.tubes;
   gameState.moves = lastState.moves;
@@ -279,21 +301,19 @@ function undo() {
 }
 
 function updateTubeSelection() {
-  document.querySelectorAll(".tube").forEach((tube, index) => {
+  [...tubesEl.children].forEach((tube, index) => {
     tube.classList.remove("selected", "can-receive");
-    const topBall =
-      tube.querySelectorAll(".ball")[tube.querySelectorAll(".ball").length - 1];
-
     if (gameState.selectedTube === index) {
       tube.classList.add("selected");
-    } else if (
+      return;
+    }
+    const balls = tube.querySelectorAll(".ball");
+    if (balls.length) balls[balls.length - 1].classList.remove("lifted");
+    if (
       gameState.selectedTube !== null &&
       canPour(gameState.selectedTube, index)
     ) {
       tube.classList.add("can-receive");
-      if (topBall) topBall.style.transform = "translateY(0)";
-    } else {
-      if (topBall) topBall.style.transform = "translateY(0)";
     }
   });
 }
@@ -307,33 +327,32 @@ function checkWin() {
   if (isWin) {
     gameState.isWin = true;
     stopTimer();
-    playGameSound('bs_win');
-    setTimeout(() => showWinOverlay(), 500);
+    playGameSound("bs_win");
+    winTimeout = setTimeout(showWinOverlay, 500);
   }
 }
 
 function showWinOverlay() {
-  document.getElementById("finalMoves").textContent = gameState.moves;
-  document.getElementById("finalTime").textContent = formatTime(gameState.time);
+  $("finalMoves").textContent = gameState.moves;
+  $("finalTime").textContent = formatTime(gameState.time);
 
-  // ── Daily Challenge ───────────────────────────────
   checkDailyChallenge({
-    gameId: 'ball-sort',
+    gameId: "ball-sort",
     finishedInSec: gameState.time,
     mode: config.difficulty,
   });
 
-  document.getElementById("winOverlay").style.display = "flex";
+  winOverlay.classList.add("open");
 }
 
 function updateHUD() {
-  document.getElementById("moves").textContent = gameState.moves;
-  document.getElementById("time").textContent = formatTime(gameState.time);
+  $("moves").textContent = gameState.moves;
+  $("time").textContent = formatTime(gameState.time);
 }
 
 function startTimer() {
   gameState.timer = setInterval(() => {
-    if (!gameState.isPaused && !gameState.isWin) {
+    if (!gameState.isPaused && !gameState.isWin && !rulesOpen) {
       gameState.time++;
       updateHUD();
     }
@@ -350,90 +369,87 @@ function formatTime(seconds) {
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
-function togglePause() {
-  if (gameState.isWin || gameState.isAnimating) return;
-  gameState.isPaused = !gameState.isPaused;
-  document.getElementById("pauseOverlay").style.display = gameState.isPaused
-    ? "flex"
-    : "none";
+function setPaused(value) {
+  gameState.isPaused = value;
+  pauseOverlay.classList.toggle("open", value);
 }
 
-function restart() {
-  stopTimer();
-  gameState = {
-    tubes: [],
-    selectedTube: null,
-    moves: 0,
-    time: 0,
-    isPaused: false,
-    isWin: false,
-    history: [],
-    timer: null,
-    isAnimating: false,
-  };
-  document.getElementById("winOverlay").style.display = gameState.isPaused
-    ? "flex"
-    : "none";
-  document.getElementById("pauseOverlay").style.display = gameState.isPaused
-    ? "flex"
-    : "none";
+function togglePause() {
+  if (gameState.isWin || rulesOpen) return;
+  setPaused(!gameState.isPaused);
+}
 
-  init();
+function setRules(value) {
+  if (value && (gameState.isPaused || gameState.isWin)) return;
+  rulesOpen = value;
+  rulesOverlay.classList.toggle("open", value);
+}
+
+function goMenu() {
+  stopBsMusic();
+  window.location.href = "./index.html";
+}
+
+function onResize() {
+  if (gameState.isAnimating) return;
+  fit();
+  renderTubes();
+  if (gameState.selectedTube !== null) liftTopBall(gameState.selectedTube, true);
+  updateTubeSelection();
 }
 
 function setupControls() {
-  document.getElementById("undoBtn").addEventListener("click", undo);
-  document.getElementById("restartBtn").addEventListener("click", restart);
-  document.getElementById("pauseBtn").addEventListener("click", togglePause);
-  document.getElementById("resumeBtn").addEventListener("click", togglePause);
-  document.getElementById("restartBtn2").addEventListener("click", restart);
-  document.getElementById("playAgainBtn").addEventListener("click", restart);
-
-  // Audio Toggles
-  const soundToggle = document.getElementById("soundToggle");
-  const musicToggle = document.getElementById("musicToggle");
-
-  if (soundToggle) {
-    soundToggle.classList.toggle("active", getSoundEnabled());
-    soundToggle.addEventListener("click", () => {
-      const enabled = toggleSound();
-      soundToggle.classList.toggle("active", enabled);
-    });
-  }
-
-  if (musicToggle) {
-    musicToggle.classList.toggle("active", getMusicEnabled());
-    musicToggle.addEventListener("click", () => {
-      const enabled = toggleBsMusic();
-      musicToggle.classList.toggle("active", enabled);
-    });
-  }
-
-  ["menuBtn", "menuBtn2"].forEach((id) => {
-    document
-      .getElementById(id)
-      .addEventListener("click", () => {
-        stopBsMusic();
-        window.location.href = "index.html";
-      });
+  $("undoBtn").addEventListener("click", undo);
+  $("pauseBtn").addEventListener("click", togglePause);
+  $("resumeBtn").addEventListener("click", () => setPaused(false));
+  $("restartBtn").addEventListener("click", newGame);
+  $("retryBtn").addEventListener("click", newGame);
+  $("menuBtn").addEventListener("click", goMenu);
+  $("menuBtn2").addEventListener("click", goMenu);
+  $("rulesBtn").addEventListener("click", () => setRules(true));
+  $("rulesClose").addEventListener("click", () => setRules(false));
+  rulesOverlay.addEventListener("click", (e) => {
+    if (e.target === rulesOverlay) setRules(false);
   });
 
+  const soundToggle = $("soundToggle");
+  const musicToggle = $("musicToggle");
+  soundToggle.classList.toggle("active", getSoundEnabled());
+  musicToggle.classList.toggle("active", getMusicEnabled());
+  soundToggle.addEventListener("click", () => {
+    soundToggle.classList.toggle("active", toggleSound());
+  });
+  musicToggle.addEventListener("click", () => {
+    musicToggle.classList.toggle("active", toggleBsMusic());
+  });
+
+  window.addEventListener("resize", onResize);
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "z" || e.key === "Z") {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (!e.repeat) togglePause();
+      return;
+    }
+    if (rulesOpen) return;
+    const key = e.key.toLowerCase();
+    if (key === "z") {
       e.preventDefault();
       undo();
-    } else if (e.key === "r" || e.key === "R") {
+    } else if (key === "r") {
       e.preventDefault();
-      restart();
+      newGame();
     } else if (e.key === " ") {
       e.preventDefault();
       togglePause();
-    } else if (e.key === "m" || e.key === "M") {
-      if (musicToggle) musicToggle.click();
-    } else if (e.key === "s" || e.key === "S") {
-      if (soundToggle) soundToggle.click();
+    } else if (key === "m") {
+      musicToggle.click();
+    } else if (key === "s") {
+      soundToggle.click();
     }
   });
 }
 
-init();
+setupControls();
+newGame();
+startBsMusic();

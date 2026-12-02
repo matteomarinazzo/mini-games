@@ -1,17 +1,12 @@
-/**
- * Bataille Navale – game.js
- * Logique complète : placement, Firebase sync, tir, popups, game over
- */
+
 
 import { auth, firebaseReady } from "../../../js/config/firebase-config.js";
 import { updateRoom, listenToRoomChanges, deleteRoom } from "../../../js/firebaseWrk.js";
+import { toggleSound, getSoundEnabled } from "../../../js/utils/audio.js";
 
-// ─────────────────────────────────────────────
-// CONFIG
-// ─────────────────────────────────────────────
 const GRID_SIZE = 10;
-const TOTAL_BOAT_CELLS = 17; // 5+4+3+3+2
-const PLACEMENT_DURATION = 180; // 3 minutes
+const TOTAL_BOAT_CELLS = 17;
+const PLACEMENT_DURATION = 180;
 
 const SHIPS = [
     { id: 1, len: 5, name: 'Porte-avions' },
@@ -21,17 +16,15 @@ const SHIPS = [
     { id: 5, len: 2, name: 'Torpilleur' }
 ];
 
-// ─────────────────────────────────────────────
-// STATE
-// ─────────────────────────────────────────────
-let myGrid = makeEmptyGrid();      // 0=vide, 1-5=bateau, 2=raté, 3=touché
-let targetGrid = makeEmptyGrid();  // ce que je vois de l'ennemi
+let myGrid = makeEmptyGrid();
+let targetGrid = makeEmptyGrid();
 
 let myHitsDone = 0;
 let opponentHitsDone = 0;
 let mySunkCount = 0;
 
-let gamePhase = 'waiting'; // waiting | placement | playing | finished
+let gamePhase = 'waiting';
+let isLocal = false, localMyFleet = null, localEnemyFleet = null, localMyShots = null, localEnemyShots = null, localAiTargets = [];
 let isGameOver = false;
 let isMyTurn = false;
 let myReadyState = false;
@@ -45,15 +38,14 @@ let roomReceivedOnce = false;
 let unplacedShips = [];
 let drag = null;
 let placementInterval = null;
-let hasUserInteracted = false; // Pour autoriser la vibration⚓🔥
+let hasUserInteracted = false;
 
-let rematchStarted = false
+let rematchStarted = false;
+let isPaused = false;
+let leaving = false;
 
-// ─────────────────────────────────────────────
-// DOM
-// ─────────────────────────────────────────────
-const gridBateauxEl = document.getElementById('gridBateaux');       // placement grid
-const gridBateauxGame = document.getElementById('gridBateauxGame');   // game grid (ma flotte)
+const gridBateauxEl = document.getElementById('gridBateaux');
+const gridBateauxGame = document.getElementById('gridBateauxGame');
 const gridCibles = document.getElementById('gridCibles');
 
 const myHitsEl = document.getElementById('myHits');
@@ -99,14 +91,17 @@ const rulesBtn = document.getElementById('rulesBtn');
 const rulesOverlay = document.getElementById('rulesOverlay');
 const rulesClose = document.getElementById('rulesClose');
 
-// ─────────────────────────────────────────────
-// HELPERS
-// ─────────────────────────────────────────────
+const backBtn = document.getElementById('backBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const pauseOverlay = document.getElementById('pauseOverlay');
+const resumeBtn = document.getElementById('resumeBtn');
+const pauseMenuBtn = document.getElementById('pauseMenuBtn');
+const soundToggle = document.getElementById('soundToggle');
+
 function makeEmptyGrid() {
     return Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(0));
 }
 
-/** Convert r,c to "A1" notation */
 function toCoord(r, c) {
     return String.fromCharCode(65 + r) + (c + 1);
 }
@@ -115,26 +110,21 @@ function vibrate(pattern) {
     if (hasUserInteracted && navigator.vibrate) {
         try {
             navigator.vibrate(pattern);
-        } catch (e) {
-            console.warn("Vibration failed", e);
-        }
+        } catch (e) { }
     }
 }
 
-/** Web Audio API – sons synthétiques */
 let _audioCtx = null;
 function getAudioCtx() {
-    hasUserInteracted = true; // Une demande d'audioContext implique une interaction
+    hasUserInteracted = true;
     if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (_audioCtx.state === "suspended") _audioCtx.resume();
     return _audioCtx;
 }
 
-// Global listeners pour capter l'interaction dès le départ
 window.addEventListener('click', () => { hasUserInteracted = true; }, { once: true });
 window.addEventListener('touchstart', () => { hasUserInteracted = true; }, { once: true });
 
-// Utilitaire : master gain pour booster globalement
 function masterOut(ctx, gainValue = 1.8) {
     const g = ctx.createGain();
     g.gain.value = gainValue;
@@ -143,16 +133,13 @@ function masterOut(ctx, gainValue = 1.8) {
 }
 
 function playSound(type, shipLen = 3) {
+    if (!getSoundEnabled()) return;
     const ctx = getAudioCtx();
     const now = ctx.currentTime;
 
-    // ─────────────────────────────────────────────────
-    // 💦 PLOUF — Eau réaliste : impact sourd + turbulence + bulle d'air
-    // ─────────────────────────────────────────────────
     if (type === "miss") {
         const out = masterOut(ctx, 2.2);
 
-        // --- Couche 1 : THUD d'impact (sub grave court)
         const thud = ctx.createOscillator();
         const thudGain = ctx.createGain();
         thud.type = "sine";
@@ -163,7 +150,6 @@ function playSound(type, shipLen = 3) {
         thud.connect(thudGain); thudGain.connect(out);
         thud.start(now); thud.stop(now + 0.15);
 
-        // --- Couche 2 : SPLASH (bruit blanc filtré, monte puis descend)
         const bufSize = ctx.sampleRate * 0.55;
         const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
         const d = buf.getChannelData(0);
@@ -172,23 +158,22 @@ function playSound(type, shipLen = 3) {
         const splashSrc = ctx.createBufferSource();
         splashSrc.buffer = buf;
 
-        const hp = ctx.createBiquadFilter(); // enlève le très grave du bruit
+        const hp = ctx.createBiquadFilter();
         hp.type = "highpass"; hp.frequency.value = 600;
 
-        const bp = ctx.createBiquadFilter(); // colore le splash
+        const bp = ctx.createBiquadFilter();
         bp.type = "bandpass"; bp.frequency.value = 2200; bp.Q.value = 0.7;
 
         const splashGain = ctx.createGain();
         splashGain.gain.setValueAtTime(0, now);
-        splashGain.gain.linearRampToValueAtTime(0.65, now + 0.04); // attaque rapide
-        splashGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55); // retombée lente
+        splashGain.gain.linearRampToValueAtTime(0.65, now + 0.04);
+        splashGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
 
         splashSrc.connect(hp); hp.connect(bp); bp.connect(splashGain); splashGain.connect(out);
         splashSrc.start(now); splashSrc.stop(now + 0.55);
 
-        // --- Couche 3 : GLUG — bulle d'air qui remonte (sine FM descendant)
         const glug = ctx.createOscillator();
-        const glugMod = ctx.createOscillator(); // modulation pour rendre ça organique
+        const glugMod = ctx.createOscillator();
         const glugModGain = ctx.createGain();
         const glugGain = ctx.createGain();
 
@@ -209,13 +194,9 @@ function playSound(type, shipLen = 3) {
         glug.start(now + 0.06); glug.stop(now + 0.3);
     }
 
-    // ─────────────────────────────────────────────────
-    // 💥 BOOM — Explosion navale : sub punch + bruit explosif + métal
-    // ─────────────────────────────────────────────────
     else if (type === "hit") {
         const out = masterOut(ctx, 2.5);
 
-        // --- Couche 1 : SUB CANNON — onde de choc très grave
         const cannon = ctx.createOscillator();
         const cannonGain = ctx.createGain();
         cannon.type = "sine";
@@ -226,7 +207,6 @@ function playSound(type, shipLen = 3) {
         cannon.connect(cannonGain); cannonGain.connect(out);
         cannon.start(now); cannon.stop(now + 0.45);
 
-        // --- Couche 2 : EXPLOSION CORPS (bruit blanc + lowpass qui s'ouvre)
         const expBuf = ctx.createBuffer(1, ctx.sampleRate * 0.8, ctx.sampleRate);
         const expData = expBuf.getChannelData(0);
         for (let i = 0; i < expData.length; i++) expData[i] = Math.random() * 2 - 1;
@@ -236,7 +216,7 @@ function playSound(type, shipLen = 3) {
         const lp = ctx.createBiquadFilter();
         lp.type = "lowpass";
         lp.frequency.setValueAtTime(300, now);
-        lp.frequency.exponentialRampToValueAtTime(2500, now + 0.03); // s'ouvre brutalement
+        lp.frequency.exponentialRampToValueAtTime(2500, now + 0.03);
         lp.frequency.exponentialRampToValueAtTime(200, now + 0.6);
 
         const expGain = ctx.createGain();
@@ -246,7 +226,6 @@ function playSound(type, shipLen = 3) {
         expSrc.connect(lp); lp.connect(expGain); expGain.connect(out);
         expSrc.start(now); expSrc.stop(now + 0.8);
 
-        // --- Couche 3 : METAL CLANG — impact coque
         const clang = ctx.createOscillator();
         const clangGain = ctx.createGain();
         clang.type = "sawtooth";
@@ -255,7 +234,6 @@ function playSound(type, shipLen = 3) {
         clangGain.gain.setValueAtTime(0.45, now);
         clangGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
 
-        // distorsion douce via waveshaper
         const ws = ctx.createWaveShaper();
         const curve = new Float32Array(256);
         for (let i = 0; i < 256; i++) {
@@ -267,11 +245,10 @@ function playSound(type, shipLen = 3) {
         clang.connect(ws); ws.connect(clangGain); clangGain.connect(out);
         clang.start(now); clang.stop(now + 0.12);
 
-        // --- Couche 4 : CRACKLE haute fréquence (débris/feu)
         const crackBuf = ctx.createBuffer(1, ctx.sampleRate * 0.4, ctx.sampleRate);
         const crackData = crackBuf.getChannelData(0);
         for (let i = 0; i < crackData.length; i++) {
-            // bruit impulsionnel épars (crépitement)
+
             crackData[i] = Math.random() < 0.05 ? (Math.random() * 2 - 1) * 0.9 : 0;
         }
         const crackSrc = ctx.createBufferSource();
@@ -288,9 +265,6 @@ function playSound(type, shipLen = 3) {
         crackSrc.start(now + 0.02); crackSrc.stop(now + 0.45);
     }
 
-    // ─────────────────────────────────────────────────
-    // 🫧 BLOP-BLOP-BLOP — Naufrage : bulles organiques + gargouillis final
-    // ─────────────────────────────────────────────────
     else if (type === "sunk" || type === "sinking") {
         const hits = (shipLen && shipLen > 0) ? shipLen : 3;
         const gap = 0.22;
@@ -299,7 +273,6 @@ function playSound(type, shipLen = 3) {
             const t = now + i * gap;
             const out = masterOut(ctx, i === 0 ? 2.5 : 2.0);
 
-            // SUB CANNON
             const cannon = ctx.createOscillator(), cannonGain = ctx.createGain();
             cannon.type = "sine";
             cannon.frequency.setValueAtTime(50 - i * 4, t);
@@ -309,7 +282,6 @@ function playSound(type, shipLen = 3) {
             cannon.connect(cannonGain); cannonGain.connect(out);
             cannon.start(t); cannon.stop(t + 0.4);
 
-            // EXPLOSION CORPS
             const expBuf = ctx.createBuffer(1, ctx.sampleRate * 0.6, ctx.sampleRate);
             const expData = expBuf.getChannelData(0);
             for (let j = 0; j < expData.length; j++) expData[j] = Math.random() * 2 - 1;
@@ -324,7 +296,6 @@ function playSound(type, shipLen = 3) {
             expSrc.connect(lp); lp.connect(expGain); expGain.connect(out);
             expSrc.start(t); expSrc.stop(t + 0.62);
 
-            // METAL CLANG
             const clang = ctx.createOscillator(), clangGain = ctx.createGain();
             clang.type = "sawtooth";
             clang.frequency.setValueAtTime(160 - i * 15, t);
@@ -344,9 +315,6 @@ function playSound(type, shipLen = 3) {
     }
 }
 
-// ─────────────────────────────────────────────
-// POPUPS
-// ─────────────────────────────────────────────
 let shotPopupTimeout = null;
 
 function showShotPopup(type, r, c, sunkShipId = null) {
@@ -402,29 +370,47 @@ function showAttackPopup(r, c, result) {
     attackPopupTimeout = setTimeout(() => { attackPopup.classList.remove('show'); }, 2800);
 }
 
-// Retrouver le nom du bateau coulé à partir de la grille
 function getSunkShipName(r, c) {
     const id = lastRoomData?.grids?.[myUid]?.[r]?.[c];
     if (!id) return '';
     return SHIPS.find(s => s.id === id)?.name || '';
 }
 
-// ─────────────────────────────────────────────
-// LIVRET DE RÈGLES
-// ─────────────────────────────────────────────
+function setRules(value) {
+    if (value && (isPaused || isGameOver)) return;
+    rulesOverlay.classList.toggle('open', value);
+}
+
+function setPaused(value) {
+    isPaused = value;
+    pauseOverlay.classList.toggle('open', value);
+}
+
+function togglePause() {
+    if (isGameOver || rulesOverlay.classList.contains('open')) return;
+    setPaused(!isPaused);
+}
+
+async function leaveRoom() {
+    if (leaving) return;
+    leaving = true;
+    try {
+        if (roomID) await deleteRoom(roomID);
+    } catch (e) { }
+    window.location.href = './index.html';
+}
+
 function setupRules() {
-    rulesBtn.addEventListener('click', () => rulesOverlay.classList.toggle('open'));
-    rulesClose.addEventListener('click', () => rulesOverlay.classList.remove('open'));
+    rulesBtn.addEventListener('click', () => setRules(true));
+    rulesClose.addEventListener('click', () => setRules(false));
     rulesOverlay.addEventListener('click', (e) => {
-        if (e.target === rulesOverlay) rulesOverlay.classList.remove('open');
+        if (e.target === rulesOverlay) setRules(false);
     });
 }
 
-// ─────────────────────────────────────────────
-// MULTIPLAYER – Firebase listener
-// ─────────────────────────────────────────────
 function setupMultiplayer() {
     listenToRoomChanges(roomID, (room) => {
+        if (leaving) return;
         if (!room) {
             if (!roomReceivedOnce) return;
             if (!isGameOver) {
@@ -435,7 +421,6 @@ function setupMultiplayer() {
         }
         roomReceivedOnce = true;
         lastRoomData = room;
-        // Note: ne pas retourner sur isGameOver ici — la revanche doit passer même en fin de partie
 
         const pIds = Object.keys(room.players || {});
         opponentUid = pIds.find(id => id !== myUid);
@@ -444,19 +429,13 @@ function setupMultiplayer() {
             opponentNameEl.textContent = room.players[opponentUid].name || 'Adversaire';
         }
 
-        // ── State machine ──
-
-        // Attente du deuxième joueur
         if (room.state === 'playing' || room.state === 'placement') {
             waitingOverlay.style.display = 'none';
         }
 
-        // Pour les phases de jeu actives, bloquer si la partie est terminée
-        // Exception: laisser passer 'finished' (revanche) et 'placement' (reset revanche)
         const blockIfGameOver = isGameOver && room.state !== 'finished' && room.state !== 'placement';
         if (blockIfGameOver) return;
 
-        // Leader initialise le placement dès que 2 joueurs
         if (room.leaderId === myUid && opponentUid && pIds.length >= 2 &&
             (!room.state || room.state === 'waiting')) {
             updateRoom(roomID, {
@@ -467,7 +446,6 @@ function setupMultiplayer() {
             return;
         }
 
-        // ── Phase Placement ──
         if (room.state === 'placement') {
             if (isGameOver) {
                 resetForRematch(room);
@@ -478,7 +456,6 @@ function setupMultiplayer() {
                 startPlacementPhase(room.placementStartTime);
             }
 
-            // Leader : les deux sont prêts → go playing
             if (room.leaderId === myUid &&
                 room.readyStatus?.[myUid] && opponentUid && room.readyStatus?.[opponentUid]) {
                 updateRoom(roomID, { state: 'playing', currentTurn: myUid });
@@ -486,7 +463,6 @@ function setupMultiplayer() {
             return;
         }
 
-        // ── Phase Playing ──
         if (room.state === 'playing') {
             if (gamePhase !== 'playing') {
                 gamePhase = 'playing';
@@ -497,7 +473,6 @@ function setupMultiplayer() {
                 const wasMyTurn = isMyTurn;
                 isMyTurn = (room.currentTurn === myUid);
 
-                // Animation 3D : zoom sur la grille de tir si c'est mon tour
                 if (isMyTurn) {
                     gameBoard3d.classList.add('view-shooting');
                 } else {
@@ -513,7 +488,6 @@ function setupMultiplayer() {
                     turnPill.className = "turn-pill opponent-turn";
                 }
 
-                // Détecter une attaque adverse (quand ça devient mon tour après pas l'avoir été)
                 if (isMyTurn && !wasMyTurn && room.grids && room.shots) {
                     detectLastEnemyShot(room);
                 }
@@ -524,25 +498,22 @@ function setupMultiplayer() {
             checkWinCondition();
         }
 
-        // ── Game Over ──
         if (room.state === 'finished') {
             const won = room.winner === myUid;
             triggerGameOver(won);
 
-            // Gérer la revanche en temps réel
             const iWant = room.rematch?.[myUid];
             const opponentWants = opponentUid && room.rematch?.[opponentUid];
 
             if (opponentWants && !iWant) {
-                // L'adversaire veut une revanche → proposer d'accepter
-                retryBtn.textContent = '✅ Accepter la revanche !';
+
+                retryBtn.textContent = 'Accepter la revanche !';
                 retryBtn.disabled = false;
             } else if (iWant && !opponentWants) {
-                retryBtn.textContent = '⏳ En attente…';
+                retryBtn.textContent = 'En attente…';
                 retryBtn.disabled = true;
             }
 
-            // Les deux veulent → le leader relance
             if (iWant && opponentWants && room.leaderId === myUid) {
                 startRematch();
             }
@@ -551,15 +522,12 @@ function setupMultiplayer() {
     });
 }
 
-/** Détecter le dernier tir de l'adversaire pour afficher la popup */
 function detectLastEnemyShot(room) {
     if (!room.shots || !opponentUid || !room.grids) return;
     const enemyShots = room.shots[opponentUid];
     const myFleet = room.grids[myUid];
     if (!enemyShots || !myFleet) return;
 
-    // Chercher la case qui a un shot mais qui n'avait pas été notifiée
-    // On se base sur la différence vs l'état précédent
     const prevShots = lastRoomData?.shots?.[opponentUid];
 
     for (let r = 0; r < GRID_SIZE; r++) {
@@ -567,7 +535,7 @@ function detectLastEnemyShot(room) {
             const nowShot = enemyShots[r][c];
             const prevShot = prevShots ? prevShots[r][c] : 0;
             if (nowShot && !prevShot) {
-                // C'est le nouveau tir
+
                 const isHit = myFleet[r][c] >= 1 && myFleet[r][c] <= 5;
                 const shipId = myFleet[r][c];
                 const isSunk = isHit && isShipSunk(shipId, myFleet, enemyShots);
@@ -578,7 +546,6 @@ function detectLastEnemyShot(room) {
     }
 }
 
-/** Vérifie si toutes les cases d'un bateau sont touchées */
 function isShipSunk(shipId, fleet, shots) {
     for (let r = 0; r < GRID_SIZE; r++) {
         for (let c = 0; c < GRID_SIZE; c++) {
@@ -597,14 +564,10 @@ function isShipSunkInTarget(shipId, enemyFleet, myShots) {
     return true;
 }
 
-// ─────────────────────────────────────────────
-// PHASE 1 – PLACEMENT
-// ─────────────────────────────────────────────
 function startPlacementPhase(startTimeServer) {
-    // Si le joueur est déjà prêt (ex: rafraîchissement page), ne pas réinitialiser
+
     if (myReadyState) return;
 
-    console.log("TESTTTTTTTTTTTTTTTTtt")
 
     gamePhase = 'placement'
     placementOverlay.style.display = 'flex';
@@ -612,12 +575,11 @@ function startPlacementPhase(startTimeServer) {
     waitingOverlay.style.display = 'none';
 
     unplacedShips = SHIPS.map(s => ({ ...s, orientation: 'h' }));
-    myGrid = makeEmptyGrid(); // reset grille locale
+    myGrid = makeEmptyGrid();
     buildPlacementGrid();
     renderShipyard();
     computeCellSize();
 
-    // Toujours utiliser le temps serveur Firebase pour éviter le reset au F5
     const startTime = (typeof startTimeServer === 'number' && startTimeServer > 0)
         ? startTimeServer
         : Date.now();
@@ -652,13 +614,53 @@ function endPlacementPhase() {
     computeCellSize();
 }
 
+function generateRandomFleet() {
+    const grid = makeEmptyGrid();
+    for (const s of SHIPS) {
+        let placed = false, attempts = 0;
+        while (!placed && attempts < 500) {
+            attempts++;
+            const r = Math.floor(Math.random() * GRID_SIZE);
+            const c = Math.floor(Math.random() * GRID_SIZE);
+            const orient = Math.random() > .5 ? 'h' : 'v';
+            let ok = true;
+            for (let i = 0; i < s.len; i++) {
+                const rr = orient === 'v' ? r + i : r, cc = orient === 'h' ? c + i : c;
+                if (rr >= GRID_SIZE || cc >= GRID_SIZE || grid[rr][cc] !== 0) { ok = false; break; }
+            }
+            if (ok) {
+                for (let i = 0; i < s.len; i++) {
+                    const rr = orient === 'v' ? r + i : r, cc = orient === 'h' ? c + i : c;
+                    grid[rr][cc] = s.id;
+                }
+                placed = true;
+            }
+        }
+    }
+    return grid;
+}
+
 function confirmReady() {
     if (myReadyState) return;
     myReadyState = true;
     if (placementInterval) clearInterval(placementInterval);
 
+    if (isLocal) {
+        localMyFleet = myGrid.map(row => row.slice());
+        localEnemyFleet = generateRandomFleet();
+        localMyShots = makeEmptyGrid();
+        localEnemyShots = makeEmptyGrid();
+        localAiTargets = [];
+        endPlacementPhase();
+        gamePhase = 'playing';
+        isMyTurn = true;
+        syncGrids(localMyFleet, localEnemyShots, localEnemyFleet, localMyShots);
+        updateTurnUI();
+        return;
+    }
+
     readyActionBtn.disabled = true;
-    readyActionBtn.textContent = "⏳ En attente de l'adversaire…";
+    readyActionBtn.textContent = "En attente de l'adversaire…";
     readyActionBtn.classList.add('is-ready');
 
     updateRoom(roomID, {
@@ -693,28 +695,25 @@ function autoPlaceRemainingBoats() {
     renderPlacementGrid();
 }
 
-// ─────────────────────────────────────────────
-// PHASE 2 – TIR
-// ─────────────────────────────────────────────
 function shootAt(r, c) {
     if (gamePhase !== 'playing' || !isMyTurn || isGameOver) return;
     if (targetGrid[r][c] !== 0) return;
 
     gridCibles.classList.add('locked');
 
-    const myShots = JSON.parse(JSON.stringify(lastRoomData.shots?.[myUid] || makeEmptyGrid()));
+    const myShots = isLocal
+        ? localMyShots
+        : JSON.parse(JSON.stringify(lastRoomData.shots?.[myUid] || makeEmptyGrid()));
     myShots[r][c] = 1;
 
-    const enemyFleet = lastRoomData.grids[opponentUid];
+    const enemyFleet = isLocal ? localEnemyFleet : lastRoomData.grids[opponentUid];
     const cellVal = enemyFleet?.[r]?.[c] ?? 0;
     const isHit = cellVal >= 1 && cellVal <= 5;
     const shipId = cellVal;
 
-    // Optimistic UI
-    targetGrid[r][c] = isHit ? 2 : 1; // 1=miss, 2=hit
+    targetGrid[r][c] = isHit ? 2 : 1;
     renderGameGrids();
 
-    // Vérifier coulé
     const isSunk = isHit && isShipSunkInTarget(shipId, enemyFleet, myShots);
     if (isSunk) {
         markSunk(shipId, enemyFleet, 'cibles');
@@ -723,9 +722,16 @@ function shootAt(r, c) {
 
     showShotPopup(isSunk ? 'sunk' : isHit ? 'hit' : 'miss', r, c, isSunk ? shipId : null);
 
-    // Transition back to map after delay then switch turn
     setTimeout(() => {
         gameBoard3d.classList.remove('view-shooting');
+        if (isLocal) {
+            syncGrids(localMyFleet, localEnemyShots, localEnemyFleet, localMyShots);
+            if (myHitsDone >= TOTAL_BOAT_CELLS) { triggerGameOver(true); return; }
+            isMyTurn = false;
+            updateTurnUI();
+            setTimeout(localAiTurn, 850);
+            return;
+        }
         setTimeout(() => {
             updateRoom(roomID, {
                 [`shots/${myUid}`]: myShots,
@@ -733,6 +739,88 @@ function shootAt(r, c) {
             });
         }, 400);
     }, 1800);
+}
+
+function pickSmartAiShot() {
+    const inBounds = (r, c) => r >= 0 && r < GRID_SIZE && c >= 0 && c < GRID_SIZE;
+    const isSunkCell = (r, c) => {
+        const id = localMyFleet[r][c];
+        return id >= 1 && id <= 5 && localEnemyShots[r][c] && isShipSunkInTarget(id, localMyFleet, localEnemyShots);
+    };
+    const activeHits = [];
+    for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+            const id = localMyFleet[r][c];
+            if (localEnemyShots[r][c] && id >= 1 && id <= 5 && !isSunkCell(r, c)) {
+                activeHits.push([r, c]);
+            }
+        }
+    }
+
+    if (activeHits.length) {
+        // Prioriser l'axe si 2+ touches actives sont alignées
+        const hitSet = new Set(activeHits.map(([r, c]) => `${r},${c}`));
+        const lineCands = [];
+        for (const [r, c] of activeHits) {
+            for (const [dr, dc] of [[0, 1], [1, 0]]) {
+                if (hitSet.has(`${r + dr},${c + dc}`)) {
+                    let nr = r - dr, nc = c - dc;
+                    if (inBounds(nr, nc) && !localEnemyShots[nr][nc]) lineCands.push([nr, nc]);
+                    let pr = r + dr, pc = c + dc;
+                    while (hitSet.has(`${pr},${pc}`)) { pr += dr; pc += dc; }
+                    if (inBounds(pr, pc) && !localEnemyShots[pr][pc]) lineCands.push([pr, pc]);
+                }
+            }
+        }
+        if (lineCands.length) return lineCands[Math.floor(Math.random() * lineCands.length)];
+
+        // Sinon, voisins orthogonaux des touches actives
+        const adj = [];
+        for (const [r, c] of activeHits) {
+            for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+                const nr = r + dr, nc = c + dc;
+                if (inBounds(nr, nc) && !localEnemyShots[nr][nc]) adj.push([nr, nc]);
+            }
+        }
+        if (adj.length) return adj[Math.floor(Math.random() * adj.length)];
+    }
+
+    // Chasse en damier (parité 2) en évitant les cases isolées sans espace libre
+    const parity = [], fallback = [];
+    for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+            if (localEnemyShots[r][c]) continue;
+            const hasRoom = [[-1, 0], [1, 0], [0, -1], [0, 1]].some(([dr, dc]) =>
+                inBounds(r + dr, c + dc) && !localEnemyShots[r + dr][c + dc]
+            );
+            if ((r + c) % 2 === 0 && hasRoom) parity.push([r, c]);
+            else fallback.push([r, c]);
+        }
+    }
+    const pool = parity.length ? parity : fallback;
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+}
+
+function localAiTurn() {
+    if (isGameOver || gamePhase !== 'playing') return;
+    const shot = pickSmartAiShot();
+    if (!shot) return;
+    const [r, c] = shot;
+    localEnemyShots[r][c] = 1;
+    const cellVal = localMyFleet[r][c];
+    const isHit = cellVal >= 1 && cellVal <= 5;
+    const isSunk = isHit && isShipSunkInTarget(cellVal, localMyFleet, localEnemyShots);
+    showAttackPopup(r, c, isSunk ? 'sunk' : isHit ? 'hit' : 'miss');
+    syncGrids(localMyFleet, localEnemyShots, localEnemyFleet, localMyShots);
+    if (opponentHitsDone >= TOTAL_BOAT_CELLS) {
+        setTimeout(() => triggerGameOver(false), 700);
+        return;
+    }
+    setTimeout(() => {
+        if (isGameOver) return;
+        isMyTurn = true;
+        updateTurnUI();
+    }, 700);
 }
 
 function checkWinCondition() {
@@ -743,43 +831,42 @@ function checkWinCondition() {
     }
 }
 
-// ─────────────────────────────────────────────
-// SYNC DEPUIS FIREBASE
-// ─────────────────────────────────────────────
 function syncGridsFromFirebase(room) {
     if (!room.grids || !room.shots) return;
+    syncGrids(
+        room.grids[myUid] || makeEmptyGrid(),
+        room.shots[opponentUid] || makeEmptyGrid(),
+        room.grids[opponentUid] || makeEmptyGrid(),
+        room.shots[myUid] || makeEmptyGrid()
+    );
+}
 
-    const initialMyFleet = room.grids[myUid] || makeEmptyGrid();
-    const enemyShotsOnMe = room.shots[opponentUid] || makeEmptyGrid();
-    const initialEnemy = room.grids[opponentUid] || makeEmptyGrid();
-    const myShotsOnEnemy = room.shots[myUid] || makeEmptyGrid();
+function syncGrids(initialMyFleet, enemyShotsOnMe, initialEnemy, myShotsOnEnemy) {
 
     let missesOnMe = 0, hitsOnMe = 0, hitsOnEnemy = 0;
 
     for (let r = 0; r < GRID_SIZE; r++) {
         for (let c = 0; c < GRID_SIZE; c++) {
-            // Ma grille
+
             let cell = initialMyFleet[r][c];
             const enemyShot = enemyShotsOnMe[r][c];
             if (enemyShot) {
-                if (cell >= 1 && cell <= 5) { cell = 7; hitsOnMe++; }  // 7 = touché (boat hit)
-                else { cell = 6; missesOnMe++; } // 6 = raté (empty shot)
+                if (cell >= 1 && cell <= 5) { cell = 7; hitsOnMe++; }
+                else { cell = 6; missesOnMe++; }
             }
             myGrid[r][c] = cell;
 
-            // Grille cibles
             let display = 0;
             const myShot = myShotsOnEnemy[r][c];
             if (myShot) {
                 const ec = initialEnemy[r][c];
-                if (ec >= 1 && ec <= 5) { display = 2; hitsOnEnemy++; } // 2=hit
-                else { display = 1; } // 1=miss
+                if (ec >= 1 && ec <= 5) { display = 2; hitsOnEnemy++; }
+                else { display = 1; }
             }
             targetGrid[r][c] = display;
         }
     }
 
-    // Marquer les bateaux coulés sur ma grille (toutes cases d'un bateau à 7 → 8)
     for (let shipId = 1; shipId <= 5; shipId++) {
         const myCells = [];
         const enemyCells = [];
@@ -790,13 +877,12 @@ function syncGridsFromFirebase(room) {
             }
         }
 
-        // Ma flotte (encaissé)
         if (myCells.length > 0 && myCells.every(({ r, c }) => myGrid[r][c] === 7)) {
-            myCells.forEach(({ r, c }) => { myGrid[r][c] = 8; }); // 8 = coulé (orange)
+            myCells.forEach(({ r, c }) => { myGrid[r][c] = 8; });
         }
-        // Flotte adverse (mes tirs)
+
         if (enemyCells.length > 0 && enemyCells.every(({ r, c }) => targetGrid[r][c] === 2)) {
-            enemyCells.forEach(({ r, c }) => { targetGrid[r][c] = 3; }); // 3 = coulé (orange)
+            enemyCells.forEach(({ r, c }) => { targetGrid[r][c] = 3; });
         }
     }
 
@@ -811,12 +897,9 @@ function syncGridsFromFirebase(room) {
     renderGameGrids();
 }
 
-// ─────────────────────────────────────────────
-// UI & TOUR
-// ─────────────────────────────────────────────
 function updateTurnUI() {
     if (isMyTurn) {
-        turnPill.textContent = '🎯 À TON TOUR !';
+        turnPill.textContent = 'À TON TOUR !';
         turnPill.className = 'turn-pill my-turn';
         myHudArea.classList.add('active-turn');
         opponentHudArea.classList.remove('active-turn');
@@ -824,7 +907,7 @@ function updateTurnUI() {
         gridCibles.classList.remove('locked');
         gameBoard3d.classList.add('view-shooting');
     } else {
-        turnPill.textContent = '⏳ TOUR ADVERSE';
+        turnPill.textContent = 'TOUR ADVERSE';
         turnPill.className = 'turn-pill opponent-turn';
         myHudArea.classList.remove('active-turn');
         opponentHudArea.classList.add('active-turn');
@@ -834,19 +917,15 @@ function updateTurnUI() {
     }
 }
 
-// ─────────────────────────────────────────────
-// GRILLES – BUILD & RENDER
-// ─────────────────────────────────────────────
 function computeCellSize() {
-    const hudH = 54;
-    const availH = window.innerHeight - hudH - 80;
-    const availW = window.innerWidth - 40;
+    const hudH = 52;
+    const availH = window.innerHeight - hudH - 20 - 80;
+    const availW = window.innerWidth - 64;
 
-    // En 3D, les panneaux sont empilés/perspectivés, on réduit la taille max pour tout voir
     const cs = Math.min(
-        Math.floor((availH / 1.75) / GRID_SIZE), // Un peu plus serré pour la 3D
+        Math.floor((availH / 1.75) / GRID_SIZE),
         Math.floor(availW / GRID_SIZE),
-        32 // Réduit de 36 à 32 pour la sécurité d'affichage
+        32
     );
     const val = Math.max(cs, 24) + 'px';
     document.documentElement.style.setProperty('--cs', val);
@@ -888,7 +967,7 @@ function renderPlacementGrid() {
             const cell = gridBateauxEl.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
             if (!cell) continue;
             cell.className = 'cell';
-            cell.style.backgroundColor = ''; // reset inline style (highlight/conflict residuel)
+            cell.style.backgroundColor = '';
             const v = myGrid[r][c];
             if (v >= 1 && v <= 5) cell.classList.add('boat');
         }
@@ -898,31 +977,29 @@ function renderPlacementGrid() {
 function renderGameGrids() {
     for (let r = 0; r < GRID_SIZE; r++) {
         for (let c = 0; c < GRID_SIZE; c++) {
-            // 1. Ma flotte (Panneau Haut)
+
             const cb = gridBateauxGame?.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
             if (cb) {
                 cb.className = 'cell';
                 const v = myGrid[r][c];
-                if (v >= 1 && v <= 5) cb.classList.add('boat');       // bateau intact
-                else if (v === 6) cb.classList.add('miss');        // tir raté (Rouge)
-                else if (v === 7) cb.classList.add('hit');         // bateau touché (Vert)
-                else if (v === 8) cb.classList.add('hit', 'sunk'); // bateau coulé (Orange)
+                if (v >= 1 && v <= 5) cb.classList.add('boat');
+                else if (v === 6) cb.classList.add('miss');
+                else if (v === 7) cb.classList.add('hit');
+                else if (v === 8) cb.classList.add('hit', 'sunk');
             }
 
-            // 2. Zone de Tir (Panneau Bas)
             const ct = gridCibles?.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
             if (ct) {
                 ct.className = 'cell';
                 const v = targetGrid[r][c];
-                if (v === 1) ct.classList.add('miss'); // Raté (Rouge)
-                else if (v === 2) ct.classList.add('hit');  // Touché (Vert)
-                else if (v === 3) ct.classList.add('hit', 'sunk'); // Coulé
+                if (v === 1) ct.classList.add('miss');
+                else if (v === 2) ct.classList.add('hit');
+                else if (v === 3) ct.classList.add('hit', 'sunk');
             }
         }
     }
 }
 
-/** Marquer toutes les cellules d'un bateau coulé */
 function markSunk(shipId, fleet, gridType) {
     const gridEl = gridType === 'cibles' ? gridCibles : gridBateauxGame;
     for (let r = 0; r < GRID_SIZE; r++) {
@@ -936,13 +1013,11 @@ function markSunk(shipId, fleet, gridType) {
     }
 }
 
-// ─────────────────────────────────────────────
-// GAME OVER & REVANCHE
-// ─────────────────────────────────────────────
 function triggerGameOver(won) {
     if (isGameOver) return;
     isGameOver = true;
-    if (won) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'battleship', wins: 1 })).catch(() => {});
+    setPaused(false);
+    if (won) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'battleship', wins: 1 })).catch(() => { });
 
     endEmoji.textContent = won ? '🏆' : '💀';
     endTitle.textContent = won ? 'VICTOIRE !' : 'DÉFAITE…';
@@ -972,7 +1047,6 @@ async function startRematch() {
 function resetForRematch(room) {
     if (gamePhase === 'placement' && !isGameOver) return;
 
-    // Réinitialiser l'état local
     rematchStarted = false;
     isGameOver = false;
     myReadyState = false;
@@ -983,16 +1057,13 @@ function resetForRematch(room) {
     opponentHitsDone = 0;
     mySunkCount = 0;
 
-    retryBtn.textContent = '⚓ Demander Revanche';
+    retryBtn.textContent = 'Demander Revanche';
     retryBtn.disabled = false;
     gameOverOverlay.style.display = 'none';
     gameBoard3d.classList.remove('view-shooting');
     startPlacementPhase(room.placementStartTime);
 }
 
-// ─────────────────────────────────────────────
-// DRAG & DROP – SHIPYARD
-// ─────────────────────────────────────────────
 function renderShipyard() {
     shipyardEl.innerHTML = '';
     unplacedShips.forEach((ship, index) => {
@@ -1003,12 +1074,11 @@ function renderShipyard() {
         shipyardEl.appendChild(slot);
     });
 
-    // Activer btn prêt seulement si tout placé
     readyActionBtn.disabled = unplacedShips.length > 0;
     if (unplacedShips.length === 0) {
-        readyActionBtn.textContent = '✅ Je suis prêt !';
+        readyActionBtn.textContent = 'Je suis prêt !';
     } else {
-        readyActionBtn.textContent = `🔒 ${unplacedShips.length} bateau${unplacedShips.length > 1 ? 'x' : ''} restant${unplacedShips.length > 1 ? 's' : ''}`;
+        readyActionBtn.textContent = `${unplacedShips.length} bateau${unplacedShips.length > 1 ? 'x' : ''} restant${unplacedShips.length > 1 ? 's' : ''}`;
     }
 }
 
@@ -1114,7 +1184,7 @@ function attachDrag(pieceEl, ship, index) {
         const p = ptr(e);
 
         if (!hasMoved) {
-            // Tap = rotation
+
             ship.orientation = ship.orientation === 'h' ? 'v' : 'h';
             renderShipyard();
             cleanupDrag();
@@ -1145,7 +1215,7 @@ function attachDrag(pieceEl, ship, index) {
         drag = null;
         active = false;
         clearHighlight();
-        // ← NOUVEAU : retirer les listeners globaux
+
         window.removeEventListener('mousemove', onMove);
         window.removeEventListener('mouseup', onEnd);
         window.removeEventListener('touchmove', onMove);
@@ -1229,7 +1299,6 @@ function tryPlace(r, c, ship, index) {
     return true;
 }
 
-/** Ramasser un bateau déjà placé sur la grille */
 function pickupShip(e) {
     if (gamePhase !== 'placement' || myReadyState) return;
     const cell = e.target.closest('.cell');
@@ -1239,12 +1308,10 @@ function pickupShip(e) {
     const shipId = myGrid[r][c];
     if (shipId < 1 || shipId > 5) return;
 
-    // Déterminer orientation
     let orientation = 'h';
     if (r + 1 < GRID_SIZE && myGrid[r + 1][c] === shipId) orientation = 'v';
     else if (r - 1 >= 0 && myGrid[r - 1][c] === shipId) orientation = 'v';
 
-    // Retirer de la grille
     for (let rr = 0; rr < GRID_SIZE; rr++)
         for (let cc = 0; cc < GRID_SIZE; cc++)
             if (myGrid[rr][cc] === shipId) myGrid[rr][cc] = 0;
@@ -1255,35 +1322,62 @@ function pickupShip(e) {
     renderPlacementGrid();
 }
 
-// ─────────────────────────────────────────────
-// EVENT LISTENERS
-// ─────────────────────────────────────────────
 function setupEventListeners() {
     readyActionBtn?.addEventListener('click', confirmReady);
 
     retryBtn?.addEventListener('click', async () => {
+        if (isLocal) {
+            isGameOver = false;
+            myReadyState = false;
+            mySunkCount = 0;
+            gameOverOverlay.style.display = 'none';
+            readyActionBtn.disabled = false;
+            readyActionBtn.classList.remove('is-ready');
+            readyActionBtn.textContent = 'Prêt !';
+            startPlacementPhase(Date.now());
+            return;
+        }
         retryBtn.disabled = true;
-        retryBtn.textContent = '⏳ En attente de l\'adversaire…';
+        retryBtn.textContent = 'En attente de l\'adversaire…';
         await updateRoom(roomID, { [`rematch/${myUid}`]: true });
     });
 
+    menuBtn?.addEventListener('click', leaveRoom);
+    pauseMenuBtn?.addEventListener('click', leaveRoom);
+    backBtn?.addEventListener('click', (e) => { e.preventDefault(); leaveRoom(); });
+    pauseBtn?.addEventListener('click', togglePause);
+    resumeBtn?.addEventListener('click', () => setPaused(false));
 
-    menuBtn?.addEventListener('click', async () => {
-        if (roomID) await deleteRoom(roomID);
-        window.location.href = 'index.html';
+    soundToggle?.classList.toggle('active', getSoundEnabled());
+    soundToggle?.addEventListener('click', () => {
+        soundToggle.classList.toggle('active', toggleSound());
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        e.preventDefault();
+        if (!e.repeat) togglePause();
     });
 
     window.addEventListener('resize', computeCellSize);
     setupRules();
 }
 
-// ─────────────────────────────────────────────
-// INIT
-// ─────────────────────────────────────────────
 async function init() {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('mode') === 'local') {
+        isLocal = true;
+        roomID = null;
+        const savedName = localStorage.getItem('mg_player_name') || localStorage.getItem('battleship_playerName') || 'Moi';
+        myNameEl.textContent = savedName.toUpperCase();
+        opponentNameEl.textContent = 'IA';
+        setupEventListeners();
+        startPlacementPhase(Date.now());
+        return;
+    }
+
     await firebaseReady;
 
-    const p = new URLSearchParams(window.location.search);
     const rawID = p.get('id');
     roomID = rawID ? `battleship_${rawID}` : null;
     myUid = auth?.currentUser?.uid;
@@ -1293,7 +1387,6 @@ async function init() {
         return;
     }
 
-    // Récupérer le nom du joueur
     const savedName = localStorage.getItem('battleship_playerName') || 'Moi';
     myNameEl.textContent = savedName.toUpperCase();
 

@@ -1,8 +1,8 @@
-import { initSettingsUI } from '../../../js/utils/settingsUI.js';
 import { startCasinoMusic, playCasinoSound } from '../../../js/utils/audio.js';
 import { checkDailyChallenge } from '../../../js/utils/dailyChallenge.js';
+import { initAudioControls } from './core/audioControls.js';
 
-initSettingsUI('casino');
+initAudioControls();
 
 let musicStarted = false;
 const startInitialMusic = () => {
@@ -18,33 +18,24 @@ document.addEventListener('mousedown', startInitialMusic);
 document.addEventListener('keydown', startInitialMusic);
 document.addEventListener('touchstart', startInitialMusic);
 
-// ========================================
-// STORAGE KEYS
-// ========================================
 const STORAGE_KEYS = {
   MONEY: "global_money",
   STATS: "casino_stats",
+  GAME_STATS: "casino_stats_by_game",
 };
 
-// ========================================
-// DAILY CHALLENGE TRACKING
-// ========================================
 const DC_KEYS = {
-  WIN_STREAK: 'casino_dc_win_streak',         // streak global toutes parties
-  SCRATCH_WIN_STREAK: 'casino_dc_scratch_win_streak', // streak scratch card
-  START_BALANCE: 'global_initial_budget',      // solde au début de la session
+  WIN_STREAK: 'casino_dc_win_streak',
+  SCRATCH_WIN_STREAK: 'casino_dc_scratch_win_streak',
+  START_BALANCE: 'global_initial_budget',
 };
 
-// Enregistrer le solde de départ une seule fois par session
 function _initDCTracking() {
   if (!sessionStorage.getItem(DC_KEYS.START_BALANCE)) {
     sessionStorage.setItem(DC_KEYS.START_BALANCE, getMoney());
   }
 }
 
-// ========================================
-// GAME CONFIGURATION
-// ========================================
 const SCRATCH_CONFIG = {
   bet: 5,
   symbols: ["💎", "👑", "⭐", "🍒", "🍋", "🔔", "💰"],
@@ -102,16 +93,16 @@ const CARD_CONFIG = {
 const WHEEL_CONFIG = {
   bet: 50,
   sectors: [
-    { label: "JACKPOT", prize: 500, color: "#FFD700", emoji: "💎" },
-    { label: "Perdu", prize: 0, color: "#ff6b6b", emoji: "❌" },
-    { label: "100€", prize: 100, color: "#51cf66", emoji: "👑" },
-    { label: "Perdu", prize: 0, color: "#ff6b6b", emoji: "❌" },
-    { label: "50€", prize: 50, color: "#4facfe", emoji: "⭐" },
-    { label: "10€", prize: 10, color: "#ffd43b", emoji: "🍀" },
-    { label: "30€", prize: 30, color: "#a78bfa", emoji: "🎁" },
-    { label: "5€", prize: 5, color: "#fb923c", emoji: "🎊" },
-    { label: "20€", prize: 20, color: "#60a5fa", emoji: "💰" },
-    { label: "2€", prize: 2, color: "#f472b6", emoji: "🎈" },
+    { label: "JACKPOT", prize: 500, color: "#c9a24a" },
+    { label: "Perdu", prize: 0, color: "#0b0b0b" },
+    { label: "100 jetons", prize: 100, color: "#1f6b43" },
+    { label: "Perdu", prize: 0, color: "#0b0b0b" },
+    { label: "50 jetons", prize: 50, color: "#8f7230" },
+    { label: "10 jetons", prize: 10, color: "#14472d" },
+    { label: "30 jetons", prize: 30, color: "#2f8a5a" },
+    { label: "5 jetons", prize: 5, color: "#6b5522" },
+    { label: "20 jetons", prize: 20, color: "#1f6b43" },
+    { label: "2 jetons", prize: 2, color: "#14472d" },
   ],
 };
 
@@ -137,9 +128,12 @@ const HILO_CONFIG = {
   multiplierPerWin: 1.5,
 };
 
-// ========================================
-// DOM ELEMENTS
-// ========================================
+const ROULETTE_CONFIG = {
+  bet: 10,
+  order: [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26],
+  reds: new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]),
+};
+
 const gameMoneyEl = document.getElementById("gameMoney");
 const betAmountEl = document.getElementById("betAmount");
 const gameTitleEl = document.getElementById("gameTitle");
@@ -152,17 +146,12 @@ const crashGame = document.getElementById("crashGame");
 const blackjackGame = document.getElementById("blackjackGame");
 const plinkoGame = document.getElementById("plinkoGame");
 const hiloGame = document.getElementById("hiloGame");
+const rouletteGame = document.getElementById("rouletteGame");
 const gameOverDiv = document.getElementById("gameOver");
 
-// ========================================
-// CURRENT GAME STATE
-// ========================================
 let currentGame = null;
 let currentMoney = 0;
 
-// ========================================
-// INITIALIZE
-// ========================================
 function init() {
   currentMoney = getMoney();
   if (currentMoney === null) {
@@ -176,7 +165,6 @@ function init() {
     return;
   }
 
-  // Afficher le bon jeu
   switch (currentGame) {
     case "scratch":
       initScratchGame();
@@ -202,15 +190,19 @@ function init() {
     case "hilo":
       initHiloGame();
       break;
+    case "roulette":
+      initRouletteGame();
+      break;
   }
+
+  const rulesBlock = document.querySelector(`.rules-block[data-game="${currentGame}"]`);
+  if (rulesBlock) rulesBlock.hidden = false;
+  document.getElementById("rulesTitle").textContent = `Règles : ${gameTitleEl.textContent}`;
 
   updateMoneyDisplay();
   _initDCTracking();
 }
 
-// ========================================
-// MONEY MANAGEMENT
-// ========================================
 function getMoney() {
   const money = localStorage.getItem(STORAGE_KEYS.MONEY);
   return money !== null ? parseInt(money) : null;
@@ -223,7 +215,7 @@ function setMoney(amount) {
 }
 
 function updateMoneyDisplay() {
-  gameMoneyEl.textContent = `${currentMoney}€`;
+  gameMoneyEl.textContent = `${currentMoney} jetons`;
 }
 
 function canPlay(bet) {
@@ -238,9 +230,6 @@ function addWinnings(amount) {
   setMoney(currentMoney + amount);
 }
 
-// ========================================
-// STATS MANAGEMENT
-// ========================================
 function getStats() {
   const stats = localStorage.getItem(STORAGE_KEYS.STATS);
   if (!stats) {
@@ -254,6 +243,22 @@ function getStats() {
   return JSON.parse(stats);
 }
 
+function defaultStats() {
+  return { totalGames: 0, totalWins: 0, totalEarnings: 0, biggestWin: 0 };
+}
+
+function getAllGameStats() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.GAME_STATS)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function getGameStats(game) {
+  return { ...defaultStats(), ...(getAllGameStats()[game] || {}) };
+}
+
 function updateStats(won, winAmount = 0, gameType = null) {
   const stats = getStats();
   stats.totalGames++;
@@ -264,20 +269,29 @@ function updateStats(won, winAmount = 0, gameType = null) {
   }
   localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(stats));
 
-  // ── Daily Challenge tracking ──────────────────────────────────────────────
-  // Streak global
+  if (currentGame) {
+    const all = getAllGameStats();
+    const gameStats = { ...defaultStats(), ...(all[currentGame] || {}) };
+    gameStats.totalGames++;
+    if (won) {
+      gameStats.totalWins++;
+      gameStats.totalEarnings += winAmount;
+      if (winAmount > gameStats.biggestWin) gameStats.biggestWin = winAmount;
+    }
+    all[currentGame] = gameStats;
+    localStorage.setItem(STORAGE_KEYS.GAME_STATS, JSON.stringify(all));
+  }
+
   const prevStreak = parseInt(sessionStorage.getItem(DC_KEYS.WIN_STREAK) || '0');
   const newStreak = won ? prevStreak + 1 : 0;
   sessionStorage.setItem(DC_KEYS.WIN_STREAK, newStreak);
 
-  // Streak scratch card spécifique
   if (gameType === 'scratch') {
     const prevScratch = parseInt(sessionStorage.getItem(DC_KEYS.SCRATCH_WIN_STREAK) || '0');
     const newScratch = won ? prevScratch + 1 : 0;
     sessionStorage.setItem(DC_KEYS.SCRATCH_WIN_STREAK, newScratch);
   }
 
-  // Tester les défis après chaque partie
   _checkCasinoChallenges(gameType);
 }
 
@@ -285,7 +299,6 @@ async function _checkCasinoChallenges(gameType = null) {
   const balance = getMoney();
   const winStreak = parseInt(sessionStorage.getItem(DC_KEYS.WIN_STREAK) || '0');
   const scratchStreak = parseInt(sessionStorage.getItem(DC_KEYS.SCRATCH_WIN_STREAK) || '0');
-  // Correction : Utiliser la bonne clé et lire depuis localStorage
   const startBalance = parseInt(localStorage.getItem(STORAGE_KEYS.INITIAL_BUDGET) || '0');
 
   await checkDailyChallenge({
@@ -299,17 +312,13 @@ async function _checkCasinoChallenges(gameType = null) {
   });
 }
 
-
-// ========================================
-// SCRATCH CARD GAME
-// ========================================
 let scratchCells = [];
 let revealedCount = 0;
 
 function initScratchGame() {
   scratchGame.style.display = "block";
-  gameTitleEl.textContent = "🎫 Ticket à gratter";
-  betAmountEl.textContent = `${SCRATCH_CONFIG.bet}€`;
+  gameTitleEl.textContent = "Ticket à gratter";
+  betAmountEl.textContent = `${SCRATCH_CONFIG.bet} jetons`;
 
   createScratchCard();
 }
@@ -464,13 +473,13 @@ function checkScratchWin() {
     updateStats(true, prize, 'scratch');
 
     playCasinoSound('win');
-    resultDiv.textContent = `🎉 GAGNÉ ! ${winningSymbol} × 3 = ${prize}€`;
+    resultDiv.textContent = `GAGNÉ ! ${winningSymbol} × 3 = ${prize} jetons`;
     resultDiv.className = "result-message win";
   } else {
     updateStats(false, 0, 'scratch');
 
     playCasinoSound('lose');
-    resultDiv.textContent = `😔 Perdu ! Aucun symbole identique trouvé.`;
+    resultDiv.textContent = `Perdu ! Aucun symbole identique trouvé.`;
     resultDiv.className = "result-message lose";
   }
 }
@@ -484,15 +493,12 @@ document.getElementById("newScratchBtn")?.addEventListener("click", () => {
   createScratchCard();
 });
 
-// ========================================
-// SLOT MACHINE GAME
-// ========================================
 let isSpinning = false;
 
 function initSlotsGame() {
   slotsGame.style.display = "block";
-  gameTitleEl.textContent = "🎰 Machine à sous";
-  betAmountEl.textContent = `${SLOTS_CONFIG.bet}€`;
+  gameTitleEl.textContent = "Machine à sous";
+  betAmountEl.textContent = `${SLOTS_CONFIG.bet} jetons`;
 
   initSlotReels();
 
@@ -619,7 +625,7 @@ function checkSlotsWin(symbols) {
     updateStats(true, prize, 'wheel');
 
     playCasinoSound('jackpot');
-    resultDiv.textContent = `🎊 JACKPOT ! ${symbols[0]} × 3 = ${prize}€`;
+    resultDiv.textContent = `JACKPOT ! ${symbols[0]} × 3 = ${prize} jetons`;
     resultDiv.className = "result-message win";
   } else {
     updateStats(false);
@@ -633,16 +639,13 @@ function checkSlotsWin(symbols) {
   spinBtn.disabled = false;
 }
 
-// ========================================
-// CARD CHANCE GAME
-// ========================================
 let currentCard = null;
 let cardFlipped = false;
 
 function initCardGame() {
   cardGame.style.display = "block";
-  gameTitleEl.textContent = "🃏 Carte Chance";
-  betAmountEl.textContent = `${CARD_CONFIG.bet}€`;
+  gameTitleEl.textContent = "Carte Chance";
+  betAmountEl.textContent = `${CARD_CONFIG.bet} jetons`;
 
   createCardDeck();
 }
@@ -673,7 +676,7 @@ function createCardDeck() {
 
   const cardFront = document.createElement("div");
   cardFront.className = "card-face card-front";
-  cardFront.textContent = "🃏";
+  cardFront.textContent = "?";
 
   const cardBack = document.createElement("div");
   cardBack.className = "card-face card-back";
@@ -723,13 +726,13 @@ function checkCardWin() {
     updateStats(true, prize);
 
     playCasinoSound('win');
-    resultDiv.textContent = `🎉 ${currentCard.display} ! Vous gagnez ${prize}€ !`;
+    resultDiv.textContent = `${currentCard.display} ! Vous gagnez ${prize} jetons !`;
     resultDiv.className = "result-message win";
   } else {
     updateStats(false, 0, 'wheel');
 
     playCasinoSound('lose');
-    resultDiv.textContent = `😔 ${currentCard.display}... Pas de gain cette fois.`;
+    resultDiv.textContent = `${currentCard.display}... Pas de gain cette fois.`;
     resultDiv.className = "result-message lose";
   }
 }
@@ -742,9 +745,6 @@ document.getElementById("newCardBtn")?.addEventListener("click", () => {
   createCardDeck();
 });
 
-// ========================================
-// WHEEL OF FORTUNE GAME
-// ========================================
 let wheelCanvas = null;
 let wheelCtx = null;
 let wheelRotation = 0;
@@ -752,8 +752,8 @@ let isWheelSpinning = false;
 
 function initWheelGame() {
   wheelGame.style.display = "block";
-  gameTitleEl.textContent = "🎡 Roue de la Fortune";
-  betAmountEl.textContent = `${WHEEL_CONFIG.bet}€`;
+  gameTitleEl.textContent = "Roue de la Fortune";
+  betAmountEl.textContent = `${WHEEL_CONFIG.bet} jetons`;
 
   wheelCanvas = document.getElementById("wheelCanvas");
   wheelCtx = wheelCanvas.getContext("2d");
@@ -785,7 +785,7 @@ function drawWheel(currentRotation = 0) {
     wheelCtx.fillStyle = sector.color;
     wheelCtx.fill();
 
-    wheelCtx.strokeStyle = "white";
+    wheelCtx.strokeStyle = "#efe9d6";
     wheelCtx.lineWidth = 3;
     wheelCtx.stroke();
 
@@ -794,19 +794,17 @@ function drawWheel(currentRotation = 0) {
     wheelCtx.translate(radius - 20, 0);
     wheelCtx.textAlign = "right";
     wheelCtx.textBaseline = "middle";
-    wheelCtx.fillStyle = "white";
+    wheelCtx.fillStyle = sector.color === "#c9a24a" ? "#050806" : "#efe9d6";
     wheelCtx.font = "bold 16px Poppins";
-    const label = sector.label;
-    const emoji = sector.emoji;
-    wheelCtx.fillText(`${label} ${emoji}`, 0, 0);
+    wheelCtx.fillText(sector.label, 0, 0);
     wheelCtx.restore();
   });
 
   wheelCtx.beginPath();
   wheelCtx.arc(0, 0, 30, 0, 2 * Math.PI);
-  wheelCtx.fillStyle = "white";
+  wheelCtx.fillStyle = "#efe9d6";
   wheelCtx.fill();
-  wheelCtx.strokeStyle = "#667eea";
+  wheelCtx.strokeStyle = "#c9a24a";
   wheelCtx.lineWidth = 5;
   wheelCtx.stroke();
 
@@ -902,10 +900,10 @@ function checkWheelWin(sectorIndex) {
 
     if (prize === 500) {
       playCasinoSound('jackpot');
-      resultDiv.textContent = `🎊💎 JACKPOT !!! 💎🎊 Vous remportez ${prize}€ !!!`;
+      resultDiv.textContent = `JACKPOT !!! Vous remportez ${prize} jetons !!!`;
     } else {
       playCasinoSound('win');
-      resultDiv.textContent = `🎉 Bravo ! ${sector.emoji} ${sector.label} - Vous gagnez ${prize}€ !`;
+      resultDiv.textContent = `Bravo ! Vous gagnez ${prize} jetons !`;
     }
     resultDiv.className = "result-message win";
   } else {
@@ -913,11 +911,11 @@ function checkWheelWin(sectorIndex) {
     playCasinoSound('lose');
 
     const loseMessages = [
-      "😢 Dommage... Vous avez perdu. Réessayez !",
-      "❌ Pas cette fois ! La roue tourne...",
-      "🧊 Glacial ! C'est à côté, retente ta chance !",
-      "🌪️ Oups... Le vent a tourné. Recommence !",
-      "🤏 Presque ! Ça s'est joué à un poil de moustache.",
+      "Dommage... Vous avez perdu. Réessayez !",
+      "Pas cette fois ! La roue tourne...",
+      "Glacial ! C'est à côté, retente ta chance !",
+      "Oups... Le vent a tourné. Recommence !",
+      "Presque ! Ça s'est joué à un poil de moustache.",
     ];
 
     const randomMessage =
@@ -931,9 +929,6 @@ function checkWheelWin(sectorIndex) {
   spinBtn.disabled = false;
 }
 
-// ========================================
-// CRASH ROCKET GAME
-// ========================================
 let crashCanvas = null;
 let crashCtx = null;
 let crashMultiplier = 1.0;
@@ -941,11 +936,12 @@ let crashPoint = 0;
 let isCrashRunning = false;
 let crashAnimationId = null;
 let crashStartTime = 0;
+let crashHistory = [];
 
 function initCrashGame() {
   crashGame.style.display = "block";
-  gameTitleEl.textContent = "🚀 Crash Rocket";
-  betAmountEl.textContent = `${CRASH_CONFIG.bet}€`;
+  gameTitleEl.textContent = "Crash Rocket";
+  betAmountEl.textContent = `${CRASH_CONFIG.bet} jetons`;
 
   crashCanvas = document.getElementById("crashCanvas");
   crashCtx = crashCanvas.getContext("2d");
@@ -964,12 +960,10 @@ function drawCrashCanvas(multiplier) {
   const width = crashCanvas.width;
   const height = crashCanvas.height;
 
-  // Background
-  crashCtx.fillStyle = "#1a1a2e";
+  crashCtx.fillStyle = "#050806";
   crashCtx.fillRect(0, 0, width, height);
 
-  // Grid
-  crashCtx.strokeStyle = "rgba(100, 100, 255, 0.1)";
+  crashCtx.strokeStyle = "rgba(201, 162, 74, 0.1)";
   crashCtx.lineWidth = 1;
   for (let i = 0; i < width; i += 50) {
     crashCtx.beginPath();
@@ -984,30 +978,40 @@ function drawCrashCanvas(multiplier) {
     crashCtx.stroke();
   }
 
-  // Curve
-  crashCtx.strokeStyle = "#4facfe";
-  crashCtx.lineWidth = 3;
-  crashCtx.beginPath();
-  crashCtx.moveTo(0, height);
+  const maxM = Math.max(10, multiplier);
 
-  const maxX = width * Math.min(multiplier / 10, 1);
-  for (let x = 0; x <= maxX; x += 5) {
-    const t = x / width;
-    const y =
-      height -
-      (height * Math.log(1 + t * (multiplier - 1))) / Math.log(multiplier);
-    crashCtx.lineTo(x, y);
+  if (crashHistory.length > 1) {
+    crashCtx.strokeStyle = "#c9a24a";
+    crashCtx.lineWidth = 3;
+    crashCtx.lineJoin = "round";
+    crashCtx.lineCap = "round";
+    crashCtx.beginPath();
+    crashHistory.forEach((m, i) => {
+      const pt = crashToXY(m, maxM, width, height);
+      if (i === 0) crashCtx.moveTo(pt.x, pt.y);
+      else crashCtx.lineTo(pt.x, pt.y);
+    });
+    crashCtx.stroke();
   }
-  crashCtx.stroke();
 
-  // Rocket emoji
-  const rocketX = maxX;
-  const t = rocketX / width;
-  const rocketY =
-    height -
-    (height * Math.log(1 + t * (multiplier - 1))) / Math.log(multiplier);
-  crashCtx.font = "40px Arial";
-  crashCtx.fillText("🚀", rocketX - 20, rocketY);
+  const last = crashHistory.length ? crashHistory[crashHistory.length - 1] : 1;
+  const tip = crashToXY(last, maxM, width, height);
+  crashCtx.fillStyle = "#c9a24a";
+  crashCtx.beginPath();
+  crashCtx.arc(tip.x, tip.y, 8, 0, 2 * Math.PI);
+  crashCtx.fill();
+}
+
+function crashToXY(m, maxM, width, height) {
+  const padX = 24;
+  const padTop = 30;
+  const padBottom = 24;
+  const fx = Math.log(m) / Math.log(maxM);
+  const fy = (m - 1) / (maxM - 1);
+  return {
+    x: padX + fx * (width - padX * 2),
+    y: height - padBottom - fy * (height - padBottom - padTop),
+  };
 }
 
 function startCrashRound() {
@@ -1022,22 +1026,25 @@ function startCrashRound() {
 
   const rand = Math.random();
   if (rand < 0.4) {
-    crashPoint = 1.1 + Math.random() * 0.9; // 1.1-2.0 (40%)
+    crashPoint = 1.1 + Math.random() * 0.9;
   } else if (rand < 0.7) {
-    crashPoint = 2.0 + Math.random() * 3.0; // 2.0-5.0 (30%)
+    crashPoint = 2.0 + Math.random() * 3.0;
   } else if (rand < 0.9) {
-    crashPoint = 5.0 + Math.random() * 5.0; // 5.0-10.0 (20%)
+    crashPoint = 5.0 + Math.random() * 5.0;
   } else {
-    crashPoint = 10.0 + Math.random() * 40.0; // 10.0-50.0 (10%)
+    crashPoint = 10.0 + Math.random() * 40.0;
   }
 
   isCrashRunning = true;
   crashMultiplier = 1.0;
+  crashHistory = [1.0];
   crashStartTime = Date.now();
 
   document.getElementById("crashBetBtn").style.display = "none";
   document.getElementById("crashCashoutBtn").style.display = "inline-block";
-  document.getElementById("crashResult").textContent = "";
+  const crashRes = document.getElementById("crashResult");
+  crashRes.textContent = "";
+  crashRes.className = "result-message";
 
   playCasinoSound('crashStart');
   animateCrash();
@@ -1052,6 +1059,7 @@ function animateCrash() {
     return;
   }
 
+  crashHistory.push(crashMultiplier);
   drawCrashCanvas(crashMultiplier);
   document.getElementById("crashMultiplier").textContent =
     `${crashMultiplier.toFixed(2)}x`;
@@ -1072,7 +1080,7 @@ function crashCashout() {
 
   playCasinoSound('win');
   const resultDiv = document.getElementById("crashResult");
-  resultDiv.textContent = `💰 Encaissé à ${crashMultiplier.toFixed(2)}x ! Gain : ${winAmount}€`;
+  resultDiv.textContent = `Encaissé à ${crashMultiplier.toFixed(2)}x ! Gain : ${winAmount} jetons`;
   resultDiv.className = "result-message win";
 
   document.getElementById("crashBetBtn").style.display = "inline-block";
@@ -1084,29 +1092,31 @@ function crashExplosion() {
   isCrashRunning = false;
   playCasinoSound('crashExplosion');
 
-  crashCtx.fillStyle = "#ff6b6b";
-  crashCtx.font = "80px Arial";
+  crashHistory.push(crashPoint);
+  drawCrashCanvas(crashPoint);
+
+  crashCtx.fillStyle = "#e0665a";
+  crashCtx.font = "bold 64px Poppins";
   crashCtx.textAlign = "center";
-  crashCtx.fillText("💥", crashCanvas.width / 2, crashCanvas.height / 2);
+  crashCtx.fillText("CRASH", crashCanvas.width / 2, crashCanvas.height / 2);
 
   updateStats(false);
 
   const resultDiv = document.getElementById("crashResult");
-  resultDiv.textContent = `💥 CRASH à ${crashPoint.toFixed(2)}x ! Vous avez tout perdu.`;
+  resultDiv.textContent = `CRASH à ${crashPoint.toFixed(2)}x ! Vous avez tout perdu.`;
   resultDiv.className = "result-message lose";
 
   document.getElementById("crashBetBtn").style.display = "inline-block";
   document.getElementById("crashCashoutBtn").style.display = "none";
 
   setTimeout(() => {
+    if (isCrashRunning) return;
+    crashHistory = [];
     drawCrashCanvas(1.0);
     document.getElementById("crashMultiplier").textContent = "1.00x";
   }, 2000);
 }
 
-// ========================================
-// BLACKJACK GAME
-// ========================================
 let bjDeck = [];
 let bjPlayerHand = [];
 let bjDealerHand = [];
@@ -1114,8 +1124,8 @@ let bjGameActive = false;
 
 function initBlackjackGame() {
   blackjackGame.style.display = "block";
-  gameTitleEl.textContent = "🃏 Blackjack 21";
-  betAmountEl.textContent = `${BLACKJACK_CONFIG.bet}€`;
+  gameTitleEl.textContent = "Blackjack 21";
+  betAmountEl.textContent = `${BLACKJACK_CONFIG.bet} jetons`;
 
   document.getElementById("bjDealBtn").addEventListener("click", bjDeal);
   document.getElementById("bjHitBtn").addEventListener("click", bjHit);
@@ -1180,7 +1190,7 @@ function bjRenderCard(card, hidden = false) {
 
   if (hidden) {
     cardDiv.classList.add("hidden");
-    cardDiv.textContent = "🂠";
+    cardDiv.textContent = "?";
   } else {
     const suitColor = card.suit === "♥" || card.suit === "♦" ? "red" : "black";
     cardDiv.classList.add(suitColor);
@@ -1212,10 +1222,8 @@ function bjDeal() {
   dealerHandDiv.innerHTML = "";
   resultDiv.textContent = "";
 
-  // Show player cards
   bjPlayerHand.forEach((card) => playerHandDiv.appendChild(bjRenderCard(card)));
 
-  // Show dealer cards (one hidden)
   dealerHandDiv.appendChild(bjRenderCard(bjDealerHand[0]));
   dealerHandDiv.appendChild(bjRenderCard(bjDealerHand[1], true));
 
@@ -1229,7 +1237,6 @@ function bjDeal() {
   document.getElementById("bjHitBtn").style.display = "inline-block";
   document.getElementById("bjStandBtn").style.display = "inline-block";
 
-  // Check for blackjack
   if (bjCalculateScore(bjPlayerHand) === 21) {
     bjStand();
   }
@@ -1260,7 +1267,6 @@ function bjStand() {
 
   bjGameActive = false;
 
-  // Reveal dealer's hidden card
   playCasinoSound('flip');
   const dealerHandDiv = document.getElementById("dealerHand");
   dealerHandDiv.innerHTML = "";
@@ -1269,7 +1275,6 @@ function bjStand() {
   let dealerScore = bjCalculateScore(bjDealerHand);
   document.getElementById("dealerScore").textContent = dealerScore;
 
-  // Dealer draws until 17+
   function dealerDraw() {
     if (dealerScore < 17) {
       setTimeout(() => {
@@ -1301,25 +1306,25 @@ function bjEndGame(condition) {
   let winAmount = 0;
 
   if (condition === "bust") {
-    result = "💥 BUST ! Vous avez dépassé 21.";
+    result = "BUST ! Vous avez dépassé 21.";
   } else if (dealerScore > 21) {
-    result = "🎉 La banque a dépassé 21 ! Vous gagnez !";
+    result = "La banque a dépassé 21 ! Vous gagnez !";
     won = true;
     winAmount = BLACKJACK_CONFIG.bet * 2;
   } else if (playerScore === 21 && bjPlayerHand.length === 2 && dealerScore !== 21) {
-    result = `🎉 BLACKJACK ! Vous gagnez !`;
+    result = `BLACKJACK ! Vous gagnez !`;
     won = true;
-    winAmount = BLACKJACK_CONFIG.bet * 2.5; // Natural blackjack pays 3:2 (let's say 2.5 total)
+    winAmount = BLACKJACK_CONFIG.bet * 2.5;
   } else if (playerScore > dealerScore) {
-    result = `🏆 Vous gagnez ${playerScore} contre ${dealerScore} !`;
+    result = `Vous gagnez ${playerScore} contre ${dealerScore} !`;
     won = true;
     winAmount = BLACKJACK_CONFIG.bet * 2;
   } else if (playerScore === dealerScore) {
-    result = "🤝 Égalité ! Mise remboursée.";
+    result = "Égalité ! Mise remboursée.";
     won = true;
     winAmount = BLACKJACK_CONFIG.bet;
   } else {
-    result = `😔 La banque gagne ${dealerScore} contre ${playerScore}.`;
+    result = `La banque gagne ${dealerScore} contre ${playerScore}.`;
   }
 
   if (won) {
@@ -1327,7 +1332,7 @@ function bjEndGame(condition) {
     updateStats(true, winAmount);
     if (winAmount > BLACKJACK_CONFIG.bet * 2) playCasinoSound('jackpot');
     else if (winAmount > BLACKJACK_CONFIG.bet) playCasinoSound('win');
-    else playCasinoSound('hiloOk'); // Draw
+    else playCasinoSound('hiloOk');
     resultDiv.className = "result-message win";
   } else {
     updateStats(false);
@@ -1342,25 +1347,44 @@ function bjEndGame(condition) {
   document.getElementById("bjStandBtn").style.display = "none";
 }
 
-// ========================================
-// PLINKO GAME
-// ========================================
 let plinkoCanvas = null;
 let plinkoCtx = null;
 let plinkoBall = null;
 let plinkoAnimationId = null;
 let plinkoPegs = [];
+let plinkoBetMult = 1;
+let plinkoCurrentMult = 1;
+
+function updatePlinkoBetUI() {
+  const cost = PLINKO_CONFIG.bet * plinkoBetMult;
+  betAmountEl.textContent = `${cost} jetons`;
+  const btn = document.getElementById("plinkoDropBtn");
+  if (btn) btn.textContent = `LÂCHER LA BILLE (${cost} jetons)`;
+}
 
 function initPlinkoGame() {
   plinkoGame.style.display = "block";
-  gameTitleEl.textContent = "🔴 Plinko Drop";
-  betAmountEl.textContent = `${PLINKO_CONFIG.bet}€`;
+  gameTitleEl.textContent = "Plinko Drop";
+  updatePlinkoBetUI();
 
   plinkoCanvas = document.getElementById("plinkoCanvas");
   plinkoCtx = plinkoCanvas.getContext("2d");
 
   createPlinkoPegs();
   drawPlinko();
+
+  const multRow = document.getElementById("plinkoMultRow");
+  if (multRow && !multRow.dataset.bound) {
+    multRow.dataset.bound = "1";
+    multRow.addEventListener("click", (e) => {
+      if (plinkoBall) return;
+      const b = e.target.closest("[data-mult]");
+      if (!b) return;
+      plinkoBetMult = Number(b.dataset.mult) || 1;
+      for (const x of multRow.children) x.classList.toggle("active", x === b);
+      updatePlinkoBetUI();
+    });
+  }
 
   document
     .getElementById("plinkoDropBtn")
@@ -1375,7 +1399,6 @@ function createPlinkoPegs() {
 
   plinkoPegs = [];
 
-  // Trouver le nombre de piques dans la dernière rangée pour centrer
   const maxPegsInRow = rows + 2;
   const maxWidth = maxPegsInRow * pegSpacing;
   const centerX = plinkoCanvas.width / 2;
@@ -1398,26 +1421,22 @@ function drawPlinko() {
   const width = plinkoCanvas.width;
   const height = plinkoCanvas.height;
 
-  // Background
-  plinkoCtx.fillStyle = "#1a1a2e";
+  plinkoCtx.fillStyle = "#050806";
   plinkoCtx.fillRect(0, 0, width, height);
 
-  // Pegs
-  plinkoCtx.fillStyle = "#ffd43b";
+  plinkoCtx.fillStyle = "#c9a24a";
   plinkoPegs.forEach((peg) => {
     plinkoCtx.beginPath();
     plinkoCtx.arc(peg.x, peg.y, 5, 0, 2 * Math.PI);
     plinkoCtx.fill();
   });
 
-  // Buckets - alignés avec l'espacement des piques
   const buckets = PLINKO_CONFIG.multipliers.length;
-  const pegSpacing = 45; // Même espacement que les piques
+  const pegSpacing = 45;
   const bucketWidth = pegSpacing - 2;
   const bucketY = height - 40;
   const centerX = width / 2;
 
-  // Calculer le début des buckets pour les centrer
   const totalBucketsWidth = buckets * pegSpacing;
   const startX = centerX - totalBucketsWidth / 2 + pegSpacing / 2;
 
@@ -1430,39 +1449,34 @@ function drawPlinko() {
 
     let color;
     if (distanceFromCenter < 0.2) {
-      color = "#ffeb3b";
+      color = "#c9a24a";
     } else if (distanceFromCenter < 0.5) {
-      color = "#fb8c00";
+      color = "#8f7230";
     } else if (distanceFromCenter < 0.8) {
-      color = "#e53935";
+      color = "#244533";
     } else {
-      color = "#8e0000";
+      color = "#14301f";
     }
 
-    // Dessin du bucket avec un petit arrondi pour le réalisme
     plinkoCtx.fillStyle = color;
-    // On dessine un rectangle légèrement arrondi ou avec une bordure
     plinkoCtx.beginPath();
     const cornerRadius = 5;
     plinkoCtx.roundRect(x + 2, bucketY, bucketWidth - 4, 35, cornerRadius);
     plinkoCtx.fill();
 
-    // Texte
-    plinkoCtx.fillStyle = "white";
-    plinkoCtx.font = "bold 13px Poppins"; // Poppins pour matcher ton UI
+    plinkoCtx.fillStyle = color === "#c9a24a" ? "#050806" : "#efe9d6";
+    plinkoCtx.font = "bold 13px Poppins";
     plinkoCtx.textAlign = "center";
     plinkoCtx.fillText(`${mult}x`, x + bucketWidth / 2, bucketY + 22);
   });
 
-  // Ball
   if (plinkoBall) {
-    plinkoCtx.fillStyle = "#ff6b6b";
+    plinkoCtx.fillStyle = "#efe9d6";
     plinkoCtx.beginPath();
     plinkoCtx.arc(plinkoBall.x, plinkoBall.y, 8, 0, 2 * Math.PI);
     plinkoCtx.fill();
 
-    // Ombre de la bille
-    plinkoCtx.fillStyle = "rgba(255, 107, 107, 0.3)";
+    plinkoCtx.fillStyle = "rgba(239, 233, 214, 0.3)";
     plinkoCtx.beginPath();
     plinkoCtx.arc(plinkoBall.x, plinkoBall.y + 2, 8, 0, 2 * Math.PI);
     plinkoCtx.fill();
@@ -1472,12 +1486,14 @@ function drawPlinko() {
 function dropPlinkoBall() {
   if (plinkoBall) return;
 
-  if (!canPlay(PLINKO_CONFIG.bet)) {
+  const cost = PLINKO_CONFIG.bet * plinkoBetMult;
+  if (!canPlay(cost)) {
     showGameOver();
     return;
   }
 
-  deductBet(PLINKO_CONFIG.bet);
+  plinkoCurrentMult = plinkoBetMult;
+  deductBet(cost);
 
   plinkoBall = {
     x: plinkoCanvas.width / 2,
@@ -1487,7 +1503,10 @@ function dropPlinkoBall() {
   };
 
   document.getElementById("plinkoDropBtn").disabled = true;
-  document.getElementById("plinkoResult").textContent = "";
+  document.querySelectorAll("#plinkoMultRow .plinko-mult-btn").forEach((b) => { b.disabled = true; });
+  const plinkoRes = document.getElementById("plinkoResult");
+  plinkoRes.textContent = "";
+  plinkoRes.className = "result-message";
 
   playCasinoSound('plinkoDrop');
 
@@ -1503,41 +1522,33 @@ function animatePlinkoBall() {
   plinkoBall.y += plinkoBall.vy;
   plinkoBall.vx *= 0.99;
 
-  // Check collision with pegs
   plinkoPegs.forEach((peg) => {
     const dx = plinkoBall.x - peg.x;
     const dy = plinkoBall.y - peg.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
-    const minDist = 13; // 8 (rayon bille) + 5 (rayon pique)
+    const minDist = 13;
 
     if (dist < minDist) {
-      // Calculer l'angle de collision
       const angle = Math.atan2(dy, dx);
 
-      // Séparer la bille du pique
       const overlap = minDist - dist;
       plinkoBall.x += Math.cos(angle) * overlap;
       plinkoBall.y += Math.sin(angle) * overlap;
 
-      // Calculer la nouvelle vitesse après rebond
       const normalX = dx / dist;
       const normalY = dy / dist;
 
-      // Composante normale de la vitesse
       const dotProduct = plinkoBall.vx * normalX + plinkoBall.vy * normalY;
 
-      // Réflexion avec perte d'énergie
       plinkoBall.vx = (plinkoBall.vx - 2 * dotProduct * normalX) * bounce;
       plinkoBall.vy = (plinkoBall.vy - 2 * dotProduct * normalY) * bounce;
 
-      // Ajouter une petite composante aléatoire pour plus de variété
       plinkoBall.vx += (Math.random() - 0.5) * 0.5;
 
       playCasinoSound('plinkoBounce');
     }
   });
 
-  // Walls
   if (plinkoBall.x < 8) {
     plinkoBall.x = 8;
     plinkoBall.vx *= -bounce;
@@ -1549,7 +1560,6 @@ function animatePlinkoBall() {
 
   drawPlinko();
 
-  // Check if reached bottom
   if (plinkoBall.y > plinkoCanvas.height - 50) {
     plinkoLanded();
     return;
@@ -1567,13 +1577,12 @@ function plinkoLanded() {
   const totalBucketsWidth = buckets * pegSpacing;
   const startX = centerX - totalBucketsWidth / 2 + pegSpacing / 2;
 
-  // Calculer dans quel bucket la bille est tombée
   const relativeX = plinkoBall.x - (startX - pegSpacing / 2);
   const bucketIndex = Math.floor(relativeX / pegSpacing);
   const clampedIndex = Math.max(0, Math.min(bucketIndex, buckets - 1));
 
   const multiplier = PLINKO_CONFIG.multipliers[clampedIndex];
-  const prize = PLINKO_CONFIG.prizes[clampedIndex];
+  const prize = PLINKO_CONFIG.prizes[clampedIndex] * plinkoCurrentMult;
 
   addWinnings(prize);
   updateStats(true, prize);
@@ -1581,21 +1590,19 @@ function plinkoLanded() {
   const resultDiv = document.getElementById("plinkoResult");
   if (multiplier > 1) {
     playCasinoSound('win');
-    resultDiv.textContent = `🎉 Multiplicateur ${multiplier}x ! Gain : ${prize}€`;
+    resultDiv.textContent = `Multiplicateur ${multiplier}x ! Gain : ${prize} jetons`;
     resultDiv.className = "result-message win";
   } else {
     if (prize > 0) playCasinoSound('hiloOk'); else playCasinoSound('lose');
-    resultDiv.textContent = `Multiplicateur ${multiplier}x ! Gain : ${prize}€`;
+    resultDiv.textContent = `Multiplicateur ${multiplier}x ! Gain : ${prize} jetons`;
     resultDiv.className = "result-message lose";
   }
+  document.querySelectorAll("#plinkoMultRow .plinko-mult-btn").forEach((b) => { b.disabled = false; });
 
   plinkoBall = null;
   document.getElementById("plinkoDropBtn").disabled = false;
 }
 
-// ========================================
-// HI-LO GAME
-// ========================================
 let hiloDeck = [];
 let hiloCurrentCard = null;
 let hiloStreak = 0;
@@ -1604,8 +1611,8 @@ let hiloGameActive = false;
 
 function initHiloGame() {
   hiloGame.style.display = "block";
-  gameTitleEl.textContent = "⬆️⬇️ Hi-Lo";
-  betAmountEl.textContent = `${HILO_CONFIG.bet}€`;
+  gameTitleEl.textContent = "Hi-Lo";
+  betAmountEl.textContent = `${HILO_CONFIG.bet} jetons`;
 
   document.getElementById("hiloStartBtn").addEventListener("click", hiloStart);
   document
@@ -1675,8 +1682,10 @@ function hiloStart() {
   hiloRenderCard(hiloCurrentCard);
 
   document.getElementById("hiloStreak").textContent = hiloStreak;
-  document.getElementById("hiloCurrentWin").textContent = `${hiloCurrentWin}€`;
-  document.getElementById("hiloResult").textContent = "";
+  document.getElementById("hiloCurrentWin").textContent = `${hiloCurrentWin} jetons`;
+  const hiloRes = document.getElementById("hiloResult");
+  hiloRes.textContent = "";
+  hiloRes.className = "result-message";
 
   document.getElementById("hiloStartBtn").style.display = "none";
   document.getElementById("hiloHigherBtn").style.display = "inline-block";
@@ -1698,7 +1707,7 @@ function hiloGuess(direction) {
   let correct = false;
   if (direction === "higher" && nextValue > currentValue) correct = true;
   if (direction === "lower" && nextValue < currentValue) correct = true;
-  if (nextValue === currentValue) correct = true; // Equal = continue
+  if (nextValue === currentValue) correct = true;
 
   if (correct) {
     hiloStreak++;
@@ -1706,10 +1715,10 @@ function hiloGuess(direction) {
 
     document.getElementById("hiloStreak").textContent = hiloStreak;
     document.getElementById("hiloCurrentWin").textContent =
-      `${hiloCurrentWin}€`;
+      `${hiloCurrentWin} jetons`;
 
     playCasinoSound('hiloOk');
-    resultDiv.textContent = `✅ Correct ! Série : ${hiloStreak}`;
+    resultDiv.textContent = `Correct ! Série : ${hiloStreak}`;
     resultDiv.className = "result-message win";
 
     hiloCurrentCard = nextCard;
@@ -1735,7 +1744,7 @@ function hiloWin() {
   updateStats(true, hiloCurrentWin);
 
   const resultDiv = document.getElementById("hiloResult");
-  resultDiv.textContent = `💰 Encaissé ! Gain total : ${hiloCurrentWin}€ (Série : ${hiloStreak})`;
+  resultDiv.textContent = `Encaissé ! Gain total : ${hiloCurrentWin} jetons (Série : ${hiloStreak})`;
   resultDiv.className = "result-message win";
 
   hiloReset();
@@ -1747,7 +1756,7 @@ function hiloLose() {
   updateStats(false);
 
   const resultDiv = document.getElementById("hiloResult");
-  resultDiv.textContent = `❌ Perdu ! Vous avez fait une série de ${hiloStreak}.`;
+  resultDiv.textContent = `Perdu ! Vous avez fait une série de ${hiloStreak}.`;
   resultDiv.className = "result-message lose";
 
   hiloReset();
@@ -1760,9 +1769,6 @@ function hiloReset() {
   document.getElementById("hiloCashoutBtn").style.display = "none";
 }
 
-// ========================================
-// GAME OVER
-// ========================================
 function showGameOver() {
   scratchGame.style.display = "none";
   slotsGame.style.display = "none";
@@ -1775,7 +1781,365 @@ function showGameOver() {
   gameOverDiv.style.display = "block";
 }
 
-// ========================================
-// START
-// ========================================
+const rulesOverlay = document.getElementById("rulesOverlay");
+const statsOverlay = document.getElementById("statsOverlay");
+
+function closeOverlays() {
+  rulesOverlay.classList.remove("open");
+  statsOverlay.classList.remove("open");
+}
+
+function openRules() {
+  closeOverlays();
+  rulesOverlay.classList.add("open");
+}
+
+function openStats() {
+  const stats = getGameStats(currentGame);
+  document.getElementById("statsTitle").textContent = `Statistiques : ${gameTitleEl.textContent}`;
+  document.getElementById("statTotalGames").textContent = stats.totalGames || 0;
+  document.getElementById("statTotalWins").textContent = stats.totalWins || 0;
+  document.getElementById("statTotalEarnings").textContent = `${stats.totalEarnings || 0} jetons`;
+  document.getElementById("statBiggestWin").textContent = `${stats.biggestWin || 0} jetons`;
+  closeOverlays();
+  statsOverlay.classList.add("open");
+}
+
+document.getElementById("rulesBtn").addEventListener("click", openRules);
+document.getElementById("statsBtn").addEventListener("click", openStats);
+document.getElementById("rulesClose").addEventListener("click", closeOverlays);
+document.getElementById("statsClose").addEventListener("click", closeOverlays);
+[rulesOverlay, statsOverlay].forEach((overlay) => {
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeOverlays();
+  });
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeOverlays();
+});
+
+let rouletteCanvas = null;
+let rouletteCtx = null;
+let rouletteSpinning = false;
+let rouletteAngle = 0;
+let rouletteBallAngle = -Math.PI / 2;
+let rouletteBallRadius = 0;
+let rouletteBet = { type: "red", value: null, label: "Rouge", maxWin: 20 };
+
+function initRouletteGame() {
+  rouletteGame.style.display = "block";
+  gameTitleEl.textContent = "Roulette";
+  betAmountEl.textContent = `${ROULETTE_CONFIG.bet} jetons`;
+
+  rouletteCanvas = document.getElementById("rouletteCanvas");
+  rouletteCtx = rouletteCanvas.getContext("2d");
+  rouletteBallRadius = rouletteCanvas.width / 2 - 26;
+
+  buildRouletteTable();
+  drawRouletteWheel(null);
+
+  document.getElementById("rouletteSpinBtn").addEventListener("click", spinRoulette);
+  if (currentMoney < ROULETTE_CONFIG.bet) showGameOver();
+}
+
+function selectRouletteBet(btn, bet) {
+  if (rouletteSpinning) return;
+  rouletteBet = bet;
+  document.querySelectorAll("#rouletteTable .r-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("rouletteSelected").textContent = `Mise choisie : ${bet.label} (${bet.maxWin} jetons)`;
+}
+
+function buildRouletteTable() {
+  const table = document.getElementById("rouletteTable");
+  table.replaceChildren();
+
+  const mkBtn = (text, cls, bet, active = false) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `r-btn ${cls}` + (active ? " active" : "");
+    b.textContent = text;
+    b.addEventListener("click", () => selectRouletteBet(b, bet));
+    return b;
+  };
+
+  const mainRow = document.createElement("div");
+  mainRow.className = "roulette-main-row";
+
+  const zeroBtn = mkBtn("0", "r-green", { type: "straight", value: 0, label: "Numéro 0", maxWin: 360 });
+  zeroBtn.style.height = "100%";
+  mainRow.appendChild(zeroBtn);
+
+  const grid = document.createElement("div");
+  grid.className = "roulette-grid-nums";
+
+  const rows = [
+    [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36],
+    [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35],
+    [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34],
+  ];
+  const colBets = [
+    { type: "c3", value: 3, label: "3e colonne", maxWin: 30 },
+    { type: "c2", value: 2, label: "2e colonne", maxWin: 30 },
+    { type: "c1", value: 1, label: "1re colonne", maxWin: 30 },
+  ];
+
+  rows.forEach((rowNums, rIdx) => {
+    for (const n of rowNums) {
+      const cls = ROULETTE_CONFIG.reds.has(n) ? "r-red" : "r-black";
+      grid.appendChild(mkBtn(String(n), cls, { type: "straight", value: n, label: `Numéro ${n}`, maxWin: 360 }));
+    }
+    grid.appendChild(mkBtn("2:1", "", colBets[rIdx]));
+  });
+
+  mainRow.appendChild(grid);
+  table.appendChild(mainRow);
+
+  const dozens = document.createElement("div");
+  dozens.className = "roulette-dozens";
+  dozens.append(
+    mkBtn("1 à 12", "", { type: "d1", value: null, label: "1re douzaine (1-12)", maxWin: 30 }),
+    mkBtn("13 à 24", "", { type: "d2", value: null, label: "2e douzaine (13-24)", maxWin: 30 }),
+    mkBtn("25 à 36", "", { type: "d3", value: null, label: "3e douzaine (25-36)", maxWin: 30 })
+  );
+  table.appendChild(dozens);
+
+  const chances = document.createElement("div");
+  chances.className = "roulette-chances";
+  chances.append(
+    mkBtn("1 à 18", "", { type: "low", value: null, label: "Manque (1-18)", maxWin: 20 }),
+    mkBtn("Pair", "", { type: "even", value: null, label: "Pair", maxWin: 20 }),
+    mkBtn("Rouge", "r-red", { type: "red", value: null, label: "Rouge", maxWin: 20 }, true),
+    mkBtn("Noir", "r-black", { type: "black", value: null, label: "Noir", maxWin: 20 }),
+    mkBtn("Impair", "", { type: "odd", value: null, label: "Impair", maxWin: 20 }),
+    mkBtn("19 à 36", "", { type: "high", value: null, label: "Passe (19-36)", maxWin: 20 })
+  );
+  table.appendChild(chances);
+}
+
+function drawRouletteWheel(winNum) {
+  const ctx = rouletteCtx;
+  const w = rouletteCanvas.width;
+  const h = rouletteCanvas.height;
+  const cx = w / 2;
+  const cy = h / 2;
+  const outerR = w / 2 - 8;
+  const innerR = outerR * 0.62;
+  const order = ROULETTE_CONFIG.order;
+  const step = (2 * Math.PI) / order.length;
+
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, outerR + 4, 0, 2 * Math.PI);
+  ctx.fillStyle = "#3b2412";
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#c9a24a";
+  ctx.stroke();
+
+  for (let i = 0; i < order.length; i++) {
+    const n = order[i];
+    const a0 = rouletteAngle + i * step - step / 2;
+    const a1 = a0 + step;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, outerR, a0, a1);
+    ctx.closePath();
+
+    if (n === 0) ctx.fillStyle = "#15803d";
+    else if (ROULETTE_CONFIG.reds.has(n)) ctx.fillStyle = "#991b1b";
+    else ctx.fillStyle = "#171717";
+    ctx.fill();
+
+    if (winNum === n) {
+      ctx.fillStyle = "rgba(245, 200, 66, 0.35)";
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = "#c9a24a";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(a0 + step / 2);
+    ctx.fillStyle = "#efe9d6";
+    ctx.font = "bold 10px Poppins, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(n), outerR - 14, 0);
+    ctx.restore();
+  }
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, 2 * Math.PI);
+  ctx.fillStyle = "#0e1d15";
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#c9a24a";
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 16, 0, 2 * Math.PI);
+  ctx.fillStyle = "#c9a24a";
+  ctx.fill();
+
+  const bx = cx + Math.cos(rouletteBallAngle) * rouletteBallRadius;
+  const by = cy + Math.sin(rouletteBallAngle) * rouletteBallRadius;
+  ctx.beginPath();
+  ctx.arc(bx, by, 6, 0, 2 * Math.PI);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.strokeStyle = "#d4d4d8";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+}
+
+function evaluateRouletteBet(bet, n) {
+  switch (bet.type) {
+    case "straight": return n === bet.value ? 360 : 0;
+    case "red": return n !== 0 && ROULETTE_CONFIG.reds.has(n) ? 20 : 0;
+    case "black": return n !== 0 && !ROULETTE_CONFIG.reds.has(n) ? 20 : 0;
+    case "even": return n !== 0 && n % 2 === 0 ? 20 : 0;
+    case "odd": return n !== 0 && n % 2 === 1 ? 20 : 0;
+    case "low": return n >= 1 && n <= 18 ? 20 : 0;
+    case "high": return n >= 19 && n <= 36 ? 20 : 0;
+    case "d1": return n >= 1 && n <= 12 ? 30 : 0;
+    case "d2": return n >= 13 && n <= 24 ? 30 : 0;
+    case "d3": return n >= 25 && n <= 36 ? 30 : 0;
+    case "c1": return n !== 0 && n % 3 === 1 ? 30 : 0;
+    case "c2": return n !== 0 && n % 3 === 2 ? 30 : 0;
+    case "c3": return n !== 0 && n % 3 === 0 ? 30 : 0;
+    default: return 0;
+  }
+}
+
+function spinRoulette() {
+  if (rouletteSpinning) return;
+  if (!canPlay(ROULETTE_CONFIG.bet)) {
+    showGameOver();
+    return;
+  }
+
+  deductBet(ROULETTE_CONFIG.bet);
+  rouletteSpinning = true;
+
+  const spinBtn = document.getElementById("rouletteSpinBtn");
+  spinBtn.disabled = true;
+  document.querySelectorAll("#rouletteTable .r-btn").forEach((b) => { b.disabled = true; });
+
+  const resEl = document.getElementById("rouletteResult");
+  resEl.textContent = "";
+  resEl.className = "result-message";
+
+  const pill = document.getElementById("rouletteNumberPill");
+  pill.textContent = "…";
+  pill.className = "roulette-number-pill";
+
+  playCasinoSound("wheelSpin");
+
+  const order = ROULETTE_CONFIG.order;
+  const winIndex = Math.floor(Math.random() * order.length);
+  const winNum = order[winIndex];
+  const step = (2 * Math.PI) / order.length;
+
+  const startWheel = rouletteAngle;
+  const wheelTurns = 3 * 2 * Math.PI + Math.random() * Math.PI;
+  const endWheel = startWheel + wheelTurns;
+
+  const targetPocketAngle = endWheel + winIndex * step;
+  const startBall = rouletteBallAngle;
+  const extraTurns = -6 * 2 * Math.PI;
+  const delta = ((targetPocketAngle - startBall) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  const endBall = startBall + extraTurns - (2 * Math.PI - delta);
+
+  const outerR = rouletteCanvas.width / 2 - 8;
+  const startR = outerR - 14;
+  const endR = outerR * 0.72;
+  const duration = 3600;
+  const t0 = performance.now();
+  let lastTickIndex = Math.floor((rouletteBallAngle - rouletteAngle) / step);
+
+  function frame(now) {
+    const t = Math.min(1, (now - t0) / duration);
+    const ease = 1 - Math.pow(1 - t, 3);
+    rouletteAngle = startWheel + (endWheel - startWheel) * ease;
+    rouletteBallAngle = startBall + (endBall - startBall) * ease;
+    rouletteBallRadius = t < 0.65 ? startR : startR + (endR - startR) * ((t - 0.65) / 0.35);
+
+    const tickIndex = Math.floor((rouletteBallAngle - rouletteAngle) / step);
+    if (tickIndex !== lastTickIndex) {
+      playCasinoSound("wheelTick");
+      lastTickIndex = tickIndex;
+    }
+
+    drawRouletteWheel(t >= 1 ? winNum : null);
+
+    if (t < 1) {
+      requestAnimationFrame(frame);
+      return;
+    }
+
+    rouletteSpinning = false;
+    spinBtn.disabled = false;
+    document.querySelectorAll("#rouletteTable .r-btn").forEach((b) => { b.disabled = false; });
+
+    const colorLabel = winNum === 0 ? "Vert" : ROULETTE_CONFIG.reds.has(winNum) ? "Rouge" : "Noir";
+    pill.textContent = `${winNum} · ${colorLabel}`;
+    pill.className = "roulette-number-pill " + (winNum === 0 ? "is-green" : ROULETTE_CONFIG.reds.has(winNum) ? "is-red" : "is-black");
+
+    const payout = evaluateRouletteBet(rouletteBet, winNum);
+    if (payout > 0) {
+      addWinnings(payout);
+      updateStats(true, payout);
+      playCasinoSound("win");
+      resEl.textContent = `Numéro ${winNum} (${colorLabel}) — Gagné : ${payout} jetons !`;
+      resEl.className = "result-message win";
+    } else {
+      updateStats(false, 0);
+      playCasinoSound("lose");
+      resEl.textContent = `Numéro ${winNum} (${colorLabel}) — Perdu.`;
+      resEl.className = "result-message lose";
+    }
+
+    if (currentMoney < ROULETTE_CONFIG.bet) {
+      setTimeout(() => { if (!rouletteSpinning) showGameOver(); }, 900);
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
+function fitCasinoViewport() {
+  const container = document.querySelector(".game-container");
+  if (!container) return;
+  container.style.zoom = "1";
+  const naturalH = container.scrollHeight;
+  const availH = window.innerHeight - 8;
+  if (naturalH > availH && availH > 200) {
+    const scale = Math.max(0.5, Math.min(1, availH / naturalH));
+    container.style.zoom = scale.toFixed(3);
+  }
+}
+
+let fitRaf = 0;
+function scheduleFit() {
+  cancelAnimationFrame(fitRaf);
+  fitRaf = requestAnimationFrame(fitCasinoViewport);
+}
+
+window.addEventListener("resize", scheduleFit);
+const fitContainer = document.querySelector(".game-container");
+if (fitContainer && typeof MutationObserver !== "undefined") {
+  new MutationObserver(scheduleFit).observe(fitContainer, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["hidden"]
+  });
+}
+
 init();
+scheduleFit();

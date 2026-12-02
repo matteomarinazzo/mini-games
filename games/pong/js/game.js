@@ -1,6 +1,3 @@
-import { checkDailyChallenge } from "../../../js/utils/dailyChallenge.js";
-
-// Récupérer la configuration
 const config = JSON.parse(sessionStorage.getItem("pongConfig")) || {
   gameMode: "pvp",
   orientation: "vertical",
@@ -10,11 +7,9 @@ const config = JSON.parse(sessionStorage.getItem("pongConfig")) || {
 
 const isMobile = window.matchMedia("(max-aspect-ratio: 1/1)").matches;
 if (isMobile) {
-  // Forcer l'orientation verticale sur mobile
   config.orientation = "horizontal";
 }
 
-// Paramètres de vitesse de balle
 const speedSettings = {
   slow: 4,
   normal: 6,
@@ -25,29 +20,39 @@ const speedSettings = {
 const ballSpeed = speedSettings[config.ballSpeed];
 const TARGET_FRAME_MS = 1000 / 60;
 const MAX_FRAME_SCALE = 2;
+const MAX_DPR = 3;
+const START_HINT = "Espace, clic ou tap pour lancer la balle";
+const HEART_PATH =
+  "M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3.2 5 6.6 5c2 0 3.5 1.1 5.4 3.2C13.9 6.1 15.4 5 17.4 5c3.4 0 5.5 3.4 4.1 6.8C19.5 16.4 12 21 12 21z";
 
-// Canvas
-const canvas = document.getElementById("gameCanvas");
+const $ = (id) => document.getElementById(id);
+
+const canvas = $("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-// Dimensions logiques fixes du jeu
 const isVertical = config.orientation === "vertical";
 const GAME_WIDTH = isVertical ? 800 : 600;
 const GAME_HEIGHT = isVertical ? 600 : 800;
 
-// Initialiser les dimensions du canvas
 canvas.width = GAME_WIDTH;
 canvas.height = GAME_HEIGHT;
 
 const paddleSpeed = 1;
 
-// Ajouter la classe pour le mode horizontal
 if (!isVertical) {
   document.body.classList.add("horizontal");
 }
 
-// Game state
-let gameState = {
+const pauseOverlay = $("pauseOverlay");
+const rulesOverlay = $("rulesOverlay");
+const gameOverOverlay = $("gameOverOverlay");
+const statusLine = $("statusLine");
+const stage = $("stage");
+
+const player1Name = "Joueur 1";
+const player2Name = config.gameMode === "ai" ? "IA" : "Joueur 2";
+
+const newState = () => ({
   score1: 0,
   score2: 0,
   lives1: 3,
@@ -56,71 +61,78 @@ let gameState = {
   isGameOver: false,
   ballLaunched: false,
   winner: null,
-};
+});
 
-// Touch controls
-let touchState = {
-  player1: { touching: false, startY: 0, startX: 0, currentY: 0, currentX: 0 },
-  player2: { touching: false, startY: 0, startX: 0, currentY: 0, currentX: 0 },
-};
+const newTouch = () => ({
+  touching: false,
+  id: null,
+  startY: 0,
+  startX: 0,
+  currentY: 0,
+  currentX: 0,
+});
 
-// Paddle
+let gameState = newState();
+const touchState = { player1: newTouch(), player2: newTouch() };
+
+const pixelScale = () => canvas.width / GAME_WIDTH;
+
+function roundedRect(x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) {
+    ctx.roundRect(x, y, w, h, r);
+  } else {
+    ctx.rect(x, y, w, h);
+  }
+}
+
 class Paddle {
   constructor(isPlayer1) {
     this.isPlayer1 = isPlayer1;
+    this.speed = 8;
 
     if (isVertical) {
-      // Mode vertical (gauche-droite)
       this.width = 15;
       this.height = config.paddleSize;
-      this.x = isPlayer1 ? 30 : GAME_WIDTH - 30 - this.width;
-      this.y = GAME_HEIGHT / 2 - this.height / 2;
-      this.speed = 8;
-      this.dy = 0;
     } else {
-      // Mode horizontal (haut-bas)
       this.width = config.paddleSize;
       this.height = 15;
+    }
+
+    this.place();
+  }
+
+  place() {
+    if (isVertical) {
+      this.x = this.isPlayer1 ? 30 : GAME_WIDTH - 30 - this.width;
+      this.y = GAME_HEIGHT / 2 - this.height / 2;
+      this.dy = 0;
+    } else {
       this.x = GAME_WIDTH / 2 - this.width / 2;
-      this.y = isPlayer1 ? GAME_HEIGHT - 30 - this.height : 30;
-      this.speed = 8;
+      this.y = this.isPlayer1 ? GAME_HEIGHT - 30 - this.height : 30;
       this.dx = 0;
     }
   }
 
   draw() {
-    const gradient = isVertical
-      ? ctx.createLinearGradient(
-        this.x,
-        this.y,
-        this.x + this.width,
-        this.y + this.height,
-      )
-      : ctx.createLinearGradient(
-        this.x,
-        this.y,
-        this.x + this.width,
-        this.y + this.height,
-      );
+    const light = this.isPlayer1 ? "#a8e4fb" : "#fff0a0";
+    const base = this.isPlayer1 ? "#5bc8f5" : "#ffd84d";
+    const gradient = ctx.createLinearGradient(
+      this.x,
+      this.y,
+      this.x + this.width,
+      this.y + this.height,
+    );
+    gradient.addColorStop(0, light);
+    gradient.addColorStop(1, base);
 
-    gradient.addColorStop(0, this.isPlayer1 ? "#667eea" : "#764ba2");
-    gradient.addColorStop(1, this.isPlayer1 ? "#764ba2" : "#667eea");
-
+    ctx.save();
+    ctx.shadowColor = base;
+    ctx.shadowBlur = 14 * pixelScale();
     ctx.fillStyle = gradient;
-    ctx.fillRect(this.x, this.y, this.width, this.height);
-
-    // Reflet
-    ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
-    if (isVertical) {
-      ctx.fillRect(this.x, this.y, this.width / 2, this.height);
-    } else {
-      ctx.fillRect(this.x, this.y, this.width, this.height / 2);
-    }
-
-    // Bordure
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(this.x, this.y, this.width, this.height);
+    roundedRect(this.x, this.y, this.width, this.height, 6);
+    ctx.fill();
+    ctx.restore();
   }
 
   move(frameScale = 1) {
@@ -136,7 +148,6 @@ class Paddle {
     }
   }
 
-  // IA simple
   aiMove(ball) {
     const target = isVertical ? ball.y : ball.x;
     const paddleCenter = isVertical
@@ -160,7 +171,6 @@ class Paddle {
   }
 }
 
-// Ball
 class Ball {
   constructor() {
     this.radius = 10;
@@ -184,18 +194,16 @@ class Ball {
       this.radius,
     );
     gradient.addColorStop(0, "#ffffff");
-    gradient.addColorStop(0.5, "#ffd43b");
-    gradient.addColorStop(1, "#ff6b6b");
+    gradient.addColorStop(1, "#bfe9fb");
 
+    ctx.save();
+    ctx.shadowColor = "rgba(224, 244, 255, 0.9)";
+    ctx.shadowBlur = 16 * pixelScale();
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fillStyle = gradient;
     ctx.fill();
-    ctx.closePath();
-
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.restore();
   }
 
   launch() {
@@ -217,36 +225,30 @@ class Ball {
     this.y += this.dy * frameScale;
 
     if (isVertical) {
-      // Collision haut/bas
       if (this.y - this.radius < 0 || this.y + this.radius > GAME_HEIGHT) {
         this.dy = -this.dy;
         this.y =
           this.y < GAME_HEIGHT / 2 ? this.radius : GAME_HEIGHT - this.radius;
       }
 
-      // Collision avec les plateformes
       this.checkPaddleCollision(paddle1);
       this.checkPaddleCollision(paddle2);
 
-      // Balle perdue
       if (this.x - this.radius < 0) {
         loseLife(1);
       } else if (this.x + this.radius > GAME_WIDTH) {
         loseLife(2);
       }
     } else {
-      // Collision gauche/droite
       if (this.x - this.radius < 0 || this.x + this.radius > GAME_WIDTH) {
         this.dx = -this.dx;
         this.x =
           this.x < GAME_WIDTH / 2 ? this.radius : GAME_WIDTH - this.radius;
       }
 
-      // Collision avec les plateformes
       this.checkPaddleCollision(paddle1);
       this.checkPaddleCollision(paddle2);
 
-      // Balle perdue
       if (this.y - this.radius < 0) {
         loseLife(2);
       } else if (this.y + this.radius > GAME_HEIGHT) {
@@ -289,29 +291,48 @@ class Ball {
   }
 }
 
-// Initialisation
 const paddle1 = new Paddle(true);
 const paddle2 = new Paddle(false);
 const ball = new Ball();
 
-// Mise à jour du HUD
-function updateHUD() {
-  document.getElementById("score1").textContent = gameState.score1;
-  document.getElementById("score2").textContent = gameState.score2;
-
-  const player1Lives = document.getElementById("player1Lives");
-  const player2Lives = document.getElementById("player2Lives");
-
-  player1Lives.innerHTML =
-    "❤️".repeat(gameState.lives1) + "🖤".repeat(3 - gameState.lives1);
-  player2Lives.innerHTML =
-    "❤️".repeat(gameState.lives2) + "🖤".repeat(3 - gameState.lives2);
-
-  document.getElementById("player2Name").textContent =
-    config.gameMode === "ai" ? "IA" : "Joueur 2";
+function heartsMarkup(count) {
+  const on = Math.max(0, Math.min(3, count));
+  const heart = (cls) =>
+    `<svg class="heart${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_PATH}"/></svg>`;
+  return heart("").repeat(on) + heart(" off").repeat(3 - on);
 }
 
-// Perdre une vie
+function setStatus(text) {
+  statusLine.textContent = text;
+}
+
+function updateHUD() {
+  $("score1").textContent = gameState.score1;
+  $("score2").textContent = gameState.score2;
+  $("player1Lives").innerHTML = heartsMarkup(gameState.lives1);
+  $("player2Lives").innerHTML = heartsMarkup(gameState.lives2);
+}
+
+function setupLabels() {
+  $("namesLabel").textContent = `${player1Name} · ${player2Name}`;
+  $("lives1Label").textContent = `Vies · ${player1Name}`;
+  $("lives2Label").textContent = `Vies · ${player2Name}`;
+  $("aiRule").hidden = config.gameMode !== "ai";
+
+  const keys1 = isVertical ? "W / S" : "A / D";
+  const keys2 = isVertical ? "↑ / ↓" : "← / →";
+  const move = isVertical ? "monter / descendre" : "gauche / droite";
+
+  $("controlsList").innerHTML =
+    `<li><strong>Joueur 1 · ${keys1}</strong> – ${move}</li>` +
+    (config.gameMode === "pvp"
+      ? `<li><strong>Joueur 2 · ${keys2}</strong> – ${move}</li>`
+      : "") +
+    `<li><strong>Écran tactile</strong> – glisser le doigt dans sa moitié</li>` +
+    `<li><strong>Espace · clic · tap</strong> – lancer la balle</li>` +
+    `<li><strong>Échap</strong> – pause</li>`;
+}
+
 function loseLife(player) {
   if (player === 1) {
     gameState.lives1--;
@@ -326,55 +347,81 @@ function loseLife(player) {
 
   if (gameState.lives1 <= 0 || gameState.lives2 <= 0) {
     gameOver();
+  } else {
+    setStatus(START_HINT);
   }
 
   updateHUD();
 }
 
-// Game Over
 function gameOver() {
   gameState.isGameOver = true;
   gameState.winner = gameState.lives1 > 0 ? 1 : 2;
+  setStatus("");
 
-  const winnerName =
-    gameState.winner === 1
-      ? "Joueur 1"
-      : config.gameMode === "ai"
-        ? "IA"
-        : "Joueur 2";
+  const winnerName = gameState.winner === 1 ? player1Name : player2Name;
+  const defeat = gameState.winner !== 1 && config.gameMode === "ai";
 
-  document.getElementById("winnerTitle").textContent =
-    gameState.winner === 1
-      ? "🏆 Victoire !"
-      : config.gameMode === "ai"
-        ? "💀 Défaite"
-        : "🏆 Victoire !";
-  document.getElementById("winnerText").textContent = winnerName + " gagne !";
-  document.getElementById("finalScore1").textContent = gameState.score1;
-  document.getElementById("finalScore2").textContent = gameState.score2;
-  document.getElementById("gameOverOverlay").style.display = "flex";
+  $("goEmoji").textContent = defeat ? "💀" : "🏆";
+  $("winnerTitle").textContent = defeat ? "Défaite" : "Victoire !";
+  $("winnerText").textContent = winnerName + " gagne !";
+  $("finalScore1").textContent = gameState.score1;
+  $("finalScore2").textContent = gameState.score2;
+  gameOverOverlay.classList.add("open");
 
-  // === DAILY CHALLENGE ===
   const wonVsAi = config.gameMode === "ai" && gameState.winner === 1;
-  checkDailyChallenge({
-    gameId: 'pong',
-    wonVsAi,
-    ballSpeed: config.ballSpeed,        // 'slow', 'normal', 'fast', 'insane'
-    paddleSize: config.paddleSize,      // taille en px
-  });
+  import("../../../js/utils/dailyChallenge.js")
+    .then((m) =>
+      m.checkDailyChallenge({
+        gameId: "pong",
+        wonVsAi,
+        ballSpeed: config.ballSpeed,
+        paddleSize: config.paddleSize,
+      }),
+    )
+    .catch(() => {});
 }
 
-// Pause
-function togglePause() {
-  if (gameState.isGameOver) return;
-
-  gameState.isPaused = !gameState.isPaused;
-  document.getElementById("pauseOverlay").style.display = gameState.isPaused
-    ? "flex"
-    : "none";
+function launchBall() {
+  if (
+    gameState.ballLaunched ||
+    gameState.isPaused ||
+    gameState.isGameOver
+  ) {
+    return;
+  }
+  ball.launch();
+  gameState.ballLaunched = true;
+  setStatus("");
 }
 
-// Contrôles clavier
+function pauseGame(showMenu = true) {
+  if (gameState.isPaused || gameState.isGameOver) return;
+  gameState.isPaused = true;
+  if (showMenu) pauseOverlay.classList.add("open");
+}
+
+function resumeGame() {
+  if (!gameState.isPaused) return;
+  gameState.isPaused = false;
+  pauseOverlay.classList.remove("open");
+  rulesOverlay.classList.remove("open");
+}
+
+function restartGame() {
+  gameState = newState();
+  touchState.player1 = newTouch();
+  touchState.player2 = newTouch();
+  paddle1.place();
+  paddle2.place();
+  ball.reset();
+  pauseOverlay.classList.remove("open");
+  rulesOverlay.classList.remove("open");
+  gameOverOverlay.classList.remove("open");
+  setStatus(START_HINT);
+  updateHUD();
+}
+
 let keys = {};
 
 document.addEventListener("keydown", (e) => {
@@ -382,220 +429,118 @@ document.addEventListener("keydown", (e) => {
 
   if (e.key === " ") {
     e.preventDefault();
-    if (
-      !gameState.ballLaunched &&
-      !gameState.isPaused &&
-      !gameState.isGameOver
-    ) {
-      ball.launch();
-      gameState.ballLaunched = true;
+    launchBall();
+  } else if (e.key === "Escape") {
+    if (gameState.isPaused) {
+      resumeGame();
     } else {
-      togglePause();
+      pauseGame();
     }
   }
 });
 
 document.addEventListener("keyup", (e) => {
   keys[e.key] = false;
+  if (e.key === " ") e.preventDefault();
 });
 
-// Contrôles tactiles
-const touchControls = document.getElementById("touchControls");
-const player1Touch = document.getElementById("player1Touch");
-const player2Touch = document.getElementById("player2Touch");
+window.addEventListener("blur", () => {
+  keys = {};
+});
+
+stage.addEventListener("pointerdown", (e) => {
+  if (e.button === 0) launchBall();
+});
+
+const touchControls = $("touchControls");
 const touchListenerOptions = { passive: false };
 
 touchControls.className = `touch-controls ${config.orientation}`;
 
-// Touch events pour joueur 1
+function bindTouch(element, state) {
+  element.addEventListener(
+    "touchstart",
+    (e) => {
+      e.preventDefault();
+      for (const touch of e.changedTouches) {
+        state.touching = true;
+        state.id = touch.identifier;
+        state.startY = touch.clientY;
+        state.startX = touch.clientX;
+        state.currentY = touch.clientY;
+        state.currentX = touch.clientX;
+        launchBall();
+      }
+    },
+    touchListenerOptions,
+  );
 
-// Joueur 1
-player1Touch.addEventListener("touchstart", (e) => {
-  e.preventDefault();
-  for (let touch of e.changedTouches) {
-    touchState.player1.touching = true;
-    touchState.player1.id = touch.identifier; // mémoriser le doigt
-    touchState.player1.startY = touch.clientY;
-    touchState.player1.startX = touch.clientX;
-    touchState.player1.currentY = touch.clientY;
-    touchState.player1.currentX = touch.clientX;
+  element.addEventListener(
+    "touchmove",
+    (e) => {
+      e.preventDefault();
+      for (const touch of e.changedTouches) {
+        if (state.touching && touch.identifier === state.id) {
+          state.currentY = touch.clientY;
+          state.currentX = touch.clientX;
+        }
+      }
+    },
+    touchListenerOptions,
+  );
 
-    if (!gameState.ballLaunched && !gameState.isPaused && !gameState.isGameOver) {
-      ball.launch();
-      gameState.ballLaunched = true;
-    }
-  }
-}, touchListenerOptions);
-
-player1Touch.addEventListener("touchmove", (e) => {
-  e.preventDefault();
-  for (let touch of e.changedTouches) {
-    if (touchState.player1.touching && touch.identifier === touchState.player1.id) {
-      touchState.player1.currentY = touch.clientY;
-      touchState.player1.currentX = touch.clientX;
-    }
-  }
-}, touchListenerOptions);
-
-player1Touch.addEventListener("touchend", (e) => {
-  e.preventDefault();
-  for (let touch of e.changedTouches) {
-    if (touch.identifier === touchState.player1.id) {
-      touchState.player1.touching = false;
-    }
-  }
-}, touchListenerOptions);
-
-player1Touch.addEventListener("touchcancel", (e) => {
-  e.preventDefault();
-  for (let touch of e.changedTouches) {
-    if (touch.identifier === touchState.player1.id) {
-      touchState.player1.touching = false;
-    }
-  }
-}, touchListenerOptions);
-
-// Touch events pour joueur 2 (seulement en mode PvP)
-player2Touch.addEventListener("touchstart", (e) => {
-  e.preventDefault();
-  for (let touch of e.changedTouches) {
-    touchState.player2.touching = true;
-    touchState.player2.id = touch.identifier; // mémoriser le doigt
-    touchState.player2.startY = touch.clientY;
-    touchState.player2.startX = touch.clientX;
-    touchState.player2.currentY = touch.clientY;
-    touchState.player2.currentX = touch.clientX;
-
-    if (!gameState.ballLaunched && !gameState.isPaused && !gameState.isGameOver) {
-      ball.launch();
-      gameState.ballLaunched = true;
-    }
-  }
-}, touchListenerOptions);
-
-player2Touch.addEventListener("touchmove", (e) => {
-  e.preventDefault();
-  for (let touch of e.changedTouches) {
-    if (touchState.player2.touching && touch.identifier === touchState.player2.id) {
-      touchState.player2.currentY = touch.clientY;
-      touchState.player2.currentX = touch.clientX;
-    }
-  }
-}, touchListenerOptions);
-
-player2Touch.addEventListener("touchend", (e) => {
-  e.preventDefault();
-  for (let touch of e.changedTouches) {
-    if (touch.identifier === touchState.player2.id) {
-      touchState.player2.touching = false;
-    }
-  }
-}, touchListenerOptions);
-
-player2Touch.addEventListener("touchcancel", (e) => {
-  e.preventDefault();
-  for (let touch of e.changedTouches) {
-    if (touch.identifier === touchState.player2.id) {
-      touchState.player2.touching = false;
-    }
-  }
-}, touchListenerOptions);
-
-// Touch sur le canvas pour lancer/pause
-let lastTapTime = 0;
-canvas.addEventListener("touchstart", (e) => {
-  e.preventDefault();
-  const now = Date.now();
-  if (now - lastTapTime < 300) {
-    // Double tap = pause
+  const release = (e) => {
     e.preventDefault();
-    togglePause();
-  } else if (
-    !gameState.ballLaunched &&
-    !gameState.isPaused &&
-    !gameState.isGameOver
-  ) {
-    // Simple tap = lancer
-    e.preventDefault();
-    ball.launch();
-    gameState.ballLaunched = true;
-  }
-  lastTapTime = now;
-}, touchListenerOptions);
+    for (const touch of e.changedTouches) {
+      if (touch.identifier === state.id) {
+        state.touching = false;
+      }
+    }
+  };
 
-// Boutons
-document.getElementById("resumeBtn").addEventListener("click", togglePause);
-document
-  .getElementById("restartBtn")
-  .addEventListener("click", () => location.reload());
-document
-  .getElementById("retryBtn")
-  .addEventListener("click", () => location.reload());
+  element.addEventListener("touchend", release, touchListenerOptions);
+  element.addEventListener("touchcancel", release, touchListenerOptions);
+}
 
-[
-  document.getElementById("menuBtn"),
-  document.getElementById("menuBtn2"),
-].forEach((btn) => {
+bindTouch($("player1Touch"), touchState.player1);
+bindTouch($("player2Touch"), touchState.player2);
+
+$("pauseBtn").addEventListener("click", () => pauseGame());
+$("rulesBtn").addEventListener("click", () => {
+  pauseGame(false);
+  rulesOverlay.classList.add("open");
+});
+$("rulesClose").addEventListener("click", resumeGame);
+rulesOverlay.addEventListener("click", (e) => {
+  if (e.target === rulesOverlay) resumeGame();
+});
+$("resumeBtn").addEventListener("click", resumeGame);
+$("restartBtn").addEventListener("click", restartGame);
+$("retryBtn").addEventListener("click", restartGame);
+
+[$("menuBtn"), $("menuBtn2")].forEach((btn) => {
   btn.addEventListener("click", () => (window.location.href = "index.html"));
 });
 
-// Afficher les contrôles selon l'orientation
-const controlsInfo = document.getElementById("controlsInfo");
-if (isVertical) {
-  controlsInfo.innerHTML = `
-    <div class="player-controls">
-      <span class="player-label">Joueur 1:</span>
-      <div class="control-item">
-        <kbd>W</kbd><kbd>S</kbd>
-        <span>Monter / Descendre</span>
-      </div>
-    </div>
-    ${config.gameMode === "pvp"
-      ? `
-    <div class="player-controls">
-      <span class="player-label">Joueur 2:</span>
-      <div class="control-item">
-        <kbd>↑</kbd><kbd>↓</kbd>
-        <span>Monter / Descendre</span>
-      </div>
-    </div>
-    `
-      : ""
-    }
-    <div class="control-item">
-      <kbd>Espace</kbd>
-      <span>Lancer / Pause</span>
-    </div>
-  `;
-} else {
-  controlsInfo.innerHTML = `
-    <div class="player-controls">
-      <span class="player-label">Joueur 1:</span>
-      <div class="control-item">
-        <kbd>A</kbd><kbd>D</kbd>
-        <span>Gauche / Droite</span>
-      </div>
-    </div>
-    ${config.gameMode === "pvp"
-      ? `
-    <div class="player-controls">
-      <span class="player-label">Joueur 2:</span>
-      <div class="control-item">
-        <kbd>←</kbd><kbd>→</kbd>
-        <span>Gauche / Droite</span>
-      </div>
-    </div>
-    `
-      : ""
-    }
-    <div class="control-item">
-      <kbd>Espace</kbd>
-      <span>Lancer / Pause</span>
-    </div>
-  `;
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("button");
+  if (button) button.blur();
+});
+
+function fitCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+  const w = Math.max(1, Math.round(rect.width * dpr));
+  const h = Math.max(1, Math.round(rect.height * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
 }
 
-// Game Loop
+new ResizeObserver(fitCanvas).observe(canvas);
+fitCanvas();
+
 let lastUpdateTime = null;
 
 function update(timestamp) {
@@ -613,7 +558,6 @@ function update(timestamp) {
     return;
   }
 
-  // Contrôles clavier Joueur 1
   if (isVertical) {
     if (keys["w"] || keys["W"]) {
       paddle1.dy = -paddle1.speed;
@@ -632,7 +576,6 @@ function update(timestamp) {
     }
   }
 
-  // Contrôles tactiles Joueur 1
   if (touchState.player1.touching) {
     if (isVertical) {
       const deltaY = touchState.player1.currentY - touchState.player1.startY;
@@ -652,9 +595,7 @@ function update(timestamp) {
 
   paddle1.move(frameScale);
 
-  // Contrôles Joueur 2 ou IA
   if (config.gameMode === "pvp") {
-    // Contrôles clavier Joueur 2
     if (isVertical) {
       if (keys["ArrowUp"]) {
         paddle2.dy = -paddle2.speed;
@@ -673,7 +614,6 @@ function update(timestamp) {
       }
     }
 
-    // Contrôles tactiles Joueur 2
     if (touchState.player2.touching) {
       if (isVertical) {
         const deltaY = touchState.player2.currentY - touchState.player2.startY;
@@ -696,7 +636,6 @@ function update(timestamp) {
 
     paddle2.move(frameScale);
   } else {
-    // IA
     if (gameState.ballLaunched) {
       paddle2.aiMove(ball);
       paddle2.move(frameScale);
@@ -711,27 +650,30 @@ function update(timestamp) {
 }
 
 function draw() {
+  ctx.setTransform(
+    canvas.width / GAME_WIDTH,
+    0,
+    0,
+    canvas.height / GAME_HEIGHT,
+    0,
+    0,
+  );
   ctx.clearRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
-  // Ligne centrale
   ctx.setLineDash([10, 10]);
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+  ctx.strokeStyle = "rgba(141, 200, 232, 0.35)";
   ctx.lineWidth = 2;
-
+  ctx.beginPath();
   if (isVertical) {
-    ctx.beginPath();
     ctx.moveTo(GAME_WIDTH / 2, 0);
     ctx.lineTo(GAME_WIDTH / 2, GAME_HEIGHT);
-    ctx.stroke();
   } else {
-    ctx.beginPath();
     ctx.moveTo(0, GAME_HEIGHT / 2);
     ctx.lineTo(GAME_WIDTH, GAME_HEIGHT / 2);
-    ctx.stroke();
   }
+  ctx.stroke();
   ctx.setLineDash([]);
 
-  // Draw
   paddle1.draw();
   paddle2.draw();
   ball.draw();
@@ -739,7 +681,8 @@ function draw() {
   requestAnimationFrame(draw);
 }
 
-// Start
+setupLabels();
+setStatus(START_HINT);
 updateHUD();
 update();
 draw();

@@ -1,10 +1,8 @@
-import { initSettingsUI } from '../../../js/utils/settingsUI.js';
 import { startCasinoMusic, playCasinoSound } from '../../../js/utils/audio.js';
+import { initAudioControls } from './core/audioControls.js';
 
-// Initialiser l'UI des paramètres sonores
-initSettingsUI('casino');
+initAudioControls();
 
-// Démarrer la musique au premier clic
 let musicStarted = false;
 const startInitialMusic = () => {
   if (!musicStarted) {
@@ -19,29 +17,22 @@ document.addEventListener('mousedown', startInitialMusic);
 document.addEventListener('keydown', startInitialMusic);
 document.addEventListener('touchstart', startInitialMusic);
 
-// ========================================
-// STORAGE KEYS
-// ========================================
 const STORAGE_KEYS = {
   MONEY: 'global_money',
   FUNFAIR_TICKETS: 'funfair_tickets',
   STATS: 'casino_stats',
+  GAME_STATS: 'casino_stats_by_game',
   FUNFAIR_STATS: 'funfair_stats',
   INITIAL_BUDGET: 'global_initial_budget',
 
 };
 
-// ========================================
-// POPUP SYSTEM
-// ========================================
-function showPopup(icon, title, message) {
+function showPopup(title, message) {
   const overlay = document.getElementById('popupOverlay');
-  const iconEl = document.getElementById('popupIcon');
   const titleEl = document.getElementById('popupTitle');
   const messageEl = document.getElementById('popupMessage');
   const button = document.getElementById('popupButton');
 
-  iconEl.textContent = icon;
   titleEl.textContent = title;
   messageEl.textContent = message;
 
@@ -58,9 +49,6 @@ function showPopup(icon, title, message) {
   };
 }
 
-// ========================================
-// DOM ELEMENTS
-// ========================================
 const configContainer = document.getElementById('configContainer');
 const gamesContainer = document.getElementById('gamesContainer');
 const moneyDisplay = document.getElementById('moneyDisplay');
@@ -73,9 +61,6 @@ const totalWinsEl = document.getElementById('totalWins');
 const totalEarningsEl = document.getElementById('totalEarnings');
 const biggestWinEl = document.getElementById('biggestWin');
 
-// ========================================
-// GAME DATA
-// ========================================
 const GAMES = {
   scratch: {
     name: 'Ticket à gratter',
@@ -108,33 +93,29 @@ const GAMES = {
   hilo: {
     name: 'Hi-Lo',
     bet: 5
+  },
+  roulette: {
+    name: 'Roulette',
+    bet: 10
   }
 };
 
-// ========================================
-// INITIALIZE
-// ========================================
 function init() {
   const money = getMoney();
 
   if (money !== null) {
-    // L'utilisateur a déjà de l'argent
     showGamesMenu();
   } else {
-    // Première visite
     showBudgetSelection();
   }
 
-  // Event listeners
   setBudgetBtn.addEventListener('click', () => { playCasinoSound('win'); handleSetBudget(); });
   resetBtn.addEventListener('click', handleReset);
 
-  // Add listener for budget choices
   document.querySelectorAll('input[name="budget"]').forEach(radio => {
     radio.addEventListener('change', () => playCasinoSound('coin'));
   });
 
-  // Game card clicks
   document.querySelectorAll('.game-card').forEach(card => {
     card.addEventListener('click', () => {
       const game = card.dataset.game;
@@ -145,9 +126,6 @@ function init() {
   updateStats();
 }
 
-// ========================================
-// BUDGET SELECTION
-// ========================================
 function showBudgetSelection() {
   configContainer.style.display = 'block';
   gamesContainer.style.display = 'none';
@@ -165,9 +143,6 @@ function handleSetBudget() {
   showGamesMenu();
 }
 
-// ========================================
-// GAMES MENU
-// ========================================
 function showGamesMenu() {
   configContainer.style.display = 'none';
   gamesContainer.style.display = 'block';
@@ -179,39 +154,29 @@ function showGamesMenu() {
 
 function updateMoneyDisplay() {
   const money = getMoney();
-  currentMoneyEl.textContent = `${money}€`;
+  currentMoneyEl.textContent = `${money} jetons`;
 }
 
-// ========================================
-// GAME START
-// ========================================
 function startGame(gameType) {
   const money = getMoney();
   const bet = GAMES[gameType].bet;
 
   if (money < bet) {
-    showPopup('💸', 'Fonds insuffisants', `Vous n'avez pas assez d'argent pour jouer à ce jeu ! Mise requise : ${bet}€`);
+    showPopup('Fonds insuffisants', `Vous n'avez pas assez de jetons pour jouer à ce jeu ! Mise requise : ${bet} jetons`);
     return;
   }
 
-  // Sauvegarder le type de jeu
   sessionStorage.setItem('casino_current_game', gameType);
 
-  // Rediriger vers la page de jeu
   window.location.href = 'game.html';
 }
 
-// ========================================
-// RESET
-// ========================================
 function handleReset() {
   const overlay = document.getElementById('popupOverlay');
-  const iconEl = document.getElementById('popupIcon');
   const titleEl = document.getElementById('popupTitle');
   const messageEl = document.getElementById('popupMessage');
   const button = document.getElementById('popupButton');
 
-  iconEl.textContent = '⚠️';
   titleEl.textContent = 'Recommencer ?';
   messageEl.textContent = 'Êtes-vous sûr de vouloir recommencer ? Toutes vos données seront perdues.';
   button.textContent = 'Oui, recommencer';
@@ -221,6 +186,7 @@ function handleReset() {
   button.onclick = () => {
     localStorage.removeItem(STORAGE_KEYS.MONEY);
     localStorage.removeItem(STORAGE_KEYS.STATS);
+    localStorage.removeItem(STORAGE_KEYS.GAME_STATS);
     localStorage.removeItem(STORAGE_KEYS.INITIAL_BUDGET);
     localStorage.removeItem(STORAGE_KEYS.FUNFAIR_TICKETS);
     localStorage.removeItem(STORAGE_KEYS.FUNFAIR_STATS);
@@ -239,22 +205,18 @@ function handleReset() {
   };
 }
 
-// ========================================
-// STATS
-// ========================================
 function updateStats() {
   const stats = getStats();
 
   totalGamesEl.textContent = stats.totalGames;
   totalWinsEl.textContent = stats.totalWins;
-  totalEarningsEl.textContent = `${stats.totalEarnings}€`;
-  biggestWinEl.textContent = `${stats.biggestWin}€`;
+  totalEarningsEl.textContent = `${stats.totalEarnings} jetons`;
+  biggestWinEl.textContent = `${stats.biggestWin} jetons`;
 }
 
 function getStats() {
   const statsString = localStorage.getItem(STORAGE_KEYS.STATS);
 
-  // Default structure
   const defaults = {
     totalGames: 0,
     totalWins: 0,
@@ -268,7 +230,6 @@ function getStats() {
 
   try {
     const parsed = JSON.parse(statsString);
-    console.log("Loaded casino stats:", parsed);
     return { ...defaults, ...parsed };
   } catch (e) {
     console.error("Error parsing casino stats:", e);
@@ -276,9 +237,6 @@ function getStats() {
   }
 }
 
-// ========================================
-// STORAGE HELPERS
-// ========================================
 function getMoney() {
   const money = localStorage.getItem(STORAGE_KEYS.MONEY);
   return money !== null ? parseInt(money) : null;
@@ -297,7 +255,4 @@ function getInitialBudget() {
   return budget !== null ? parseInt(budget) : 100;
 }
 
-// ========================================
-// START
-// ========================================
 init();

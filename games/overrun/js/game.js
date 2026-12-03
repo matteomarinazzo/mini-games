@@ -132,6 +132,8 @@ const regionAt = (sx, sy) => {
   return -1;
 };
 const pick = (sx, sy) => {
+  const reg = regionAt(sx, sy);
+  if (reg >= 0 && S.regs[reg]?.o === 0 && S.regs[reg].n >= 2) return reg;
   const z = cam.z, x = (sx - W / 2) / z + cam.x, y = (sy - H / 2) / z + cam.y;
   let best = -1, bd = 1e9;
   S.regs.forEach((g, i) => {
@@ -168,7 +170,7 @@ cv.addEventListener('pointerdown', e => {
     return;
   }
   if (P.size > 2) return;
-  anim = 0; px = e.clientX; py = e.clientY; mode = 'pan';
+  anim = 0; px = e.clientX; py = e.clientY; mode = e.pointerType === 'mouse' ? 'pan' : '';
   if (inMM(px, py)) { mode = 'mm'; mmGo(px, py); return; }
   const i = S.st === 'play' ? pick(px, py) : -1;
   if (i >= 0) { mode = 'send'; src = i; tgt = -1; }

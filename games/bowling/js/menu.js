@@ -1,0 +1,336 @@
+(function () {
+  const B = window.Bowling, N = B.net, C = B.career, $ = (s) => document.querySelector(s);
+  const cfg = N.read() || N.defaults;
+  const okId = (id) => B.maps[id] && C.open(id) ? id : 'classic';
+  let mapId = okId(cfg.mapId), imap = mapId, rmap = mapId, aiN = cfg.aiCount, tab = 'create', waitAiCount = 0;
+  let cur = null, unsub = null, hb = null, redirecting = false, busy = false, roomData = null;
+  let publicRooms = [], pubPage = 0, stopPubWatch = null, pubTimer = null, pubOn = false;
+  const PUB_PAGE_SIZE = 3;
+
+  function show(v) {
+    for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + v;
+    window.scrollTo(0, 0); const wp = $('.wrap'); if (wp) wp.scrollTop = 0;
+    if (v === 'solo') solo(); else if (v === 'ia') ia(); else if (v === 'multi') multi();
+  }
+  function maps(el, sel, pick) {
+    el.innerHTML = '';
+    for (const m of B.mapList) {
+      const b = document.createElement('button'), ok = C.open(m.id), bs = C.best(m.id), t = !ok ? `Il manque ${C.missing(m.id)} pts` : bs !== null ? `Meilleur : ${bs} pts` : m.info;
+      b.type = 'button'; b.className = 'map' + (m.id === sel ? ' on' : ''); b.disabled = !ok;
+      if (!ok) { b.style.opacity = '.45'; b.style.cursor = 'not-allowed'; }
+      b.innerHTML = '<i></i><span><b></b><small></small></span>'; b.firstChild.textContent = ok ? m.icon : '🔒'; b.lastChild.firstChild.textContent = m.name; b.lastChild.lastChild.textContent = t; b.title = m.name + ' · ' + t;
+      b.onclick = () => { if (ok) pick(m.id); }; el.append(b);
+    }
+  }
+  const seg = (el, val) => { for (const b of el.children) b.classList.toggle('on', +b.dataset.n === val); };
+
+  function solo() {
+    maps($('#maps'), mapId, (id) => { mapId = id; solo(); });
+    const r = C.loadRun(), rs = $('#resume'); rs.hidden = !r || !C.open(r.id);
+    if (r) rs.textContent = `Reprendre · frame ${C.state(r.r).f + 1}/10 · score ${C.score(r.r)}` + (r.id === 'classic' ? '' : ` · ${B.maps[r.id].name}`);
+  }
+  const go = (resume) => { const r = resume ? C.loadRun() : null; N.write({ mode: 'solo', mapId: r ? r.id : mapId, resume }); location.href = 'game.html'; };
+  $('#play').onclick = () => go(false); $('#resume').onclick = () => go(true);
+
+  function ia() { maps($('#imaps'), imap, (id) => { imap = id; ia(); }); seg($('#ain'), aiN); }
+  for (const b of $('#ain').children) b.onclick = () => { aiN = +b.dataset.n; ia(); };
+  $('#playIa').onclick = () => { N.write({ mode: 'ia', mapId: imap, aiCount: aiN, resume: false }); location.href = 'game.html'; };
+
+  function multi() {
+    maps($('#rmaps'), rmap, (id) => { rmap = id; multi(); });
+    $('#rcreate').hidden = tab !== 'create'; $('#rjoin').hidden = tab !== 'join';
+    for (const b of $('#rtabs').children) b.classList.toggle('on', b.dataset.t === tab);
+    startPublicWatch();
+    renderPublicRooms();
+  }
+  for (const b of $('#rtabs').children) b.onclick = () => { tab = b.dataset.t; multi(); };
+  $('#jcode').oninput = (e) => { e.target.value = N.code(e.target.value); };
+
+  const st = (m) => { $('#st').textContent = m || ''; };
+  const newPlayer = (nm) => ({ name: nm, score: 0, uid: N.F.uid, joined: N.ts(), lastSeen: N.ts(), away: false });
+  try { $('#name').value = localStorage.getItem(N.NAME_KEY) || ''; } catch (e) { $('#name').value = ''; }
+  function pseudo() {
+    const v = $('#name').value.trim();
+    if (!v) { $('#name').focus(); st('Entre un pseudo.'); return null; }
+    try { localStorage.setItem(N.NAME_KEY, v); } catch (e) { return v; }
+    return v;
+  }
+
+  async function startPublicWatch() {
+    if (stopPubWatch) return;
+    if (!(await N.initFb())) return;
+    if (stopPubWatch) return;
+    stopPubWatch = N.watchPublic((list) => {
+      publicRooms = list || [];
+      renderPublicRooms();
+    });
+  }
+  setInterval(() => { if (!stopPubWatch && !$('#v-multi').hidden) startPublicWatch(); }, 4000);
+
+  function renderPublicRooms() {
+    const el = $('#pubList'); if (!el) return;
+    const total = publicRooms.length, badge = $('#pubBadge');
+    if (badge) { badge.textContent = String(total); badge.hidden = total === 0; }
+    const alertEl = $('#pubAlert');
+    if (alertEl) {
+      alertEl.hidden = total === 0 || tab === 'join';
+      const txt = $('#pubAlertTxt');
+      if (txt) txt.textContent = `${total} room${total > 1 ? 's' : ''} publique${total > 1 ? 's' : ''} disponible${total > 1 ? 's' : ''}`;
+    }
+    const countEl = $('#pubCount');
+    if (countEl) countEl.textContent = `${total} en ligne`;
+    const totalPages = Math.max(1, Math.ceil(total / PUB_PAGE_SIZE));
+    if (pubPage >= totalPages) pubPage = totalPages - 1;
+    if (pubPage < 0) pubPage = 0;
+    const prevBtn = $('#pubPrev'), nextBtn = $('#pubNext'), pageInfo = $('#pubPage');
+    if (prevBtn) prevBtn.disabled = pubPage === 0;
+    if (nextBtn) nextBtn.disabled = pubPage >= totalPages - 1;
+    if (pageInfo) pageInfo.textContent = `Page ${pubPage + 1} / ${totalPages}`;
+    el.innerHTML = '';
+    if (!total) {
+      el.innerHTML = '<div class="pub-empty"><i>🎳</i><p>Aucune room publique en attente.</p><small>Crée une room publique pour que d’autres joueurs te rejoignent !</small></div>';
+      return;
+    }
+    const start = pubPage * PUB_PAGE_SIZE;
+    for (const r of publicRooms.slice(start, start + PUB_PAGE_SIZE)) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'pub-card';
+      card.innerHTML = '<div class="pub-card-left"><div class="pub-card-host"><span class="pub-host-name"></span><span class="pub-map-pill"></span></div><div class="pub-card-meta"><span class="pub-code"></span><span class="pub-players"></span></div></div><span class="pub-card-join">Rejoindre ›</span>';
+      card.querySelector('.pub-host-name').textContent = r.host || 'Joueur';
+      card.querySelector('.pub-map-pill').textContent = `${r.mapIcon || '🎳'} ${r.mapName || 'Piste classique'}`;
+      card.querySelector('.pub-code').textContent = r.code;
+      card.querySelector('.pub-players').textContent = `👥 ${r.n || 1}/${r.max || 8}`;
+      card.onclick = () => { $('#jcode').value = r.code; join(); };
+      el.appendChild(card);
+    }
+  }
+
+  $('#pubPrev').onclick = () => { if (pubPage > 0) { pubPage--; renderPublicRooms(); } };
+  $('#pubNext').onclick = () => {
+    const totalPages = Math.ceil(publicRooms.length / PUB_PAGE_SIZE);
+    if (pubPage < totalPages - 1) { pubPage++; renderPublicRooms(); }
+  };
+  $('#pubAlertBtn').onclick = () => { tab = 'join'; multi(); };
+
+  function syncPublic(d) {
+    const isHost = cur && d && N.hostOf(d) === N.F.uid;
+    const on = isHost && !!d.public && d.state === 'waiting';
+    clearInterval(pubTimer); pubTimer = null;
+    if (!on) {
+      if (pubOn && cur) { pubOn = false; N.setPublic(cur, null); }
+      return;
+    }
+    pubOn = true;
+    const push = () => {
+      const r = roomData;
+      if (!r || !cur || N.hostOf(r) !== N.F.uid || !r.public || r.state !== 'waiting') {
+        if (pubOn && cur) { pubOn = false; N.setPublic(cur, null); }
+        return;
+      }
+      const me = r.players && r.players[r.leaderId], mp = B.maps[r.mapId], hum = N.order(r);
+      const present = hum.filter(([u, p]) => u === N.F.uid || N.isPresent(p)).length;
+      const ai = r.aiCount !== undefined ? r.aiCount : (waitAiCount || 0);
+      return N.setPublic(cur, {
+        host: (me && me.name) || 'Joueur', mapId: r.mapId || 'classic', mapName: mp ? mp.name : 'Piste classique', mapIcon: (mp && mp.icon) || '🎳',
+        n: present + ai, humans: present, ai, max: r.maxPlayers || 8,
+      });
+    };
+    push();
+    pubTimer = setInterval(push, 15000);
+  }
+
+  $('#createBtn').onclick = async () => {
+    if (busy) return; const nm = pseudo(); if (!nm) return;
+    busy = true; st('Connexion…');
+    try {
+      if (!(await N.initFb())) { st('Multijoueur indisponible hors ligne.'); return; }
+      let made = null;
+      for (let i = 0; i < 3 && !made; i++) {
+        const c = N.genCode();
+        const ok = await N.F.fb.createRoom(N.gameIdOf(c), {
+          code: c, state: 'waiting', mapId: rmap, maxPlayers: 8, fillWithAI: false,
+          aiCount: 0, leaderId: N.F.uid, public: false, createdAt: N.ts(),
+          players: { [N.F.uid]: newPlayer(nm) },
+        });
+        if (ok) made = c;
+      }
+      if (!made) throw new Error('createRoom');
+      st(''); enter(made);
+    } catch (e) { st('Création impossible.'); }
+    finally { busy = false; }
+  };
+  $('#joinBtn').onclick = join;
+  $('#jcode').onkeydown = (e) => { if (e.key === 'Enter') join(); };
+  async function join() {
+    if (busy) return; const nm = pseudo(); if (!nm) return;
+    const code = $('#jcode').value.trim().toUpperCase();
+    if (code.length !== 6) { st('Code invalide.'); return; }
+    busy = true; st('Recherche…');
+    try {
+      if (!(await N.initFb())) { st('Multijoueur indisponible hors ligne.'); return; }
+      const id = N.gameIdOf(code), d = await N.F.fb.getRoom(id);
+      if (!d) { st('Room introuvable.'); return; }
+      if (d.players && d.players[N.F.uid]) { await rejoin(code, d); st(''); return; }
+      if (N.isDead(d)) { await N.F.fb.deleteRoom(id); st('Room introuvable.'); return; }
+      if (d.state !== 'waiting') { st('La partie a déjà commencé.'); return; }
+      if (Object.keys(d.players || {}).length >= (d.maxPlayers || 8)) { st(`Room pleine (${d.maxPlayers || 8} joueurs).`); return; }
+      const r = await N.F.fb.joinRoom(id, newPlayer(nm));
+      if (r !== true) { st('Impossible de rejoindre.'); return; }
+      st(''); enter(code);
+    } catch (e) { st('Impossible de rejoindre.'); }
+    finally { busy = false; }
+  }
+  async function rejoin(code, d) {
+    if (d.state === 'playing') {
+      await N.F.fb.updateRoom(N.gameIdOf(code), { [`players/${N.F.uid}/away`]: false, [`players/${N.F.uid}/lastSeen`]: N.ts() });
+      go2(code, d);
+    } else enter(code);
+  }
+  (async function restore() {
+    const c = N.readSavedRoom();
+    if (!c || !(await N.initFb())) return;
+    const d = await N.F.fb.getRoom(N.gameIdOf(c));
+    if (!d || !d.players || !d.players[N.F.uid] || (d.state !== 'waiting' && d.state !== 'playing')) { N.clearSavedRoom(); return; }
+    show('multi');
+    if (d.state === 'playing') { $('#resumeBtn').hidden = false; $('#resumeBtn').onclick = () => rejoin(c, d).catch(() => st('Reprise impossible.')); } else enter(c);
+  })();
+
+  function enter(code) {
+    cur = code; roomData = null; redirecting = false; N.saveRoom(code);
+    if (unsub) unsub();
+    unsub = N.watch(code, (d) => onRoom(code, d));
+    clearInterval(hb); N.beat(code); hb = setInterval(() => N.beat(code), N.HB);
+  }
+  function reset(m) {
+    if (pubTimer) { clearInterval(pubTimer); pubTimer = null; }
+    if (pubOn && cur) { pubOn = false; N.setPublic(cur, null); }
+    if (unsub) unsub(); unsub = null; clearInterval(hb);
+    cur = null; roomData = null; waitAiCount = 0; N.clearSavedRoom(); show('multi'); st(m || '');
+  }
+  function go2(code, d) {
+    if (redirecting) return; redirecting = true;
+    if (pubTimer) { clearInterval(pubTimer); pubTimer = null; }
+    if (pubOn && cur) { pubOn = false; N.setPublic(cur, null); }
+    if (unsub) unsub(); unsub = null; clearInterval(hb);
+    N.write({ mode: 'multi', mapId: d && B.maps[d.mapId] ? d.mapId : 'classic', roomCode: code, resume: true });
+    location.href = 'game.html';
+  }
+  function onRoom(code, d) {
+    if (code !== cur || redirecting) return;
+    if (!d || !d.players || !d.players[N.F.uid]) { reset(d ? 'Tu as quitté la room.' : 'La room a été fermée.'); return; }
+    roomData = d;
+    if (d.aiCount !== undefined && N.hostOf(d) !== N.F.uid) waitAiCount = d.aiCount;
+    if (d.state === 'playing' && d.seats) { go2(code, d); return; }
+    showWait();
+  }
+  function showWait() {
+    const d = roomData; if (!d) return;
+    show('wait'); $('#wcode').textContent = cur;
+    const mp = B.maps[d.mapId];
+    $('#wmode').textContent = `${mp ? mp.name : 'Piste classique'} · jusqu’à 8 joueurs`;
+    const hum = N.order(d), isHost = N.hostOf(d) === N.F.uid;
+    const present = hum.filter(([u, p]) => u === N.F.uid || N.isPresent(p)).length;
+    const maxAi = Math.max(0, 8 - hum.length);
+    waitAiCount = Math.min(waitAiCount, maxAi);
+    const pubWrap = $('#waitPublicWrap');
+    if (pubWrap) {
+      pubWrap.hidden = !isHost;
+      if (isHost) $('#waitPublic').checked = !!d.public;
+    }
+    if (isHost) syncPublic(d);
+    const chips = hum.map(([u, p]) => {
+      const c = document.createElement('div');
+      c.className = 'chip' + (u === N.F.uid ? ' me' : '') + (u !== N.F.uid && !N.isPresent(p) ? ' off' : '');
+      c.textContent = (p.name || 'Joueur') + (u === d.leaderId ? ' \u2605' : '') + (u === N.F.uid ? ' (toi)' : '');
+      return c;
+    });
+    for (let i = 0; i < waitAiCount; i++) {
+      const c = document.createElement('div');
+      c.className = 'chip chip-ia';
+      c.textContent = 'IA ' + (i + 1);
+      chips.push(c);
+    }
+    $('#chips').replaceChildren(...chips);
+    const iaRow = $('#iaRow'); iaRow.hidden = !isHost;
+    if (isHost) {
+      $('#iaCount').textContent = waitAiCount + ' IA';
+      $('#iaMinus').disabled = waitAiCount <= 0;
+      $('#iaPlus').disabled = waitAiCount >= maxAi;
+    }
+    const total = present + waitAiCount;
+    $('#startBtn').hidden = !isHost;
+    $('#startBtn').disabled = total < 2;
+    $('#whint').textContent = `${present} joueur${present > 1 ? 's' : ''} présent${present > 1 ? 's' : ''} (max 8). ` +
+      (isHost ? (total < 2 ? 'Ajoute des IA ou attends un autre joueur.' : 'Tu peux lancer la partie.') : 'L’hôte lance la partie.');
+  }
+  setInterval(() => { if (roomData && !$('#v-wait').hidden) showWait(); }, 5000);
+
+  $('#waitPublic').addEventListener('change', async () => {
+    if (!cur || !roomData || N.hostOf(roomData) !== N.F.uid) return;
+    const isPub = $('#waitPublic').checked;
+    roomData.public = isPub;
+    syncPublic(roomData);
+    try { await N.F.fb.updateRoom(N.gameIdOf(cur), { public: isPub }); } catch (e) { return; }
+  });
+
+  $('#iaPlus').onclick = async () => {
+    if (!cur || !roomData || N.hostOf(roomData) !== N.F.uid) return;
+    const maxAi = Math.max(0, 8 - N.order(roomData).length);
+    if (waitAiCount >= maxAi) return;
+    waitAiCount++;
+    showWait();
+    try { await N.F.fb.updateRoom(N.gameIdOf(cur), { aiCount: waitAiCount }); } catch (e) { return; }
+  };
+  $('#iaMinus').onclick = async () => {
+    if (!cur || !roomData || N.hostOf(roomData) !== N.F.uid) return;
+    if (waitAiCount <= 0) return;
+    waitAiCount--;
+    showWait();
+    try { await N.F.fb.updateRoom(N.gameIdOf(cur), { aiCount: waitAiCount }); } catch (e) { return; }
+  };
+
+  $('#startBtn').onclick = async () => {
+    if (busy || !cur) return; busy = true;
+    try {
+      const id = N.gameIdOf(cur), d = await N.F.fb.getRoom(id);
+      if (!d || d.state !== 'waiting' || N.hostOf(d) !== N.F.uid) return;
+      if (pubTimer) { clearInterval(pubTimer); pubTimer = null; }
+      if (pubOn) { pubOn = false; await N.setPublic(cur, null); }
+      const ps = N.order(d), max = d.maxPlayers || 8;
+      const keep = ps.filter(([u, p]) => u === N.F.uid || N.isPresent(p)).map((x) => x[0]).sort((a, b) => (b === N.F.uid) - (a === N.F.uid)).slice(0, max);
+      const seats = keep.map((u) => ({ u, n: d.players[u].name || 'Joueur' }));
+      const aiCount = Math.min(Math.max(0, d.aiCount !== undefined ? d.aiCount : waitAiCount), max - seats.length);
+      for (let i = 1; i <= aiCount; i++) seats.push({ u: '', n: 'IA ' + i });
+      if (seats.length < 2) return;
+      const up = { state: 'playing', leaderId: N.F.uid, seats };
+      ps.forEach(([x]) => { if (!keep.includes(x)) up[`players/${x}`] = null; });
+      await N.F.fb.updateRoom(id, up);
+    } catch (e) { return; }
+    finally { busy = false; }
+  };
+  $('#leaveBtn').onclick = async () => {
+    if (!cur) return; const c = cur; redirecting = true;
+    if (pubTimer) { clearInterval(pubTimer); pubTimer = null; }
+    if (pubOn) { pubOn = false; N.setPublic(c, null); }
+    if (unsub) unsub(); unsub = null; clearInterval(hb);
+    try { await N.leaveRoom(c, false); } catch (e) { redirecting = false; }
+    redirecting = false; reset('');
+  };
+  $('#copyBtn').onclick = async () => {
+    try { await navigator.clipboard.writeText(cur || ''); $('#copyBtn').textContent = 'Copié !'; } catch (e) { $('#copyBtn').textContent = 'Copie impossible'; }
+    setTimeout(() => { $('#copyBtn').textContent = 'Copier le code'; }, 2000);
+  };
+
+  addEventListener('beforeunload', () => {
+    if (pubOn && cur && roomData && N.hostOf(roomData) === N.F.uid) N.setPublic(cur, null);
+  });
+
+  for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => show(b.dataset.go);
+  for (const b of document.querySelectorAll('[data-back]')) b.onclick = () => show('home');
+  const ro = $('#rulesOverlay'), rc = () => ro.classList.remove('open');
+  $('#rulesBtn').onclick = () => ro.classList.add('open'); $('#rulesClose').onclick = rc; ro.onclick = (e) => { if (e.target === ro) rc(); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') rc(); });
+  $('#tot').textContent = `${C.total()} pts au total`;
+  show('home');
+})();

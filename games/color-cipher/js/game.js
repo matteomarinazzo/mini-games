@@ -1,9 +1,52 @@
-import * as R from './core/rules.js';
-import * as St from './core/store.js';
+const R = (() => {
+  const LEN = 4, COLS = 6, MAX = 10;
+
+  const ok = c => typeof c === 'string' && /^[0-5]{4}$/.test(c);
+  const randomCode = () => { let n = Math.floor(Math.random() * COLS ** LEN), s = ''; for (let i = 0; i < LEN; i++, n = Math.floor(n / COLS)) s += n % COLS; return s; };
+
+  function score(c, g) {
+    let b = 0;
+    const r = {}, t = {};
+    for (let i = 0; i < LEN; i++) if (c[i] === g[i]) b++; else { r[c[i]] = (r[c[i]] || 0) + 1; t[g[i]] = (t[g[i]] || 0) + 1; }
+    return [b, Object.keys(t).reduce((m, k) => m + Math.min(t[k], r[k] || 0), 0)];
+  }
+
+  const found = S => S.tries.includes(S.secret);
+  const over = S => !!S.secret && (found(S) || S.tries.length >= MAX);
+  const turn = (S, ids) => (S.secret ? ids.find(i => i !== S.setter) : S.setter);
+
+  const setCode = (S, id, ids, c) => ok(c) && turn(S, ids) === id && (!S.secret || over(S))
+    ? { n: S.n + (S.secret ? 1 : 0), setter: id, secret: c, tries: [], scores: S.scores } : null;
+
+  function play(S, id, ids, g) {
+    if (!ok(g) || !S.secret || over(S) || turn(S, ids) !== id) return null;
+    const T = { ...S, tries: [...S.tries, g], scores: { ...S.scores } };
+    if (over(T)) T.scores[g === S.secret ? id : S.setter]++;
+    return T;
+  }
+
+  const same = (A, B, ids) => A.n === B.n && A.setter === B.setter && A.secret === B.secret && A.tries.join() === B.tries.join() && ids.every(i => A.scores[i] === B.scores[i]);
+
+  const sane = (N, ids) => ids.length === 2 && ids.includes(N.setter) && (!N.secret || ok(N.secret)) && N.tries.length <= MAX && N.tries.every(ok)
+    && (!N.tries.length || !!N.secret) && N.tries.slice(0, -1).every(g => g !== N.secret) && ids.every(i => Number.isInteger(N.scores?.[i]));
+
+  function check(S, N, ids) {
+    const X = N.tries.length === S.tries.length + 1 ? play(S, N.by, ids, N.tries[N.tries.length - 1]) : !N.tries.length ? setCode(S, N.by, ids, N.secret) : null;
+    return !!X && same(X, N, ids);
+  }
+  return { LEN, COLS, MAX, ok, randomCode, score, found, over, turn, setCode, play, same, sane, check };
+})();
+
+const K = 'color-cipher';
+const St = {
+  load: () => { try { return JSON.parse(localStorage.getItem(K)) || null; } catch { return null; } },
+  save: o => { try { localStorage.setItem(K, JSON.stringify(o)); } catch {} },
+  clear: () => { try { localStorage.removeItem(K); } catch {} },
+};
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), NAME_KEY = 'mg_player_name';
 const COL = ['#e63946', '#fb8c00', '#ffd60a', '#2fbf71', '#4d8dff', '#ff7ac6'], SIGN = ['▲', '■', '★', '✚', '◆', '♥'], DUO = ['me', 'ai'];
-let S = null, C = {}, room = null, Net = null, ids = DUO, draft = ['', '', '', ''], sel = 0, gone = false, endOpen = false, endT = 0, absT = 0, beatN = 0, rj = false;
+let S = null, C = {}, room = null, Net = null, ids = DUO, draft = ['', '', '', ''], gone = false, endOpen = false, endT = 0, ack = 0, absT = 0, beatN = 0, rj = false;
 
 const multi = () => C.mode === 'multi';
 const nm = i => C.names[i] || 'Joueur';
@@ -33,7 +76,7 @@ function render() {
   const pick = multi() && mt && (!S.secret || over), play = mt && !!S.secret && !over;
   const show = S.secret && (over || S.setter === me), cur = S.secret && !over ? S.tries.length : -1;
   const code = $('code');
-  code.replaceChildren(el('b', '', 'Code'), el('span', 'pegs'));
+  code.replaceChildren(el('b', '', S.setter === me ? 'Ton code' : 'Code'), el('span', 'pegs'));
   code.lastChild.append(...(show ? [...S.secret] : Array(4).fill(S.secret ? '?' : '')).map(d => peg(d)));
   $('rows').replaceChildren(...Array.from({ length: R.MAX }, (_, i) => {
     const q = S.tries[i], r = el('div', 'row' + (i === cur ? ' cur' : '')), f = el('span', 'fb'), p = el('span', 'pegs');
@@ -50,11 +93,13 @@ function render() {
   $('panel').hidden = !(pick || play);
   if (pick || play) {
     $('slots').replaceChildren(...draft.map((d, i) => {
-      const e = peg(d, 'sl' + (i === sel ? ' sel' : ''), 'button');
+      const e = peg(d, 'sl', 'button');
       e.dataset.i = i; e.setAttribute('aria-label', `Case ${i + 1}`);
       return e;
     }));
-    $('okBtn').textContent = pick ? 'Confirmer' : 'Valider';
+    $('panel').classList.toggle('pick', pick);
+    $('ptitle').textContent = pick ? '🔒 Choisis ton code secret' : '🎯 Ta proposition';
+    $('okBtn').textContent = pick ? 'Valider mon code' : 'Valider ma proposition';
     $('okBtn').disabled = !R.ok(draft.join(''));
   }
   $('pl').replaceChildren(...(multi() ? ids.map(i => {
@@ -63,16 +108,30 @@ function render() {
     e.append(el('i', ''), el('b', '', nm(i)), el('u', '', `${i === S.setter ? '🔒' : '🎯'} ${S.scores[i]}`));
     return e;
   }) : []));
-  $('lab').textContent = multi() ? `Manche ${S.n} · essai` : 'Essai';
-  $('tn').textContent = `${Math.min(R.MAX, S.tries.length + (S.secret && !over ? 1 : 0))} / ${R.MAX}`;
+  $('lab').textContent = multi() ? `Manche ${S.n} · ${pick ? 'ton code' : 'essai'}` : 'Essai';
+  $('tn').textContent = pick ? 'Code secret' : `${Math.min(R.MAX, S.tries.length + (S.secret && !over ? 1 : 0))} / ${R.MAX}`;
+  const res = R.found(S) ? `${g === me ? 'Tu as trouvé' : nm(g) + ' a trouvé'} en ${plural(S.tries.length)}` : `${g === me ? 'Tu n’as' : nm(g) + ' n’a'} pas trouvé le code`;
   info(over
-    ? `${R.found(S) ? `${g === me ? 'Tu as trouvé' : nm(g) + ' a trouvé'} en ${plural(S.tries.length)}` : `${g === me ? 'Tu n’as' : nm(g) + ' n’a'} pas trouvé le code`}${multi() ? (mt ? ' · à toi de poser' : ' · nouveau code en attente') : ''}`
-    : !S.secret ? (mt ? 'Choisis ton code' : `${nm(S.setter)} choisit le code…`)
-      : play ? 'Trouve le code' : `${nm(g)} cherche…`);
+    ? (multi() ? `${res} · ${mt ? 'à toi de poser un nouveau code' : nm(g) + ' pose un nouveau code…'}` : res)
+    : !S.secret ? (mt ? 'Choisis ton code secret' : `${nm(S.setter)} choisit son code secret…`)
+      : play ? 'Fais une proposition' : `${nm(g)} cherche ton code…`);
+  if (!multi() || !over) open('roundOverlay', false);
+  else if (ack !== S.n && !endOpen) {
+    const w = R.found(S) ? g : S.setter, o = ids.find(i => i !== me);
+    ack = S.n;
+    $('roundTitle').textContent = w === me ? 'Manche gagnée ! +1' : 'Manche perdue';
+    $('roundTitle').classList.toggle('bad', w !== me);
+    $('roundInfo').textContent = res;
+    $('roundScore').textContent = `${nm(me)} ${S.scores[me]} – ${S.scores[o]} ${nm(o)}`;
+    $('roundCode').replaceChildren(...[...S.secret].map(d => peg(d)));
+    $('roundNext').textContent = mt ? 'Tu poses le prochain code.' : `${nm(g)} pose le prochain code.`;
+    $('roundOkBtn').textContent = mt ? 'Choisir mon code' : 'Continuer';
+    open('roundOverlay');
+  }
 }
 
 function commit(N) {
-  S = N; draft = ['', '', '', '']; sel = 0; persist();
+  S = N; draft = ['', '', '', '']; persist();
   if (multi()) Net.send(C.code, S, C.id);
   render();
   if (!multi() && R.over(S)) showEnd(700);
@@ -82,9 +141,9 @@ $('okBtn').onclick = () => {
   if (N) commit(N);
 };
 const put = d => {
-  draft[sel] = d;
-  const n = [1, 2, 3].map(k => (sel + k) % 4).find(i => !draft[i]);
-  if (n !== undefined) sel = n;
+  const i = draft.indexOf('');
+  if (i < 0) return;
+  draft[i] = d;
   render();
 };
 for (let i = 0; i < R.COLS; i++) {
@@ -95,12 +154,7 @@ for (let i = 0; i < R.COLS; i++) {
 }
 $('slots').onclick = e => {
   const b = e.target.closest('[data-i]');
-  if (b) { sel = +b.dataset.i; render(); }
-};
-$('delBtn').onclick = () => {
-  let i = 3;
-  while (i > 0 && !draft[i]) i--;
-  draft[i] = ''; sel = i; render();
+  if (b) { draft[+b.dataset.i] = ''; render(); }
 };
 
 function endFill(title, bad, text, code) {
@@ -124,7 +178,7 @@ function finish() {
   endFill('Partie terminée', S.scores[a] < S.scores[b], `${nm(a)} ${S.scores[a]} – ${S.scores[b]} ${nm(b)}`);
 }
 function restart() {
-  S = fresh(); draft = ['', '', '', '']; sel = 0; endOpen = false; persist();
+  S = fresh(); draft = ['', '', '', '']; endOpen = false; persist();
   open('endOverlay', false); render();
 }
 async function quit() {
@@ -144,6 +198,7 @@ $('resumeBtn').onclick = () => open('pauseOverlay', false);
 $('restartBtn').onclick = () => { open('pauseOverlay', false); restart(); };
 $('menuBtn').onclick = $('endQuitBtn').onclick = quit;
 $('endNewBtn').onclick = restart;
+$('roundOkBtn').onclick = () => open('roundOverlay', false);
 
 function initSolo() {
   const sv = St.load();

@@ -1,8 +1,10 @@
-const CACHE_NAME = "mini-games-cache-v1.78.2026-12-02.10";
+const CACHE_NAME = "mini-games-cache-v1.79.2026-12-03.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
-const FORCE_UPDATE_GAMES = [];
+const FORCE_UPDATE_GAMES = [
+    'all'
+];
 
 const ASSETS_TO_CACHE = [
     '',
@@ -144,6 +146,8 @@ const ASSETS_TO_CACHE = [
     'assets/logos/overrun.webp',
     'assets/logos/forge-clicker.webp',
     'assets/logos/viper.webp',
+    'assets/logos/color-cipher.webp',
+    'assets/logos/bowling.webp',
 
     // About
     'about/about.html',
@@ -776,7 +780,7 @@ const ASSETS_TO_CACHE = [
     'games/netwalk/js/core/records.js',
     'games/netwalk/js/core/rules.js',
 
-    // Game: Minigolf
+    // Game: Minigolf 3D
     'games/minigolf/index.html',
     'games/minigolf/game.html',
     'games/minigolf/css/menu.css',
@@ -914,6 +918,30 @@ const ASSETS_TO_CACHE = [
     'games/viper/js/game.js',
     'games/viper/js/core/ai.js',
     'games/viper/js/core/render.js',
+
+    // Game: Color Cipher
+    'games/color-cipher/index.html',
+    'games/color-cipher/game.html',
+    'games/color-cipher/css/menu.css',
+    'games/color-cipher/css/game.css',
+    'games/color-cipher/js/menu.js',
+    'games/color-cipher/js/game.js',
+    'games/color-cipher/js/net.js',
+
+    // Game: Bolwing 3D
+    'games/bowling/index.html',
+    'games/bowling/game.html',
+    'games/bowling/css/menu.css',
+    'games/bowling/css/game.css',
+    'games/bowling/js/menu.js',
+    'games/bowling/js/game.js',
+    'games/bowling/js/net.js',
+    'games/bowling/js/versus.js',
+    'games/bowling/js/core/ai.js',
+    'games/bowling/js/core/career.js',
+    'games/bowling/js/core/maps.js',
+    'games/bowling/js/core/physics.js',
+    'games/bowling/js/core/render.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

@@ -1,7 +1,16 @@
 {
-    "currentVersion": "1.78.2026-12-02",
-    "lastUpdate": "2026-12-02",
+    "currentVersion": "1.79.2026-12-03",
+    "lastUpdate": "2026-12-03",
     "history": [
+        {
+            "version": "1.79.2026-12-03",
+            "date": "2026-12-03",
+            "changes": [
+                "Ajout du jeu Bowling 3D (2 maps)",
+                "Ajout du jeu Color Cipher",
+                "Overrun : clic depuis n'importe où dans la zone pour attaquer"
+            ]
+        },
         {
             "version": "1.78.2026-12-02",
             "date": "2026-12-02",

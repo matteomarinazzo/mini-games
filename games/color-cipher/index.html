@@ -3,40 +3,40 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Find the Code – devine les quatre couleurs | Mini‑Games</title>
+    <title>Color Cipher – devine les quatre couleurs | Mini‑Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#04122a">
 
     <meta name="description"
-        content="Find the Code : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
+        content="Color Cipher : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
 
-    <link rel="canonical" href="https://mini-games.ch/games/find-the-code/" />
+    <link rel="canonical" href="https://mini-games.ch/games/color-cipher/" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Find the Code – devine les quatre couleurs | Mini‑Games">
+    <meta property="og:title" content="Color Cipher – devine les quatre couleurs | Mini‑Games">
     <meta property="og:description"
-        content="Find the Code : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
+        content="Color Cipher : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mini-games.ch/games/find-the-code/">
-    <meta property="og:image" content="https://mini-games.ch/games/find-the-code/og.webp">
+    <meta property="og:url" content="https://mini-games.ch/games/color-cipher/">
+    <meta property="og:image" content="https://mini-games.ch/games/color-cipher/og.webp">
     <meta property="og:site_name" content="Mini-Games">
     <meta property="og:locale" content="fr_CH">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Find the Code – devine les quatre couleurs | Mini‑Games">
+    <meta name="twitter:title" content="Color Cipher – devine les quatre couleurs | Mini‑Games">
     <meta name="twitter:description"
-        content="Find the Code : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
-    <meta name="twitter:image" content="https://mini-games.ch/games/find-the-code/og.webp">
+        content="Color Cipher : trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.">
+    <meta name="twitter:image" content="https://mini-games.ch/games/color-cipher/og.webp">
 
     <!-- Schema.org -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "VideoGame",
-      "name": "Find the Code",
-      "url": "https://mini-games.ch/games/find-the-code/",
+      "name": "Color Cipher",
+      "url": "https://mini-games.ch/games/color-cipher/",
       "description": "Trouve le code de quatre cases parmi six couleurs en dix essais, seul ou contre un joueur.",
       "applicationCategory": "Game",
       "operatingSystem": "Any",
@@ -88,7 +88,7 @@
         <header class="header animate-up">
             <div class="logo">
                 <span class="logo-icon">🔐</span>
-                <h1>Find the Code</h1>
+                <h1>Color Cipher</h1>
             </div>
             <p class="subtitle">Devine les quatre couleurs.</p>
         </header>
@@ -137,8 +137,6 @@
                 <div class="gs-multi-icon">🏠</div>
                 <h3>Créer une partie</h3>
                 <p>Tu obtiens un code à partager (2 joueurs).</p>
-                <label class="pub-check"><input type="checkbox" id="createPublic"> Room publique (visible par
-                    tous)</label>
                 <button class="btn btn-primary" id="createRoomBtn">Créer la salle</button>
                 <p class="gs-status" id="createStatus"></p>
             </div>
@@ -162,7 +160,7 @@
 
                 <h3>Rejoindre avec un code</h3>
                 <div class="gs-join-row">
-                    <input type="text" id="roomCodeInput" placeholder="Code" maxlength="4" class="gs-room-input"
+                    <input type="text" id="roomCodeInput" placeholder="Code" maxlength="6" class="gs-room-input"
                         autocomplete="off" autocapitalize="characters" />
                     <button class="btn btn-secondary" id="joinRoomBtn">Rejoindre</button>
                 </div>
@@ -177,8 +175,10 @@
             <div class="gs-room-code-display">
                 <span class="gs-room-label">Code de la salle</span>
                 <div class="gs-room-code" id="displayRoomCode">—</div>
-                <button class="btn btn-outline gs-copy-btn" id="copyCodeBtn">📋 Copier</button>
+                <button class="btn btn-outline gs-copy-btn" id="copyCodeBtn">Copier</button>
             </div>
+            <label class="pub-check" id="waitPublicWrap" hidden><input type="checkbox" id="waitPublic"> Room publique
+                (visible par tous)</label>
             <div class="gs-waiting-players" id="waitingPlayers"></div>
             <p class="gs-waiting-hint" id="waitingHint">2 joueurs.</p>
             <p class="gs-status" id="waitingStatus"></p>
@@ -189,7 +189,6 @@
 
     <script type="module" src="js/menu.js"></script>
     <script type="module" src="../../js/countPlayedTime.js"></script>
-    <script type="module" src="../../js/core/audioControls.js"></script>
 </body>
 
 </html>

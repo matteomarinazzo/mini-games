@@ -740,6 +740,23 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "bowling": {
+      "path": "./games/bowling/index.html",
+      "name": "Bowling",
+      "emoji": "🎳",
+      "description": "Bowling en 3D : dix frames, strikes et spares. Glisse pour lancer, donne de l'effet à ta boule et vise les 300 points. Seul, contre des IA ou en ligne.",
+      "tags": [
+        "sports",
+        "physics",
+        "precision",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "petanque": {
       "path": "./games/petanque/index.html",
       "name": "Pétanque 3D",
@@ -850,6 +867,23 @@
       ],
       "badge": "strategy",
       "badgeText": "Stratégie",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
+    "color-cipher": {
+      "path": "./games/color-cipher/index.html",
+      "name": "Color Cipher",
+      "emoji": "🔐",
+      "description": "Devine le code de quatre couleurs en dix essais. Seul contre le hasard, ou à deux : chaque manche, l'un pose le code et l'autre le cherche.",
+      "tags": [
+        "logic",
+        "puzzle",
+        "reflexion",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
       "rating": "5.0",
       "stars": "★★★★★"
     },

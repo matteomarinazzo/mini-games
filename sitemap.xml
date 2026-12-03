@@ -633,4 +633,19 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Color Cipher -->
+  <url>
+    <loc>https://mini-games.ch/games/color-cipher/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+<!-- Bowling 3D -->
+  <url>
+    <loc>https://mini-games.ch/games/bolwing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

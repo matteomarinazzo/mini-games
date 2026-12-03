@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Find the Code – devine les quatre couleurs | Mini‑Games</title>
+    <title>Color Cipher – devine les quatre couleurs | Mini‑Games</title>
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#04122a">
 
@@ -68,10 +68,10 @@
             <div class="rows" id="rows"></div>
         </section>
         <section class="panel" id="panel" hidden>
+            <div class="ptitle" id="ptitle"></div>
             <div class="slots" id="slots"></div>
             <div class="pal" id="pal"></div>
             <div class="acts">
-                <button class="btn-sky secondary" id="delBtn">Effacer</button>
                 <button class="btn-sky" id="okBtn" disabled>Valider</button>
             </div>
         </section>
@@ -117,9 +117,21 @@
         </div>
     </div>
 
+    <div class="cq-overlay" id="roundOverlay">
+        <div class="cq-modal end-modal">
+            <div class="gameover-title" id="roundTitle"></div>
+            <div class="end-info" id="roundInfo"></div>
+            <div class="end-code" id="roundCode"></div>
+            <div class="end-info" id="roundScore"></div>
+            <div class="end-info" id="roundNext"></div>
+            <div class="pause-menu">
+                <button class="btn-sky" id="roundOkBtn">Continuer</button>
+            </div>
+        </div>
+    </div>
+
     <script type="module" src="js/game.js"></script>
     <script type="module" src="../../js/countPlayedTime.js"></script>
-    <script type="module" src="../../js/core/audioControls.js"></script>
 </body>
 
 </html>

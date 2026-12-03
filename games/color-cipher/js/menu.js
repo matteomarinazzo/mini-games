@@ -1,10 +1,15 @@
-import * as St from './core/store.js';
+const K = 'color-cipher';
+const St = {
+  load: () => { try { return JSON.parse(localStorage.getItem(K)) || null; } catch { return null; } },
+  save: o => { try { localStorage.setItem(K, JSON.stringify(o)); } catch {} },
+  clear: () => { try { localStorage.removeItem(K); } catch {} },
+};
 
 const $ = id => document.getElementById(id), NAME_KEY = 'mg_player_name', PAGE = 8;
 const tabs = { solo: [$('tabSolo'), $('soloOptions')], multi: [$('tabMulti'), $('multiOptions')] };
 const subs = { create: [$('subCreate'), $('createSection')], join: [$('subJoin'), $('joinSection')] };
 const nameIn = $('playerNameInput');
-let Net = null, tab = 'solo', cur = null, room = null, unsub = null, hb = null, stopPub = null, busy = false, going = false, pubs = [], page = 0;
+let Net = null, tab = 'solo', cur = null, room = null, unsub = null, hb = null, stopPub = null, busy = false, going = false, pubs = [], page = 0, lastN = -1;
 
 async function net() {
   Net = Net || await import('./net.js');
@@ -34,7 +39,7 @@ function getName() {
   try { localStorage.setItem(NAME_KEY, n); } catch {}
   return n;
 }
-$('roomCodeInput').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 4); };
+$('roomCodeInput').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 6); };
 
 async function watchPub() {
   if (stopPub) return;
@@ -77,14 +82,14 @@ $('createRoomBtn').onclick = async () => {
   try {
     const N = await net();
     if (!N) { st.textContent = 'Multijoueur indisponible hors ligne.'; return; }
-    const c = await N.create(nm, $('createPublic').checked);
+    const c = await N.create(nm, false);
     st.textContent = ''; enter(c);
   } catch { st.textContent = 'Création impossible.'; } finally { busy = false; }
 };
 async function joinRoom(code, st) {
   if (busy) return;
   const nm = getName(); if (!nm) return;
-  if (code.length !== 4) { st.textContent = 'Code invalide.'; return; }
+  if (code.length !== 6) { st.textContent = 'Code invalide.'; return; }
   busy = true; st.textContent = 'Recherche…';
   try {
     const N = await net();
@@ -99,12 +104,19 @@ $('joinRoomBtn').onclick = handleJoin;
 $('roomCodeInput').onkeydown = e => { if (e.key === 'Enter') handleJoin(); };
 
 function enter(code) {
-  cur = code; room = null; going = false;
+  cur = code; room = null; going = false; lastN = -1;
   St.save({ mode: 'multi', roomId: code, playerId: Net.F.uid });
   if (unsub) unsub();
   unsub = Net.watch(code, d => onRoom(code, d));
   clearInterval(hb);
-  hb = setInterval(() => { if (room?.players?.[Net.F.uid]) Net.beat(cur, room); }, 15000);
+  hb = setInterval(() => { if (room?.players?.[Net.F.uid]) { Net.beat(cur, room); pushPub(true); } }, 15000);
+}
+function pushPub(force) {
+  if (!cur || !room || room.status !== 'lobby' || Net.hostOf(room) !== Net.F.uid) return;
+  const n = Object.keys(room.players).length;
+  if (!force && n === lastN) return;
+  lastN = n;
+  Net.setPublic(cur, room.public && n < 2 ? { host: room.players[Net.F.uid]?.name || 'Joueur' } : null);
 }
 function cleanup() { if (unsub) unsub(); unsub = null; clearInterval(hb); }
 function closeWait(msg) {
@@ -123,13 +135,15 @@ function onRoom(code, d) {
   if (!d || !d.players?.[Net.F.uid]) { closeWait(d ? 'Tu as quitté la room.' : 'La room a été fermée.'); return; }
   room = d;
   if (d.status !== 'lobby') { go(code); return; }
-  showWait();
+  showWait(); pushPub();
 }
 
 function showWait() {
   const d = room, ps = Object.values(d.players), host = Net.hostOf(d) === Net.F.uid;
   $('waitingOverlay').style.display = 'flex';
   $('displayRoomCode').textContent = cur;
+  $('waitPublicWrap').hidden = !host;
+  if (host) $('waitPublic').checked = !!d.public;
   $('waitingPlayers').replaceChildren(...ps.map(p => {
     const c = document.createElement('div');
     c.className = 'gs-player-chip' + (p.id === Net.F.uid ? ' me' : '') + (p.id === Net.hostOf(d) ? ' leader' : '');
@@ -140,6 +154,12 @@ function showWait() {
   $('waitingHint').textContent = !host ? 'L’hôte lance la partie.' : ps.length < 2 ? 'Attends un autre joueur.' : 'Tu peux lancer la partie.';
 }
 
+$('waitPublic').onchange = async () => {
+  if (!cur || !room || Net.hostOf(room) !== Net.F.uid) return;
+  room.public = $('waitPublic').checked;
+  pushPub(true);
+  try { await Net.setOpen(cur, room.public); } catch {}
+};
 $('startBtn').onclick = async () => {
   if (busy || !cur || !room) return;
   busy = true;
@@ -154,7 +174,7 @@ $('leaveRoomBtn').onclick = async () => {
 $('copyCodeBtn').onclick = async () => {
   const b = $('copyCodeBtn');
   try { await navigator.clipboard.writeText(cur || ''); b.textContent = 'Copié !'; } catch { b.textContent = 'Copie impossible'; }
-  setTimeout(() => { b.textContent = '📋 Copier'; }, 2000);
+  setTimeout(() => { b.textContent = 'Copier'; }, 2000);
 };
 
 (async function restore() {

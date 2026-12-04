@@ -791,6 +791,22 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "chess": {
+      "path": "./games/chess/index.html",
+      "name": "Échecs",
+      "emoji": "♟️",
+      "description": "Échecs à 2, 3 ou 4 joueurs : classique, hexagone, quatre mains et double échecs. Seul contre vingt profils ou en ligne jusqu'à 4 joueurs.",
+      "tags": [
+        "strategy",
+        "reflexion",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "strategy",
+      "badgeText": "Stratégie",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "draw-guess": {
       "path": "./games/draw-guess/index.html",
       "name": "Draw and Guess",

@@ -412,6 +412,10 @@
             "bowling": {
                 "name": "Bowling",
                 "description": "3D bowling: ten frames, strikes and spares. Swipe to throw, add spin to your ball and go for a perfect 300. Solo, against AI or online."
+            },
+            "chess": {
+                "name": "Chess",
+                "description": "Chess for 2, 3 or 4 players: classic, three-player hexagon, four-hands and double chess. Play solo against twenty profiles or online with up to 4 players."
             }
         },
         "badges": {

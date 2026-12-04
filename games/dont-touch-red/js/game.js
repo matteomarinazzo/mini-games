@@ -115,7 +115,7 @@ function reset() {
     $('info').textContent = MULTI ? '' : (isT ? 'Touche pour jouer' : 'Clique pour jouer');
 }
 
-const inZ = z => Math.abs(P.x - z.x) <= z.h && Math.abs(P.z - z.z) <= zh2(z);
+const inZ = z => Math.abs(P.x - z.x) <= z.h && Math.abs(P.z - z.z) <= zh2(z), onZ = z => P.y === 0 && inZ(z);
 function inQ(q, x, z) {
     let s = 0;
     for (let i = 0; i < 4; i++) {
@@ -216,9 +216,9 @@ function update(dt) {
     if (P.y <= 0) { P.y = 0; P.vy = 0; }
     if (MULTI) {
         sc = mZone.k;
-        if (tm <= 0 && !inZ(B)) return die('Temps écoulé');
+        if (tm <= 0 && !onZ(B)) return die('Temps écoulé');
     } else {
-        if (inZ(B)) { sc++;[A, B] = zn(me, sc); ensureWalls(sc, A, B); tm = BASE_TM; if (sc >= 5) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'dont-touch-red', score: sc })).catch(() => {}); }
+        if (onZ(B)) { sc++;[A, B] = zn(me, sc); ensureWalls(sc, A, B); tm = BASE_TM; if (sc >= 5) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'dont-touch-red', score: sc })).catch(() => {}); }
         else if (tm <= 0) return die('Temps écoulé');
     }
     if (!inZ(A) && !inZ(B) && P.y < .5 && hz.some(h => quadsC(h).some(q => inQ(q, P.x, P.z)))) die('Touché par le rouge');
@@ -328,11 +328,11 @@ function tickMulti(dt) {
     if (alive && performance.now() - lastSend > 50) {
         lastSend = performance.now();
         const q = x => Math.round(x * 100) / 100;
-        updMe({ ps: [q(P.x), q(P.y), q(P.z), q(yaw), q(ms), q(fw), q(sv), sc, q(tm), ++pk, Math.round(N.serverNow()), q(pvx), q(pvz), q(P.vy), atkSeq, atkTgt, q(adx), q(adz), mZone && inZ(mZone.b) ? 1 : 0, mZone ? mZone.k : 0] });
+        updMe({ ps: [q(P.x), q(P.y), q(P.z), q(yaw), q(ms), q(fw), q(sv), sc, q(tm), ++pk, Math.round(N.serverNow()), q(pvx), q(pvz), q(P.vy), atkSeq, atkTgt, q(adx), q(adz), mZone && onZ(mZone.b) ? 1 : 0, mZone ? mZone.k : 0] });
     }
     if (started && !ended && mZone && room && room.leaderId === N.F.uid && advK !== mZone.k) {
         const aliveIds = seats.map((_, i) => i).filter(i => dd[i] === null);
-        const onB = i => { if (i === me) return inZ(mZone.b); const v = rem[i] && rem[i].s; return !!v && v.length >= 20 && v[18] === 1 && v[19] === mZone.k && N.serverNow() - v[10] < 1500; };
+        const onB = i => { if (i === me) return onZ(mZone.b); const v = rem[i] && rem[i].s; return !!v && v.length >= 20 && v[18] === 1 && v[19] === mZone.k && N.serverNow() - v[10] < 1500; };
         if (aliveIds.length > 1 && aliveIds.every(onB)) {
             advK = mZone.k;
             const nextK = mZone.k + 1, nextA = mZone.b, nextB = rz(size(nextK), nextA, Math.random);

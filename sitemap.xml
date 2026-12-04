@@ -641,10 +641,18 @@
     <priority>0.8</priority>
   </url>
 
-<!-- Bowling 3D -->
+  <!-- Bowling 3D -->
   <url>
-    <loc>https://mini-games.ch/games/bolwing/</loc>
+    <loc>https://mini-games.ch/games/bowling/</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Chess -->
+  <url>
+    <loc>https://mini-games.ch/games/chess/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

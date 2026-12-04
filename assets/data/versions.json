@@ -1,7 +1,15 @@
 {
-    "currentVersion": "1.79.2026-12-03",
-    "lastUpdate": "2026-12-03",
+    "currentVersion": "1.80.2026-12-04",
+    "lastUpdate": "2026-12-043",
     "history": [
+        {
+            "version": "1.80.2026-12-04",
+            "date": "2026-12-04",
+            "changes": [
+                "Ajout du jeu Echecs en V1 (premiers modes)",
+                "Don't touch Red : Il faut absolument toucher le vert pour valider"
+            ]
+        },
         {
             "version": "1.79.2026-12-03",
             "date": "2026-12-03",

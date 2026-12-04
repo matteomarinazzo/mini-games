@@ -411,6 +411,10 @@
             "bowling": {
                 "name": "Bowling",
                 "description": "Bowling en 3D : dix frames, strikes et spares. Glisse pour lancer, donne de l'effet à ta boule et vise les 300 points. Seul, contre des IA ou en ligne."
+            },
+            "chess": {
+                "name": "Échecs",
+                "description": "Échecs à 2, 3 ou 4 joueurs : classique, hexagone, quatre mains et double échecs. Seul contre vingt profils ou en ligne jusqu'à 4 joueurs."
             }
         },
         "badges": {

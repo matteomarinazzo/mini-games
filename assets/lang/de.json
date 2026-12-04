@@ -412,6 +412,10 @@
             "bowling": {
                 "name": "Bowling",
                 "description": "Bowling in 3D: zehn Frames, Strikes und Spares. Wisch zum Werfen, gib der Kugel Drall und jag die 300 Punkte. Allein, gegen KI oder online."
+            },
+            "chess": {
+                "name": "Schach",
+                "description": "Schach für 2, 3 oder 4 Spieler: klassisch, Dreier-Hexagon, Vierhändig und Doppelschach. Allein gegen zwanzig Profile oder online mit bis zu 4 Spielern."
             }
         },
         "badges": {

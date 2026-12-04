@@ -4,6 +4,7 @@ import { PROFILES } from './core/profiles.js';
 import { layout, PATHS } from './core/board.js';
 import * as Ch from './core/chess.js';
 import { chooseMove } from './core/ai.js';
+import { GUIDE } from './core/guide.js';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), NS = 'http://www.w3.org/2000/svg';
 let Net = null, code = '', room = null, gone = false, ready = false, sig = '', last = null;
@@ -18,6 +19,18 @@ const info = t => { $('info').textContent = t; };
 const home = () => { location.replace('index.html'); };
 const profName = x => first(PROFILES.find(p => 'ai:' + p.id === x)?.name);
 const fp = g => g.mv + '|' + g.turn + '|' + g.over + '|' + g.out.map(Number).join('') + '|' + g.b.map(p => (p ? p.t + p.s + p.o + (p.m ? 1 : 0) : '-')).join(',');
+
+function guide(show) {
+  const t = C && GUIDE[C.m.id];
+  if (!t) { open('rulesOverlay', false); return; }
+  $('rulesBody').replaceChildren(...t.flatMap(([h, p]) => {
+    const a = document.createElement('h3'), b = document.createElement('p');
+    a.textContent = h;
+    b.textContent = p;
+    return [a, b];
+  }));
+  if (show) open('rulesOverlay');
+}
 
 function shut() {
   pend = null;
@@ -66,6 +79,7 @@ function build(m, names, me) {
     e.append(d, b);
     return e;
   }));
+  if ($('rulesOverlay').classList.contains('open')) guide(false);
 }
 
 const place = (p, x, y, z, c) => `translate(${x} ${y}) scale(${((L.pieceSize || (L.variableSize && c ? c.s : L.size)) / 40) * z}) translate(-20 -18)`;
@@ -344,8 +358,9 @@ function out(msg) {
   setTimeout(() => { location.href = 'index.html'; }, 1500);
 }
 $('backBtn').onclick = () => { if (pend) { cancel(); return; } if (!multi() || confirm('Quitter la partie ?')) quit(); };
-$('rulesBtn').onclick = () => open('rulesOverlay');
+$('rulesBtn').onclick = () => guide(true);
 $('rulesClose').onclick = () => open('rulesOverlay', false);
+$('rulesOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) open('rulesOverlay', false); });
 $('pauseBtn').onclick = () => { $('restartBtn').hidden = multi(); open('pauseOverlay'); };
 $('resumeBtn').onclick = () => open('pauseOverlay', false);
 function again() {

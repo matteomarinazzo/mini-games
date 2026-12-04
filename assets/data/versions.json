@@ -7,6 +7,7 @@
             "date": "2026-12-04",
             "changes": [
                 "Ajout du jeu Echecs en V1 (premiers modes)",
+                "Echecs : Livret de règles dynamique en focntion du mode de jeu",
                 "Don't touch Red : Il faut absolument toucher le vert pour valider"
             ]
         },

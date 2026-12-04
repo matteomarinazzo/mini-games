@@ -73,20 +73,9 @@
 
     <div class="cq-overlay" id="rulesOverlay">
         <div class="cq-modal">
-            <button class="cq-modal-close" id="rulesClose" aria-label="Fermer">✕</button>
             <h2>Règles</h2>
-            <ul>
-                <li><strong>Classique</strong> : deux joueurs, échiquier, blanc puis noir.</li>
-                <li><strong>À trois</strong> : hexagone. Ordre : blanc, noir, rouge. Le premier mat annexe l'armée du
-                    joueur maté, puis la finale se joue à deux.</li>
-                <li><strong>Quatre mains</strong> : croix, équipes face à face. Jaune avec rouge, contre vert avec bleu.
-                    Ordre : jaune, vert, rouge, bleu.</li>
-                <li><strong>Quatre mains II</strong> : même croix, coéquipiers côte à côte. Jaune avec rouge, contre
-                    vert avec bleu. Ordre : jaune, vert, rouge, bleu.</li>
-                <li><strong>Double échecs</strong> : deux échiquiers reliés, huit rangs sur seize files. Jaune avec
-                    rouge en bas, vert avec bleu en haut. Ordre : jaune, vert, rouge, bleu.</li>
-                <li>Cette version montre seulement la position de départ.</li>
-            </ul>
+            <div class="rl" id="rulesBody"></div>
+            <button type="button" class="btn-sky secondary rl-close" id="rulesClose">Fermer</button>
         </div>
     </div>
 

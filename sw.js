@@ -1,9 +1,8 @@
-const CACHE_NAME = "mini-games-cache-v1.80.2026-12-04.5";
+const CACHE_NAME = "mini-games-cache-v1.81.2026-12-05.2";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
 const FORCE_UPDATE_GAMES = [
-    'all'
 ];
 
 const ASSETS_TO_CACHE = [
@@ -149,6 +148,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/color-cipher.webp',
     'assets/logos/bowling.webp',
     'assets/logos/chess.webp',
+    'assets/logos/poker.webp',
 
     // About
     'about/about.html',
@@ -959,6 +959,19 @@ const ASSETS_TO_CACHE = [
     'games/chess/js/core/profiles.js',
     'games/chess/js/core/rules.js',
     'games/chess/js/core/store.js',
+
+    // Game: Poker
+    'games/poker/index.html',
+    'games/poker/game.html',
+    'games/poker/css/menu.css',
+    'games/poker/css/game.css',
+    'games/poker/js/menu.js',
+    'games/poker/js/game.js',
+    'games/poker/js/net.js',
+    'games/poker/js/core/ai.js',
+    'games/poker/js/core/blackjack.js',
+    'games/poker/js/core/holdem.js',
+    'games/poker/js/core/tutorial.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

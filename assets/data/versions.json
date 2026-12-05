@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.80.2026-12-04",
-    "lastUpdate": "2026-12-043",
+    "currentVersion": "1.81.2026-12-05",
+    "lastUpdate": "2026-12-05",
     "history": [
+        {
+            "version": "1.81.2026-12-05",
+            "date": "2026-12-05",
+            "changes": [
+                "Ajout du jeu Poker (Holdem et BlackJack"
+            ]
+        },
         {
             "version": "1.80.2026-12-04",
             "date": "2026-12-04",

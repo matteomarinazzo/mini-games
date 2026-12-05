@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Poker – Table | Replay Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#04122a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="studio-body in-table">
+    <div class="tv" id="tableView" data-felt="classic">
+        <div class="tv-hud">
+            <div class="tv-hud-l">
+                <button type="button" class="tv-ib" id="tvBack" aria-label="Retour au menu" title="Retour au menu"><svg
+                        width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg></button>
+                <button type="button" class="tv-ib" id="tvRules" aria-label="Règles" title="Règles"><svg width="20"
+                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg></button>
+            </div>
+            <div class="tv-hud-c">
+                <div class="tv-msg" id="tvMsg" hidden></div>
+                <div class="tv-kpi" id="kpiPot"><span class="tv-lab">Pot</span><span class="tv-val"><b
+                            id="hudPot">0</b><small id="hudPotUnit">jeton</small></span></div>
+                <div class="tv-kpi"><span class="tv-lab">Ton tas</span><span class="tv-val"><b id="hudStack">0</b><small
+                            id="hudStackUnit">jeton</small></span></div>
+            </div>
+            <div class="tv-hud-r">
+                <button type="button" class="tv-ib" id="tvPause" aria-label="Pause" title="Pause"><svg width="20"
+                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="4" width="4" height="16" />
+                        <rect x="14" y="4" width="4" height="16" />
+                    </svg></button>
+            </div>
+        </div>
+
+        <div class="tv-stage" id="tvStage">
+            <div class="tv-table"></div>
+            <div class="tv-center">
+                <div class="tv-pot" id="tvPot"></div>
+                <div class="tv-board" id="tvBoard"></div>
+            </div>
+            <div class="tv-seats" id="tvSeats"></div>
+        </div>
+
+        <div class="tv-actions" id="tvActions">
+            <div class="tv-raise" id="tvRaise" hidden>
+                <div class="tv-rrow">
+                    <button type="button" class="btn btn-outline tv-step" id="rMinus" aria-label="Moins">−</button>
+                    <input type="range" id="rSlider" min="0" max="0" step="1" value="0" aria-label="Montant" />
+                    <button type="button" class="btn btn-outline tv-step" id="rPlus" aria-label="Plus">+</button>
+                    <span class="tv-rval" id="rVal">0</span>
+                </div>
+                <div class="tv-rrow">
+                    <button type="button" class="btn btn-outline" id="rMin">Min</button>
+                    <button type="button" class="btn btn-outline" id="rPot">Pot</button>
+                    <button type="button" class="btn btn-outline" id="rAll">Tapis</button>
+                    <button type="button" class="btn btn-outline" id="rCancel">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="rOk">Confirmer</button>
+                </div>
+            </div>
+            <div class="tv-info">
+                <span class="tv-st1" id="tvSt1"></span>
+                <span class="tv-st2" id="tvSt2"></span>
+                <span class="tv-bar" id="tvBarWrap" hidden><i id="tvBar"></i></span>
+            </div>
+            <div class="tv-btns" id="tvBtns">
+                <button type="button" class="btn btn-primary" id="bjHit" hidden>Carte</button>
+                <button type="button" class="btn btn-secondary" id="bjStand" hidden>Rester</button>
+                <button type="button" class="btn btn-outline" id="bjDouble" hidden>Doubler</button>
+                <button type="button" class="btn btn-outline" id="bjSplit" hidden>Séparer</button>
+                <button type="button" class="btn btn-primary" id="bjIns" hidden>Assurance</button>
+                <button type="button" class="btn btn-outline" id="bjRefuse" hidden>Refuser</button>
+                <button type="button" class="btn btn-primary" id="bjOpen" hidden>Ouvrir les mises</button>
+                <button type="button" class="btn btn-primary" id="bjDeal" hidden>Distribuer</button>
+                <button type="button" class="btn tv-fold" id="btnFold" hidden>Se coucher</button>
+                <button type="button" class="btn btn-secondary" id="btnCheck" hidden>Parole</button>
+                <button type="button" class="btn btn-primary" id="btnRaise" hidden>Miser</button>
+                <button type="button" class="btn tv-all" id="btnAll" hidden>Tapis</button>
+                <button type="button" class="btn btn-primary" id="btnNext" hidden>Main suivante</button>
+                <button type="button" class="btn btn-primary" id="btnSit" hidden>S’asseoir</button>
+            </div>
+        </div>
+
+        <div class="tv-ov" id="tvPauseOv" hidden>
+            <div class="tv-modal">
+                <h2>Pause</h2>
+                <div class="tv-mbtns">
+                    <button type="button" class="btn btn-primary" id="pauseResume">Reprendre</button>
+                    <button type="button" class="btn btn-outline" id="pauseMenu">Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tv-ov" id="tvRulesOv" hidden>
+            <div class="tv-modal tv-rules">
+                <button type="button" class="tv-x" id="tvRulesClose" aria-label="Fermer"><svg width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="5" y1="5" x2="19" y2="19" />
+                        <line x1="19" y1="5" x2="5" y2="19" />
+                    </svg></button>
+                <h2>Règles</h2>
+                <section>
+                    <h3>Plateau</h3>
+                    <ul>
+                        <li id="ruPlayers">Tu joues contre 1 à 9 robots. Chaque siège reçoit le même tas de départ.</li>
+                        <li>52 cartes. Chacun reçoit 2 cartes privées, puis 5 cartes communes sont posées.</li>
+                        <li>Le bouton D avance d'un siège dans le sens horaire à chaque main.</li>
+                        <li>La petite blinde est à gauche du bouton, la grosse blinde au siège suivant. À deux, le
+                            bouton poste la petite blinde.</li>
+                        <li>Un tas plus petit qu'une blinde la poste en tapis.</li>
+                        <li>À 0 jeton, le siège est éliminé. Pas de rachat.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Tours</h3>
+                    <ul>
+                        <li>Avant le flop, le premier à parler est à gauche de la grosse blinde. À deux, c'est le
+                            bouton.</li>
+                        <li>Après, le premier joueur encore actif à gauche du bouton parle. À deux, le bouton parle en
+                            dernier.</li>
+                        <li>Une carte est brûlée avant le flop (3 cartes), le turn et la river (1 carte chacun).</li>
+                        <li id="ruShow">Si tous se couchent sauf un, il gagne. En fin de main, toutes les cartes sont
+                            montrées.</li>
+                        <li id="ruNext">La main suivante démarre sur ton clic tant qu'au moins 2 sièges ont des jetons.
+                        </li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Actions</h3>
+                    <ul>
+                        <li>No-limit : tu peux miser jusqu'à tout ton tas.</li>
+                        <li><strong>Se coucher</strong>, <strong>Parole</strong> (s'il n'y a rien à suivre),
+                            <strong>Suivre</strong>, <strong>Miser</strong> ou <strong>Relancer</strong>,
+                            <strong>Tapis</strong>.
+                        </li>
+                        <li>Mise minimale après le flop : la grosse blinde. Relance minimale : le montant de la dernière
+                            relance complète.</li>
+                        <li>Un tapis plus petit que la relance minimale ne rouvre pas la parole.</li>
+                        <li>Tu as 30 secondes. Sinon : parole si elle est légale, sinon tu te couches.</li>
+                        <li>Pots secondaires : seul celui qui a misé dans un pot peut le gagner. Un joueur couché ne
+                            gagne rien.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>Mains</h3>
+                    <ul>
+                        <li>Meilleure main de 5 cartes parmi 7. 0, 1 ou 2 cartes privées peuvent servir.</li>
+                        <li>Du plus fort au plus faible : quinte flush, carré, full, couleur, suite, brelan, double
+                            paire, paire, carte haute.</li>
+                        <li>Les couleurs sont égales. L'as ferme 10-J-Q-K-A et ouvre A-2-3-4-5. Il ne relie pas le roi
+                            au 2.</li>
+                        <li>Égalité parfaite sur les 5 cartes : le pot est partagé. Le jeton indivisible va au gagnant
+                            le plus proche à gauche du bouton.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <div class="tv-ov tv-top" id="tvQuitOv" hidden>
+            <div class="tv-modal">
+                <h2>Quitter ?</h2>
+                <p id="quitMsg">La main s'arrête. Les jetons de plaisir disparaissent. Rien n'est crédité.</p>
+                <div class="tv-mbtns tv-row">
+                    <button type="button" class="btn btn-outline" id="quitNo">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="quitYes">Quitter</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tut" id="tvTut" hidden>
+            <div class="tut-ring" id="tutRing"></div>
+            <svg class="tut-tail" id="tutTail" aria-hidden="true">
+                <polygon id="tutPoly" />
+            </svg>
+            <div class="tut-bubble" id="tutBubble" role="dialog" aria-live="polite">
+                <p class="tut-text" id="tutText"></p>
+                <div class="tut-foot">
+                    <span class="tut-count" id="tutCount"></span>
+                    <button type="button" class="tut-skip" id="tutSkip">Passer</button>
+                    <button type="button" class="btn btn-primary tut-next" id="tutNext">Continuer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

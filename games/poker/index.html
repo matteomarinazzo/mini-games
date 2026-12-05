@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Poker – Texas Hold'em et Blackjack | Replay Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#04122a">
+
+    <meta name="description"
+        content="Poker : Texas Hold'em et Blackjack, contre l'IA ou en ligne avec un code de salle.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/poker/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Poker – Texas Hold'em et Blackjack | Replay Games">
+    <meta property="og:description"
+        content="Poker : Texas Hold'em et Blackjack, contre l'IA ou en ligne avec un code de salle.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/poker/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/poker.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Poker – Texas Hold'em et Blackjack | Replay Games">
+    <meta name="twitter:description"
+        content="Poker : Texas Hold'em et Blackjack, contre l'IA ou en ligne avec un code de salle.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/poker.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Poker",
+      "url": "https://mini-games.ch/games/poker/",
+      "description": "Texas Hold'em et Blackjack, contre l'IA ou en ligne avec un code de salle.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Card", "Strategy"],
+      "inLanguage": "fr",
+      "playMode": ["MultiPlayer", "SinglePlayer"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Replay Games",
+        "url": "https://mini-games.ch"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="studio-body menu-body">
+    <a href="../../index.html" class="home-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Accueil</span>
+    </a>
+    <div class="bg-animation">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
+
+    <div class="container main-menu gs-menu" id="mainMenu">
+        <header class="header animate-up">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg width="44" height="44" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M24 4C24 4 8 16 8 28C8 34 12.5 38 17.5 38C20 38 22 37 23 35.5C22.8 40 21 43 17 44L31 44C27 43 25.2 40 25 35.5C26 37 28 38 30.5 38C35.5 38 40 34 40 28C40 16 24 4 24 4Z" />
+                    </svg>
+                </span>
+                <h1>Poker</h1>
+            </div>
+            <p class="subtitle">Choisis ta table.</p>
+        </header>
+
+        <section class="acct-bar animate-up">
+            <div class="acct-balance">
+                <span class="acct-label">Solde</span>
+                <span class="acct-value" id="balanceMenu">0</span>
+                <span class="acct-unit" id="unitMenu">jetons</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="shopBtn">Boutique</button>
+        </section>
+
+        <section class="gs-tabs animate-up">
+            <button class="gs-tab active" id="tabSolo"><span>Jouer contre l'IA</span></button>
+            <button class="gs-tab" id="tabMulti"><span>Jouer en ligne</span>
+                <span class="pub-badge" id="multiPubBadge" hidden>0</span></button>
+        </section>
+
+        <section class="gs-options animate-up-2" id="soloOptions">
+            <div class="modes" id="soloModes">
+                <button type="button" class="mode on" data-mode="holdem" aria-pressed="true"><b>Texas
+                        Hold'em</b><span>Deux
+                        cartes privées, cinq communes, la meilleure main gagne.</span></button>
+                <button type="button" class="mode" data-mode="blackjack"
+                    aria-pressed="false"><b>Blackjack</b><span>Approche
+                        21 sans le dépasser.</span></button>
+            </div>
+            <div class="solo-grp" id="soloHe">
+                <div class="cfg-row">
+                    <div class="cfg-field">
+                        <label class="cfg-label" for="soloOppInput">Adversaires (1 à 9)</label>
+                        <input type="text" id="soloOppInput" class="cfg-input" value="3" inputmode="numeric"
+                            maxlength="1" autocomplete="off" />
+                    </div>
+                    <div class="cfg-field">
+                        <label class="cfg-label" for="soloBuyInput">Prix (jetons)</label>
+                        <input type="text" id="soloBuyInput" class="cfg-input" value="1000" inputmode="numeric"
+                            maxlength="6" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="cfg-field">
+                    <span class="cfg-label">Blindes</span>
+                    <div class="cfg-readout" id="soloBlindValue">5 / 10</div>
+                </div>
+            </div>
+            <div class="solo-grp" id="soloBj" hidden>
+                <div class="cfg-row">
+                    <div class="cfg-field">
+                        <label class="cfg-label" for="soloBjBots">Robots (0 à 6)</label>
+                        <input type="text" id="soloBjBots" class="cfg-input" value="2" inputmode="numeric" maxlength="1"
+                            autocomplete="off" />
+                    </div>
+                    <div class="cfg-field">
+                        <label class="cfg-label" for="soloBjBuy">Prix (jetons)</label>
+                        <input type="text" id="soloBjBuy" class="cfg-input" value="1000" inputmode="numeric"
+                            maxlength="6" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="cfg-field">
+                    <span class="cfg-label">Mise</span>
+                    <div class="cfg-readout" id="soloBjBet">10 à 200</div>
+                </div>
+                <label class="pub-check" for="soloBjTuto"><input type="checkbox" id="soloBjTuto"> Didacticiel</label>
+            </div>
+            <label class="pub-check" id="soloTutoWrap" for="soloTuto"><input type="checkbox" id="soloTuto">
+                Didacticiel</label>
+            <p class="cfg-note">Contre l'IA, les jetons de table n'appartiennent à personne.</p>
+            <button type="button" class="btn btn-primary gs-start-btn" id="soloStartBtn">
+                <span>Jouer</span>
+            </button>
+        </section>
+
+        <section class="gs-options animate-up-2" id="multiOptions" style="display:none">
+            <div class="gs-name-row">
+                <label class="gq-option-label" for="playerNameInput">Votre pseudo</label>
+                <input type="text" id="playerNameInput" placeholder="Entrez votre pseudo..." maxlength="15"
+                    class="gs-name-input" autocomplete="nickname" />
+            </div>
+
+            <div class="gs-subtabs">
+                <button type="button" class="gs-subtab active" id="subCreate">Créer</button>
+                <button type="button" class="gs-subtab" id="subJoin">Rejoindre <span class="pub-badge" id="pubBadge"
+                        hidden>0</span></button>
+            </div>
+
+            <div class="gs-multi-card" id="createSection">
+                <h3>Créer une partie</h3>
+                <p>Tu obtiens un code à partager.</p>
+
+                <div class="cfg-block">
+                    <span class="cfg-label">Jeu</span>
+                    <div class="modes" id="createModes">
+                        <button type="button" class="mode on" data-mode="holdem" aria-pressed="true"><b>Texas
+                                Hold'em</b><span>Deux cartes privées, cinq communes, la meilleure main
+                                gagne.</span></button>
+                        <button type="button" class="mode" data-mode="blackjack"
+                            aria-pressed="false"><b>Blackjack</b><span>Approche 21 sans le
+                                dépasser.</span></button>
+                    </div>
+                </div>
+
+                <div class="cfg-block">
+                    <span class="cfg-label">Jetons</span>
+                    <div class="seg" role="radiogroup" aria-label="Type de jetons">
+                        <button type="button" role="radio" class="on" id="moneyPleasure"
+                            aria-checked="true">Plaisir</button>
+                        <button type="button" role="radio" id="moneyBank" aria-checked="false">Banque</button>
+                    </div>
+                </div>
+
+                <div class="cfg-row">
+                    <div class="cfg-field">
+                        <label class="cfg-label" for="buyInInput">Buy-in (jetons)</label>
+                        <input type="text" id="buyInInput" class="cfg-input" value="1000" inputmode="numeric"
+                            maxlength="6" autocomplete="off" />
+                    </div>
+                    <div class="cfg-field">
+                        <label class="cfg-label" for="maxPlayersInput" id="maxPlayersLabel">Joueurs (2 à 10)</label>
+                        <input type="text" id="maxPlayersInput" class="cfg-input" value="6" inputmode="numeric"
+                            maxlength="2" autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="cfg-row" id="blindRow">
+                    <div class="cfg-field">
+                        <label class="cfg-label" for="smallBlindInput">Petite blinde</label>
+                        <input type="text" id="smallBlindInput" class="cfg-input" value="5" inputmode="numeric"
+                            maxlength="6" autocomplete="off" />
+                    </div>
+                    <div class="cfg-field">
+                        <span class="cfg-label">Grosse blinde</span>
+                        <div class="cfg-readout" id="bigBlindValue">10</div>
+                    </div>
+                </div>
+
+                <p class="cfg-note">En Banque, le buy-in sort du compte quand tu prends un siège, et le tas te revient
+                    quand
+                    tu pars. En Plaisir, les jetons de table n'appartiennent à personne. La room peut être rendue
+                    publique depuis la salle d'attente.</p>
+
+                <button class="btn btn-primary" id="createRoomBtn">Créer la salle</button>
+                <p class="gs-status" id="createStatus"></p>
+            </div>
+
+            <div class="gs-multi-card" id="joinSection" style="display:none">
+                <div class="pub-section">
+                    <div class="pub-header"><span class="pub-label">Rooms publiques</span><span class="pub-count"
+                            id="pubCount">0 en ligne</span></div>
+                    <div class="pub-box">
+                        <div class="pub-list" id="pubList"></div>
+                    </div>
+                    <div class="pub-nav">
+                        <button type="button" class="pub-nav-btn" id="pubPrev" disabled>‹ Précédent</button>
+                        <span class="pub-page" id="pubPage">Page 1 / 1</span>
+                        <button type="button" class="pub-nav-btn" id="pubNext" disabled>Suivant ›</button>
+                    </div>
+                    <p class="gs-status" id="pubStatus"></p>
+                </div>
+
+                <div class="pub-divider"><span>ou avec un code</span></div>
+
+                <h3>Rejoindre avec un code</h3>
+                <div class="gs-join-row">
+                    <input type="text" id="roomCodeInput" placeholder="Code" maxlength="6" class="gs-room-input"
+                        autocomplete="off" autocapitalize="characters" />
+                    <button class="btn btn-secondary" id="joinRoomBtn">Rejoindre</button>
+                </div>
+                <p class="gs-status" id="joinStatus"></p>
+            </div>
+        </section>
+    </div>
+
+    <div class="container main-menu gs-menu" id="shopView" hidden>
+        <header class="header animate-up">
+            <div class="logo">
+                <h1>Boutique</h1>
+            </div>
+            <p class="subtitle">Récompense et tapis.</p>
+        </header>
+
+        <section class="acct-bar animate-up">
+            <div class="acct-balance">
+                <span class="acct-label">Solde</span>
+                <span class="acct-value" id="balanceShop">0</span>
+                <span class="acct-unit" id="unitShop">jetons</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="shopBack">Retour au menu</button>
+        </section>
+
+        <section class="gs-options animate-up-2">
+            <div class="shop-card" id="rewardCard">
+                <h3>Récompense quotidienne</h3>
+                <p class="shop-sub">150 jetons toutes les 24 heures.</p>
+                <button type="button" class="btn btn-primary" id="claimBtn">Récupérer 150 jetons</button>
+                <p class="shop-sub" id="rewardTimer"></p>
+                <div class="ad-box" id="adBox" hidden>
+                    <p class="shop-sub">Double cette récompense : 150 jetons de plus.</p>
+                    <button type="button" class="btn-boost-ad" id="adBtn">Regarder une vidéo (+150 jetons)</button>
+                </div>
+                <p class="shop-sub" id="rewardStatus"></p>
+            </div>
+
+            <div class="shop-card">
+                <h3>Tapis</h3>
+                <div class="felt-list" id="feltList"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="overlay" id="waitingOverlay" style="display:none">
+        <div class="popup gs-waiting-popup">
+            <h2>Salle d'attente</h2>
+            <div class="gs-room-code-display">
+                <span class="gs-room-label">Code de la salle</span>
+                <div class="gs-room-code" id="displayRoomCode">—</div>
+                <button class="btn btn-outline gs-copy-btn" id="copyCodeBtn">Copier</button>
+            </div>
+            <div class="wait-info" id="waitInfo"></div>
+            <label class="pub-check" id="waitPublicWrap" hidden><input type="checkbox" id="waitPublic"> Room publique
+                (visible par tous)</label>
+            <div class="gs-waiting-players" id="waitingPlayers"></div>
+            <p class="gs-waiting-hint" id="waitingHint">Salle d’attente.</p>
+            <p class="gs-status" id="waitingStatus"></p>
+            <button class="btn btn-primary" id="startBtn" hidden>Aller à la table</button>
+            <button class="btn btn-outline gs-leave-btn" id="leaveRoomBtn">Quitter la salle</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

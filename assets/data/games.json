@@ -807,6 +807,22 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "poker": {
+      "path": "./games/poker/index.html",
+      "name": "Poker",
+      "emoji": "♠️",
+      "description": "Texas Hold'em no-limit et Blackjack à la table de ton choix. Seul contre 1 à 9 robots ou en ligne entre amis, avec jetons de plaisir, didacticiel et tapis de jeu au choix.",
+      "tags": [
+        "cards",
+        "strategy",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "strategy",
+      "badgeText": "Stratégie",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "draw-guess": {
       "path": "./games/draw-guess/index.html",
       "name": "Draw and Guess",

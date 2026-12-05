@@ -415,6 +415,10 @@
             "chess": {
                 "name": "Échecs",
                 "description": "Échecs à 2, 3 ou 4 joueurs : classique, hexagone, quatre mains et double échecs. Seul contre vingt profils ou en ligne jusqu'à 4 joueurs."
+            },
+            "poker": {
+                "name": "Poker",
+                "description": "Texas Hold'em no-limit et Blackjack à la table de ton choix. Seul contre 1 à 9 robots ou en ligne entre amis, avec jetons de plaisir, didacticiel et tapis de jeu au choix."
             }
         },
         "badges": {

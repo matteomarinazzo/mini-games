@@ -416,6 +416,10 @@
             "chess": {
                 "name": "Schach",
                 "description": "Schach für 2, 3 oder 4 Spieler: klassisch, Dreier-Hexagon, Vierhändig und Doppelschach. Allein gegen zwanzig Profile oder online mit bis zu 4 Spielern."
+            },
+            "poker": {
+                "name": "Poker",
+                "description": "No-Limit Texas Hold'em und Blackjack am Tisch deiner Wahl. Allein gegen 1 bis 9 Bots oder online mit Freunden, mit Spielchips, Tutorial und wählbarem Tischtuch."
             }
         },
         "badges": {

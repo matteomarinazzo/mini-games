@@ -416,6 +416,10 @@
             "chess": {
                 "name": "Chess",
                 "description": "Chess for 2, 3 or 4 players: classic, three-player hexagon, four-hands and double chess. Play solo against twenty profiles or online with up to 4 players."
+            },
+            "poker": {
+                "name": "Poker",
+                "description": "No-limit Texas Hold'em and Blackjack at the table of your choice. Play solo against 1 to 9 bots or online with friends, with play chips, a tutorial and your choice of table felt."
             }
         },
         "badges": {

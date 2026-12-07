@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.81.2026-12-05.3";
+const CACHE_NAME = "mini-games-cache-v1.82.2026-12-05.2";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -149,6 +149,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/bowling.webp',
     'assets/logos/chess.webp',
     'assets/logos/poker.webp',
+    'assets/logos/flip-or-spill.webp',
 
     // About
     'about/about.html',
@@ -972,6 +973,16 @@ const ASSETS_TO_CACHE = [
     'games/poker/js/core/blackjack.js',
     'games/poker/js/core/holdem.js',
     'games/poker/js/core/tutorial.js',
+
+    // Game: Flip or Spill
+    'games/flip-or-spill/index.html',
+    'games/flip-or-spill/game.html',
+    'games/flip-or-spill/css/menu.css',
+    'games/flip-or-spill/css/game.css',
+    'games/flip-or-spill/js/menu.js',
+    'games/flip-or-spill/js/game.js',
+    'games/flip-or-spill/js/net.js',
+    'games/flip-or-spill/js/data/questions.json',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

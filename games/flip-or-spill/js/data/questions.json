@@ -1,0 +1,1634 @@
+{
+  "categories": [
+    {
+      "id": "gentil",
+      "label": "Chill",
+      "questions": [
+        {
+          "id": "gentil-01",
+          "text": "Qui remarque toujours en premier quand quelqu’un ne va pas bien ?"
+        },
+        {
+          "id": "gentil-02",
+          "text": "Qui garderait un secret jusqu’au bout, sans jamais le laisser filtrer ?"
+        },
+        {
+          "id": "gentil-03",
+          "text": "Qui trouve les mots justes pour consoler ?"
+        },
+        {
+          "id": "gentil-04",
+          "text": "Qui prépare les cadeaux les plus attentionnés ?"
+        },
+        {
+          "id": "gentil-05",
+          "text": "Qui répondrait à un appel en pleine nuit sans râler ?"
+        },
+        {
+          "id": "gentil-06",
+          "text": "Qui met tout le monde à l’aise dès qu’il entre dans une pièce ?"
+        },
+        {
+          "id": "gentil-07",
+          "text": "Qui est toujours le premier à proposer son aide pour un déménagement ?"
+        },
+        {
+          "id": "gentil-08",
+          "text": "Qui garde les plus beaux souvenirs de vos moments à tous ?"
+        },
+        {
+          "id": "gentil-09",
+          "text": "Qui donne les conseils les plus sincères ?"
+        },
+        {
+          "id": "gentil-10",
+          "text": "Qui rit avec le plus de générosité aux blagues ratées ?"
+        },
+        {
+          "id": "gentil-11",
+          "text": "Qui saurait le mieux réconcilier deux personnes fâchées ?"
+        },
+        {
+          "id": "gentil-12",
+          "text": "Qui n’oublie jamais un anniversaire ?"
+        },
+        {
+          "id": "gentil-13",
+          "text": "Qui offrirait son dernier carré de chocolat ?"
+        },
+        {
+          "id": "gentil-14",
+          "text": "Qui défendrait un absent quand on parle de lui dans son dos ?"
+        },
+        {
+          "id": "gentil-15",
+          "text": "Qui se réjouit le plus sincèrement des succès des autres ?"
+        },
+        {
+          "id": "gentil-16",
+          "text": "Qui voudrais-tu avoir à tes côtés un jour de gros coup dur ?"
+        },
+        {
+          "id": "gentil-17",
+          "text": "Qui prête toujours sa veste quand il fait froid ?"
+        },
+        {
+          "id": "gentil-18",
+          "text": "Qui écouterait pendant des heures sans regarder son téléphone ?"
+        },
+        {
+          "id": "gentil-19",
+          "text": "Qui prend des nouvelles après une mauvaise journée sans qu’on le demande ?"
+        },
+        {
+          "id": "gentil-20",
+          "text": "Qui cuisine pour les autres avec le plus de plaisir ?"
+        },
+        {
+          "id": "gentil-21",
+          "text": "Qui rend n’importe quel trajet en voiture agréable ?"
+        },
+        {
+          "id": "gentil-22",
+          "text": "Qui sait le mieux calmer quelqu’un qui panique ?"
+        },
+        {
+          "id": "gentil-23",
+          "text": "Qui est le plus fidèle en amitié ?"
+        },
+        {
+          "id": "gentil-24",
+          "text": "Qui remercie vraiment, avec un petit mot ou un geste ?"
+        },
+        {
+          "id": "gentil-25",
+          "text": "Qui accueillerait un inconnu en détresse sous son toit ?"
+        },
+        {
+          "id": "gentil-26",
+          "text": "Qui garde la bonne humeur même quand tout part de travers ?"
+        },
+        {
+          "id": "gentil-27",
+          "text": "Qui est le plus généreux quand il faut partager l’addition ?"
+        },
+        {
+          "id": "gentil-28",
+          "text": "Qui donne le plus de courage avant un grand oral ou un entretien ?"
+        },
+        {
+          "id": "gentil-29",
+          "text": "Qui sourit à tout le monde dans la rue ?"
+        },
+        {
+          "id": "gentil-30",
+          "text": "Qui se souvient de ce qu’on lui a raconté il y a six mois ?"
+        },
+        {
+          "id": "gentil-31",
+          "text": "Qui sait faire rire quelqu’un qui pleure ?"
+        },
+        {
+          "id": "gentil-32",
+          "text": "Qui propose toujours de raccompagner les autres ?"
+        },
+        {
+          "id": "gentil-33",
+          "text": "Qui est le plus patient avec les gens pressés ?"
+        },
+        {
+          "id": "gentil-34",
+          "text": "Qui pardonne le plus vite après une dispute ?"
+        },
+        {
+          "id": "gentil-35",
+          "text": "Qui fait les meilleurs câlins ?"
+        },
+        {
+          "id": "gentil-36",
+          "text": "Qui prend soin des plantes, des animaux et des gens de la même façon ?"
+        },
+        {
+          "id": "gentil-37",
+          "text": "Qui féliciterait un rival avec une joie sincère ?"
+        },
+        {
+          "id": "gentil-38",
+          "text": "Qui irait chercher quelqu’un à la gare à n’importe quelle heure ?"
+        },
+        {
+          "id": "gentil-39",
+          "text": "Qui aide le plus naturellement un voisin qui a les bras chargés ?"
+        },
+        {
+          "id": "gentil-40",
+          "text": "Qui sait écouter sans juger ?"
+        },
+        {
+          "id": "gentil-41",
+          "text": "Qui rassure le plus quand on doute de soi ?"
+        },
+        {
+          "id": "gentil-42",
+          "text": "Qui est le plus doué pour organiser une surprise ?"
+        },
+        {
+          "id": "gentil-43",
+          "text": "Qui est le plus reconnaissant des petites choses ?"
+        },
+        {
+          "id": "gentil-44",
+          "text": "Qui garde une place à table pour celui qui arrive en retard ?"
+        },
+        {
+          "id": "gentil-45",
+          "text": "Qui défend le plus ses amis, même quand ils ont tort ?"
+        },
+        {
+          "id": "gentil-46",
+          "text": "Qui est le plus disponible quand ça compte vraiment ?"
+        },
+        {
+          "id": "gentil-47",
+          "text": "Qui a le cœur le plus grand de la bande ?"
+        },
+        {
+          "id": "gentil-48",
+          "text": "Qui laisse toujours le dernier morceau aux autres ?"
+        },
+        {
+          "id": "gentil-49",
+          "text": "Qui trouve le positif dans n’importe quelle situation ?"
+        },
+        {
+          "id": "gentil-50",
+          "text": "Qui est le plus tendre avec les animaux ?"
+        },
+        {
+          "id": "gentil-51",
+          "text": "Qui écrirait la plus belle carte d’anniversaire ?"
+        },
+        {
+          "id": "gentil-52",
+          "text": "Qui garde le calme pour que les autres ne s’inquiètent pas ?"
+        },
+        {
+          "id": "gentil-53",
+          "text": "Qui dit le plus facilement « je suis là » ?"
+        },
+        {
+          "id": "gentil-54",
+          "text": "Qui fait sentir à chacun qu’il est important ?"
+        },
+        {
+          "id": "gentil-55",
+          "text": "Qui porterait les sacs de courses de tout le monde ?"
+        },
+        {
+          "id": "gentil-56",
+          "text": "Qui accepte de changer ses plans pour un ami en galère ?"
+        },
+        {
+          "id": "gentil-57",
+          "text": "Qui est le plus doué pour accueillir un nouveau dans le groupe ?"
+        },
+        {
+          "id": "gentil-58",
+          "text": "Qui donne le plus de secondes chances ?"
+        },
+        {
+          "id": "gentil-59",
+          "text": "Qui est le plus délicat quand il faut dire une vérité difficile ?"
+        },
+        {
+          "id": "gentil-60",
+          "text": "Qui apporte toujours un petit quelque chose en arrivant chez quelqu’un ?"
+        },
+        {
+          "id": "gentil-61",
+          "text": "Qui est le plus doux dans sa façon de réveiller quelqu’un ?"
+        },
+        {
+          "id": "gentil-62",
+          "text": "Qui remarque une nouvelle coupe de cheveux ou un nouveau pull ?"
+        },
+        {
+          "id": "gentil-63",
+          "text": "Qui s’inquiète le plus pour la santé des autres ?"
+        },
+        {
+          "id": "gentil-64",
+          "text": "Qui tiendrait la main de quelqu’un chez le dentiste ?"
+        },
+        {
+          "id": "gentil-65",
+          "text": "Qui garde la porte ouverte à quiconque veut parler ?"
+        },
+        {
+          "id": "gentil-66",
+          "text": "Qui sait le mieux dire « bravo » avec le cœur ?"
+        },
+        {
+          "id": "gentil-67",
+          "text": "Qui a le plus de tact pour aborder un sujet délicat ?"
+        },
+        {
+          "id": "gentil-68",
+          "text": "Qui trouve toujours un moyen de réunir tout le monde ?"
+        },
+        {
+          "id": "gentil-69",
+          "text": "Qui ferait sentir n’importe qui chez lui, n’importe où ?"
+        },
+        {
+          "id": "gentil-70",
+          "text": "Qui laisse sa place assise à quelqu’un qui en a besoin ?"
+        },
+        {
+          "id": "gentil-71",
+          "text": "Qui est le plus attentionné pendant un grand repas de famille ?"
+        },
+        {
+          "id": "gentil-72",
+          "text": "Qui sait le mieux remonter le moral d’un groupe fatigué ?"
+        },
+        {
+          "id": "gentil-73",
+          "text": "Qui glisse toujours un petit mot gentil quand on s’y attend le moins ?"
+        },
+        {
+          "id": "gentil-74",
+          "text": "Qui mérite le plus un grand merci aujourd’hui ?"
+        },
+        {
+          "id": "gentil-75",
+          "text": "Qui n’abandonnerait jamais un projet commun malgré les difficultés ?"
+        },
+        {
+          "id": "gentil-76",
+          "text": "Qui note mentalement les goûts de chacun pour mieux les gâter ?"
+        },
+        {
+          "id": "gentil-77",
+          "text": "Qui est le plus serviable sans rien attendre en retour ?"
+        },
+        {
+          "id": "gentil-78",
+          "text": "Qui est le plus chaleureux quand il accueille ?"
+        },
+        {
+          "id": "gentil-79",
+          "text": "Qui croit toujours au meilleur chez les autres ?"
+        },
+        {
+          "id": "gentil-80",
+          "text": "Qui est le plus doux avec ceux qui vont mal ?"
+        }
+      ]
+    },
+    {
+      "id": "taquin",
+      "label": "Roast",
+      "questions": [
+        {
+          "id": "taquin-01",
+          "text": "Qui arrive toujours en retard en jurant qu’il est à deux minutes ?"
+        },
+        {
+          "id": "taquin-02",
+          "text": "Qui se perdrait dans son propre quartier ?"
+        },
+        {
+          "id": "taquin-03",
+          "text": "Qui a le plus de mal à admettre qu’il a tort ?"
+        },
+        {
+          "id": "taquin-04",
+          "text": "Qui transformerait n’importe quelle histoire en la sienne ?"
+        },
+        {
+          "id": "taquin-05",
+          "text": "Qui passe plus de temps à choisir un film qu’à le regarder ?"
+        },
+        {
+          "id": "taquin-06",
+          "text": "Qui ronfle le plus fort, selon toute vraisemblance ?"
+        },
+        {
+          "id": "taquin-07",
+          "text": "Qui s’endormirait le premier en soirée ?"
+        },
+        {
+          "id": "taquin-08",
+          "text": "Qui lit un message et répond trois jours plus tard ?"
+        },
+        {
+          "id": "taquin-09",
+          "text": "Qui prend trente photos pour n’en garder aucune ?"
+        },
+        {
+          "id": "taquin-10",
+          "text": "Qui raconte la même anecdote pour la quatrième fois ?"
+        },
+        {
+          "id": "taquin-11",
+          "text": "Qui est le plus nul pour se garer en créneau ?"
+        },
+        {
+          "id": "taquin-12",
+          "text": "Qui se prend pour un chef étoilé avec trois recettes au compteur ?"
+        },
+        {
+          "id": "taquin-13",
+          "text": "Qui perdrait en même temps son téléphone, ses clés et ses lunettes ?"
+        },
+        {
+          "id": "taquin-14",
+          "text": "Qui danse comme si personne ne regardait, alors que tout le monde regarde ?"
+        },
+        {
+          "id": "taquin-15",
+          "text": "Qui bluffe le mieux en prétendant avoir lu le livre ?"
+        },
+        {
+          "id": "taquin-16",
+          "text": "Qui chante le plus faux sous la douche ?"
+        },
+        {
+          "id": "taquin-17",
+          "text": "Qui met le plus de temps à se préparer avant de sortir ?"
+        },
+        {
+          "id": "taquin-18",
+          "text": "Qui dit « j’arrive » alors qu’il n’a pas encore quitté la maison ?"
+        },
+        {
+          "id": "taquin-19",
+          "text": "Qui oublie systématiquement où il a garé sa voiture ?"
+        },
+        {
+          "id": "taquin-20",
+          "text": "Qui commande toujours la même chose au restaurant, puis le regrette ?"
+        },
+        {
+          "id": "taquin-21",
+          "text": "Qui prend toute la couette la nuit ?"
+        },
+        {
+          "id": "taquin-22",
+          "text": "Qui est le plus mauvais perdant aux jeux de société ?"
+        },
+        {
+          "id": "taquin-23",
+          "text": "Qui tricherait aux cartes en pensant que personne ne voit ?"
+        },
+        {
+          "id": "taquin-24",
+          "text": "Qui parle le plus fort au téléphone dans le train ?"
+        },
+        {
+          "id": "taquin-25",
+          "text": "Qui fait semblant de comprendre une blague pour ne pas passer pour le seul ?"
+        },
+        {
+          "id": "taquin-26",
+          "text": "Qui a le plus souvent cassé l’écran de son téléphone ?"
+        },
+        {
+          "id": "taquin-27",
+          "text": "Qui se plaint du froid en plein mois de juillet ?"
+        },
+        {
+          "id": "taquin-28",
+          "text": "Qui raconte des films entiers au lieu de les résumer ?"
+        },
+        {
+          "id": "taquin-29",
+          "text": "Qui répond à côté parce qu’il n’écoutait pas ?"
+        },
+        {
+          "id": "taquin-30",
+          "text": "Qui a le pire sens de l’orientation, même avec un GPS ?"
+        },
+        {
+          "id": "taquin-31",
+          "text": "Qui mettrait trois heures à choisir un restaurant ?"
+        },
+        {
+          "id": "taquin-32",
+          "text": "Qui en fait des tonnes pour un tout petit bobo ?"
+        },
+        {
+          "id": "taquin-33",
+          "text": "Qui s’énerve contre un meuble à monter ?"
+        },
+        {
+          "id": "taquin-34",
+          "text": "Qui fait des playlists que personne d’autre n’écoute ?"
+        },
+        {
+          "id": "taquin-35",
+          "text": "Qui garde dix mille photos qu’il ne regarde jamais ?"
+        },
+        {
+          "id": "taquin-36",
+          "text": "Qui ne sait pas dire non à un deuxième dessert ?"
+        },
+        {
+          "id": "taquin-37",
+          "text": "Qui s’accapare la télécommande dès qu’il s’assoit ?"
+        },
+        {
+          "id": "taquin-38",
+          "text": "Qui laisse refroidir son café parce qu’il l’oublie ?"
+        },
+        {
+          "id": "taquin-39",
+          "text": "Qui part en vacances avec une valise trop lourde ?"
+        },
+        {
+          "id": "taquin-40",
+          "text": "Qui lit la notice de A à Z, puis fait tout à l’envers ?"
+        },
+        {
+          "id": "taquin-41",
+          "text": "Qui a une excuse pour chaque retard ?"
+        },
+        {
+          "id": "taquin-42",
+          "text": "Qui a le plus de mal à se lever le matin ?"
+        },
+        {
+          "id": "taquin-43",
+          "text": "Qui insiste pour avoir raison même quand les preuves sont contre lui ?"
+        },
+        {
+          "id": "taquin-44",
+          "text": "Qui ferait une scène pour le dernier morceau de pizza ?"
+        },
+        {
+          "id": "taquin-45",
+          "text": "Qui serait le pire colocataire pour la vaisselle ?"
+        },
+        {
+          "id": "taquin-46",
+          "text": "Qui laisse toujours ses chaussettes au milieu du salon ?"
+        },
+        {
+          "id": "taquin-47",
+          "text": "Qui fait des selfies dans les endroits les moins appropriés ?"
+        },
+        {
+          "id": "taquin-48",
+          "text": "Qui ne verrait pas un panneau « poussez » sur une porte ?"
+        },
+        {
+          "id": "taquin-49",
+          "text": "Qui change d’avis trois fois avant de commander ?"
+        },
+        {
+          "id": "taquin-50",
+          "text": "Qui a le plus de mal à rester sérieux dans une réunion ?"
+        },
+        {
+          "id": "taquin-51",
+          "text": "Qui prend tout au premier degré ?"
+        },
+        {
+          "id": "taquin-52",
+          "text": "Qui rit à ses propres blagues avant la fin ?"
+        },
+        {
+          "id": "taquin-53",
+          "text": "Qui jure avoir connu ce groupe avant tout le monde ?"
+        },
+        {
+          "id": "taquin-54",
+          "text": "Qui serait capable de s’endormir debout dans un concert ?"
+        },
+        {
+          "id": "taquin-55",
+          "text": "Qui dit « on s’appelle » sans jamais rappeler ?"
+        },
+        {
+          "id": "taquin-56",
+          "text": "Qui a le plus de mal à garder un secret d’anniversaire ?"
+        },
+        {
+          "id": "taquin-57",
+          "text": "Qui a l’air fatigué même après dix heures de sommeil ?"
+        },
+        {
+          "id": "taquin-58",
+          "text": "Qui se déguiserait avec le plus d’enthousiasme pour une soirée à thème ?"
+        },
+        {
+          "id": "taquin-59",
+          "text": "Qui est le plus gourmand quand on partage un plat ?"
+        },
+        {
+          "id": "taquin-60",
+          "text": "Qui oublie un prénom dix secondes après l’avoir entendu ?"
+        },
+        {
+          "id": "taquin-61",
+          "text": "Qui ressort toujours le même mot à la mode ?"
+        },
+        {
+          "id": "taquin-62",
+          "text": "Qui se vexe le plus vite pour rien ?"
+        },
+        {
+          "id": "taquin-63",
+          "text": "Qui ne résiste pas à une promo ?"
+        },
+        {
+          "id": "taquin-64",
+          "text": "Qui a déjà confondu droite et gauche au volant en pleine route ?"
+        },
+        {
+          "id": "taquin-65",
+          "text": "Qui serait le plus perdu sans son téléphone pendant une journée ?"
+        },
+        {
+          "id": "taquin-66",
+          "text": "Qui lance une discussion sans fin sur un sujet sans importance ?"
+        },
+        {
+          "id": "taquin-67",
+          "text": "Qui garde un vieux vêtement alors que tout le monde l’a supplié de le jeter ?"
+        },
+        {
+          "id": "taquin-68",
+          "text": "Qui monte le son dès qu’une chanson lui plaît ?"
+        },
+        {
+          "id": "taquin-69",
+          "text": "Qui fait semblant d’être sportif en parlant plus qu’en bougeant ?"
+        },
+        {
+          "id": "taquin-70",
+          "text": "Qui laisse onze onglets ouverts et en perd dix ?"
+        },
+        {
+          "id": "taquin-71",
+          "text": "Qui commente l’intrigue pendant tout le film ?"
+        },
+        {
+          "id": "taquin-72",
+          "text": "Qui prétend ne pas avoir faim, puis pioche dans l’assiette des autres ?"
+        },
+        {
+          "id": "taquin-73",
+          "text": "Qui improvise un discours sans que personne ne le lui ait demandé ?"
+        },
+        {
+          "id": "taquin-74",
+          "text": "Qui a toujours un conseil que personne n’a demandé ?"
+        },
+        {
+          "id": "taquin-75",
+          "text": "Qui s’approprie la meilleure place du canapé ?"
+        },
+        {
+          "id": "taquin-76",
+          "text": "Qui prend un air offensé dès qu’on corrige sa prononciation ?"
+        },
+        {
+          "id": "taquin-77",
+          "text": "Qui fait semblant de ne pas avoir vu l’heure pour ne pas partir ?"
+        },
+        {
+          "id": "taquin-78",
+          "text": "Qui transforme une courte balade en expédition de six heures ?"
+        },
+        {
+          "id": "taquin-79",
+          "text": "Qui se vante d’une compétence qu’il n’a jamais testée ?"
+        },
+        {
+          "id": "taquin-80",
+          "text": "Qui raconte son rêve de la nuit à tout le monde au petit-déjeuner ?"
+        }
+      ]
+    },
+    {
+      "id": "trash",
+      "label": "Sans filtre",
+      "questions": [
+        {
+          "id": "trash-01",
+          "text": "Qui a déjà fini une soirée dans un état qu’il préfère oublier ?"
+        },
+        {
+          "id": "trash-02",
+          "text": "Qui mentirait sans trembler pour échapper à une obligation ?"
+        },
+        {
+          "id": "trash-03",
+          "text": "Qui a déjà envoyé un message au mauvais destinataire, avec les pires conséquences ?"
+        },
+        {
+          "id": "trash-04",
+          "text": "Qui lâcherait un secret après deux verres ?"
+        },
+        {
+          "id": "trash-05",
+          "text": "Qui a le plus de chances de se faire virer d’un bar ?"
+        },
+        {
+          "id": "trash-06",
+          "text": "Qui a le plus de choses à cacher dans son historique de navigation ?"
+        },
+        {
+          "id": "trash-07",
+          "text": "Qui a déjà fait semblant d’être malade pour éviter une soirée ?"
+        },
+        {
+          "id": "trash-08",
+          "text": "Qui mangerait quelque chose tombé par terre devant tout le monde ?"
+        },
+        {
+          "id": "trash-09",
+          "text": "Qui relit encore les vieux messages de ses ex ?"
+        },
+        {
+          "id": "trash-10",
+          "text": "Qui tient le moins bien l’alcool ?"
+        },
+        {
+          "id": "trash-11",
+          "text": "Qui a déjà volé un petit objet sans le regretter ?"
+        },
+        {
+          "id": "trash-12",
+          "text": "Qui finirait au poste après une nuit un peu trop folle ?"
+        },
+        {
+          "id": "trash-13",
+          "text": "Qui évite depuis des années un contact qu’il n’ose plus rappeler ?"
+        },
+        {
+          "id": "trash-14",
+          "text": "Qui vendrait le groupe pour une grosse somme d’argent ?"
+        },
+        {
+          "id": "trash-15",
+          "text": "Qui a déjà dit « je suis en route » en étant encore au lit ?"
+        },
+        {
+          "id": "trash-16",
+          "text": "Qui ferait le plus de dégâts à un mariage ?"
+        },
+        {
+          "id": "trash-17",
+          "text": "Qui a déjà fait pire que tout le monde à une soirée étudiante ?"
+        },
+        {
+          "id": "trash-18",
+          "text": "Qui a déjà dragué quelqu’un juste pour gagner un pari ?"
+        },
+        {
+          "id": "trash-19",
+          "text": "Qui mentirait sur son CV sans hésiter ?"
+        },
+        {
+          "id": "trash-20",
+          "text": "Qui a déjà fait semblant de ne pas reconnaître un ex ?"
+        },
+        {
+          "id": "trash-21",
+          "text": "Qui a déjà regardé le téléphone de son partenaire en cachette ?"
+        },
+        {
+          "id": "trash-22",
+          "text": "Qui a déjà rompu par message ?"
+        },
+        {
+          "id": "trash-23",
+          "text": "Qui oublierait volontairement de dire à un ami qu’il a quelque chose entre les dents ?"
+        },
+        {
+          "id": "trash-24",
+          "text": "Qui n’arriverait pas à s’empêcher de lire un message affiché sur l’écran d’un autre ?"
+        },
+        {
+          "id": "trash-25",
+          "text": "Qui a déjà fait payer l’addition à quelqu’un d’autre sans le dire ?"
+        },
+        {
+          "id": "trash-26",
+          "text": "Qui a déjà prétendu ne pas avoir faim pour ne pas payer sa part ?"
+        },
+        {
+          "id": "trash-27",
+          "text": "Qui a le plus de chances de trinquer avec un inconnu à trois heures du matin ?"
+        },
+        {
+          "id": "trash-28",
+          "text": "Qui a déjà parlé de quelqu’un dans son dos avec un peu trop de plaisir ?"
+        },
+        {
+          "id": "trash-29",
+          "text": "Qui a déjà abusé d’un jour de congé pour ne rien faire du tout ?"
+        },
+        {
+          "id": "trash-30",
+          "text": "Qui a déjà inventé une excuse bidon pour annuler à la dernière minute ?"
+        },
+        {
+          "id": "trash-31",
+          "text": "Qui aurait le plus de mal à résister à un jeu à boire ?"
+        },
+        {
+          "id": "trash-32",
+          "text": "Qui a déjà dormi dans un lieu public sans l’avoir prévu ?"
+        },
+        {
+          "id": "trash-33",
+          "text": "Qui a déjà dit un truc gênant devant la mauvaise personne ?"
+        },
+        {
+          "id": "trash-34",
+          "text": "Qui a déjà fini une nuit sans savoir comment il était rentré ?"
+        },
+        {
+          "id": "trash-35",
+          "text": "Qui a déjà ghosté quelqu’un après un super rendez-vous ?"
+        },
+        {
+          "id": "trash-36",
+          "text": "Qui garde un secret qui ferait scandale dans le groupe ?"
+        },
+        {
+          "id": "trash-37",
+          "text": "Qui a déjà « liké » par erreur une vieille photo en fouillant un profil ?"
+        },
+        {
+          "id": "trash-38",
+          "text": "Qui a déjà fouillé le profil d’un ex à trois heures du matin ?"
+        },
+        {
+          "id": "trash-39",
+          "text": "Qui a déjà fait semblant de dormir pour éviter une conversation ?"
+        },
+        {
+          "id": "trash-40",
+          "text": "Qui ferait le pire discours en état d’ébriété ?"
+        },
+        {
+          "id": "trash-41",
+          "text": "Qui a déjà lancé une rumeur juste pour voir ce qui allait se passer ?"
+        },
+        {
+          "id": "trash-42",
+          "text": "Qui serait le premier à craquer lors d’un interrogatoire ?"
+        },
+        {
+          "id": "trash-43",
+          "text": "Qui a déjà gardé un objet prêté par un ami sans jamais le rendre ?"
+        },
+        {
+          "id": "trash-44",
+          "text": "Qui a déjà exagéré une histoire jusqu’à ce qu’elle devienne un mensonge ?"
+        },
+        {
+          "id": "trash-45",
+          "text": "Qui a déjà regretté une coupe de cheveux faite un soir de beuverie ?"
+        },
+        {
+          "id": "trash-46",
+          "text": "Qui a déjà ri à un enterrement ?"
+        },
+        {
+          "id": "trash-47",
+          "text": "Qui a déjà fait pleurer quelqu’un sans le vouloir, puis fait comme si de rien n’était ?"
+        },
+        {
+          "id": "trash-48",
+          "text": "Qui serait le plus tenté de garder un billet trouvé par terre ?"
+        },
+        {
+          "id": "trash-49",
+          "text": "Qui a déjà fait semblant d’être au téléphone pour éviter quelqu’un ?"
+        },
+        {
+          "id": "trash-50",
+          "text": "Qui est le plus susceptible de répondre à un message d’ex à minuit ?"
+        },
+        {
+          "id": "trash-51",
+          "text": "Qui a déjà dit « je t’aime » sans le penser ?"
+        },
+        {
+          "id": "trash-52",
+          "text": "Qui a déjà fait semblant d’aimer un cadeau, puis l’a revendu ?"
+        },
+        {
+          "id": "trash-53",
+          "text": "Qui a déjà bu à la bouteille dans le frigo de quelqu’un d’autre ?"
+        },
+        {
+          "id": "trash-54",
+          "text": "Qui ferait le plus de bruit au petit matin en rentrant ivre ?"
+        },
+        {
+          "id": "trash-55",
+          "text": "Qui a déjà mangé la nourriture d’un colocataire en prétendant ne rien savoir ?"
+        },
+        {
+          "id": "trash-56",
+          "text": "Qui a déjà ignoré un appel de sa famille pour finir tranquillement sa soirée ?"
+        },
+        {
+          "id": "trash-57",
+          "text": "Qui sait le plus de choses sur la vie secrète des autres ?"
+        },
+        {
+          "id": "trash-58",
+          "text": "Qui a déjà dragué quelqu’un qui était en couple ?"
+        },
+        {
+          "id": "trash-59",
+          "text": "Qui a déjà passé une soirée entière à éviter un seul invité ?"
+        },
+        {
+          "id": "trash-60",
+          "text": "Qui a déjà doublé tout le monde dans une file d’attente en bluffant ?"
+        },
+        {
+          "id": "trash-61",
+          "text": "Qui a déjà eu un fou rire interdit pendant un moment solennel ?"
+        },
+        {
+          "id": "trash-62",
+          "text": "Qui a déjà publié quelque chose en ligne qu’il a supprimé à l’aube ?"
+        },
+        {
+          "id": "trash-63",
+          "text": "Qui a déjà envoyé un vocal bien trop long à quelqu’un qui n’écoutait pas ?"
+        },
+        {
+          "id": "trash-64",
+          "text": "Qui jurerait le plus fort dans un embouteillage ?"
+        },
+        {
+          "id": "trash-65",
+          "text": "Qui a déjà donné un faux numéro à quelqu’un qui le draguait ?"
+        },
+        {
+          "id": "trash-66",
+          "text": "Qui profiterait le plus de la naïveté d’un ami pour lui faire une blague ?"
+        },
+        {
+          "id": "trash-67",
+          "text": "Qui a déjà voulu disparaître en plein milieu d’une soirée ?"
+        },
+        {
+          "id": "trash-68",
+          "text": "Qui a déjà simulé un fou rire pour sortir d’une situation embarrassante ?"
+        },
+        {
+          "id": "trash-69",
+          "text": "Qui a déjà donné un faux prénom à quelqu’un en soirée ?"
+        },
+        {
+          "id": "trash-70",
+          "text": "Qui a déjà menti à l’accueil d’un hôtel pour obtenir un meilleur service ?"
+        },
+        {
+          "id": "trash-71",
+          "text": "Qui a déjà gardé la monnaie rendue en trop par une caissière ?"
+        },
+        {
+          "id": "trash-72",
+          "text": "Qui a déjà fait la fête jusqu’au lever du soleil la veille d’une journée importante ?"
+        },
+        {
+          "id": "trash-73",
+          "text": "Qui a déjà parié quelque chose de gênant et perdu ?"
+        },
+        {
+          "id": "trash-74",
+          "text": "Qui a déjà fait croire qu’il était riche ou célèbre en soirée ?"
+        },
+        {
+          "id": "trash-75",
+          "text": "Qui a déjà fait pipi dans un endroit improbable pendant une sortie ?"
+        },
+        {
+          "id": "trash-76",
+          "text": "Qui a déjà vomi à un endroit très gênant ?"
+        },
+        {
+          "id": "trash-77",
+          "text": "Qui a déjà joué à « action ou vérité » en regrettant sa réponse ?"
+        },
+        {
+          "id": "trash-78",
+          "text": "Qui a une histoire qu’il nie encore aujourd’hui ?"
+        },
+        {
+          "id": "trash-79",
+          "text": "Qui a déjà fait un coup bas à un collègue pour avancer ?"
+        },
+        {
+          "id": "trash-80",
+          "text": "Qui ferait le plus de dégâts avec un micro de karaoké ?"
+        }
+      ]
+    },
+    {
+      "id": "sexy",
+      "label": "Spicy",
+      "questions": [
+        {
+          "id": "sexy-01",
+          "text": "Qui embrasse le mieux, à ton avis ?"
+        },
+        {
+          "id": "sexy-02",
+          "text": "Qui séduit sans même s’en rendre compte ?"
+        },
+        {
+          "id": "sexy-03",
+          "text": "Qui a le plus de succès en soirée ?"
+        },
+        {
+          "id": "sexy-04",
+          "text": "Qui flirterait au comptoir pour se faire offrir un verre ?"
+        },
+        {
+          "id": "sexy-05",
+          "text": "Qui a le regard le plus magnétique ?"
+        },
+        {
+          "id": "sexy-06",
+          "text": "Qui sait le mieux faire durer une tension qui monte ?"
+        },
+        {
+          "id": "sexy-07",
+          "text": "Qui enverrait le message le plus audacieux après minuit ?"
+        },
+        {
+          "id": "sexy-08",
+          "text": "Qui a le plus de style quand il veut plaire ?"
+        },
+        {
+          "id": "sexy-09",
+          "text": "Qui serait le plus romantique à la lueur d’une bougie ?"
+        },
+        {
+          "id": "sexy-10",
+          "text": "Qui serait le plus difficile à refuser pour un slow ?"
+        },
+        {
+          "id": "sexy-11",
+          "text": "Qui a la voix la plus envoûtante ?"
+        },
+        {
+          "id": "sexy-12",
+          "text": "Qui a déjà fait craquer quelqu’un d’un seul sourire ?"
+        },
+        {
+          "id": "sexy-13",
+          "text": "Qui ose le plus draguer sans filet ?"
+        },
+        {
+          "id": "sexy-14",
+          "text": "Qui a le plus de charme en tenue de soirée ?"
+        },
+        {
+          "id": "sexy-15",
+          "text": "Qui mène la danse dans une relation ?"
+        },
+        {
+          "id": "sexy-16",
+          "text": "Qui a le plus de chances de vivre un coup de cœur de vacances ?"
+        },
+        {
+          "id": "sexy-17",
+          "text": "Qui est le plus doué pour lancer un compliment qui fait rougir ?"
+        },
+        {
+          "id": "sexy-18",
+          "text": "Qui laisse toujours un parfum qu’on n’oublie pas ?"
+        },
+        {
+          "id": "sexy-19",
+          "text": "Qui a la plus belle façon de marcher ?"
+        },
+        {
+          "id": "sexy-20",
+          "text": "Qui danse le plus sensuellement ?"
+        },
+        {
+          "id": "sexy-21",
+          "text": "Qui oserait envoyer un message coquin à la mauvaise personne ?"
+        },
+        {
+          "id": "sexy-22",
+          "text": "Qui a le plus beau sourire en coin ?"
+        },
+        {
+          "id": "sexy-23",
+          "text": "Qui serait le meilleur partenaire pour un tango ?"
+        },
+        {
+          "id": "sexy-24",
+          "text": "Qui sait le mieux mettre quelqu’un à l’aise pour un premier rendez-vous ?"
+        },
+        {
+          "id": "sexy-25",
+          "text": "Qui fait craquer le plus de monde en maillot de bain ?"
+        },
+        {
+          "id": "sexy-26",
+          "text": "Qui est le plus doué pour un massage ?"
+        },
+        {
+          "id": "sexy-27",
+          "text": "Qui a le plus de charme au réveil ?"
+        },
+        {
+          "id": "sexy-28",
+          "text": "Qui parle avec le plus de douceur à l’oreille ?"
+        },
+        {
+          "id": "sexy-29",
+          "text": "Qui sait le mieux séduire avec humour ?"
+        },
+        {
+          "id": "sexy-30",
+          "text": "Qui aurait le plus de succès à une soirée masquée ?"
+        },
+        {
+          "id": "sexy-31",
+          "text": "Qui a déjà reçu le plus de numéros en soirée ?"
+        },
+        {
+          "id": "sexy-32",
+          "text": "Qui a le regard le plus troublant en plein dîner ?"
+        },
+        {
+          "id": "sexy-33",
+          "text": "Qui ose faire le premier pas ?"
+        },
+        {
+          "id": "sexy-34",
+          "text": "Qui est le plus tactile avec les gens qu’il aime ?"
+        },
+        {
+          "id": "sexy-35",
+          "text": "Qui lance les plus beaux regards depuis l’autre bout d’une pièce ?"
+        },
+        {
+          "id": "sexy-36",
+          "text": "Qui prépare le dîner le plus romantique ?"
+        },
+        {
+          "id": "sexy-37",
+          "text": "Qui est le plus craquant quand il est gêné ?"
+        },
+        {
+          "id": "sexy-38",
+          "text": "Qui a le plus de charisme en entrant dans une pièce ?"
+        },
+        {
+          "id": "sexy-39",
+          "text": "Qui écrit les plus beaux messages d’amour ?"
+        },
+        {
+          "id": "sexy-40",
+          "text": "Qui a la plus belle voix pour murmurer ?"
+        },
+        {
+          "id": "sexy-41",
+          "text": "Qui serait le plus convaincant en amoureux d’un soir ?"
+        },
+        {
+          "id": "sexy-42",
+          "text": "Qui sait le mieux se faire désirer ?"
+        },
+        {
+          "id": "sexy-43",
+          "text": "Qui est le plus joueur en séduction ?"
+        },
+        {
+          "id": "sexy-44",
+          "text": "Qui a le plus de style pour une soirée en tête-à-tête ?"
+        },
+        {
+          "id": "sexy-45",
+          "text": "Qui enverrait des fleurs sans raison ?"
+        },
+        {
+          "id": "sexy-46",
+          "text": "Qui se marierait sur un coup de tête à Las Vegas ?"
+        },
+        {
+          "id": "sexy-47",
+          "text": "Qui a le plus de charme quand il parle une langue étrangère ?"
+        },
+        {
+          "id": "sexy-48",
+          "text": "Qui rendrait n’importe quel verre de vin plus séduisant ?"
+        },
+        {
+          "id": "sexy-49",
+          "text": "Qui aime le plus les longs baisers ?"
+        },
+        {
+          "id": "sexy-50",
+          "text": "Qui est le plus doué pour une soirée à deux sans écran ?"
+        },
+        {
+          "id": "sexy-51",
+          "text": "Qui a déjà fait rougir quelqu’un avec un simple regard ?"
+        },
+        {
+          "id": "sexy-52",
+          "text": "Qui écrirait le plus joli poème coquin ?"
+        },
+        {
+          "id": "sexy-53",
+          "text": "Qui sait le mieux garder un air mystérieux ?"
+        },
+        {
+          "id": "sexy-54",
+          "text": "Qui serait le plus à l’aise sur une piste de salsa ?"
+        },
+        {
+          "id": "sexy-55",
+          "text": "Qui dit le plus de mots doux ?"
+        },
+        {
+          "id": "sexy-56",
+          "text": "Qui a le plus de charme avec des lunettes de soleil ?"
+        },
+        {
+          "id": "sexy-57",
+          "text": "Qui a le plus de chances de tomber amoureux en voyage ?"
+        },
+        {
+          "id": "sexy-58",
+          "text": "Qui aurait fait chavirer le plus de cœurs à l’époque des études ?"
+        },
+        {
+          "id": "sexy-59",
+          "text": "Qui a les plus belles mains ?"
+        },
+        {
+          "id": "sexy-60",
+          "text": "Qui serait le plus doué pour un baiser sous la pluie ?"
+        },
+        {
+          "id": "sexy-61",
+          "text": "Qui garde son sang-froid face à un charmeur insistant ?"
+        },
+        {
+          "id": "sexy-62",
+          "text": "Qui serait le plus à l’aise pour un premier slow ?"
+        },
+        {
+          "id": "sexy-63",
+          "text": "Qui a la plus belle peau en été ?"
+        },
+        {
+          "id": "sexy-64",
+          "text": "Qui a le plus de succès sur les applications de rencontre ?"
+        },
+        {
+          "id": "sexy-65",
+          "text": "Qui fait les plus belles déclarations en public ?"
+        },
+        {
+          "id": "sexy-66",
+          "text": "Qui fait monter la température dans une pièce sans rien dire ?"
+        },
+        {
+          "id": "sexy-67",
+          "text": "Qui sait le mieux se mettre en valeur sans en faire trop ?"
+        },
+        {
+          "id": "sexy-68",
+          "text": "Qui a le plus de mal à cacher qu’il est amoureux ?"
+        },
+        {
+          "id": "sexy-69",
+          "text": "Qui ferait la meilleure scène dans un film romantique ?"
+        },
+        {
+          "id": "sexy-70",
+          "text": "Qui a les idées de rendez-vous les plus audacieuses ?"
+        },
+        {
+          "id": "sexy-71",
+          "text": "Qui dirait « viens, on s’échappe » en pleine fête ?"
+        },
+        {
+          "id": "sexy-72",
+          "text": "Qui adore le plus les rendez-vous au clair de lune ?"
+        },
+        {
+          "id": "sexy-73",
+          "text": "Qui a la démarche la plus assurée en talons ou en bottes ?"
+        },
+        {
+          "id": "sexy-74",
+          "text": "Qui est le plus doué pour un baiser volé ?"
+        },
+        {
+          "id": "sexy-75",
+          "text": "Qui sait le mieux flirter par message ?"
+        },
+        {
+          "id": "sexy-76",
+          "text": "Qui a la plus belle odeur ?"
+        },
+        {
+          "id": "sexy-77",
+          "text": "Qui est le plus craquant dans un pull trop grand ?"
+        },
+        {
+          "id": "sexy-78",
+          "text": "Qui serait le plus convaincant dans une pub de parfum ?"
+        },
+        {
+          "id": "sexy-79",
+          "text": "Qui fait le plus rêver avec ses yeux ?"
+        },
+        {
+          "id": "sexy-80",
+          "text": "Qui trouverait le surnom le plus tendre pour quelqu’un qu’il aime ?"
+        }
+      ]
+    },
+    {
+      "id": "profond",
+      "label": "Profond",
+      "questions": [
+        {
+          "id": "profond-01",
+          "text": "Qui a le plus changé depuis que vous vous connaissez ?"
+        },
+        {
+          "id": "profond-02",
+          "text": "Qui poursuit un rêve qu’il n’a jamais confié à personne ?"
+        },
+        {
+          "id": "profond-03",
+          "text": "Qui a le plus peur de décevoir les autres ?"
+        },
+        {
+          "id": "profond-04",
+          "text": "Qui prendrait le risque de tout quitter pour recommencer ailleurs ?"
+        },
+        {
+          "id": "profond-05",
+          "text": "Qui porte la plus grande tristesse sans la montrer ?"
+        },
+        {
+          "id": "profond-06",
+          "text": "Qui sera le plus fier de sa vie dans trente ans ?"
+        },
+        {
+          "id": "profond-07",
+          "text": "Qui accepte le mieux de ne pas tout contrôler ?"
+        },
+        {
+          "id": "profond-08",
+          "text": "Qui a le plus de mal à pardonner ?"
+        },
+        {
+          "id": "profond-09",
+          "text": "Qui comprend le mieux ce que veut dire se sentir seul ?"
+        },
+        {
+          "id": "profond-10",
+          "text": "Qui a laissé partir quelqu’un qu’il regrette encore ?"
+        },
+        {
+          "id": "profond-11",
+          "text": "Qui gardera le plus longtemps une amitié malgré la distance ?"
+        },
+        {
+          "id": "profond-12",
+          "text": "Qui a le plus besoin qu’on lui dise qu’il compte ?"
+        },
+        {
+          "id": "profond-13",
+          "text": "Qui incarne le mieux la liberté ?"
+        },
+        {
+          "id": "profond-14",
+          "text": "Qui s’est le plus réinventé après un échec ?"
+        },
+        {
+          "id": "profond-15",
+          "text": "Qui supporte le moins le silence ?"
+        },
+        {
+          "id": "profond-16",
+          "text": "Qui regarde le plus loin vers l’avenir ?"
+        },
+        {
+          "id": "profond-17",
+          "text": "Qui se pose le plus de questions à trois heures du matin ?"
+        },
+        {
+          "id": "profond-18",
+          "text": "Qui sait le mieux ce qu’il veut vraiment ?"
+        },
+        {
+          "id": "profond-19",
+          "text": "Qui a le plus de mal à demander de l’aide ?"
+        },
+        {
+          "id": "profond-20",
+          "text": "Qui a vécu la plus grande transformation en un an ?"
+        },
+        {
+          "id": "profond-21",
+          "text": "Qui croit le plus au destin ?"
+        },
+        {
+          "id": "profond-22",
+          "text": "Qui accepte le mieux que tout finisse un jour ?"
+        },
+        {
+          "id": "profond-23",
+          "text": "Qui s’est le plus oublié pour les autres ?"
+        },
+        {
+          "id": "profond-24",
+          "text": "Qui a le plus peur de la solitude ?"
+        },
+        {
+          "id": "profond-25",
+          "text": "Qui aurait le courage de dire « stop » à une vie qui ne lui convient plus ?"
+        },
+        {
+          "id": "profond-26",
+          "text": "Qui a le plus de mal à vivre l’instant présent ?"
+        },
+        {
+          "id": "profond-27",
+          "text": "Qui garde le plus de choses en lui par pudeur ?"
+        },
+        {
+          "id": "profond-28",
+          "text": "Qui a le plus de nostalgie du passé ?"
+        },
+        {
+          "id": "profond-29",
+          "text": "Qui a la plus grande soif d’apprendre ?"
+        },
+        {
+          "id": "profond-30",
+          "text": "Qui aurait le plus de mal à choisir entre sa carrière et l’amour ?"
+        },
+        {
+          "id": "profond-31",
+          "text": "Qui se sent le plus à sa place dans ce groupe ?"
+        },
+        {
+          "id": "profond-32",
+          "text": "Qui porte le plus de cicatrices invisibles ?"
+        },
+        {
+          "id": "profond-33",
+          "text": "Qui rêve plus grand que ce qu’il ose dire ?"
+        },
+        {
+          "id": "profond-34",
+          "text": "Qui vit le plus selon ses valeurs ?"
+        },
+        {
+          "id": "profond-35",
+          "text": "Qui a le plus de mal à croire qu’il mérite le bonheur ?"
+        },
+        {
+          "id": "profond-36",
+          "text": "Qui est le plus en paix avec lui-même ?"
+        },
+        {
+          "id": "profond-37",
+          "text": "Qui a le plus changé de regard sur la vie récemment ?"
+        },
+        {
+          "id": "profond-38",
+          "text": "Qui se sent le plus incompris ?"
+        },
+        {
+          "id": "profond-39",
+          "text": "Qui supporte le mieux l’incertitude ?"
+        },
+        {
+          "id": "profond-40",
+          "text": "Qui a le plus peur du regard des autres ?"
+        },
+        {
+          "id": "profond-41",
+          "text": "Qui a pris la décision la plus courageuse de sa vie ?"
+        },
+        {
+          "id": "profond-42",
+          "text": "Qui aura le plus besoin d’un nouveau départ ?"
+        },
+        {
+          "id": "profond-43",
+          "text": "Qui pense le plus à ce qu’il laissera derrière lui ?"
+        },
+        {
+          "id": "profond-44",
+          "text": "Qui a le plus de mal à lâcher prise ?"
+        },
+        {
+          "id": "profond-45",
+          "text": "Qui est le plus fidèle à ses rêves d’enfance ?"
+        },
+        {
+          "id": "profond-46",
+          "text": "Qui cache le mieux sa fragilité ?"
+        },
+        {
+          "id": "profond-47",
+          "text": "Qui a le plus de recul sur ses propres erreurs ?"
+        },
+        {
+          "id": "profond-48",
+          "text": "Qui se connaît le mieux ?"
+        },
+        {
+          "id": "profond-49",
+          "text": "Qui ressent le plus intensément les émotions des autres ?"
+        },
+        {
+          "id": "profond-50",
+          "text": "Qui a le plus peur de vieillir ?"
+        },
+        {
+          "id": "profond-51",
+          "text": "Qui a déjà dû se reconstruire après une grosse déception ?"
+        },
+        {
+          "id": "profond-52",
+          "text": "Qui a le plus de mal à exprimer ce qu’il ressent ?"
+        },
+        {
+          "id": "profond-53",
+          "text": "Qui préférerait une vie simple à une vie brillante ?"
+        },
+        {
+          "id": "profond-54",
+          "text": "Qui s’est le plus souvent trompé de chemin avant de trouver le bon ?"
+        },
+        {
+          "id": "profond-55",
+          "text": "Qui donne le plus de sens à son travail ?"
+        },
+        {
+          "id": "profond-56",
+          "text": "Qui croit le plus que les gens peuvent changer ?"
+        },
+        {
+          "id": "profond-57",
+          "text": "Qui garde le plus d’espoir quand tout va mal ?"
+        },
+        {
+          "id": "profond-58",
+          "text": "Qui a le plus besoin de silence pour se retrouver ?"
+        },
+        {
+          "id": "profond-59",
+          "text": "Qui a le plus de regrets qu’il n’avoue pas ?"
+        },
+        {
+          "id": "profond-60",
+          "text": "Qui est le plus lucide sur ses défauts ?"
+        },
+        {
+          "id": "profond-61",
+          "text": "Qui a la plus grande peur de l’échec ?"
+        },
+        {
+          "id": "profond-62",
+          "text": "Qui est le plus touché par une musique ?"
+        },
+        {
+          "id": "profond-63",
+          "text": "Qui rêve de tout plaquer pour voyager longtemps ?"
+        },
+        {
+          "id": "profond-64",
+          "text": "Qui a le plus de mal à dire « je t’aime » ?"
+        },
+        {
+          "id": "profond-65",
+          "text": "Qui comprend le mieux la douleur d’une perte ?"
+        },
+        {
+          "id": "profond-66",
+          "text": "Qui pose les questions qui dérangent ?"
+        },
+        {
+          "id": "profond-67",
+          "text": "Qui sait le mieux se relever après une chute ?"
+        },
+        {
+          "id": "profond-68",
+          "text": "Qui est le plus attaché à ses racines ?"
+        },
+        {
+          "id": "profond-69",
+          "text": "Qui a le plus peur de passer à côté de sa vie ?"
+        },
+        {
+          "id": "profond-70",
+          "text": "Qui vit le plus selon le regard des autres ?"
+        },
+        {
+          "id": "profond-71",
+          "text": "Qui pense le plus au sens de tout ça ?"
+        },
+        {
+          "id": "profond-72",
+          "text": "Qui a le plus de mal à accepter un compliment ?"
+        },
+        {
+          "id": "profond-73",
+          "text": "Qui avance le mieux malgré la peur ?"
+        },
+        {
+          "id": "profond-74",
+          "text": "Qui a le plus besoin de reconnaissance ?"
+        },
+        {
+          "id": "profond-75",
+          "text": "Qui a trouvé sa vocation ?"
+        },
+        {
+          "id": "profond-76",
+          "text": "Qui a le plus de choses à pardonner à quelqu’un ?"
+        },
+        {
+          "id": "profond-77",
+          "text": "Qui supporte le moins l’injustice ?"
+        },
+        {
+          "id": "profond-78",
+          "text": "Qui est le plus fidèle à ses promesses ?"
+        },
+        {
+          "id": "profond-79",
+          "text": "Qui a le plus de mal à tourner la page ?"
+        },
+        {
+          "id": "profond-80",
+          "text": "Qui laissera la plus belle trace dans la vie des autres ?"
+        }
+      ]
+    }
+  ]
+}

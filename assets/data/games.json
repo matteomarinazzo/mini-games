@@ -823,6 +823,22 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "flip-or-spill": {
+      "path": "./games/flip-or-spill/index.html",
+      "name": "Flip or Spill",
+      "emoji": "🪙",
+      "description": "Désigne un prénom du groupe, la pièce décide si la question se lit à voix haute. Sur un téléphone ou en ligne jusqu'à 20 joueurs.",
+      "tags": [
+        "party",
+        "social",
+        "random",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "draw-guess": {
       "path": "./games/draw-guess/index.html",
       "name": "Draw and Guess",

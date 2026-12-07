@@ -420,6 +420,10 @@
             "poker": {
                 "name": "Poker",
                 "description": "No-limit Texas Hold'em and Blackjack at the table of your choice. Play solo against 1 to 9 bots or online with friends, with play chips, a tutorial and your choice of table felt."
+            },
+            "flip-or-spill": {
+                "name": "Flip or Spill",
+                "description": "Pick a name from the group and let the coin decide if the question gets read out loud. On one phone or online with up to 20 players."
             }
         },
         "badges": {
@@ -495,7 +499,9 @@
             "cards": "🃏 Cards",
             "infinite": "♾️ Endless",
             "programming": "💻 Programming",
-            "idle": "⏳ Idle"
+            "idle": "⏳ Idle",
+            "party": "🎉 Party",
+            "social": "💬 Social"
         }
     },
     "about": {

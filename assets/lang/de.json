@@ -420,6 +420,10 @@
             "poker": {
                 "name": "Poker",
                 "description": "No-Limit Texas Hold'em und Blackjack am Tisch deiner Wahl. Allein gegen 1 bis 9 Bots oder online mit Freunden, mit Spielchips, Tutorial und wählbarem Tischtuch."
+            },
+            "flip-or-spill": {
+                "name": "Flip or Spill",
+                "description": "Bestimme jemanden aus der Runde, und die Münze entscheidet, ob die Frage laut vorgelesen wird. Auf einem Handy oder online mit bis zu 20 Spielern."
             }
         },
         "badges": {
@@ -495,7 +499,9 @@
             "cards": "🃏 Karten",
             "infinite": "♾️ Endlos",
             "programming": "💻 Programmieren",
-            "idle": "⏳ Idle"
+            "idle": "⏳ Idle",
+            "party": "🎉 Party",
+            "social": "💬 Gesellig"
         }
     },
     "about": {

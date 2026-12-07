@@ -14,7 +14,26 @@ import { notifyAdWatched } from './webhooks.js';
 
 const SOCIAL_BAR_SCRIPT = "https://quarrelsomebitter.com/bOXVVxs.dXGPlt0qYcWRcu/GeSmy9/ufZbUiltk-PQTEc/2CNOjIYzz/OeDFkGtnNrzAYN2sNLjOMq5sM/w_";
 const SMART_LINK_URL = "#";
-const VAST_AD_TAG_URL = "https://enchantingboss.com/dmmGFIz-d.GFN/vlZqGYUG/He/me9Vu/ZiUflrkzP/TOcp2/NHjQMU2KNeDTEftcNBziYr2qM/z/YP0AN/Qe";
+
+const VAST_TAG_URL = "https://enchantingboss.com/d.mDFpz/dmGANUvXZMGFUE/CeHmG9_uXZIULlVkGPaThcB2ENfjYM/2cNTD/E/tqNpz/Yo2qMszaYs0/NzSRZks/aQWD1UpMdHDS0/xV";
+// Tag de test Google officiel (uniquement pour tester l'UI sur emf-informatique.ch)
+/*const VAST_TAG_URL = [
+"https://",
+    "pubads.g.",
+    "doubleclick.net",
+    "/gampad/ads?",
+    "iu=/21775744923/external/single_ad_samples&",
+    "sz=640x480&",
+    "cust_params=sample_ct%3Dlinear&",
+    "ciu_szs=300x250%2C728x90&",
+    "gdfp_req=1&",
+    "output=vast&",
+    "unviewed_position_start=1&",
+    "env=vp&",
+    "impl=s&",
+    "correlator="
+].join("");
+*/
 
 // Popunder HilltopAds — déclenché tous les 5 lancements de jeu
 const POPUNDER_URL = "https://motionless-bus.com/b.3UVd0fPd3np/vFb/mFVxJqZODj0j3MNbjEcy3ZMCDWgsxwLCTDc_2yN/z_c/wdOjDyUx";
@@ -238,6 +257,11 @@ export async function showRewardedAd({
         return false;
     }
 
+    if (typeof google === 'undefined' || !google.ima) {
+        _showAdToast(_tr('menu.ad_video_unavailable', 'Publicité indisponible (vérifie ton bloqueur de pub).'));
+        return false;
+    }
+
     document.getElementById('mgRewardAdModal')?.remove();
     const overlay = document.createElement('div');
     overlay.id = 'mgRewardAdModal';
@@ -256,9 +280,11 @@ export async function showRewardedAd({
             <button type="button" class="mg-ad-close-btn" id="mgAdCancelBtn" aria-label="Fermer">✕</button>
           </div>
         </div>
-        <div class="mg-ad-player-wrap" id="mgAdPlayerWrap">
-          <video id="ad-video" playsinline style="width:100%;height:100%;background:#000"></video>
-          <div class="mg-ad-loading" id="mgAdLoading">${_tr('menu.ad_video_loading', 'Chargement de la vidéo…')}</div>
+        <div class="mg-ad-player-wrap" id="mgAdPlayerWrap" style="position:relative;overflow:hidden;">
+          <div id="mg-ima-ad-container" style="position:absolute;inset:0;width:100%;height:100%;z-index:2;">
+            <video id="ad-video" playsinline style="width:100%;height:100%;background:#000"></video>
+          </div>
+          <div class="mg-ad-loading" id="mgAdLoading" style="z-index:3;">${_tr('menu.ad_video_loading', 'Chargement de la vidéo…')}</div>
         </div>
         <!-- Double-confirmation pour quitter -->
         <div id="mgAdConfirmQuit" style="display:none;position:absolute;inset:0;background:rgba(5,8,18,0.93);align-items:center;justify-content:center;flex-direction:column;gap:14px;border-radius:20px;padding:28px;text-align:center;z-index:20;backdrop-filter:blur(8px)">
@@ -272,27 +298,36 @@ export async function showRewardedAd({
       </div>`;
     document.body.appendChild(overlay);
 
+    const adContainer = document.getElementById('mg-ima-ad-container');
     const video = document.getElementById('ad-video');
     const loadingEl = document.getElementById('mgAdLoading');
     const timerEl = document.getElementById('mgAdTimer');
     const confirmQuit = document.getElementById('mgAdConfirmQuit');
-    let closed = false, completed = false, started = false, lastTime = 0, vast = null;
+
+    let closed = false;
+    let completed = false;
     let timerInterval = null;
+    let adsManager = null;
+    let adsLoader = null;
+    let adDisplayContainer = null;
 
     const cleanup = () => {
         if (closed) return;
         closed = true;
         if (timerInterval) clearInterval(timerInterval);
+        try { if (adsManager) adsManager.destroy(); } catch { }
+        try { if (adsLoader) adsLoader.destroy(); } catch { }
+        try { if (adDisplayContainer) adDisplayContainer.destroy(); } catch { }
         try { video.pause(); video.removeAttribute('src'); video.load(); } catch { }
         overlay.remove();
     };
 
-    // Countdown ticker (mise à jour toutes les 500ms)
+    // Countdown ticker basé sur le temps restant officiel du SDK IMA
     const startTimer = () => {
         if (timerInterval) return;
         timerInterval = setInterval(() => {
-            if (closed || !video.duration) return;
-            const remaining = Math.max(0, Math.ceil(video.duration - video.currentTime));
+            if (closed || !adsManager) return;
+            const remaining = Math.max(0, Math.ceil(adsManager.getRemainingTime()));
             if (timerEl) timerEl.textContent = remaining > 0 ? `⏱ ${remaining}s` : '✓';
         }, 500);
     };
@@ -300,7 +335,7 @@ export async function showRewardedAd({
     // Bouton ✕ → double confirmation
     document.getElementById('mgAdCancelBtn')?.addEventListener('click', () => {
         if (completed) { cleanup(); return; }
-        video.pause();
+        try { if (adsManager) adsManager.pause(); } catch { }
         confirmQuit.style.display = 'flex';
     });
 
@@ -313,60 +348,87 @@ export async function showRewardedAd({
     // Annuler et reprendre
     document.getElementById('mgAdConfirmNo')?.addEventListener('click', () => {
         confirmQuit.style.display = 'none';
-        video.play().catch(() => { });
+        try { if (adsManager) adsManager.resume(); } catch { }
     });
 
     try {
-        const res = await fetch(VAST_AD_TAG_URL);
-        vast = _parseVast(await res.text());
-        if (!vast) throw new Error('VAST sans vidéo exploitable');
-        if (closed) return false;
+        adDisplayContainer = new google.ima.AdDisplayContainer(adContainer, video);
+        adDisplayContainer.initialize();
 
-        video.src = vast.videoUrl;
+        adsLoader = new google.ima.AdsLoader(adDisplayContainer);
 
-        video.addEventListener('playing', () => {
-            if (loadingEl) loadingEl.style.display = 'none';
-            if (started) return;
-            started = true;
-            vast.impressions.forEach(_firePixel);
-            vast.starts.forEach(_firePixel);
-            startTimer();
-        });
+        adsLoader.addEventListener(
+            google.ima.AdsManagerLoadedEvent.Type.ADS_MANAGER_LOADED,
+            (event) => {
+                if (closed) return;
+                const renderingSettings = new google.ima.AdsRenderingSettings();
+                // Désactive les éléments UI Google superflus pour garder ton design propre
+                renderingSettings.uiElements = [google.ima.UiElements.AD_ATTRIBUTION];
 
-        // Anti-triche simple : interdit d'avancer la vidéo
-        video.addEventListener('timeupdate', () => {
-            if (video.currentTime - lastTime > 1.5) video.currentTime = lastTime;
-            else lastTime = Math.max(lastTime, video.currentTime);
-        });
+                adsManager = event.getAdsManager(video, renderingSettings);
 
-        // Clic sur la vidéo : relance si en pause, sinon ouvre la pub
-        video.addEventListener('click', () => {
-            if (video.paused) { video.play().catch(() => { }); return; }
-            if (vast.clickThrough) window.open(vast.clickThrough, '_blank', 'noopener');
-        });
+                // Démarrage effectif de la vidéo
+                adsManager.addEventListener(google.ima.AdEvent.Type.STARTED, () => {
+                    if (loadingEl) loadingEl.style.display = 'none';
+                    startTimer();
+                });
 
-        video.addEventListener('error', () => {
-            cleanup();
-            _showAdToast(_tr('menu.ad_video_error', 'Impossible de lire la publicité.'));
-        });
+                // Si le joueur clique sur le bouton natif "Passer l'annonce" de HilltopAds
+                adsManager.addEventListener(google.ima.AdEvent.Type.SKIPPED, () => {
+                    cleanup();
+                    _showAdToast(_tr('menu.ad_video_closed', 'Publicité fermée avant la fin : aucune récompense.'));
+                });
 
-        video.addEventListener('ended', async () => {
-            completed = true;
-            vast.completes.forEach(_firePixel);
-            cleanup();
-            // Toast de succès (la clé contient déjà le ✅)
-            _showAdToast(_tr('menu.ad_video_validated', 'Publicité validée ! Récompense débloquée.'), 'success');
-            // Webhook Discord
-            notifyAdWatched(title).catch(() => { });
-            if (typeof onReward === 'function') await onReward();
-        });
+                // Vidéo terminée à 100 % → Récompense + Webhook Discord
+                adsManager.addEventListener(google.ima.AdEvent.Type.COMPLETE, async () => {
+                    completed = true;
+                    cleanup();
+                    _showAdToast(_tr('menu.ad_video_validated', 'Publicité validée ! Récompense débloquée.'), 'success');
+                    notifyAdWatched(title).catch(() => { });
+                    if (typeof onReward === 'function') await onReward();
+                });
 
-        try { await video.play(); }
-        catch { if (loadingEl) loadingEl.textContent = _tr('menu.ad_video_tap', 'Touche la vidéo pour lancer'); }
+                // Erreur pendant la lecture
+                adsManager.addEventListener(google.ima.AdErrorEvent.Type.AD_ERROR, (adErrorEvent) => {
+                    console.warn('[Ad IMA] Erreur lecture :', adErrorEvent.getError());
+                    cleanup();
+                    _showAdToast(_tr('menu.ad_video_error', 'Impossible de lire la publicité.'));
+                });
+
+                try {
+                    const width = adContainer.clientWidth || 640;
+                    const height = adContainer.clientHeight || 360;
+                    adsManager.init(width, height, google.ima.ViewMode.NORMAL);
+                    adsManager.start();
+                } catch (err) {
+                    console.warn('[Ad IMA] Erreur init/start :', err);
+                    cleanup();
+                    _showAdToast(_tr('menu.ad_video_error', 'Impossible de lire la publicité.'));
+                }
+            },
+            false
+        );
+
+        // Erreur de chargement du tag VAST
+        adsLoader.addEventListener(
+            google.ima.AdErrorEvent.Type.AD_ERROR,
+            (adErrorEvent) => {
+                console.warn('[Ad IMA] Erreur chargement :', adErrorEvent.getError());
+                cleanup();
+                _showAdToast(_tr('menu.ad_video_unavailable', 'Publicité indisponible pour le moment.'));
+            },
+            false
+        );
+
+        const adsRequest = new google.ima.AdsRequest();
+        adsRequest.adTagUrl = VAST_TAG_URL;
+        adsRequest.linearAdSlotWidth = adContainer.clientWidth || 640;
+        adsRequest.linearAdSlotHeight = adContainer.clientHeight || 360;
+        adsLoader.requestAds(adsRequest);
 
         return true;
     } catch (err) {
-        console.warn('[Ad] Erreur :', err);
+        console.warn('[Ad IMA] Exception :', err);
         cleanup();
         _showAdToast(_tr('menu.ad_video_unavailable', 'Publicité indisponible pour le moment.'));
         return false;

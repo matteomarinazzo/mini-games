@@ -742,7 +742,7 @@
     },
     "bowling": {
       "path": "./games/bowling/index.html",
-      "name": "Bowling",
+      "name": "Bowling 3D",
       "emoji": "🎳",
       "description": "Bowling en 3D : dix frames, strikes et spares. Glisse pour lancer, donne de l'effet à ta boule et vise les 300 points. Seul, contre des IA ou en ligne.",
       "tags": [

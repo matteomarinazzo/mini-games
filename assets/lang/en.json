@@ -410,7 +410,7 @@
                 "description": "Crack the four-color code in ten tries. Play alone against chance, or in pairs: each round, one player sets the code and the other hunts for it."
             },
             "bowling": {
-                "name": "Bowling",
+                "name": "Bowling 3D",
                 "description": "3D bowling: ten frames, strikes and spares. Swipe to throw, add spin to your ball and go for a perfect 300. Solo, against AI or online."
             },
             "chess": {

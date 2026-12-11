@@ -378,7 +378,7 @@
                 "description": "Teile das Raster in Galaxien: Jedes Gebiet hat genau einen Stern, und eine halbe Drehung um ihn bildet das Gebiet auf sich selbst ab. Von 5×5 bis 8×8."
             },
             "petanque": {
-                "name": "Pétanque 3D",
+                "name": "Petanque 3D",
                 "description": "Drei Kugeln, ein Schweinchen und freischaltbare Karten: zielen, loslassen und so nah wie möglich ans Ziel kommen."
             },
             "dont-touch-red": {
@@ -410,7 +410,7 @@
                 "description": "Errate den Code aus vier Farben in zehn Versuchen. Allein gegen den Zufall oder zu zweit: In jeder Runde legt einer den Code fest und der andere sucht ihn."
             },
             "bowling": {
-                "name": "Bowling",
+                "name": "Bowling 3D",
                 "description": "Bowling in 3D: zehn Frames, Strikes und Spares. Wisch zum Werfen, gib der Kugel Drall und jag die 300 Punkte. Allein, gegen KI oder online."
             },
             "chess": {

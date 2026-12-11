@@ -7,7 +7,8 @@
             "date": "2026-12-11",
             "changes": [
                 "Ajout du jeu Pop the Balloons",
-                "Chess : correction possibilités pions"
+                "Chess : correction possibilités pions",
+                "Poker : correction de la gestion d'argent en mode banque"
             ]
         },
         {

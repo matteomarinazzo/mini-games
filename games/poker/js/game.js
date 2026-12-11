@@ -27,8 +27,8 @@ let paused = false, rulesOpen = false, quitOpen = false, raiseOpen = false, rais
 let bluffed = [], seats = [], dPos = [], betPos = [], ro = null;
 let shown = 0, dealt = 0, order = [], fi = 0, page = 0, bound = false;
 let online = false, Net = null, RM = null, code = '', uidv = '', meS = -1, base = 0, lastGv = -1, built = false, builtN = 0;
-let bjo = false, leading = false, sentSeq = -1, quitting = false, unsub = null, hbT = 0, leadT = 0, pubT = 0, electT = 0;
-const EXPIRE = 120000;
+let bjo = false, leading = false, committing = false, sitting = false, sentSeq = -1, quitting = false, unsub = null, hbT = 0, leadT = 0, pubT = 0, electT = 0;
+const EXPIRE = 120000, seenPid = new Set();
 
 const frozen = () => !online && (paused || rulesOpen || quitOpen);
 const ms = () => (online ? meS : 0);
@@ -43,7 +43,7 @@ const canAct = () => (online
 function persist() {
   if (!G || online) return;
   const snap = { v: 1, mode, cfg: C, G, phase, wait, left, shown, dealt, order, bluffed, raiseOpen, raiseVal, fi, page, paused };
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(snap)); } catch {}
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(snap)); } catch { }
 }
 
 function cardHtml(c, dim, ring) {
@@ -538,7 +538,7 @@ function tutNext() {
 }
 
 function markTutorialDone() {
-  try { localStorage.setItem(TUTO_KEY, '1'); } catch {}
+  try { localStorage.setItem(TUTO_KEY, '1'); } catch { }
 }
 
 function skipTutorial() {
@@ -666,7 +666,7 @@ function closeQuit() {
 function exit() {
   const back = bjo ? MENU + '#online' : MENU;
   stop();
-  try { localStorage.removeItem(SAVE_KEY); } catch {}
+  try { localStorage.removeItem(SAVE_KEY); } catch { }
   location.replace(back);
 }
 
@@ -829,7 +829,7 @@ function stop() {
   clearInterval(leadT);
   clearInterval(pubT);
   if (unsub) {
-    try { unsub(); } catch {}
+    try { unsub(); } catch { }
     unsub = null;
   }
   if (ro) ro.disconnect();
@@ -982,10 +982,16 @@ function parseG() {
 }
 
 function commit(g, ex) {
-  const b = `r/${code}/`;
-  const u = { [b + 'g']: JSON.stringify(g), [b + 'gv']: (RM.gv || 0) + 1 };
-  for (const k in ex || {}) u[k.startsWith('led/') ? k : b + k] = ex[k];
-  return Net.update('rooms/poker', u).catch(() => {});
+  const b = `r/${code}/`, raw = JSON.stringify(g), gv = (RM.gv || 0) + 1;
+  const u = { [b + 'g']: raw, [b + 'gv']: gv };
+  for (const k in ex || {}) {
+    u[k.startsWith('led/') ? k : b + k] = ex[k];
+    if (ex[k] === null && k.startsWith('req/') && RM.req) delete RM.req[k.slice(4)];
+    if (ex[k] === null && k.startsWith('act/') && RM.act) delete RM.act[k.slice(4)];
+  }
+  RM.g = raw; RM.gv = gv;
+  committing = true;
+  return Net.update('rooms/poker', u).catch(() => { }).finally(() => { committing = false; });
 }
 
 function credit(p, ex) {
@@ -1050,7 +1056,7 @@ function take(g, s, uid, m, buy) {
 }
 
 function lead() {
-  if (!online || !running || !RM || RM.leaderId !== uidv || leading || quitting) return;
+  if (!online || !running || !RM || RM.leaderId !== uidv || leading || committing || quitting) return;
   leading = true;
   try {
     const t = Net.now(), mem = RM.players || {}, ex = {};
@@ -1103,6 +1109,8 @@ function lead() {
       ex[`req/${uid}`] = null;
       ch = true;
       if (!q || q.t !== 'sit') continue;
+      if (q.pid && seenPid.has(q.pid)) continue;
+      if (q.pid) seenPid.add(q.pid);
       const m = mem[uid], buy = Number(RM.buyIn) || 1000, bank = RM.moneyMode === 'bank';
       const paid = bank ? Math.floor(Number(q.b)) || 0 : 0;
       const old = g.players.findIndex(p => p.id === uid && p.out);
@@ -1128,7 +1136,7 @@ function lead() {
 }
 
 function launch() {
-  if (!online || !RM || RM.leaderId !== uidv || leading || !canLaunch()) return;
+  if (!online || !RM || RM.leaderId !== uidv || leading || committing || !canLaunch()) return;
   leading = true;
   try {
     const g = parseG();
@@ -1152,7 +1160,7 @@ function launch() {
 }
 
 function leaderAct(s, seq, type, amount) {
-  if (leading || !RM) return;
+  if (leading || committing || !RM) return;
   leading = true;
   try {
     const g = parseG();
@@ -1187,14 +1195,16 @@ function sendAct(type, amount) {
 }
 
 function sit() {
-  if (!online || !RM || !G) return;
+  if (!online || !RM || !G || sitting) return;
   const st = sitState();
   if (!st || st.off) return;
   const mem = RM.players[uidv], buy = Number(RM.buyIn) || 1000, bank = RM.moneyMode === 'bank';
   if (bank && !Net.debit(buy)) return;
+  sitting = true;
   const pid = `${code}-${mem.at}-${Net.now()}`;
   Net.update(Net.path(code), { [`req/${uidv}`]: { t: 'sit', ep: mem.at, pid, b: bank ? buy : 0 } })
-    .catch(() => { if (bank) Net.credit(buy, 'F' + pid); });
+    .catch(() => { if (bank) Net.credit(buy, 'F' + pid); })
+    .finally(() => { sitting = false; });
   render();
   lead();
 }
@@ -1212,10 +1222,10 @@ async function quitRoom() {
         if (g && g.players[meS] && g.players[meS].id === uidv && release(g, meS, ex, Net.now())) await commit(g, ex);
       }
     }
-  } catch {}
+  } catch { }
   stop();
-  try { await Net.leave(code); } catch {}
-  try { localStorage.removeItem(SAVE_KEY); } catch {}
+  try { await Net.leave(code); } catch { }
+  try { localStorage.removeItem(SAVE_KEY); } catch { }
   location.replace(MENU);
 }
 
@@ -1227,7 +1237,7 @@ function elect() {
     .sort((a, b) => (a.at || 0) - (b.at || 0) || (a.id < b.id ? -1 : 1))[0];
   if (c && c.id === uidv && Net.now() - electT > 1500) {
     electT = Net.now();
-    Net.update(Net.path(code), { leaderId: uidv }).catch(() => {});
+    Net.update(Net.path(code), { leaderId: uidv }).catch(() => { });
   }
 }
 
@@ -1353,7 +1363,7 @@ async function bootRoom(c) {
 
 function boot() {
   let sv = null;
-  try { sv = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch {}
+  try { sv = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch { }
   if (!sv || typeof sv !== 'object') {
     location.replace(MENU);
     return;
@@ -1390,7 +1400,7 @@ function boot() {
       stop();
     }
   }
-  try { localStorage.removeItem(SAVE_KEY); } catch {}
+  try { localStorage.removeItem(SAVE_KEY); } catch { }
   location.replace(MENU);
 }
 
@@ -1652,12 +1662,12 @@ function bjLeave() {
   bjAlive = false;
   document.removeEventListener('keydown', bjKey);
   stop();
-  try { localStorage.removeItem(SAVE_KEY); } catch {}
+  try { localStorage.removeItem(SAVE_KEY); } catch { }
   location.replace('index.html#blackjack');
 }
 
 function bjTutDone() {
-  try { localStorage.setItem('poker/blackjackTutorialDone', '1'); } catch {}
+  try { localStorage.setItem('poker/blackjackTutorialDone', '1'); } catch { }
 }
 
 function bjResume() {
@@ -1761,12 +1771,12 @@ function bjBind() {
 
 async function bjRun() {
   try {
-    for (;;) {
+    for (; ;) {
       await B.playRound(BJ, bjIo);
       bjOk();
       await new Promise(r => { bjNext = r; bjRender(); });
     }
-  } catch {}
+  } catch { }
 }
 
 const bjWait = () => bjIo.step(120);
@@ -1960,7 +1970,7 @@ async function bjTutRun() {
     bjBuild();
     fit();
     bjRun();
-  } catch {}
+  } catch { }
 }
 
 function bjBoot(sv) {
@@ -2326,7 +2336,7 @@ function bjRelease(g, s, ex, t) {
 }
 
 function bjoLead() {
-  if (!bjo || !running || !RM || RM.leaderId !== uidv || leading || quitting) return;
+  if (!bjo || !running || !RM || RM.leaderId !== uidv || leading || committing || quitting) return;
   leading = true;
   try {
     const t = Net.now(), mem = RM.players || {}, ex = {};
@@ -2371,6 +2381,8 @@ function bjoLead() {
       ex[`req/${uid}`] = null;
       ch = true;
       if (!q || q.t !== 'sit') continue;
+      if (q.pid && seenPid.has(q.pid)) continue;
+      if (q.pid) seenPid.add(q.pid);
       const m = mem[uid], buy = Number(RM.buyIn) || 1000, bank = RM.moneyMode === 'bank';
       const paid = bank ? Math.floor(Number(q.b)) || 0 : 0;
       const old = g.seats.findIndex(p => p.id === uid && p.out);
@@ -2406,7 +2418,7 @@ function bjoLead() {
 }
 
 function bjoLeaderAct(s, a) {
-  if (leading || !RM) return;
+  if (leading || committing || !RM) return;
   leading = true;
   try {
     const g = parseG();
@@ -2436,7 +2448,7 @@ function bjoSend(type, amount) {
 }
 
 function bjoOpen() {
-  if (!bjo || !RM || RM.leaderId !== uidv || leading || bjoBusy()) return;
+  if (!bjo || !RM || RM.leaderId !== uidv || leading || committing || bjoBusy()) return;
   leading = true;
   try {
     const g = parseG();
@@ -2455,7 +2467,7 @@ function bjoOpen() {
 }
 
 function bjoDeal() {
-  if (!bjo || !RM || RM.leaderId !== uidv || leading || bjoBusy()) return;
+  if (!bjo || !RM || RM.leaderId !== uidv || leading || committing || bjoBusy()) return;
   leading = true;
   try {
     const g = parseG();
@@ -2472,14 +2484,16 @@ function bjoSet(v) {
 }
 
 function bjoSit() {
-  if (!bjo || !RM || !BG) return;
+  if (!bjo || !RM || !BG || sitting) return;
   const st = bjoSitState();
   if (!st || st.off) return;
   const mem = RM.players[uidv], buy = Number(RM.buyIn) || 1000, bank = RM.moneyMode === 'bank';
   if (bank && !Net.debit(buy)) return;
+  sitting = true;
   const pid = `${code}-${mem.at}-${Net.now()}`;
   Net.update(Net.path(code), { [`req/${uidv}`]: { t: 'sit', ep: mem.at, pid, b: bank ? buy : 0 } })
-    .catch(() => { if (bank) Net.credit(buy, 'F' + pid); });
+    .catch(() => { if (bank) Net.credit(buy, 'F' + pid); })
+    .finally(() => { sitting = false; });
   bjoRender();
   bjoLead();
 }
@@ -2496,10 +2510,10 @@ async function bjoQuit() {
         if (g && Array.isArray(g.seats) && g.seats[bMe] && g.seats[bMe].id === uidv && bjRelease(g, bMe, ex, Net.now())) await commit(g, ex);
       }
     }
-  } catch {}
+  } catch { }
   stop();
-  try { await Net.leave(code); } catch {}
-  try { localStorage.removeItem(SAVE_KEY); } catch {}
+  try { await Net.leave(code); } catch { }
+  try { localStorage.removeItem(SAVE_KEY); } catch { }
   location.replace(MENU + '#online');
 }
 

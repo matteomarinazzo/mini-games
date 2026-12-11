@@ -409,7 +409,7 @@
                 "description": "Devine le code de quatre couleurs en dix essais. Seul contre le hasard, ou à deux : chaque manche, l'un pose le code et l'autre le cherche."
             },
             "bowling": {
-                "name": "Bowling",
+                "name": "Bowling 3D",
                 "description": "Bowling en 3D : dix frames, strikes et spares. Glisse pour lancer, donne de l'effet à ta boule et vise les 300 points. Seul, contre des IA ou en ligne."
             },
             "chess": {

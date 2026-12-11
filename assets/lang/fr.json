@@ -423,6 +423,10 @@
             "flip-or-spill": {
                 "name": "Flip or Spill",
                 "description": "Désigne un prénom du groupe, la pièce décide si la question se lit à voix haute. Sur un téléphone ou en ligne jusqu'à 20 joueurs."
+            },
+            "pop-the-balloons": {
+                "name": "Pop the Balloons",
+                "description": "Pose des tourelles et éclate les ballons avant qu'ils n'atteignent la sortie. 8 cartes, 10 armes à débloquer, mode infini, seul ou en ligne jusqu'à 8 joueurs."
             }
         },
         "badges": {

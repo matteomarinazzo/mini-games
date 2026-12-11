@@ -1014,6 +1014,22 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "pop-the-balloons": {
+      "path": "./games/pop-the-balloons/index.html",
+      "name": "Pop the Balloons",
+      "emoji": "🎈",
+      "description": "Pose des tourelles et éclate les ballons avant qu'ils n'atteignent la sortie. 8 cartes, 10 armes à débloquer, mode infini, seul ou en ligne jusqu'à 8 joueurs.",
+      "tags": [
+        "strategy",
+        "real-time",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "strategy",
+      "badgeText": "Stratégie",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "snow-digger": {
       "path": "./games/snow-digger/index.html",
       "name": "Snow Digger",

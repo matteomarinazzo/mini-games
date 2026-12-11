@@ -1,0 +1,10 @@
+const K = 'pop-the-balloons';
+export const load = () => { try { return JSON.parse(localStorage.getItem(K)) || null; } catch { return null; } };
+export const save = o => { try { localStorage.setItem(K, JSON.stringify(o)); } catch {} };
+export const clear = () => { try { localStorage.removeItem(K); } catch {} };
+const U = 'pop-the-balloons-unlock';
+export const loadNext = () => { try { const n = JSON.parse(localStorage.getItem(U)).next; return Number.isInteger(n) ? Math.max(1, Math.min(8, n)) : 1; } catch { return 1; } };
+export const saveNext = n => { if (n > loadNext()) { try { localStorage.setItem(U, JSON.stringify({ next: Math.min(8, n) })); } catch {} } };
+const Rk = 'pop-the-balloons-record';
+export const loadRec = () => { try { const o = JSON.parse(localStorage.getItem(Rk)); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
+export const saveRec = (id, n) => { const o = loadRec(); if (!(n > (o[id] | 0))) return; o[id] = n; try { localStorage.setItem(Rk, JSON.stringify(o)); } catch {} };

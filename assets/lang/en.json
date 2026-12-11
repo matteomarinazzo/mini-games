@@ -424,6 +424,10 @@
             "flip-or-spill": {
                 "name": "Flip or Spill",
                 "description": "Pick a name from the group and let the coin decide if the question gets read out loud. On one phone or online with up to 20 players."
+            },
+            "pop-the-balloons": {
+                "name": "Pop the Balloons",
+                "description": "Place turrets and pop the balloons before they reach the exit. 8 maps, 10 weapons to unlock, endless mode, solo or online with up to 8 players."
             }
         },
         "badges": {

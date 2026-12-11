@@ -38,33 +38,33 @@ function polarTopo(id) {
   const pc = Array.from({ length: 4 }, () => Array(ids.length).fill(false));
   const start = Array.from({ length: 4 }, () => Array(ids.length).fill(false));
   const idsAt = (f, r) => (r < 1 || r > 4 ? -1 : ix[`f${(f + 32) % 32}r${r}`] ?? -1);
-    const oppositeFile = f => {
-      const sector = Math.floor(((f % 32) + 32) % 32 / 8), local = sector < 2 ? ((f % 32) + 32) % 8 : 7 - (((f % 32) + 32) % 8);
-      const opposite = (sector + 2) % 4;
-      return opposite * 8 + (opposite < 2 ? local : 7 - local);
-    };
+  const oppositeFile = f => {
+    const sector = Math.floor(((f % 32) + 32) % 32 / 8), local = sector < 2 ? ((f % 32) + 32) % 8 : 7 - (((f % 32) + 32) % 8);
+    const opposite = (sector + 2) % 4;
+    return opposite * 8 + (opposite < 2 ? local : 7 - local);
+  };
   for (let i = 0; i < ids.length; i++) {
     const { f, r } = pos[i], sector = Math.floor(f / 8);
     const links = [
       [idsAt(f - 1, r), 2], [idsAt(f, r + 1), 3],
       [idsAt(f + 1, r), 0], [idsAt(f, r - 1), 1]
     ];
-      if (id === 'four-players' && r === 1) links[3] = [idsAt(oppositeFile(f), 1), 3];
+    if (id === 'four-players' && r === 1) links[3] = [idsAt(oppositeFile(f), 1), 3];
     for (let k = 0; k < 4; k++) { nb[i][k] = links[k][0]; rev[i][k] = links[k][1]; }
     const corners = [
-        [-1, -1, 2], [1, -1, 3],
-        [1, 1, 0], [-1, 1, 1]
+      [-1, -1, 2], [1, -1, 3],
+      [1, 1, 0], [-1, 1, 1]
     ];
     for (let k = 0; k < 4; k++) {
-        const [df, dr, otherCorner] = corners[k], dest = idsAt(f + df, r + dr);
+      const [df, dr, otherCorner] = corners[k], dest = idsAt(f + df, r + dr);
       if (dest >= 0) dg[i][k] = [dest, otherCorner];
     }
     if (id === 'four-players' && r === 1) {
-        const a = idsAt(oppositeFile(f) - 1, 1), b = idsAt(oppositeFile(f + 1), 1);
-        dg[i][0] = [a, 1];
-        dg[i][1] = [b, 0];
-        if (a >= 0) dg[a][1] = [i, 0];
-        if (b >= 0) dg[b][0] = [i, 1];
+      const a = idsAt(oppositeFile(f) - 1, 1), b = idsAt(oppositeFile(f + 1), 1);
+      dg[i][0] = [a, 1];
+      dg[i][1] = [b, 0];
+      if (a >= 0) dg[a][1] = [i, 0];
+      if (b >= 0) dg[b][0] = [i, 1];
     }
     if (id === 'four-players') {
       for (let s = 0; s < 4; s++) {
@@ -142,7 +142,7 @@ export function newGame(id) {
 function orth(tp, b, i, k, out) {
   let c = i, e = k;
   const seen = new Set([i]);
-  for (;;) {
+  for (; ;) {
     const j = tp.nb[c][e];
     if (j < 0 || seen.has(j)) return;
     seen.add(j);
@@ -210,8 +210,8 @@ function pawnForward(g, i, p) {
 function pawnCaptureCorners(g, i, p) {
   const f = pawnForward(g, i, p);
   if (g.id === 'circular-small') return p.dir > 0 ? [1, 2] : [0, 3];
-  if (g.id === 'three') return f === 0 ? [0, 1] : [2, 3];
-  return f === 3 ? [0, 1] : [2, 3];
+  if (g.id === 'four-players') return f === 3 ? [0, 1] : [2, 3];
+  return [f, (f + 1) % 4];
 }
 
 function circularPromotes(g, to, p) {
@@ -326,7 +326,7 @@ function pseudo(g, i) {
     for (const k of [(f + 1) % 4, (f + 3) % 4]) {
       const path = [];
       let c = i, e = k;
-      for (;;) {
+      for (; ;) {
         const j = tp.nb[c][e];
         if (j < 0) break;
         path.push(j);

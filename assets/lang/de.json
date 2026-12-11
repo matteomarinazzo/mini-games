@@ -424,6 +424,10 @@
             "flip-or-spill": {
                 "name": "Flip or Spill",
                 "description": "Bestimme jemanden aus der Runde, und die Münze entscheidet, ob die Frage laut vorgelesen wird. Auf einem Handy oder online mit bis zu 20 Spielern."
+            },
+            "pop-the-balloons": {
+                "name": "Pop the Balloons",
+                "description": "Platziere Türme und lass die Ballons platzen, bevor sie den Ausgang erreichen. 8 Karten, 10 freischaltbare Waffen, Endlosmodus, allein oder online mit bis zu 8 Spielern."
             }
         },
         "badges": {

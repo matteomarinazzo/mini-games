@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.82.2026-12-05.2";
+const CACHE_NAME = "mini-games-cache-v1.83.2026-12-11.2";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -150,6 +150,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/chess.webp',
     'assets/logos/poker.webp',
     'assets/logos/flip-or-spill.webp',
+    'assets/logos/pop-the-balloons.webp',
 
     // About
     'about/about.html',
@@ -983,6 +984,20 @@ const ASSETS_TO_CACHE = [
     'games/flip-or-spill/js/game.js',
     'games/flip-or-spill/js/net.js',
     'games/flip-or-spill/js/data/questions.json',
+
+    // Game: Pop the Balloons
+    'games/pop-the-balloons/index.html',
+    'games/pop-the-balloons/game.html',
+    'games/pop-the-balloons/css/menu.css',
+    'games/pop-the-balloons/css/game.css',
+    'games/pop-the-balloons/js/menu.js',
+    'games/pop-the-balloons/js/game.js',
+    'games/pop-the-balloons/js/net.js',
+    'games/pop-the-balloons/js/core/storage.js',
+    'games/pop-the-balloons/js/data/map.json',
+    'games/pop-the-balloons/js/data/maps.json',
+    'games/pop-the-balloons/js/data/towers.json',
+    'games/pop-the-balloons/js/data/waves.json',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

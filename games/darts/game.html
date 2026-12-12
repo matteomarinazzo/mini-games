@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+    <title>Fléchettes 3D – Fléchettes en ligne gratuit, solo | Replay Games</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#1a110c">
+
+    <script>(function () { var r = document.documentElement; function f() { r.style.setProperty('--vh', innerHeight + 'px'); r.style.setProperty('--vw', innerWidth + 'px') } f(); addEventListener('resize', f); addEventListener('orientationchange', f) })();</script>
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <header id="hud">
+        <div class="hud-l"><button class="icon-btn" id="bRules" title="Règles" aria-label="Règles"><svg width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg></button></div>
+        <div class="hud-c">
+            <div class="cell"><span class="lbl">Manche</span><b id="hRnd">1/5</b></div>
+            <div class="cell slots"><span class="lbl">Lancers</span>
+                <div class="sl" id="hSlots"><i></i><i></i><i></i></div>
+            </div>
+            <div class="cell"><span class="lbl">Total manche</span><b id="hRt">0</b></div>
+            <div class="cell score"><span class="lbl">Total <i>· record <span id="hBest">0</span></i></span><b
+                    id="hTot">0</b></div>
+        </div>
+        <div class="hud-r"><button class="icon-btn" id="bPause" title="Pause" aria-label="Pause"><svg width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                </svg></button></div>
+        <div class="prog" id="hProg"></div>
+    </header>
+    <div id="stage">
+        <canvas id="gl"></canvas>
+        <div id="toast"></div>
+        <div id="board"></div>
+    </div>
+    <div class="modal" id="mPause" hidden>
+        <div class="card">
+            <h2>Pause</h2><button id="bResume">Reprendre</button><button class="secondary"
+                id="bRestart">Recommencer</button><button class="secondary" id="bMenu">Menu</button>
+        </div>
+    </div>
+    <div class="modal" id="mRules" hidden>
+        <div class="card">
+            <h2>📖 Règles</h2>
+            <section>
+                <h3>🎯 Objectif</h3>
+                <ul>
+                    <li>Une partie, c’est <strong>5 manches</strong> de trois fléchettes : le total des 15 fléchettes est
+                        ton score. Le total le plus haut gagne (égalité : ex æquo) et est gardé comme record.</li>
+                    <li>Les trois fléchettes restent plantées jusqu’à la fin du tour.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>⛳ Jouer</h3>
+                <ul>
+                    <li><strong>Lancer</strong> : appuie, glisse puis relâche. L’écart horizontal vise à gauche ou à
+                        droite, l’écart vertical vise plus haut ou plus bas.</li>
+                    <li>La <strong>vitesse</strong> du glissé est la force, la longueur ne compte pas. Un simple tap
+                        ne lance pas.</li>
+                    <li>Trop mou, la fléchette tombe avant la cible. Trop fort, elle passe au-dessus.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🧩 Cible</h3>
+                <ul>
+                    <li><strong>Simple</strong> : le chiffre du secteur. <strong>Triple</strong> (anneau intérieur) :
+                        ×3. <strong>Double</strong> (anneau extérieur) : ×2.</li>
+                    <li><strong>Bull extérieur</strong> : 25. <strong>Bull intérieur</strong> : 50. Hors cible : 0.</li>
+                </ul>
+            </section>
+            <button id="bRulesClose">Fermer</button>
+        </div>
+    </div>
+    <div class="modal" id="mEnd" hidden>
+        <div class="card">
+            <div class="emoji">🎯</div>
+            <h2>Partie terminée</h2>
+            <p class="tot" id="eTot"></p>
+            <div class="rr" id="eSub"></div>
+            <p id="eBest"></p><button id="bNext" hidden></button><button id="bAgain">Rejouer</button><button class="secondary"
+                id="bMenu2">Menu</button>
+        </div>
+    </div>
+    <div class="modal" id="mRank" hidden>
+        <div class="card rank">
+            <h2>Classement</h2>
+            <p class="rsub" id="rMap"></p>
+            <div class="rlist" id="rList"></div>
+            <div class="rinfo" id="rInfo"></div>
+            <div id="rMapPick" hidden>
+                <div class="rpick-title">Changer de map</div>
+                <div class="rank-maps" id="rankMaps"></div>
+            </div>
+            <button id="bNext2" hidden></button><button id="bRank">Rejouer</button><button class="secondary" id="bMenu4">Menu</button>
+        </div>
+    </div>
+    <div class="modal" id="mWait" hidden>
+        <div class="card">
+            <h2 id="wTitle">Connexion…</h2>
+            <p id="wTxt"></p><button class="secondary" id="bMenu3">Menu</button>
+        </div>
+    </div>
+    <script src="js/darts.js"></script>
+    <script src="js/net.js"></script>
+    <script src="js/core/render.js"></script>
+    <script src="js/core/ai.js"></script>
+    <script src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

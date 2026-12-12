@@ -427,6 +427,10 @@
             "pop-the-balloons": {
                 "name": "Pop the Balloons",
                 "description": "Pose des tourelles et éclate les ballons avant qu'ils n'atteignent la sortie. 8 cartes, 10 armes à débloquer, mode infini, seul ou en ligne jusqu'à 8 joueurs."
+            },
+            "darts": {
+                "name": "Fléchettes 3D",
+                "description": "Glisse, relâche et plante trois fléchettes sur la cible. 5 manches, 10 maps à débloquer, des cibles qui bougent, tournent ou pivotent. Seul, contre des IA ou en ligne jusqu'à 8 joueurs."
             }
         },
         "badges": {

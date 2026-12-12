@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fléchettes 3D – Fléchettes en ligne gratuit, solo | Replay Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1a110c">
+
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <meta name="description"
+        content="Jouez gratuitement à Fléchettes 3D sur Replay Games : lancez trois fléchettes en 3D sur une cible fixe, visez les triples, les doubles et le bull, et battez votre record.">
+
+    <link rel="canonical" href="https://mini-games.ch/darts/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title"
+        content="Fléchettes 3D : Fléchettes en ligne gratuit, solo | Replay Games">
+    <meta property="og:description"
+        content="Glissez, relâchez et plantez trois fléchettes sur la cible : triples, doubles, bull. Battez votre record !">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/darts/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/darts.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title"
+        content="Fléchettes 3D : Fléchettes en ligne gratuit, solo | Replay Games">
+    <meta name="twitter:description"
+        content="Glissez, relâchez et plantez trois fléchettes sur la cible : triples, doubles, bull. Battez votre record !">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/darts.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Fléchettes 3D",
+      "alternateName": ["Darts 3D"],
+      "url": "https://mini-games.ch/darts/",
+      "description": "Fléchettes en 3D : glissez le doigt ou la souris, relâchez et plantez trois fléchettes sur une cible fixe. Simples, triples, doubles, bull : gardez le meilleur total.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Sports Game", "Darts Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
+    }
+    </script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <header class="top">
+        <a href="../../index.html" class="icon-btn" title="Retour au menu" aria-label="Retour"><svg width="20"
+                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+            </svg></a>
+        <span class="top-title">Fléchettes 3D</span>
+        <button class="icon-btn" id="rulesBtn" title="Règles" aria-label="Règles"><svg width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg></button>
+    </header>
+    <main class="wrap">
+        <div class="hero">
+            <svg class="logo" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="44" fill="#2a1a10" stroke="rgba(255,255,255,.18)" stroke-width="2" />
+                <circle cx="48" cy="48" r="36" fill="#1f7a45" />
+                <circle cx="48" cy="48" r="31" fill="#f4ecd8" />
+                <circle cx="48" cy="48" r="22" fill="#b8283a" />
+                <circle cx="48" cy="48" r="16" fill="#f4ecd8" />
+                <circle cx="48" cy="48" r="8" fill="#1f7a45" />
+                <circle cx="48" cy="48" r="4" fill="#b8283a" />
+            </svg>
+            <h1>Fléchettes <span>3D</span></h1>
+            <p class="sub" id="tot">0 pts au total</p>
+        </div>
+        <div class="panel">
+            <section class="view" id="v-home">
+                <h2 class="ttl">Choisis ta partie</h2>
+                <button class="door" type="button" data-go="solo"><b>Solo</b><small>5 manches, ton
+                        record</small></button>
+                <button class="door" type="button" data-go="ia"><b>Multijoueur IA</b><small>sans room</small></button>
+                <button class="door" type="button" data-go="multi"><b>Multijoueur</b><small>à distance</small></button>
+            </section>
+            <section class="view" id="v-solo" hidden>
+                <button class="back" type="button" data-back>‹ Retour</button>
+                <h2 class="ttl">Solo</h2>
+                <p class="lead">5 manches, ton record</p>
+                <label>Map</label>
+                <div class="maps" id="maps"></div>
+                <div class="bar"><button class="big" id="play" type="button">Jouer</button></div>
+            </section>
+            <section class="view" id="v-ia" hidden>
+                <button class="back" type="button" data-back>‹ Retour</button>
+                <h2 class="ttl">Multijoueur IA</h2>
+                <p class="lead">sans room</p>
+                <label>Map</label>
+                <div class="maps" id="imaps"></div>
+                <label>Adversaires</label>
+                <div class="seg" id="ain"><button type="button" data-n="1">1</button><button type="button"
+                        data-n="2">2</button><button type="button" data-n="3">3</button></div>
+                <div class="bar"><button class="big" id="playIa" type="button">Jouer</button></div>
+            </section>
+            <section class="view" id="v-multi" hidden>
+                <button class="back" type="button" data-back>‹ Retour</button>
+                <h2 class="ttl">Multijoueur</h2>
+                <p class="lead">à distance</p>
+                <label for="name">Pseudo</label>
+                <input class="fld" id="name" maxlength="15" placeholder="Ton pseudo" autocomplete="nickname">
+                <div class="seg" id="rtabs"><button class="on" type="button" data-t="create">Créer</button><button
+                        type="button" data-t="join">Rejoindre <span id="pubBadge" class="pub-badge"
+                            hidden>0</span></button></div>
+                <div id="pubAlert" class="pub-alert" hidden>
+                    <button type="button" id="pubAlertBtn"><span id="pubAlertTxt">1 room publique disponible</span>
+                        <span>›</span></button>
+                </div>
+                <div id="rcreate">
+                    <label>Map</label>
+                    <div class="maps" id="rmaps"></div>
+                    <div class="bar"><button class="big" id="createBtn" type="button">Créer la room</button></div>
+                </div>
+                <div id="rjoin" hidden>
+                    <div class="pub-section">
+                        <div class="pub-header">
+                            <span class="pub-label">Rooms publiques</span>
+                            <span class="pub-count" id="pubCount">0 en ligne</span>
+                        </div>
+                        <div class="pub-box">
+                            <div class="pub-list" id="pubList"></div>
+                        </div>
+                        <div class="pub-nav" id="pubNav">
+                            <button type="button" class="pub-nav-btn" id="pubPrev" disabled
+                                aria-label="Page précédente">‹ Précédent</button>
+                            <span class="pub-page" id="pubPage">Page 1 / 1</span>
+                            <button type="button" class="pub-nav-btn" id="pubNext" disabled
+                                aria-label="Page suivante">Suivant ›</button>
+                        </div>
+                    </div>
+                    <div class="pub-divider"><span>ou avec un code privé</span></div>
+                    <label for="jcode">Code de la room</label>
+                    <input id="jcode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="ABC123">
+                    <button class="big" id="joinBtn" type="button">Rejoindre avec le code</button>
+                </div>
+                <button class="big alt" id="resumeBtn" type="button" hidden>Reprendre la partie en cours</button>
+                <p class="hint" id="st" aria-live="polite"></p>
+            </section>
+            <section class="view" id="v-wait" hidden>
+                <h2 class="ttl">Salle d’attente</h2>
+                <p class="lead" id="wmode"></p>
+                <div class="code" id="wcode">—</div>
+                <button class="big alt" id="copyBtn" type="button">Copier le code</button>
+                <label class="chk" id="waitPublicWrap" hidden
+                    style="margin: 12px auto 4px; justify-content: center;"><input type="checkbox" id="waitPublic"> Room
+                    publique (visible par tous)</label>
+                <div class="chips" id="chips"></div>
+                <div class="ia-row" id="iaRow" hidden>
+                    <span id="iaCount">0 IA</span>
+                    <button type="button" id="iaMinus" class="ia-btn">– IA</button>
+                    <button type="button" id="iaPlus" class="ia-btn">+ IA</button>
+                </div>
+                <p class="hint" id="whint"></p>
+                <button class="big" id="startBtn" type="button" hidden>Lancer la partie</button>
+                <button class="big alt" id="leaveBtn" type="button">Quitter la room</button>
+            </section>
+        </div>
+    </main>
+    <div class="overlay" id="rulesOverlay">
+        <div class="modal">
+            <button class="modal-close" id="rulesClose" aria-label="Fermer">✕</button>
+            <h2>📖 Règles</h2>
+            <section>
+                <h3>🎯 Objectif</h3>
+                <ul>
+                    <li>Une partie, c’est <strong>5 manches</strong> de trois fléchettes : le total des 15 fléchettes est
+                        ton score. Le total le plus haut gagne (égalité : ex æquo) et est gardé comme record.</li>
+                    <li>Les trois fléchettes restent plantées jusqu’à la fin du tour.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>⛳ Jouer</h3>
+                <ul>
+                    <li><strong>Lancer</strong> : appuie, glisse puis relâche. L’écart horizontal vise à gauche ou à
+                        droite, l’écart vertical vise plus haut ou plus bas.</li>
+                    <li>La <strong>vitesse</strong> du glissé est la force, la longueur ne compte pas. Un simple tap
+                        ne lance pas.</li>
+                    <li>Trop mou, la fléchette tombe avant la cible. Trop fort, elle passe au-dessus.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🧩 Cible</h3>
+                <ul>
+                    <li><strong>Simple</strong> : le chiffre du secteur. <strong>Triple</strong> (anneau intérieur) :
+                        ×3. <strong>Double</strong> (anneau extérieur) : ×2.</li>
+                    <li><strong>Bull extérieur</strong> : 25. <strong>Bull intérieur</strong> : 50. Hors cible : 0.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+    <script src="js/darts.js"></script>
+    <script src="js/net.js"></script>
+    <script src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

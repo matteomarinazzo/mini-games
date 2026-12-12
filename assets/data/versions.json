@@ -1,7 +1,15 @@
 {
-    "currentVersion": "1.83.2026-12-11",
-    "lastUpdate": "2026-12-11",
+    "currentVersion": "1.84.2026-12-12",
+    "lastUpdate": "2026-12-12",
     "history": [
+        {
+            "version": "1.84.2026-12-12",
+            "date": "2026-12-12",
+            "changes": [
+                "Ajout du jeu Fléchettes 3D",
+                "Poker : correction de la gestion de room dans firebase"
+            ]
+        },
         {
             "version": "1.83.2026-12-11",
             "date": "2026-12-11",

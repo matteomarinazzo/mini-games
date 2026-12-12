@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.83.2026-12-11.3";
+const CACHE_NAME = "mini-games-cache-v1.84.2026-12-12.2";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -151,6 +151,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/poker.webp',
     'assets/logos/flip-or-spill.webp',
     'assets/logos/pop-the-balloons.webp',
+    'assets/logos/darts.webp',
 
     // About
     'about/about.html',
@@ -998,6 +999,21 @@ const ASSETS_TO_CACHE = [
     'games/pop-the-balloons/js/data/maps.json',
     'games/pop-the-balloons/js/data/towers.json',
     'games/pop-the-balloons/js/data/waves.json',
+
+    // Game: Darts 3D
+    'games/darts/index.html',
+    'games/darts/game.html',
+    'games/darts/css/menu.css',
+    'games/darts/css/game.css',
+    'games/darts/js/menu.js',
+    'games/darts/js/game.js',
+    'games/darts/js/darts.js',
+    'games/darts/js/net.js',
+    'games/darts/js/core/ai.js',
+    'games/darts/js/core/career.js',
+    'games/darts/js/core/maps.js',
+    'games/darts/js/core/physics.js',
+    'games/darts/js/core/render.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

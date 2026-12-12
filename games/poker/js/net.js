@@ -1,18 +1,18 @@
-const PUB = 'rooms/poker/pub', AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', AK = 'poker', START = 2000, EXPIRE = 120000;
+const PUB = 'rooms/poker_public', LED = 'rooms/poker_led', AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', AK = 'poker', START = 2000, EXPIRE = 120000;
 export const F = { cfg: null, uid: null, off: 0 };
 export const now = () => Date.now() + F.off;
 const ref = p => F.cfg.getRef()(F.cfg.database, p);
 const upd = (p, v) => F.cfg.getUpdate()(ref(p), v);
 export const update = upd;
-export const path = c => `rooms/poker/r/${c}`;
-const kill = c => upd('rooms/poker', { ['r/' + c]: null, ['pub/' + c]: null });
+export const path = c => `rooms/poker_${c}`;
+const kill = c => upd('rooms', { [`poker_${c}`]: null, [`poker_public/${c}`]: null });
 export const setOpen = (c, v) => upd(path(c), { public: !!v });
 export const setPublic = (c, info) => upd(PUB, {
   [c]: info ? { code: c, host: info.host, mode: info.mode, moneyMode: info.moneyMode, buyIn: info.buyIn, felt: info.felt, count: info.count, max: info.max, hb: now() } : null,
-}).catch(() => {});
+}).catch(() => { });
 export const hostOf = d => (d?.players?.[d.hostId] ? d.hostId : Object.keys(d?.players || {})[0] || null);
 const genCode = () => { let s = ''; for (let i = 0; i < 6; i++) s += AL[Math.floor(Math.random() * AL.length)]; return s; };
-const mk = name => ({ id: F.uid, name, at: now(), on: true, tb: false, seen: now() });
+const mk = name => ({ id: F.uid, name, score: 0, at: now(), on: true, tb: false, seen: now() });
 export const expired = m => now() - (Number(m?.seen) || 0) > EXPIRE;
 export const here = m => !!m && m.tb === true && m.on !== false && now() - (Number(m.seen) || 0) < 45000;
 
@@ -34,7 +34,7 @@ export function credit(n, id) {
   return wr(o) ? 1 : 0;
 }
 export function claim(cb) {
-  return F.cfg.getOnValue()(ref(`rooms/poker/led/${F.uid}`), s => {
+  return F.cfg.getOnValue()(ref(`${LED}/${F.uid}`), s => {
     const v = s.val();
     if (!v) return;
     const dels = {};
@@ -42,12 +42,12 @@ export function claim(cb) {
     for (const [k, e] of Object.entries(v)) {
       const a = Math.floor(Number(e && e.a));
       const r = a > 0 ? credit(a, 'L' + k) : 2;
-      if (r) dels[`led/${F.uid}/${k}`] = null;
+      if (r) dels[k] = null;
       if (r === 1) any = true;
     }
-    if (Object.keys(dels).length) upd('rooms/poker', dels).catch(() => {});
+    if (Object.keys(dels).length) upd(`${LED}/${F.uid}`, dels).catch(() => { });
     if (any && cb) cb();
-  }, () => {});
+  }, () => { });
 }
 
 export async function init() {
@@ -68,23 +68,23 @@ export async function init() {
 
 const once = p => new Promise(res => {
   let u, f = false;
-  const fin = v => { if (f) return; f = true; res(v); try { u && u(); } catch {} };
+  const fin = v => { if (f) return; f = true; res(v); try { u && u(); } catch { } };
   try { u = F.cfg.getOnValue()(ref(p), s => fin(s.val()), () => fin(null)); } catch { fin(null); }
-  if (f) try { u && u(); } catch {}
+  if (f) try { u && u(); } catch { }
 });
 export const get = c => once(path(c));
-export const watch = (c, cb) => F.cfg.getOnValue()(ref(path(c)), s => cb(s.val()), () => {});
+export const watch = (c, cb) => F.cfg.getOnValue()(ref(path(c)), s => cb(s.val()), () => { });
 
 let odh = null;
 export async function detach() {
   const o = odh;
   odh = null;
-  try { if (o) await o.cancel(); } catch {}
+  try { if (o) await o.cancel(); } catch { }
 }
 export function attach(c, play) {
   const o = odh;
   odh = null;
-  try { o && o.cancel(); } catch {}
+  try { o && o.cancel(); } catch { }
   try {
     const f = F.cfg.getOnDisconnect?.() || F.cfg.onDisconnect;
     if (!f) return;
@@ -145,7 +145,7 @@ export function beat(c, d, tb) {
     u[`players/${F.uid}/tb`] = true;
     u[`players/${F.uid}/seen`] = now();
   }
-  return upd(path(c), u).catch(() => {});
+  return upd(path(c), u).catch(() => { });
 }
 
 export async function leave(c) {
@@ -163,9 +163,9 @@ export function watchPublic(cb) {
   return F.cfg.getOnValue()(ref(PUB), s => {
     const v = s.val() || {}, t = now(), out = [], dead = {};
     for (const [c, r] of Object.entries(v)) {
-      if (!r || t - (r.hb || 0) > 120000) { dead['pub/' + c] = null; } else out.push(r);
+      if (!r || t - (r.hb || 0) > 120000) { dead['poker_public/' + c] = null; } else out.push(r);
     }
-    if (Object.keys(dead).length) upd('rooms/poker', dead).catch(() => {});
+    if (Object.keys(dead).length) upd('rooms', dead).catch(() => { });
     cb(out.sort((a, b) => (b.hb || 0) - (a.hb || 0)));
   }, () => cb([]));
 }

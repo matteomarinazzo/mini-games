@@ -982,16 +982,16 @@ function parseG() {
 }
 
 function commit(g, ex) {
-  const b = `r/${code}/`, raw = JSON.stringify(g), gv = (RM.gv || 0) + 1;
+  const b = `poker_${code}/`, raw = JSON.stringify(g), gv = (RM.gv || 0) + 1;
   const u = { [b + 'g']: raw, [b + 'gv']: gv };
   for (const k in ex || {}) {
-    u[k.startsWith('led/') ? k : b + k] = ex[k];
+    u[k.startsWith('led/') ? 'poker_' + k : b + k] = ex[k];
     if (ex[k] === null && k.startsWith('req/') && RM.req) delete RM.req[k.slice(4)];
     if (ex[k] === null && k.startsWith('act/') && RM.act) delete RM.act[k.slice(4)];
   }
   RM.g = raw; RM.gv = gv;
   committing = true;
-  return Net.update('rooms/poker', u).catch(() => { }).finally(() => { committing = false; });
+  return Net.update('rooms', u).catch(() => { }).finally(() => { committing = false; });
 }
 
 function credit(p, ex) {

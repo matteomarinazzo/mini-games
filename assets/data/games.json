@@ -757,6 +757,23 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "darts": {
+      "path": "./games/darts/index.html",
+      "name": "Fléchettes 3D",
+      "emoji": "🎯",
+      "description": "Glisse, relâche et plante trois fléchettes sur la cible. 5 manches, 10 maps à débloquer, des cibles qui bougent, tournent ou pivotent. Seul, contre des IA ou en ligne jusqu'à 8 joueurs.",
+      "tags": [
+        "sports",
+        "precision",
+        "physics",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "petanque": {
       "path": "./games/petanque/index.html",
       "name": "Pétanque 3D",

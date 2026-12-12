@@ -428,6 +428,10 @@
             "pop-the-balloons": {
                 "name": "Pop the Balloons",
                 "description": "Platziere Türme und lass die Ballons platzen, bevor sie den Ausgang erreichen. 8 Karten, 10 freischaltbare Waffen, Endlosmodus, allein oder online mit bis zu 8 Spielern."
+            },
+            "darts": {
+                "name": "Darts 3D",
+                "description": "Wischen, loslassen und drei Darts auf die Scheibe setzen. 5 Runden, 10 freischaltbare Maps, Scheiben, die sich bewegen, drehen oder schwenken. Allein, gegen KI oder online mit bis zu 8 Spielern."
             }
         },
         "badges": {

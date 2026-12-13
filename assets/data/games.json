@@ -774,6 +774,23 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "penalty": {
+      "path": "./games/penalty/index.html",
+      "name": "Penalty 3D",
+      "emoji": "⚽",
+      "description": "Glisse, relâche et marque : 5 tirs, 10 maps à débloquer, un gardien qui plonge, des murs et des corners. Seul, contre des IA ou en ligne jusqu'à 8 joueurs.",
+      "tags": [
+        "sports",
+        "physics",
+        "precision",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "petanque": {
       "path": "./games/petanque/index.html",
       "name": "Pétanque 3D",

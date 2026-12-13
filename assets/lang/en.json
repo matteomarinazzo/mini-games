@@ -432,6 +432,10 @@
             "darts": {
                 "name": "Darts 3D",
                 "description": "Swipe, release and stick three darts into the board. 5 rounds, 10 maps to unlock, and boards that slide, spin or swing. Solo, against AI or online with up to 8 players."
+            },
+            "penalty": {
+                "name": "Penalty 3D",
+                "description": "Swipe, release and score: 5 shots, 10 maps to unlock, a diving keeper, walls and corners. Play solo, against AI or online with up to 8 players."
             }
         },
         "badges": {

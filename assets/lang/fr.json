@@ -431,6 +431,10 @@
             "darts": {
                 "name": "Fléchettes 3D",
                 "description": "Glisse, relâche et plante trois fléchettes sur la cible. 5 manches, 10 maps à débloquer, des cibles qui bougent, tournent ou pivotent. Seul, contre des IA ou en ligne jusqu'à 8 joueurs."
+            },
+            "penalty": {
+                "name": "Penalty 3D",
+                "description": "Glisse, relâche et marque : 5 tirs, 10 maps à débloquer, un gardien qui plonge, des murs et des corners. Seul, contre des IA ou en ligne jusqu'à 8 joueurs."
             }
         },
         "badges": {

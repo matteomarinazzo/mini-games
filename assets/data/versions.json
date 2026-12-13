@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.84.2026-12-12",
-    "lastUpdate": "2026-12-12",
+    "currentVersion": "1.85.2026-12-13",
+    "lastUpdate": "2026-12-13",
     "history": [
+        {
+            "version": "1.85.2026-12-13",
+            "date": "2026-12-13",
+            "changes": [
+                "Ajout du jeu Penalty 3D"
+            ]
+        },
         {
             "version": "1.84.2026-12-12",
             "date": "2026-12-12",

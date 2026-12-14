@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.85.2026-12-13.0";
+const CACHE_NAME = "mini-games-cache-v1.86.2026-12-14.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -153,6 +153,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/pop-the-balloons.webp',
     'assets/logos/darts.webp',
     'assets/logos/penalty.webp',
+    'assets/logos/market-master.webp',
 
     // About
     'about/about.html',
@@ -1025,6 +1026,14 @@ const ASSETS_TO_CACHE = [
     'games/penalty/js/game.js',
     'games/penalty/js/net.js',
     'games/penalty/js/core/render.js',
+
+    // Game: Market Master
+    'games/market-master/index.html',
+    'games/market-master/game.html',
+    'games/market-master/css/menu.css',
+    'games/market-master/css/game.css',
+    'games/market-master/js/menu.js',
+    'games/market-master/js/game.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

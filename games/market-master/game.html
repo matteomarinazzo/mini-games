@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Market Master – Jeu de bourse fictive | Replay Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#10140f">
+
+    <meta name="description"
+        content="Market Master : argent fictif, entreprises inventées, dividendes mensuels, quatre départs, un classement par mois.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/market-master/" />
+
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+    <script src="js/game.js" defer></script>
+</head>
+
+<body>
+    <div class="hud">
+        <div class="hud-left">
+            <a href="index.html" class="icon-btn" title="Retour au menu" aria-label="Retour au menu"><svg width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg></a>
+            <button class="icon-btn" id="rulesBtn" type="button" title="Règles du jeu" aria-label="Règles du jeu"><svg
+                    width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg></button>
+        </div>
+        <div class="hud-center">
+            <span class="score-label" id="hudLabel"></span>
+            <span class="score-value" id="hudValue"></span>
+        </div>
+        <div class="hud-right">
+            <button class="icon-btn" id="rankBtn" type="button" title="Classement" aria-label="Classement"><svg
+                    width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="5" width="6" height="16" />
+                    <rect x="2" y="11" width="7" height="10" />
+                    <rect x="15" y="14" width="7" height="7" />
+                </svg></button>
+        </div>
+    </div>
+
+    <main class="stage">
+        <dl class="stats">
+            <div>
+                <dt>Cash</dt>
+                <dd id="cash"></dd>
+            </div>
+            <div>
+                <dt>Investi</dt>
+                <dd id="invested"></dd>
+            </div>
+            <div>
+                <dt id="month">Saison</dt>
+                <dd id="season"></dd>
+            </div>
+        </dl>
+        <p class="notice" id="notice" hidden>Nouvelle saison. Portefeuille remis au départ.</p>
+        <p class="xpline" id="xpLine" hidden></p>
+
+        <div class="columns">
+            <ul id="list"></ul>
+
+            <section class="panel" id="detail">
+                <div class="head">
+                    <h2 id="house"></h2>
+                    <p><span id="price"></span> <span id="change"></span></p>
+                </div>
+                <p class="gainline" id="gain" hidden></p>
+                <div class="tabs views">
+                    <button class="tab" type="button" data-view="1h" aria-pressed="false">1 h</button>
+                    <button class="tab" type="button" data-view="1j" aria-pressed="false">1 j</button>
+                    <button class="tab" type="button" data-view="7j" aria-pressed="true">7 j</button>
+                    <button class="tab" type="button" data-view="14j" aria-pressed="false">14 j</button>
+                </div>
+                <div id="chart">
+                    <svg id="plot" role="img" aria-label="Cours de la maison"></svg>
+                    <div id="tip" hidden></div>
+                </div>
+                <p class="legend"><span class="up">● Achat</span> <span class="down">● Vente</span><button class="div-btn" id="divBtn" type="button" aria-label="Dividendes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H15" /></svg>Dividendes</button></p>
+                <p class="held" id="held"></p>
+                <div class="order">
+                    <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Montant"
+                        aria-label="Montant">
+                    <button class="btn" type="button" data-side="buy">Acheter</button>
+                    <button class="btn secondary" type="button" data-side="sell">Vendre</button>
+                </div>
+                <p id="message" role="status"></p>
+                <h3>Historique</h3>
+                <ul id="history"></ul>
+            </section>
+        </div>
+        <button class="btn secondary" type="button" id="reset" hidden>Remettre à zéro</button>
+    </main>
+
+    <dialog class="modal" id="rules">
+        <button class="modal-close" type="button" data-close aria-label="Fermer">✕</button>
+        <h2>📖 Règles de Market Master</h2>
+        <section>
+            <h3>🎯 Objectif</h3>
+            <ul>
+                <li>Fais grandir ton <strong>total</strong> : cash plus valeur de tes parts.</li>
+                <li>L’argent est fictif et les entreprises sont inventées.</li>
+            </ul>
+        </section>
+        <section>
+            <h3>📈 Le marché</h3>
+            <ul>
+                <li>Ouvert <strong>en continu</strong>. Les cours changent toutes les 5 secondes.</li>
+                <li>Les prix sont les mêmes pour tous. Tes ordres ne les changent pas.</li>
+            </ul>
+        </section>
+        <section>
+            <h3>🪙 Acheter et vendre</h3>
+            <ul>
+                <li>Tu choisis un <strong>montant</strong>, pas un nombre de parts.</li>
+                <li>Pas de frais, pas d’emprunt, pas de vente à découvert.</li>
+            </ul>
+        </section>
+        <section>
+            <h3>💰 Dividendes</h3>
+            <ul>
+                <li>Chaque maison verse un <strong>montant fixe par part</strong>, une fois par mois, à son jour. Le bouton <strong>Dividendes</strong> de chaque maison montre ce montant et les dates.</li>
+                <li>Le versement tombe à 00:00 UTC, directement dans ton cash. Pas de réinvestissement.</li>
+                <li>Il compte dans ton total, mais ne change pas le coût de tes parts ni ton gain sur achats.</li>
+            </ul>
+        </section>
+        <section>
+            <h3>🗓️ Saison</h3>
+            <ul>
+                <li>Les livres 100, 10 000 et 100 000 repartent à zéro le 1er du mois (00:00 UTC).</li>
+                <li>L’entraînement ne suit pas le mois et n’est pas classé.</li>
+            </ul>
+        </section>
+        <section>
+            <h3>🏅 Récompenses</h3>
+            <ul>
+                <li>Fin de saison, livres 100, 10 000 et 100 000 : <strong>1er 200 XP</strong>, <strong>2e 100
+                        XP</strong>, <strong>3e 50 XP</strong>.</li>
+                <li>Les autres joueurs classés reçoivent <strong>15 XP</strong>. Une seule fois par saison.</li>
+                <li>L’entraînement ne donne pas d’XP.</li>
+            </ul>
+        </section>
+    </dialog>
+
+    <dialog class="modal" id="rank">
+        <button class="modal-close" type="button" data-close aria-label="Fermer">✕</button>
+        <h2>🏆 Classement</h2>
+        <div class="tabs">
+            <button class="tab" type="button" data-board="100" aria-pressed="false">100</button>
+            <button class="tab" type="button" data-board="10000" aria-pressed="false">10 000</button>
+            <button class="tab" type="button" data-board="100000" aria-pressed="false">100 000</button>
+        </div>
+        <ol id="rankList"></ol>
+        <p class="status" id="rankStatus"></p>
+        <p class="status">Fin de saison : 🥇 200 XP · 🥈 100 XP · 🥉 50 XP · autres 15 XP</p>
+    </dialog>
+
+    <dialog class="modal" id="dividends">
+        <button class="modal-close" type="button" data-close aria-label="Fermer">✕</button>
+        <h2 id="divTitle"></h2>
+        <section>
+            <h3>💰 Par part</h3>
+            <ul>
+                <li id="divValue"></li>
+                <li id="divDay"></li>
+            </ul>
+        </section>
+        <section>
+            <h3>📅 Prochain versement</h3>
+            <ul>
+                <li id="divNext"></li>
+                <li id="divGain"></li>
+            </ul>
+        </section>
+        <section>
+            <h3>🧾 Dernier versement</h3>
+            <ul>
+                <li id="divLast"></li>
+            </ul>
+        </section>
+    </dialog>
+
+    <dialog class="modal" id="confirm">
+        <p>Le cash revient au départ choisi. Les positions et l’historique de ce livre sont effacés. Les trois livres
+            classés ne changent pas.</p>
+        <div class="actions">
+            <button class="btn secondary" type="button" id="cancel">Annuler</button>
+            <button class="btn" type="button" id="ok">Remettre à zéro</button>
+        </div>
+    </dialog>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

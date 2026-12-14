@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Market Master – Jeu de bourse fictive | Replay Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#10140f">
+
+    <meta name="description"
+        content="Market Master : argent fictif, entreprises inventées, dividendes mensuels, quatre départs, un classement par mois.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/market-master/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Market Master – Jeu de bourse fictive | Replay Games">
+    <meta property="og:description"
+        content="Market Master : argent fictif, entreprises inventées, dividendes mensuels, quatre départs, un classement par mois.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/market-master/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/market-master.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Market Master – Jeu de bourse fictive | Replay Games">
+    <meta name="twitter:description"
+        content="Market Master : argent fictif, entreprises inventées, dividendes mensuels, quatre départs, un classement par mois.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/market-master.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Market Master",
+      "url": "https://mini-games.ch/games/market-master/",
+      "description": "Argent fictif, entreprises inventées, dividendes mensuels, quatre départs, un classement par mois.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Simulation"],
+      "inLanguage": "fr",
+      "playMode": ["SinglePlayer"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Replay Games",
+        "url": "https://mini-games.ch"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="studio-body menu-body">
+    <a href="../../index.html" class="home-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Accueil</span>
+    </a>
+    <div class="bg-animation">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
+
+    <div class="container main-menu gs-menu" id="mainMenu">
+        <header class="header animate-up">
+            <div class="logo">
+                <span class="logo-icon">📈</span>
+                <h1>Market Master</h1>
+            </div>
+            <p class="subtitle">Argent fictif. Entreprises inventées.</p>
+        </header>
+
+        <section class="gs-options animate-up-2">
+            <div class="wc-rules">
+                <h3>Comment jouer ?</h3>
+                <ol>
+                    <li><strong>Choisis ton départ</strong> : 100, 10 000, 100 000 ou Entraînement.</li>
+                    <li>Chaque départ a <strong>son portefeuille</strong>.</li>
+                    <li>Chaque maison verse un <strong>dividende</strong> fixe par part, une fois par mois.</li>
+                    <li>Le mois remplace les <strong>trois classements</strong>.</li>
+                </ol>
+            </div>
+            <p class="season"><span id="month"></span> <span id="left"></span></p>
+        </section>
+
+        <section class="gs-cards animate-up-2">
+            <article class="gs-multi-card card" data-mode="100">
+                <div class="gs-multi-icon">🌱</div>
+                <h3>100</h3>
+                <p>Départ 100 · Classée</p>
+                <ol class="board">
+                    <li class="empty">Aucune entrée</li>
+                </ol>
+                <button type="button" class="btn btn-outline pick" aria-pressed="false">Choisir</button>
+            </article>
+
+            <article class="gs-multi-card card" data-mode="10000">
+                <div class="gs-multi-icon">💼</div>
+                <h3>10 000</h3>
+                <p>Départ 10 000 · Classée</p>
+                <ol class="board">
+                    <li class="empty">Aucune entrée</li>
+                </ol>
+                <button type="button" class="btn btn-outline pick" aria-pressed="false">Choisir</button>
+            </article>
+
+            <article class="gs-multi-card card" data-mode="100000">
+                <div class="gs-multi-icon">🏦</div>
+                <h3>100 000</h3>
+                <p>Départ 100 000 · Classée</p>
+                <ol class="board">
+                    <li class="empty">Aucune entrée</li>
+                </ol>
+                <button type="button" class="btn btn-outline pick" aria-pressed="false">Choisir</button>
+            </article>
+
+            <article class="gs-multi-card card" data-mode="training">
+                <div class="gs-multi-icon">🎯</div>
+                <h3>Entraînement</h3>
+                <p>Départ choisi par toi · Pas classé</p>
+                <div class="gs-name-row">
+                    <label for="start">Montant de départ</label>
+                    <input id="start" class="gs-name-input" type="number" inputmode="numeric" min="1" max="1000000000"
+                        step="1">
+                </div>
+                <button type="button" class="btn btn-outline pick" aria-pressed="false">Choisir</button>
+            </article>
+        </section>
+    </div>
+
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

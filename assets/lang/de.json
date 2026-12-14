@@ -436,6 +436,10 @@
             "penalty": {
                 "name": "Elfmeter 3D",
                 "description": "Wischen, loslassen und treffen: 5 Schüsse, 10 freischaltbare Maps, ein hechtender Torwart, Mauern und Eckbälle. Allein, gegen KI oder online mit bis zu 8 Spielern."
+            },
+            "market-master": {
+                "name": "Market Master",
+                "description": "Handle an einer Börse mit Spielgeld: Kaufe und verkaufe Anteile von zwölf erfundenen Unternehmen, kassiere jeden Monat Dividenden und steige in der Monatsrangliste auf. Vier Startwerte: 100, 10 000, 100 000 oder freies Training."
             }
         },
         "badges": {

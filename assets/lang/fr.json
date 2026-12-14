@@ -435,6 +435,10 @@
             "penalty": {
                 "name": "Penalty 3D",
                 "description": "Glisse, relâche et marque : 5 tirs, 10 maps à débloquer, un gardien qui plonge, des murs et des corners. Seul, contre des IA ou en ligne jusqu'à 8 joueurs."
+            },
+            "market-master": {
+                "name": "Market Master",
+                "description": "Joue en bourse avec de l'argent fictif : achète et vends les parts de douze entreprises inventées, encaisse des dividendes chaque mois et grimpe au classement du mois. Quatre départs : 100, 10 000, 100 000 ou entraînement libre."
             }
         },
         "badges": {

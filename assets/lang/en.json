@@ -436,6 +436,10 @@
             "penalty": {
                 "name": "Penalty 3D",
                 "description": "Swipe, release and score: 5 shots, 10 maps to unlock, a diving keeper, walls and corners. Play solo, against AI or online with up to 8 players."
+            },
+            "market-master": {
+                "name": "Market Master",
+                "description": "Trade on a play-money stock market: buy and sell shares in twelve made-up companies, collect dividends every month and climb the monthly leaderboard. Four starting points: 100, 10,000, 100,000 or free practice."
             }
         },
         "badges": {

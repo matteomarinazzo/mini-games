@@ -1095,6 +1095,22 @@
       "badgeText": "Stratégie",
       "rating": "5.0",
       "stars": "★★★★★"
+    },
+    "market-master": {
+      "path": "./games/market-master/index.html",
+      "name": "Market Master",
+      "emoji": "📈",
+      "description": "Joue en bourse avec de l'argent fictif : achète et vends les parts de douze entreprises inventées, encaisse des dividendes chaque mois et grimpe au classement du mois. Quatre départs : 100, 10 000, 100 000 ou entraînement libre.",
+      "tags": [
+        "strategy",
+        "money",
+        "real-time",
+        "solo"
+      ],
+      "badge": "strategy",
+      "badgeText": "Stratégie",
+      "rating": "5.0",
+      "stars": "★★★★★"
     }
   },
   "quiz": {

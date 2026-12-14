@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.85.2026-12-13",
-    "lastUpdate": "2026-12-13",
+    "currentVersion": "1.86.2026-12-14",
+    "lastUpdate": "2026-12-14",
     "history": [
+        {
+            "version": "1.86.2026-12-14",
+            "date": "2026-12-14",
+            "changes": [
+                "Ajout du jeu Market Master"
+            ]
+        },
         {
             "version": "1.85.2026-12-13",
             "date": "2026-12-13",

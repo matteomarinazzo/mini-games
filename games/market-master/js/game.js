@@ -11,15 +11,19 @@ function unit(n) {
 }
 function price(id, base, tick) {
   let m = 1;
-  const spans = [180, 1080, 4320, 17280, 51840, 172800];
-  const amps = [0.008, 0.018, 0.035, 0.07, 0.11, 0.16];
   for (let s = 0; s < 6; s++) {
-    const i = Math.floor(tick / spans[s]);
-    const t = (tick % spans[s]) / spans[s];
+    const i = Math.floor(tick / SPANS[s]);
+    const t = (tick % SPANS[s]) / SPANS[s];
     const u = t * t * (3 - 2 * t);
-    const left = unit(hash(id + ":" + s + ":" + i)) * 2 - 1;
-    const right = unit(hash(id + ":" + s + ":" + (i + 1))) * 2 - 1;
-    m += (left + (right - left) * u) * amps[s];
+    let left = unit(hash(id + ":" + s + ":" + i)) * 2 - 1;
+    let right = unit(hash(id + ":" + s + ":" + (i + 1))) * 2 - 1;
+    if (s < 2) {
+      const a = node(id, s, i);
+      const b = node(id, s, i + 1);
+      left = left * (1 + a[1]) + (s ? 0 : a[0] / AMPS[0]);
+      right = right * (1 + b[1]) + (s ? 0 : b[0] / AMPS[0]);
+    }
+    m += (left + (right - left) * u) * AMPS[s];
   }
   const p = base * m;
   if (p < 0.05) return 0.05;
@@ -47,6 +51,263 @@ const RENAMED = {
   brumaire: 'voltis', lisiere: 'lignor', 'cale-seche': 'marevia', noria: 'rivant', 'atelier-nord': 'anvex', seve: 'grania',
   'quai-neuf': 'docklan', verriere: 'glasor', 'mine-basse': 'mineris', 'relais-muet': 'telora', 'four-banal': 'refrax', vigie: 'merlon',
 };
+const SPANS = [180, 1080, 4320, 17280, 51840, 172800];
+const AMPS = [0.008, 0.018, 0.035, 0.07, 0.11, 0.16];
+const ROLES = ['Le directeur général', 'La directrice financière', 'Le directeur technique', 'La responsable des achats', 'Le directeur commercial', 'La présidente du conseil', 'Le directeur des opérations', 'La responsable de la production', 'Le directeur de la recherche', 'La responsable juridique'];
+const ZONES = [
+  ['au Proche-Orient', ['voltis', 'marevia', 'docklan']],
+  ['en Europe de l’Est', ['grania', 'anvex', 'voltis']],
+  ['en Asie du Sud-Est', ['docklan', 'marevia', 'telora']],
+  ['dans le Sahel', ['mineris', 'anvex', 'rivant']],
+  ['en Amérique du Sud', ['grania', 'lignor', 'mineris']],
+  ['dans le Caucase', ['voltis', 'refrax', 'telora', 'glasor']],
+];
+const PROFILES = ['shock', 'shockback', 'shockdrift', 'drift', 'rebound', 'vol'];
+const POS = ['annonce un plan favorable', 'confirme une demande en hausse', 'signe un contrat important', 'relève ses objectifs'];
+const NEG = ['signale un incident', 'revoit ses attentes à la baisse', 'évoque des difficultés', 'annonce un retard'];
+const NEU = ['laisse planer l’incertitude', 'reste prudent sur la suite', 'refuse de commenter la situation'];
+const QUAL = { b: 'bons', m: 'corrects', x: 'mauvais' };
+let EVENTS = [];
+const seasons = {};
+const lists = {};
+const nodes = new Map();
+const ss = x => x * x * (3 - 2 * x);
+const de = s => (/^[AEIOUH]/.test(s) ? 'd’' : 'de ') + s;
+
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function gen(sid) {
+  if (seasons[sid]) return seasons[sid];
+  const [y, mo] = sid.split('-').map(Number);
+  const a = Date.UTC(y, mo - 1, 1);
+  const len = Date.UTC(y, mo, 1) - a;
+  const r = rng(hash('mm:' + sid));
+  const out = [];
+  const shape = n => {
+    const p = PROFILES[Math.floor(r() * n)];
+    const d = Math.round((2 + r() * 70) * 720);
+    const v = (0.5 + r() * 3) * (p === 'vol' ? 2 : 1);
+    return { p, d, v };
+  };
+  const count = 24 + Math.floor(r() * 17);
+  for (let i = 0; i < count; i++) {
+    const u = r();
+    const g = u < 0.5 ? 'house' : u < 0.8 ? 'sector' : 'zone';
+    let hs;
+    let l;
+    let z = '';
+    if (g === 'zone') {
+      const zone = ZONES[Math.floor(r() * ZONES.length)];
+      hs = zone[1];
+      z = zone[0];
+      l = hs.map(id => HOUSES.find(h => h.id === id).sector).join(', ');
+    } else {
+      const H = HOUSES[Math.floor(r() * HOUSES.length)];
+      hs = [H.id];
+      l = g === 'house' ? H.label : H.sector;
+    }
+    const ro = ROLES[Math.floor(r() * ROLES.length)];
+    const t = a + Math.floor(r() * len);
+    const sign = r() < 0.5 ? -1 : 1;
+    const mag = 0.02 + 0.06 * -Math.log(1 - r() * 0.999);
+    out.push({ id: `${sid}-e${i}`, k: 'e', t, g, h: hs, l, z, ro, ...shape(6), a: sign * mag });
+  }
+  for (let j = 0; j < HOUSES.length; j++) {
+    const H = HOUSES[j];
+    const c = Math.floor(r() * 3);
+    const skip = Math.floor(r() * 3);
+    const qs = c === 2 ? [1, 2, 3].filter(q => q - 1 !== skip) : c === 1 ? [1 + skip] : [];
+    for (const q of qs) {
+      const w = r();
+      const quality = w < 0.3 ? 'x' : w < 0.7 ? 'm' : 'b';
+      const mag = 0.03 + 0.04 * -Math.log(1 - r() * 0.999);
+      const mid = (r() - 0.5) * 0.04;
+      const t = a + Math.round(len * q / 4) + Math.floor(r() * 36) * 3600000;
+      out.push({ id: `${sid}-r${j}-${q}`, k: 'r', t, g: 'house', h: [H.id], l: H.label, z: '', ro: '', q: quality, ...shape(5), a: quality === 'b' ? mag : quality === 'x' ? -mag : mid });
+    }
+  }
+  const ur = rng(hash('mmu:' + sid));
+  const wts = EVENTS.map(e => e.w);
+  const extra = EVENTS.length ? 4 + Math.floor(ur() * 5) : 0;
+  for (let i = 0; i < extra; i++) {
+    for (let k = 0; k < wts.length; k++) wts[k] += (EVENTS[k].w - wts[k]) * 0.25;
+    let roll = ur() * wts.reduce((sum, w) => sum + w, 0);
+    let n = 0;
+    while (n < wts.length - 1 && roll >= wts[n]) {
+      roll -= wts[n];
+      n++;
+    }
+    const T = EVENTS[n];
+    wts[n] /= 3;
+    let hs;
+    let l;
+    let z = '';
+    if (T.g === 'zone') {
+      const zone = ZONES[Math.floor(ur() * ZONES.length)];
+      hs = zone[1];
+      z = zone[0];
+      l = hs.map(id => HOUSES.find(h => h.id === id).sector).join(', ');
+    } else {
+      const H = HOUSES[Math.floor(ur() * HOUSES.length)];
+      hs = [H.id];
+      l = T.g === 'house' ? H.label : H.sector;
+    }
+    const t = a + Math.floor(ur() * len);
+    const sign = T.s || (ur() < 0.5 ? -1 : 1);
+    const mag = T.m[0] + ur() * (T.m[1] - T.m[0]);
+    const p = T.p[Math.floor(ur() * T.p.length)];
+    const d = Math.round((T.d[0] + ur() * (T.d[1] - T.d[0])) * 720);
+    const v = (0.5 + ur() * 3) * (p === 'vol' ? 2 : 1);
+    out.push({ id: `${sid}-u${i}-${n}`, k: 'e', t, g: T.g, h: hs, l, z, ro: T.r, p, d, v, a: sign * mag });
+  }
+  seasons[sid] = out.sort((p, q) => p.t - q.t);
+  return seasons[sid];
+}
+
+function before(sid) {
+  const [y, mo] = sid.split('-').map(Number);
+  return monthId(new Date(Date.UTC(y, mo - 2, 1)));
+}
+
+function fxList(id, tau) {
+  const sid = monthId(new Date(tau * 5000));
+  const key = `${sid}:${id}`;
+  if (!lists[key]) lists[key] = [...gen(before(sid)), ...gen(sid)].filter(e => e.h.includes(id)).map(e => ({ ...e, t0: e.t / 5000 }));
+  return lists[key];
+}
+
+function fx(id, tau) {
+  let b = 0;
+  let v = 0;
+  for (const e of fxList(id, tau)) {
+    const x = (tau - e.t0) / e.d;
+    if (x < 0 || x >= 2) continue;
+    const k = x < 1 ? x : 1;
+    const f = x <= 1 ? 1 : 1 - ss(x - 1);
+    v += e.v * f;
+    if (e.p === 'shock') b += e.a * f;
+    else if (e.p === 'shockback') b += x < 1 ? e.a * (1 - ss(x)) : 0;
+    else if (e.p === 'shockdrift') b += e.a * (0.6 + 0.8 * ss(k)) * f;
+    else if (e.p === 'drift') b += e.a * ss(k) * f;
+    else if (e.p === 'rebound') b += e.a * (2 * ss(k) - 1) * f;
+  }
+  return [b, v];
+}
+
+function node(id, s, i) {
+  const key = `${id}:${s}:${i}`;
+  let r = nodes.get(key);
+  if (!r) {
+    if (nodes.size > 20000) nodes.clear();
+    r = fx(id, (i - 1) * SPANS[s]);
+    nodes.set(key, r);
+  }
+  return r;
+}
+
+function cleanFeed(raw, start) {
+  const seen = new Set();
+  const out = [];
+  for (const e of Array.isArray(raw) ? raw : []) {
+    if (!isObject(e) || typeof e.id !== 'string' || seen.has(e.id) || !['e', 'r'].includes(e.k) || !Number.isFinite(e.t) || e.t < start) continue;
+    if (!Number.isFinite(e.a) || !Number.isFinite(e.d) || typeof e.l !== 'string' || !Array.isArray(e.h) || !e.h.length || !e.h.every(id => HOUSES.some(h => h.id === id))) continue;
+    seen.add(e.id);
+    out.push(e);
+  }
+  return out.sort((p, q) => p.t - q.t);
+}
+
+let liveReady = false;
+let toastTimer = null;
+
+function showEventToast(ev) {
+  if (!ev) return;
+  let toast = $('eventToast');
+  if (!toast) {
+    toast = document.createElement('button');
+    toast.id = 'eventToast';
+    toast.type = 'button';
+    toast.className = 'event-toast';
+    toast.setAttribute('aria-live', 'polite');
+    document.body.append(toast);
+  }
+  const p = parts(ev);
+  toast.className = `event-toast${ev.p === 'vol' ? '' : ev.a > 0 ? ' rise' : ' fall'}`;
+  toast.replaceChildren();
+  const title = document.createElement('span');
+  title.className = 'event-toast-title';
+  title.textContent = '⚡ Nouvel événement';
+  const body = document.createElement('span');
+  body.className = 'event-toast-body';
+  body.textContent = `${ev.l} · ${p.who}`;
+  toast.append(title, body);
+
+  toast.onclick = () => {
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    toast.classList.remove('is-visible');
+    if (!sel || sel.id !== ev.id) pick(ev);
+    const target = document.querySelector('#feed [aria-current="true"]') || $('feedPanel');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  requestAnimationFrame(() => toast.classList.add('is-visible'));
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+    toastTimer = null;
+  }, 7000);
+}
+
+function catchUp() {
+  const now = Date.now();
+  const have = new Set(data.feed.map(e => e.id));
+  const add = gen(data.season).filter(e => e.t <= now && !have.has(e.id));
+  if (!add.length) return;
+  data.feed = [...data.feed, ...add].sort((p, q) => p.t - q.t);
+  dirty = true;
+  if (liveReady) showEventToast(add[add.length - 1]);
+}
+
+async function pushFeed() {
+  if (pushing) return;
+  pushing = true;
+  dirty = false;
+  let ok = false;
+  try {
+    const [n, c] = await Promise.all([import('../../../js/network.js'), import('../../../js/config/firebase-config.js')]);
+    if (!(await n.checkRealConnection()) || !(await c.firebaseReady)) return;
+    const set = c.getSet?.();
+    if (!set) {
+      ok = true;
+      return;
+    }
+    const ref = c.getRef();
+    const once = c.getOnValue();
+    const season = data.season;
+    const base = `game_data/market_master/feed/${season}`;
+    const remote = await new Promise((resolve, reject) => once(ref(c.database, base), s => resolve(s.val() || {}), reject, { onlyOnce: true }));
+    for (const e of data.feed) {
+      if (e.id.startsWith(season) && !Object.hasOwn(remote, e.id)) await set(ref(c.database, `${base}/${e.id}`), e);
+    }
+    ok = true;
+  } catch {} finally {
+    pushing = false;
+    if (!ok) dirty = true;
+  }
+}
+
 const STARTS = { 100: 100, 10000: 10000, 100000: 100000, training: 10000 };
 const TITLES = { 100: 'Livre 100', 10000: 'Livre 10 000', 100000: 'Livre 100 000', training: 'Entraînement' };
 const VIEWS = { '1h': 1, '1j': 24, '7j': 168, '14j': 336 };
@@ -111,6 +372,12 @@ let geometry = null;
 let pointer = null;
 let tick = currentTick();
 let data;
+let sel = null;
+let pane = 'cours';
+let dirty = true;
+let pushing = false;
+let fbAt = 0;
+let feedKey = '';
 
 function save() {
   memory = data;
@@ -213,13 +480,15 @@ function sync() {
   const season = monthId(new Date());
   const selected = Object.hasOwn(STARTS, old.selected) ? old.selected : '10000';
   mode = mode || selected;
-  data = { season, selected, books: {} };
+  const first = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1);
+  data = { season, selected, books: {}, feed: cleanFeed(old.feed, first) };
   for (const id of Object.keys(STARTS)) {
     const expired = id !== 'training' && old.season !== season;
     data.books[id] = cleanBook(expired ? null : old.books?.[id], id);
   }
   if (typeof old.season === 'string' && old.season !== season && mode !== 'training') $('notice').hidden = false;
   payDividends();
+  catchUp();
   if (JSON.stringify(data) !== stored) save();
 }
 
@@ -238,10 +507,13 @@ const items = HOUSES.map(h => {
   cells[0].append(h.label);
   button.onclick = () => {
     house = h;
+    sel = null;
     $('message').textContent = '';
     $('amount').value = '';
     render();
     renderHistory();
+    renderFeed();
+    if (pane === 'news') renderNews();
     if (matchMedia('(max-width: 799px)').matches) $('detail').scrollIntoView();
   };
   li.append(button);
@@ -316,6 +588,12 @@ function paint() {
   const span = width - left - 18;
   const x = k => left + k / (POINTS - 1) * span;
 
+  if (sel && sel.h.includes(house.id)) {
+    const t0 = sel.t / 5000;
+    const k0 = Math.max(0, (t0 - points[0].t) / VIEWS[view]);
+    const k1 = Math.min(POINTS - 1, (t0 + sel.d - points[0].t) / VIEWS[view]);
+    if (k1 > k0) svgNode('rect', { class: `band${sel.p === 'vol' ? '' : sel.a > 0 ? ' rise' : ' fall'}`, x: x(k0), y: top, width: Math.max(2, x(k1) - x(k0)), height: bottom - top });
+  }
   const path = points.map((q, k) => `${x(k)},${y(q.p)}`).join(' L');
   svgNode('path', { class: 'area', d: `M${x(0)},${bottom} L${path} L${x(POINTS - 1)},${bottom} Z` });
   svgNode('path', { class: 'curve', d: `M${path}` });
@@ -434,10 +712,13 @@ function showGain(g) {
 
 function renderHistory() {
   const book = data.books[mode];
-  const entries = [...book.history, ...book.dividends].filter(e => e.id === house.id).sort((a, b) => b.t - a.t);
+  const results = data.feed.filter(e => e.k === 'r' && e.h[0] === house.id).map(e => ({ t: e.t, side: 'result', q: e.q }));
+  const entries = [...[...book.history, ...book.dividends].filter(e => e.id === house.id), ...results].sort((a, b) => b.t - a.t);
   $('history').replaceChildren(...entries.map(e => {
     const li = document.createElement('li');
-    li.textContent = e.side === 'dividend'
+    li.textContent = e.side === 'result'
+      ? `${new Date(e.t).toLocaleString('fr-CH')} · Résultats trimestriels ${house.label} : ${QUAL[e.q]}`
+      : e.side === 'dividend'
       ? `${new Date(e.t).toLocaleString('fr-CH')} · Dividende ${house.label} ${money.format(e.amount)}`
       : `${new Date(e.t).toLocaleString('fr-CH')} · ${e.side === 'sell' ? 'Vente' : 'Achat'} ${money.format(e.amount)} · ${quote.format(e.shares)} parts à ${money.format(e.price)}`;
     return li;
@@ -447,6 +728,88 @@ function renderHistory() {
     li.textContent = 'Aucun ordre pour cette maison.';
     $('history').append(li);
   }
+}
+
+function parts(e) {
+  const u = /-u\d+-(\d+)$/.exec(e.id);
+  if (u && EVENTS[u[1]]) return { who: e.ro, text: EVENTS[u[1]].x.replace(/de \[maison\]/g, de(e.l)).replace('[maison]', e.l).replace('[secteur]', e.l).replace('[zone]', e.z) };
+  if (e.k === 'r') return { who: 'Résultats trimestriels', text: `${de(e.l)} : ${QUAL[e.q]}.` };
+  const list = e.p === 'vol' ? NEU : e.a > 0 ? POS : NEG;
+  const phrase = list[hash(e.id) % list.length];
+  const who = e.g === 'house' ? de(e.l) : e.g === 'sector' ? `d’un acteur du secteur ${e.l}` : `d’un acteur exposé aux tensions armées ${e.z}`;
+  return { who: e.ro, text: `${who} ${phrase}.` };
+}
+
+function news(e, soon) {
+  const li = document.createElement('li');
+  const box = document.createElement(soon ? 'div' : 'button');
+  const when = document.createElement('span');
+  const body = document.createElement('span');
+  const who = document.createElement('strong');
+  const p = parts(e);
+  const date = new Date(e.t).toLocaleString('fr-CH');
+  box.className = `news-item${soon ? ' soon' : e.p === 'vol' ? '' : e.a > 0 ? ' rise' : ' fall'}`;
+  when.className = 'nd';
+  when.textContent = soon ? `${date} · trimestre ${e.id.split('-').pop()} simulé · ${e.l}` : `${date} · ${e.l}`;
+  who.textContent = p.who;
+  body.append(who, soon ? ` ${de(e.l)} : annonce prévue. Statut : à venir.` : ` ${p.text}`);
+  if (!soon) {
+    box.type = 'button';
+    box.onclick = () => pick(e);
+    box.setAttribute('aria-current', String(!!sel && sel.id === e.id));
+  }
+  box.append(when, body);
+  li.append(box);
+  return li;
+}
+
+function note(text) {
+  const li = document.createElement('li');
+  li.className = 'note';
+  li.textContent = text;
+  return li;
+}
+
+function renderNews() {
+  const now = Date.now();
+  const soon = gen(data.season).filter(e => e.k === 'r' && e.t > now && e.h.includes(house.id)).sort((a, b) => a.t - b.t);
+  const past = data.feed.filter(e => e.h.includes(house.id)).sort((a, b) => b.t - a.t);
+  const rows = soon.length ? soon.map(e => news(e, true)) : [note('Aucune annonce de résultats prévue cette saison.')];
+  rows.push(...past.map(e => news(e, false)));
+  if (!past.length) rows.push(note('Aucun événement publié pour cette maison.'));
+  $('news').replaceChildren(...rows);
+}
+
+function renderFeed() {
+  const key = `${data.season}:${data.feed.length}:${data.feed.at(-1)?.id}:${sel ? sel.id : ''}`;
+  if (key === feedKey) return;
+  feedKey = key;
+  const rows = [...data.feed].sort((a, b) => b.t - a.t).map(e => news(e, false));
+  $('feed').replaceChildren(...(rows.length ? rows : [note('Aucune actualité.')]));
+}
+
+function showPane() {
+  for (const b of document.querySelectorAll('[data-pane]')) b.setAttribute('aria-pressed', String(b.dataset.pane === pane));
+  $('paneCours').hidden = pane !== 'cours';
+  $('paneNews').hidden = pane !== 'news';
+  if (pane === 'news') renderNews();
+  else drawHouse();
+}
+
+function pick(e) {
+  sel = sel && sel.id === e.id ? null : e;
+  if (sel) {
+    if (!sel.h.includes(house.id)) house = HOUSES.find(h => h.id === sel.h[0]);
+    const age = tick - sel.t / 5000;
+    view = Object.keys(VIEWS).find(v => (POINTS - 1) * VIEWS[v] >= age) || '14j';
+    for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    pane = 'cours';
+  }
+  showPane();
+  render();
+  renderHistory();
+  renderFeed();
+  if (pane === 'news') renderNews();
 }
 
 function order(side, input) {
@@ -758,6 +1121,13 @@ $('plot').addEventListener('pointermove', move);
 $('plot').addEventListener('pointerleave', leave);
 $('plot').addEventListener('pointercancel', leave);
 new ResizeObserver(paint).observe($('chart'));
+new ResizeObserver(() => $('feedPanel').style.setProperty('--cols', `${document.querySelector('.columns').offsetHeight}px`)).observe(document.querySelector('.columns'));
+for (const b of document.querySelectorAll('[data-pane]')) {
+  b.onclick = () => {
+    pane = b.dataset.pane;
+    showPane();
+  };
+}
 $('reset').onclick = () => $('confirm').showModal();
 $('cancel').onclick = () => $('confirm').close();
 $('ok').onclick = () => {
@@ -771,27 +1141,41 @@ $('ok').onclick = () => {
   renderHistory();
 };
 
-sync();
-$('reset').hidden = mode !== 'training';
-seasonLine();
-render();
-renderHistory();
-noteSeason();
-awardSeasons();
-
-let minute = Math.floor(Date.now() / 60000);
-setInterval(() => {
-  const nextMinute = Math.floor(Date.now() / 60000);
-  if (nextMinute !== minute) {
-    minute = nextMinute;
-    seasonLine();
-  }
-  noteSeason();
-  const rolled = monthId(new Date()) !== data.season;
-  if (currentTick() === tick && !rolled) return;
-  tick = currentTick();
+function start() {
   sync();
+  liveReady = true;
+  $('reset').hidden = mode !== 'training';
+  seasonLine();
   render();
   renderHistory();
-  if (rolled) awardSeasons();
-}, 500);
+  showPane();
+  renderFeed();
+  noteSeason();
+  awardSeasons();
+
+  let minute = Math.floor(Date.now() / 60000);
+  setInterval(() => {
+    const nextMinute = Math.floor(Date.now() / 60000);
+    if (nextMinute !== minute) {
+      minute = nextMinute;
+      seasonLine();
+    }
+    noteSeason();
+    if (dirty && Date.now() - fbAt > 60000) {
+      fbAt = Date.now();
+      pushFeed();
+    }
+    const rolled = monthId(new Date()) !== data.season;
+    if (currentTick() === tick && !rolled) return;
+    if (rolled) sel = null;
+    tick = currentTick();
+    sync();
+    render();
+    renderHistory();
+    renderFeed();
+    if (pane === 'news') renderNews();
+    if (rolled) awardSeasons();
+  }, 500);
+}
+
+import('./data/events.js').then(m => { if (Array.isArray(m.EVENTS)) EVENTS = m.EVENTS; }).catch(() => {}).then(start);

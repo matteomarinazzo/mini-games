@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.86.2026-12-14.1";
+const CACHE_NAME = "mini-games-cache-v1.87.2026-12-14.0";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -1034,6 +1034,7 @@ const ASSETS_TO_CACHE = [
     'games/market-master/css/game.css',
     'games/market-master/js/menu.js',
     'games/market-master/js/game.js',
+    'games/market-master/js/data/events.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

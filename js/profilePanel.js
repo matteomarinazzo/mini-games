@@ -1539,6 +1539,10 @@ export function setDisplayMode(mode) {
   const grid = document.getElementById('mainGamesGrid');
   if (!grid) return;
 
+  if (typeof window._collapseExpandedGameCards === 'function') {
+    window._collapseExpandedGameCards();
+  }
+
   const validModes = ['grid', 'compact', 'list', 'showcase'];
   if (!validModes.includes(mode)) mode = 'grid';
 

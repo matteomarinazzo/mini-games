@@ -89,6 +89,11 @@
                     <p><span id="price"></span> <span id="change"></span></p>
                 </div>
                 <p class="gainline" id="gain" hidden></p>
+                <div class="tabs sections">
+                    <button class="tab" type="button" data-pane="cours" aria-pressed="true">Cours</button>
+                    <button class="tab" type="button" data-pane="news" aria-pressed="false">Actualités</button>
+                </div>
+                <div class="pane" id="paneCours">
                 <div class="tabs views">
                     <button class="tab" type="button" data-view="1h" aria-pressed="false">1 h</button>
                     <button class="tab" type="button" data-view="1j" aria-pressed="false">1 j</button>
@@ -110,8 +115,16 @@
                 <p id="message" role="status"></p>
                 <h3>Historique</h3>
                 <ul id="history"></ul>
+                </div>
+                <div class="pane" id="paneNews" hidden>
+                    <ul id="news"></ul>
+                </div>
             </section>
         </div>
+        <section class="panel feedbox" id="feedPanel">
+            <h3>Fil d’actualités</h3>
+            <ul id="feed"></ul>
+        </section>
         <button class="btn secondary" type="button" id="reset" hidden>Remettre à zéro</button>
     </main>
 

@@ -682,6 +682,7 @@ body.no-scroll {
    GAMES GRID & DISPLAY MODES
    ============================================= */
 .games-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   justify-content: center;
@@ -1724,6 +1725,126 @@ body.no-scroll {
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
+}
+
+/* ==========================================================================
+   EXPANSION DES CARTES (HOVER PC FLOTTANT 250ms & TAP MOBILE IN-FLOW)
+   ========================================================================== */
+
+/* État flottant PC (sans décaler la grille) */
+#mainGamesGrid .game-card.is-expanded-hover {
+  height: auto;
+  transform: translateY(-6px) scale(1.025);
+  background: linear-gradient(160deg, rgba(24, 24, 46, 0.97) 0%, rgba(13, 13, 28, 0.97) 100%);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 28px 65px -10px rgba(0, 0, 0, 0.78),
+    0 0 34px rgba(102, 126, 234, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* État déplié Mobile (dans le flux) */
+#mainGamesGrid .game-card.is-expanded-mobile {
+  height: auto;
+  border-color: rgba(255, 255, 255, 0.32);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(102, 126, 234, 0.28);
+}
+
+/* ── 1. Mode GRILLE (défaut) ── */
+#mainGamesGrid.display-grid .game-card.is-expanded-hover .card-description,
+#mainGamesGrid.display-grid .game-card.is-expanded-mobile .card-description {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ── 2. Mode COMPACT ── */
+#mainGamesGrid.display-compact .game-card.is-expanded-mobile {
+  grid-column: 1 / -1;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-title,
+#mainGamesGrid.display-compact .game-card.is-expanded-mobile .card-title {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-description,
+#mainGamesGrid.display-compact .game-card.is-expanded-mobile .card-description {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 8px 0 10px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-tags,
+#mainGamesGrid.display-compact .game-card.is-expanded-mobile .card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .tag,
+#mainGamesGrid.display-compact .game-card.is-expanded-mobile .tag {
+  padding: 3px 8px;
+  font-size: 10px;
+}
+
+/* ── 3. Mode LISTE ── */
+#mainGamesGrid.display-list .game-card.is-expanded-hover,
+#mainGamesGrid.display-list .game-card.is-expanded-mobile {
+  align-items: flex-start;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+#mainGamesGrid.display-list .game-card.is-expanded-hover .card-title,
+#mainGamesGrid.display-list .game-card.is-expanded-mobile .card-title {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+#mainGamesGrid.display-list .game-card.is-expanded-hover .card-description,
+#mainGamesGrid.display-list .game-card.is-expanded-mobile .card-description {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  opacity: 0.92;
+  line-height: 1.55;
+  margin: 4px 0 10px;
+}
+
+@media (max-width: 600px) {
+  #mainGamesGrid.display-list .game-card.is-expanded-mobile .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+}
+
+/* ── 4. Mode VITRINE (Showcase) ── */
+#mainGamesGrid.display-showcase .game-card.is-expanded-hover .card-image,
+#mainGamesGrid.display-showcase .game-card.is-expanded-mobile .card-image {
+  height: auto;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-expanded-hover .card-description,
+#mainGamesGrid.display-showcase .game-card.is-expanded-mobile .card-description {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* ── BOUTON HEADER ───────────────────────────────────────── */

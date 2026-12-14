@@ -5,175 +5,73 @@
 //        fusion O(n²) désactivée sous forte pluie, lens() utilise film basse-résolution,
 //        traînées : 2 passes → 1 passe optimisée.
 
+// Traits de pluie calculés sur GPU dans une boîte qui suit la caméra, dessinés en quads épais floutés par le mouvement
+// (vitesse de chute − vitesse caméra) ; le post-traitement (gouttes sur l'objectif, flou, brume) est réglé ici via R.post.
 const VS = `#version 300 es
-layout(location=0) in vec3 aBase;
-layout(location=1) in float aTail;
-layout(location=2) in float aSeed;
-
-uniform mat4 uVP;
-uniform vec3 uCamPos;
-uniform vec3 uBox;
-uniform vec3 uStreak;
-uniform float uTime;
-uniform float uFallSpeed;
-uniform vec3 uWind;
-uniform vec3 uFog;
-uniform float uFogD;
-
-out float vAlpha;
-out vec3 vCol;
-
-void main() {
-  vec3 fall = vec3(uWind.x * uTime, -uFallSpeed * uTime, uWind.z * uTime);
-  vec3 rel = aBase + fall - uCamPos;
-  // Modulo wrap dans la boîte centrée sur la caméra
-  vec3 p = mod(rel, uBox) - uBox * 0.5;
-
-  // Queue du trait de pluie étirée selon la vitesse relative
-  if (aTail < 0.5) {
-    p += uStreak;
-  }
-
-  vec3 worldPos = uCamPos + p;
-  float dCam = length(p);
-
-  // Atténuation douce au bord de la boîte et très près de l'objectif
-  float nearFade = smoothstep(0.4, 1.8, dCam);
-  float edgeFade = smoothstep(uBox.x * 0.5, uBox.x * 0.35, length(p.xz));
-  float vertFade = smoothstep(uBox.y * 0.5, uBox.y * 0.35, abs(p.y));
-
-  float vertAlpha = mix(0.1, 0.72, aTail);
-  vAlpha = vertAlpha * nearFade * edgeFade * vertFade;
-
-  // Brouillard atmosphérique
-  float fog = 1.0 - exp(-dCam * uFogD);
-  vec3 baseCol = vec3(0.86, 0.91, 0.98);
-  vCol = mix(baseCol, uFog, fog);
-
-  gl_Position = uVP * vec4(worldPos, 1.0);
+uniform mat4 uVP; uniform vec3 uCam, uFall, uCamV; uniform float uTime, uR, uH, uExp, uPxW, uAsp, uFocal;
+out float vA; out float vT;
+float h1(float n){ return fract(sin(n*12.9898+78.233)*43758.5453); }
+void main(){
+  float f = float(gl_InstanceID);
+  vec3 r = vec3(h1(f*1.17+.31), h1(f*2.31+1.73), h1(f*3.73+5.11));
+  float sp = .8 + .4*h1(f*5.37+2.);
+  vec3 box = vec3(2.*uR, uH, 2.*uR);
+  vec3 p = r*box + uFall*sp*uTime;
+  vec3 lc = mod(p - uCam + box*.5, box) - box*.5; lc.y += uH*.18;
+  vec3 w0 = uCam + lc, rel = uFall*sp - uCamV, w1 = w0 - rel*uExp;
+  vec4 c0 = uVP*vec4(w0,1.), c1 = uVP*vec4(w1,1.);
+  int v = gl_VertexID; float e = (v==1||v==2||v==4) ? 1. : 0.; float s = (v==2||v==4||v==5) ? 1. : -1.;
+  if(c0.w < .08 || c1.w < .08){ gl_Position = vec4(2.,2.,2.,1.); vA = 0.; vT = 0.; return; }
+  vec2 s0 = c0.xy/c0.w, s1 = c1.xy/c1.w; vec2 dd = (s1 - s0)*vec2(uAsp,1.); float L = length(dd);
+  vec2 dir = L > 1e-5 ? dd/L : vec2(0.,1.); vec2 nn = vec2(-dir.y, dir.x)/vec2(uAsp,1.);
+  vec4 c = mix(c0, c1, e);
+  float wpx = max(1., .0035*uFocal/c.w);
+  c.xy += nn*s*wpx*uPxW*c.w;
+  gl_Position = c;
+  float dist = length(lc);
+  vA = (1. - smoothstep(uR*.55, uR, length(lc.xz))) * smoothstep(.25, 1.2, dist) / max(1., wpx*.6);
+  vT = e;
 }`;
-
 const FS = `#version 300 es
-precision mediump float;
-in float vAlpha;
-in vec3 vCol;
-uniform float uIntensity;
-out vec4 o;
-
-void main() {
-  if (vAlpha < 0.01) discard;
-  o = vec4(vCol, vAlpha * uIntensity);
-}`;
+precision mediump float; in float vA; in float vT; out vec4 o; uniform vec3 uCol; uniform float uAlpha;
+void main(){ o = vec4(uCol, vA*uAlpha*(1. - .6*vT)); }`;
 
 export function createRain(R, initialWeather = 'dry', cockpitCanvas = null) {
   const gl = R.gl;
-  let weather = initialWeather;
-  let activeCount = 0;
-  let fallSpeed = 42;
-  let streakScale = 0.032;
-  let intensity = 1.0, shelter = 0;   // shelter : 0 dehors, 1 sous toit (circuits mixtes) : pas de pluie dans le hall
-  let time = 0;
-
-  // PERF : Réduit de 4500 → 2800 max (suffisant visuellement, économise ~40% de draw calls GPU)
-  const MAX_DROPS = 2800;
-let maxDropsCap = MAX_DROPS;  // ajusté dynamiquement par GFX
-  const BOX = [75, 36, 75];
-  const WIND = [-3.5, 0, 2.5];
-
-  let prog = null, U = null, vao = null, vbo = null;
-  let ok = true;
-
+  let weather = initialWeather, activeCount = 0, fallSpeed = 13, alpha = .3, shelter = 0, time = 0, maxDropsCap = 3600;
+  const WIND = [-1.6, 0, 1.1], BOXR = 26, BOXH = 22, EXP = .032, seed = Math.random() * 100;
+  const POST = { light_rain: { drops: .45, blur: .25, haze: .14 }, heavy_rain: { drops: .85, blur: .55, haze: .3 } };
+  let prog = null, U = null, vao = null, ok = true;
   try {
-    const mk = (t, s) => {
-      const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h);
-      if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h));
-      return h;
-    };
-    prog = gl.createProgram();
-    gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS));
-    gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS));
-    gl.linkProgram(prog);
+    const mk = (t, src) => { const h = gl.createShader(t); gl.shaderSource(h, src); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); return h; };
+    prog = gl.createProgram(); gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-
-    U = {};
-    for (const n of ['uVP', 'uCamPos', 'uBox', 'uStreak', 'uTime', 'uFallSpeed', 'uWind', 'uFog', 'uFogD', 'uIntensity']) {
-      U[n] = gl.getUniformLocation(prog, n);
-    }
-
-    // Génération du maillage fixe : 2 sommets par trait (queue et tête)
-    const verts = new Float32Array(MAX_DROPS * 2 * 5); // x, y, z, tail (0/1), seed
-    for (let i = 0; i < MAX_DROPS; i++) {
-      const x = (Math.random() - 0.5) * BOX[0];
-      const y = (Math.random() - 0.5) * BOX[1];
-      const z = (Math.random() - 0.5) * BOX[2];
-      const seed = Math.random();
-
-      // Sommet 0 : Queue (tail = 0)
-      const o0 = i * 2 * 5;
-      verts[o0] = x; verts[o0 + 1] = y; verts[o0 + 2] = z; verts[o0 + 3] = 0; verts[o0 + 4] = seed;
-
-      // Sommet 1 : Tête (tail = 1)
-      const o1 = o0 + 5;
-      verts[o1] = x; verts[o1 + 1] = y; verts[o1 + 2] = z; verts[o1 + 3] = 1; verts[o1 + 4] = seed;
-    }
-
+    U = {}; for (const n of ['uVP', 'uCam', 'uFall', 'uCamV', 'uTime', 'uR', 'uH', 'uExp', 'uPxW', 'uAsp', 'uFocal', 'uCol', 'uAlpha']) U[n] = gl.getUniformLocation(prog, n);
     vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    vbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
-
-    // aBase (3 floats), aTail (1 float), aSeed (1 float) = 20 octets stride
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
-
-    gl.enableVertexAttribArray(1);
-    gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 12);
-
-    gl.enableVertexAttribArray(2);
-    gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 20, 16);
-
-    gl.bindVertexArray(null);
-  } catch (e) {
-    console.warn('Initialisation pluie WebGL2 échouée:', e);
-    ok = false;
-  }
+  } catch (e) { console.warn('Initialisation pluie WebGL2 échouée:', e); ok = false; }
 
   const glass = cockpitCanvas ? createWindshield(cockpitCanvas, R, () => weather) : null;
-
+  const post = { on: false, drops: 0, blur: 0, haze: 0, spd: 0, seed };
   function setWeather(wType) {
     weather = wType;
-    if (weather === 'light_rain') {
-      // PERF : Réduit de 2200 → 1600 (toujours très visible, économise ~27% de traits GPU)
-      activeCount = 1600;
-      fallSpeed = 44;
-      streakScale = 0.028;
-      intensity = 0.85;
-    } else if (weather === 'heavy_rain') {
-      // PERF : Réduit de 4200 → 2500 (forte pluie dense mais beaucoup plus légère)
-      activeCount = 2500;
-      fallSpeed = 58;
-      streakScale = 0.038;
-      intensity = 1.0;
-    } else {
-      activeCount = 0;
-      intensity = 0;
-    }
+    if (weather === 'light_rain') { activeCount = 5000; fallSpeed = 11; alpha = .26; }
+    else if (weather === 'heavy_rain') { activeCount = 10000; fallSpeed = 13; alpha = .34; }
+    else { activeCount = 0; alpha = 0; }
+    const P = POST[weather]; post.on = !!P; if (P) Object.assign(post, P); R.post = P ? post : null;
   }
-
   setWeather(initialWeather);
 
-  let prevCamPos = null;
-
+  let prev = null, prevT = 0; const camV = [0, 0, 0];
   return {
     get weather() { return weather; },
     setWeather,
     setShelter(f) { shelter = Math.max(0, Math.min(1, f)); },
-    setMaxDrops(n) { maxDropsCap = Math.max(100, Math.min(MAX_DROPS, n)); },
+    setMaxDrops(n) { maxDropsCap = Math.max(100, n); },
     update(dt, cam, carForwardSpeed = 0, carLateralSpeed = 0, isCockpitView = false) {
       if (activeCount <= 0 || dt <= 0) return;
       time += dt;
-
+      const P = POST[weather], k = 1 - shelter;
+      post.on = k > .05; post.spd = Math.abs(carForwardSpeed); post.drops = isCockpitView ? 0 : P.drops * k; post.blur = P.blur * k; post.haze = P.haze * k;
       if (glass) {
         if (isCockpitView && shelter < .5 && cockpitCanvas.isConnected) glass.update(Math.min(dt, .05), carForwardSpeed, carLateralSpeed);
         else glass.clear();
@@ -181,50 +79,18 @@ let maxDropsCap = MAX_DROPS;  // ajusté dynamiquement par GFX
     },
     draw(cam) {
       if (!ok || R.lost || activeCount <= 0) return;
-
       const vis = 1 - shelter; if (vis < .03) return;
-      const gl = R.gl;
+      const now = performance.now() / 1000, dtc = prevT ? Math.min(.1, Math.max(.004, now - prevT)) : .016; prevT = now;
+      if (prev) for (let i = 0; i < 3; i++) { const v = Math.max(-90, Math.min(90, (cam.pos[i] - prev[i]) / dtc)); camV[i] += (v - camV[i]) * .35; }
+      prev = [cam.pos[0], cam.pos[1], cam.pos[2]];
+      const H = R.h, asp = R.w / R.h, focal = H / (2 * Math.tan(cam.fov * Math.PI / 360));
       gl.useProgram(prog);
-
-      // Calcul de la vitesse de la caméra pour incliner les traits de pluie selon la vitesse relative
-      let camVx = 0, camVy = 0, camVz = 0;
-      if (prevCamPos) {
-        camVx = (cam.pos[0] - prevCamPos[0]) / 0.016;
-        camVy = (cam.pos[1] - prevCamPos[1]) / 0.016;
-        camVz = (cam.pos[2] - prevCamPos[2]) / 0.016;
-      }
-      prevCamPos = [cam.pos[0], cam.pos[1], cam.pos[2]];
-
-      // Vecteur streak = vitesse relative (chute + vent - vitesse caméra) * échelle de traînée
-      const relVx = WIND[0] - Math.max(-60, Math.min(60, camVx));
-      const relVy = -fallSpeed - Math.max(-25, Math.min(25, camVy));
-      const relVz = WIND[2] - Math.max(-60, Math.min(60, camVz));
-
-      const sx = relVx * streakScale;
-      const sy = relVy * streakScale;
-      const sz = relVz * streakScale;
-
-      gl.uniformMatrix4fv(U.uVP, false, cam.vp);
-      gl.uniform3fv(U.uCamPos, cam.pos);
-      gl.uniform3f(U.uBox, BOX[0], BOX[1], BOX[2]);
-      gl.uniform3f(U.uStreak, -sx, -sy, -sz);
-      gl.uniform1f(U.uTime, time);
-      gl.uniform1f(U.uFallSpeed, fallSpeed);
-      gl.uniform3f(U.uWind, WIND[0], WIND[1], WIND[2]);
-      gl.uniform3fv(U.uFog, R.weather.fogC || [0.55, 0.60, 0.66]);
-      gl.uniform1f(U.uFogD, R.weather.fogD || 0.001);
-      gl.uniform1f(U.uIntensity, intensity * vis);
-
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      gl.depthMask(false);
-
-      gl.bindVertexArray(vao);
-      // PERF : activeCount est déjà limité, Math.min sécurise en plus
-      gl.drawArrays(gl.LINES, 0, Math.min(activeCount, maxDropsCap) * 2);
-
-      gl.depthMask(true);
-      gl.disable(gl.BLEND);
+      gl.uniformMatrix4fv(U.uVP, false, cam.vp); gl.uniform3fv(U.uCam, cam.pos); gl.uniform3f(U.uFall, WIND[0], -fallSpeed, WIND[2]); gl.uniform3fv(U.uCamV, camV);
+      gl.uniform1f(U.uTime, time); gl.uniform1f(U.uR, BOXR); gl.uniform1f(U.uH, BOXH); gl.uniform1f(U.uExp, EXP); gl.uniform1f(U.uPxW, 1 / H); gl.uniform1f(U.uAsp, asp); gl.uniform1f(U.uFocal, focal);
+      const f = R.weather.fogC || [.6, .64, .7]; gl.uniform3f(U.uCol, Math.min(1, f[0] * 1.45 + .12), Math.min(1, f[1] * 1.45 + .12), Math.min(1, f[2] * 1.45 + .14)); gl.uniform1f(U.uAlpha, alpha * vis);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, Math.min(activeCount, Math.round(maxDropsCap * 2.8)));
+      gl.bindVertexArray(null); gl.depthMask(true); gl.disable(gl.BLEND);
     }
   };
 }

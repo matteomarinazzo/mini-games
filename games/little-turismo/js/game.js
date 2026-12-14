@@ -931,11 +931,13 @@ function frame(ts) {
     }
   }
   if (showPlayer) drawWear(R, dmg.w, me);
+  R.flush();   // rend la scène en file (ombres + ciel + objets) avant les effets à programme GL propre
   skids.draw(cam);   // en dernier : change de programme GL
   const isCockpit = set.view === 'cockpit' && !KARTV;   // kart : pas de pare-brise, donc pas de gouttes
   if (mixed) rain.setShelter(shelter(drv.s || 0));
   rain.draw(cam);
   smoke.draw(cam);
+  R.end();   // post-traitement pluie (gouttes sur l'objectif, flou, brume)
   rain.update(dt, cam, drv.u || 0, drv.w || 0, isCockpit);   // en dernier : les gouttes du pare-brise lisent la scène 3D déjà complète
 }
 requestAnimationFrame(frame);

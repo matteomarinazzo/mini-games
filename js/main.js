@@ -126,6 +126,7 @@ Promise.all([
 
     // Délégation d'événements immédiate : chaque carte est cliquable dès son insertion dans le DOM
     initGameGridDelegation();
+    initGameCardExpansion();
 
     // 3. On lance le reste
     refreshTexts();
@@ -1050,11 +1051,238 @@ function initGameGridDelegation() {
       return;
     }
 
-    if (e.target.closest(".btn-play") || e.target.closest(".card-overlay")) {
+    if (
+      e.target.closest(".btn-play") ||
+      e.target.closest(".card-overlay") ||
+      card.classList.contains("is-expanded-hover")
+    ) {
       e.stopPropagation();
       launchGame(gameId);
+      return;
+    }
+
+    // Sur mobile/tactile : tap sur le corps de la carte -> déplier / replier
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const wasExpanded = card.classList.contains("is-expanded-mobile");
+      gamesGrid.querySelectorAll(".game-card.is-expanded-mobile").forEach((c) => {
+        c.classList.remove("is-expanded-mobile");
+      });
+      if (!wasExpanded) {
+        card.classList.add("is-expanded-mobile");
+      }
     }
   });
+
+  // Refermer une carte dépliée sur mobile si l'utilisateur tape en dehors
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#mainGamesGrid .game-card")) {
+      gamesGrid.querySelectorAll(".game-card.is-expanded-mobile").forEach((c) => {
+        c.classList.remove("is-expanded-mobile");
+      });
+    }
+  });
+}
+
+let _cardExpansionInited = false;
+function initGameCardExpansion() {
+  if (_cardExpansionInited) return;
+  const gamesGrid = document.querySelector("#mainGamesGrid");
+  if (!gamesGrid) return;
+  _cardExpansionInited = true;
+
+  const HOVER_DELAY_MS = 250;
+  const MOVE_THRESHOLD_PX = 6;
+  const SCROLL_COOLDOWN_MS = 250;
+  let hoverTimer = null;
+  let pendingHoverCard = null;
+  let activeHoverCard = null;
+  let activeSpacer = null;
+  let anchorX = 0;
+  let anchorY = 0;
+  let lastPointerX = -1;
+  let lastPointerY = -1;
+  let lastScrollAt = 0;
+
+  function collapseHoverCard() {
+    if (hoverTimer) {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    }
+    pendingHoverCard = null;
+
+    if (activeHoverCard) {
+      activeHoverCard.classList.remove("is-expanded-hover");
+      activeHoverCard.style.position = "";
+      activeHoverCard.style.left = "";
+      activeHoverCard.style.top = "";
+      activeHoverCard.style.width = "";
+      activeHoverCard.style.maxWidth = "";
+      activeHoverCard.style.margin = "";
+      activeHoverCard.style.zIndex = "";
+      activeHoverCard = null;
+    }
+
+    if (activeSpacer && activeSpacer.parentNode) {
+      activeSpacer.parentNode.removeChild(activeSpacer);
+    }
+    activeSpacer = null;
+  }
+
+  function collapseAllExpandedCards() {
+    collapseHoverCard();
+    gamesGrid.querySelectorAll(".game-card.is-expanded-mobile").forEach((c) => {
+      c.classList.remove("is-expanded-mobile");
+    });
+  }
+
+  window._collapseExpandedGameCards = collapseAllExpandedCards;
+
+  function expandHoverCard(card) {
+    if (!card || !card.isConnected || card.offsetParent === null) return;
+    if (activeHoverCard === card) return;
+
+    collapseHoverCard();
+
+    const rect = card.getBoundingClientRect();
+    const gridRect = gamesGrid.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const spacer = document.createElement("div");
+    spacer.className = "game-card-hover-spacer";
+    spacer.setAttribute("aria-hidden", "true");
+    spacer.style.width = `${rect.width}px`;
+    spacer.style.height = `${rect.height}px`;
+    spacer.style.flexShrink = "0";
+    spacer.style.pointerEvents = "none";
+    spacer.style.visibility = "hidden";
+    card.parentNode.insertBefore(spacer, card);
+
+    const isCompact = gamesGrid.classList.contains("display-compact");
+    let targetWidth = rect.width;
+    let targetLeft = rect.left;
+
+    if (isCompact) {
+      targetWidth = Math.max(rect.width, Math.min(280, window.innerWidth - 24));
+      targetLeft = rect.left - (targetWidth - rect.width) / 2;
+      targetLeft = Math.max(12, Math.min(targetLeft, window.innerWidth - targetWidth - 12));
+    }
+
+    card.style.position = "absolute";
+    card.style.left = `${targetLeft - gridRect.left}px`;
+    card.style.top = `${rect.top - gridRect.top}px`;
+    card.style.width = `${targetWidth}px`;
+    card.style.maxWidth = `${targetWidth}px`;
+    card.style.margin = "0";
+    card.style.zIndex = "60";
+    card.classList.add("is-expanded-hover");
+
+    activeHoverCard = card;
+    activeSpacer = spacer;
+  }
+
+  function scheduleExpand(card, clientX, clientY) {
+    if (hoverTimer) clearTimeout(hoverTimer);
+    pendingHoverCard = card;
+    anchorX = clientX;
+    anchorY = clientY;
+    hoverTimer = setTimeout(() => {
+      hoverTimer = null;
+      if (Date.now() - lastScrollAt < SCROLL_COOLDOWN_MS) {
+        pendingHoverCard = null;
+        return;
+      }
+      const target = pendingHoverCard;
+      pendingHoverCard = null;
+      expandHoverCard(target);
+    }, HOVER_DELAY_MS);
+  }
+
+  gamesGrid.addEventListener("pointerover", (e) => {
+    if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+    if (Date.now() - lastScrollAt < SCROLL_COOLDOWN_MS) return;
+
+    const card = e.target.closest(".game-card:not(.random-game):not(.hidden-spacer)");
+    if (!card || !gamesGrid.contains(card)) return;
+    if (card === activeHoverCard || card === pendingHoverCard) return;
+
+    scheduleExpand(card, e.clientX, e.clientY);
+  });
+
+  gamesGrid.addEventListener("pointermove", (e) => {
+    if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+
+    const card = e.target.closest(".game-card:not(.random-game):not(.hidden-spacer)");
+    if (!card || !gamesGrid.contains(card)) return;
+    if (card === activeHoverCard) return;
+
+    if (Date.now() - lastScrollAt < SCROLL_COOLDOWN_MS) {
+      if (hoverTimer) {
+        clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+      pendingHoverCard = null;
+      return;
+    }
+
+    if (card === pendingHoverCard) {
+      if (Math.hypot(e.clientX - anchorX, e.clientY - anchorY) > MOVE_THRESHOLD_PX) {
+        scheduleExpand(card, e.clientX, e.clientY);
+      }
+    } else {
+      scheduleExpand(card, e.clientX, e.clientY);
+    }
+  });
+
+  gamesGrid.addEventListener("pointerout", (e) => {
+    if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+
+    const card = e.target.closest(".game-card:not(.random-game):not(.hidden-spacer)");
+    if (!card) return;
+    if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+
+    if (card === pendingHoverCard) {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+      pendingHoverCard = null;
+    }
+    if (card === activeHoverCard) {
+      collapseHoverCard();
+    }
+  });
+
+  function handleScrollActivity() {
+    lastScrollAt = Date.now();
+    if (hoverTimer) {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    }
+    pendingHoverCard = null;
+
+    if (activeHoverCard && lastPointerX >= 0 && lastPointerY >= 0) {
+      requestAnimationFrame(() => {
+        if (!activeHoverCard) return;
+        const rect = activeHoverCard.getBoundingClientRect();
+        const stillInside =
+          lastPointerX >= rect.left &&
+          lastPointerX <= rect.right &&
+          lastPointerY >= rect.top &&
+          lastPointerY <= rect.bottom;
+        if (!stillInside) {
+          collapseHoverCard();
+        }
+      });
+    }
+  }
+
+  window.addEventListener("scroll", handleScrollActivity, { passive: true, capture: true });
+  window.addEventListener("wheel", handleScrollActivity, { passive: true });
+  window.addEventListener("resize", collapseHoverCard);
 }
 
 // Lancer un jeu

@@ -1,7 +1,15 @@
 {
-    "currentVersion": "1.86.2026-12-14",
+    "currentVersion": "1.87.2026-12-14",
     "lastUpdate": "2026-12-14",
     "history": [
+        {
+            "version": "1.87.2026-12-14",
+            "date": "2026-12-14",
+            "changes": [
+                "Market Master : Ajout des events dynamiques",
+                "Ajout du jeu Little Turismo : Refonte des graphisme"
+            ]
+        },
         {
             "version": "1.86.2026-12-14",
             "date": "2026-12-14",

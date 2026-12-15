@@ -1,7 +1,3 @@
-import { getSecret } from '../../../../js/utils/secretManager.js';
-
-
-
 const recentWords = []; // historique de la session
 
 const FALLBACK_WORDS = [
@@ -39,17 +35,13 @@ const FALLBACK_WORDS = [
 
 export async function generateWord() {
     try {
-        const GROQ_API_KEY = await getSecret('GROQ_API_KEY');
-        const GROQ_URL = await getSecret('GROQ_URL');
-
         const exclusions = recentWords.length > 0
             ? `\nEXPRESSIONS DÉJÀ UTILISÉES À ÉVITER : ${recentWords.join(', ')}.`
             : '';
 
-        const response = await fetch(GROQ_URL, {
+        const response = await fetch('/api/groq', {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${GROQ_API_KEY}`,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({

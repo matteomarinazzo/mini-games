@@ -6,7 +6,8 @@
             "version": "1.88.2026-12-15",
             "date": "2026-12-15",
             "changes": [
-                "Ajout du jeu Guess the Color"
+                "Ajout du jeu Guess the Color",
+                "Utilisation de env variable pour secrets"
             ]
         },
         {

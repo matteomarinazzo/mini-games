@@ -1,6 +1,6 @@
 import { checkRealConnection } from '../../../../js/network.js';
-import { getSecret } from '../../../../js/utils/secretManager.js';
 
+const GROQ_PROXY_URL = '/api/groq';
 const REQUEST_TIMEOUT_MS = 5500;
 const COOLDOWN_MS = 60000;
 const ROWS = 'ABCDEFGHIJKLMNOP';
@@ -23,14 +23,11 @@ const FORBIDDEN_WORDS = new Set([
 
 const normalizeWord = (w) => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-async function ensureGroqModels(apiKey, apiUrl) {
+async function ensureGroqModels() {
   if (availableModels && availableModels.length) return availableModels;
   if (!modelsPromise) {
     modelsPromise = (async () => {
-      const modelsUrl = apiUrl.replace(/\/chat\/completions$/, '/models');
-      const res = await fetch(modelsUrl, {
-        headers: { 'Authorization': `Bearer ${apiKey}` }
-      });
+      const res = await fetch(GROQ_PROXY_URL);
       if (!res.ok) {
         throw new Error(`Impossible de lister les modèles Groq (HTTP ${res.status})`);
       }
@@ -83,16 +80,7 @@ async function callGroq(messages, { maxTokens = 120, temperature = 0.7 } = {}) {
     throw new Error('Hors ligne (checkRealConnection = false)');
   }
 
-  const [apiKey, apiUrl] = await Promise.all([
-    getSecret('GROQ_API_KEY'),
-    getSecret('GROQ_URL')
-  ]);
-
-  if (!apiKey || !apiUrl) {
-    throw new Error('Clé GROQ_API_KEY ou GROQ_URL manquante dans secrets.json');
-  }
-
-  const models = await ensureGroqModels(apiKey, apiUrl);
+  const models = await ensureGroqModels();
   const tried = new Set();
   let lastError = null;
 
@@ -115,10 +103,9 @@ async function callGroq(messages, { maxTokens = 120, temperature = 0.7 } = {}) {
       if (/^qwen\//i.test(model)) payload.reasoning_effort = 'none';
       else if (/^openai\/gpt-oss/i.test(model)) payload.reasoning_effort = 'low';
 
-      const response = await fetch(apiUrl, {
+      const response = await fetch(GROQ_PROXY_URL, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${apiKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(payload),

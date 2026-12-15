@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.88.2026-12-15.0";
+const CACHE_NAME = "mini-games-cache-v1.88.2026-12-15.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -52,7 +52,6 @@ const ASSETS_TO_CACHE = [
     'js/utils/settingsUI.js',
     'js/utils/dailyChallenge.js',
     'js/utils/xpSystem.js',
-    'js/utils/secretManager.js',
     'js/utils/feedback.js',
 
     // Assets data

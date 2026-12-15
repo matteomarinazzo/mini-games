@@ -8,7 +8,6 @@ import {
 import { hideBMC, showBMC, updateBMCTheme } from './BuyMeACoffee.js';
 import { getCloudUID, importUID, pushNow } from './firebaseWrk.js';
 import { checkRealConnection } from './network.js';
-import { getSecret } from './utils/secretManager.js';
 import { getDailyChallengeStats } from './utils/dailyChallenge.js';
 import { getLevel, getXPInLevel } from './utils/xpSystem.js';
 import { showRewardedAd } from './utils/ads.js';
@@ -390,7 +389,7 @@ function hasPremiumPack() {
 }
 
 async function getPremiumPaymentUrl() {
-  return (await getSecret('PREMIUM_PAYMENT_URL')) || DEFAULT_PREMIUM_PAYMENT_URL;
+  return DEFAULT_PREMIUM_PAYMENT_URL;
 }
 
 function getThemeLabel(themeName) {

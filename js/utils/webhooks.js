@@ -1,15 +1,18 @@
 // ─────────────────────────────────────────────
 // DISCORD WEBHOOKS — Centralized notification system
 // ─────────────────────────────────────────────
-import { getSecret } from "./secretManager.js";
 import { checkRealConnection } from "../network.js";
 
-let webhookUrl = null;
-let feedbackWebhookUrl = null;
-let adsWebhookUrl = null;
 let cachedVersion = null;
 
-const DEFAULT_FEEDBACK_WEBHOOK_URL = "https://discord.com/api/webhooks/1563874719416066099/oyfOLmNojezSJ4o1S5i7TT9Rhu4XmVfsrs8NXbpSJ4lIR2n8-LnnAY3UjkJgxOz31n07";
+async function postToDiscord(channel, payload) {
+    const res = await fetch("/api/discord", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ channel, payload })
+    });
+    return res.ok;
+}
 
 /**
  * Récupère la version actuelle de l'application depuis versions.json.
@@ -61,16 +64,7 @@ export async function sendDiscordMessage(content) {
         const isOnline = await checkRealConnection();
         if (!isOnline) return;
 
-        if (!webhookUrl) {
-            webhookUrl = await getSecret("DISCORD_WEBHOOK_URL");
-        }
-        if (!webhookUrl) return;
-
-        await fetch(webhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ content })
-        });
+        await postToDiscord("main", { content });
     } catch (e) {
         console.warn("Erreur webhook Discord", e);
     }
@@ -78,24 +72,13 @@ export async function sendDiscordMessage(content) {
 
 /**
  * Envoie un message texte au webhook Discord dédié aux publicités.
- * L'URL vient de la clé secrète DISCORD_ADS_WEBHOOK_URL (secret.js) :
- * aucune valeur par défaut, et pas de repli sur le webhook principal.
  */
 export async function sendAdsDiscordMessage(content) {
     try {
         const isOnline = await checkRealConnection();
         if (!isOnline) return;
 
-        if (!adsWebhookUrl) {
-            adsWebhookUrl = await getSecret("DISCORD_ADS_WEBHOOK_URL");
-        }
-        if (!adsWebhookUrl) return;
-
-        await fetch(adsWebhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ content })
-        });
+        await postToDiscord("ads", { content });
     } catch (e) {
         console.warn("Erreur webhook Discord (pubs)", e);
     }
@@ -109,11 +92,6 @@ export async function sendFeedbackNotification({ action, rating = 0, message = "
     try {
         const isOnline = await checkRealConnection();
         if (!isOnline) return false;
-
-        if (!feedbackWebhookUrl) {
-            feedbackWebhookUrl = (await getSecret("DISCORD_FEEDBACK_WEBHOOK_URL")) || DEFAULT_FEEDBACK_WEBHOOK_URL;
-        }
-        if (!feedbackWebhookUrl) return false;
 
         const uid = await getFirebaseUid();
         const userName = localStorage.getItem("mg_player_name") || "Anonyme";
@@ -169,13 +147,7 @@ export async function sendFeedbackNotification({ action, rating = 0, message = "
             }]
         };
 
-        const res = await fetch(feedbackWebhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
-
-        return res.ok;
+        return await postToDiscord("feedback", payload);
     } catch (e) {
         console.warn("Erreur webhook Feedback Discord :", e);
         return false;

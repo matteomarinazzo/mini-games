@@ -5,6 +5,8 @@
 .hud-left,.hud-right{display:flex;align-items:center;gap:8px;min-width:96px}
 .hud-right{justify-content:flex-end}
 .hud-center{flex:1;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px 0}
+.pl{flex:none;display:none;padding:6px 8px 2px}
+@media(max-width:720px){.hud{height:calc(52px + env(safe-area-inset-top));min-height:0}.pl{display:block}.pl .hud-center{padding:0}}
 .icon-btn{background:rgba(91,200,245,.12);border:1px solid var(--ui-border);color:var(--ui-text);width:44px;height:44px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);flex-shrink:0;text-decoration:none}
 .icon-btn:hover{background:rgba(91,200,245,.25)}
 .wc{display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;border:1.5px solid transparent;background:rgba(255,255,255,.06);font-size:11px}

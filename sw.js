@@ -1,10 +1,10 @@
-const CACHE_NAME = "mini-games-cache-v1.88.2026-12-15.3";
+const CACHE_NAME = "mini-games-cache-v1.88.2026-12-15.4";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
 const FORCE_UPDATE_GAMES = [
-    'little-turismo',
-    'market-master'
+    'color-cipher',
+    'guess-the-color'
 ];
 
 const ASSETS_TO_CACHE = [

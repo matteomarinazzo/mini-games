@@ -524,6 +524,18 @@ function onRoom(d) {
   else { clearTimeout(absT); absT = 0; }
 }
 
+const hudEl = document.querySelector('.hud'), hudRight = document.querySelector('.hud-right'), wedgesEl = $('wedges'), plEl = $('pl');
+function syncWedgesSlot() {
+  if (!hudEl || !hudRight || !wedgesEl || !plEl) return;
+  if (window.matchMedia('(max-width: 720px)').matches) {
+    if (wedgesEl.parentNode !== plEl) plEl.append(wedgesEl);
+  } else if (wedgesEl.parentNode !== hudEl) {
+    hudEl.insertBefore(wedgesEl, hudRight);
+  }
+}
+syncWedgesSlot();
+window.addEventListener('resize', syncWedgesSlot);
+
 (async function init() {
   try {
     const all = await (await fetch(new URL('./data/questions.json', import.meta.url))).json();

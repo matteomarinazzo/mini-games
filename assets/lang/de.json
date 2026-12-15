@@ -444,6 +444,10 @@
             "guess-the-color": {
                 "name": "Guess the Color",
                 "description": "Zwei Wörter, um einen Farbton unter 480 zu finden. Spiele allein gegen KIs oder online mit 2 bis 8 Spielern."
+            },
+            "quiz-poursuit": {
+                "name": "Quiz Poursuit",
+                "description": "Zieh übers Spielbrett, beantworte Fragen und sammle alle sechs Camembert-Stücke. Allein gegen 2 bis 5 KIs oder online mit bis zu 6 Spielern."
             }
         },
         "badges": {

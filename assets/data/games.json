@@ -1162,6 +1162,23 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "quiz-poursuit": {
+      "path": "./games/quiz-poursuit/index.html",
+      "name": "Quiz Poursuit",
+      "emoji": "🧀",
+      "description": "Parcours le plateau, réponds aux questions et gagne les six parts de camembert. Seul contre 2 à 5 IA ou en ligne jusqu'à 6 joueurs.",
+      "tags": [
+        "quiz",
+        "culture",
+        "reflexion",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "where-am-i": {
       "path": "./games/where-am-i/index.html",
       "name": "Where Am I",

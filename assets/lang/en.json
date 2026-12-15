@@ -444,6 +444,10 @@
             "guess-the-color": {
                 "name": "Guess the Color",
                 "description": "Two words to find a shade among 480. Play solo against AIs or online with 2 to 8 players."
+            },
+            "quiz-poursuit": {
+                "name": "Quiz Poursuit",
+                "description": "Move around the board, answer questions and win all six cheese wedges. Play solo against 2 to 5 AIs or online with up to 6 players."
             }
         },
         "badges": {

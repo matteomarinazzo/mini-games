@@ -712,4 +712,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Quiz Poursuit -->
+  <url>
+    <loc>https://mini-games.ch/games/quiz-poursuit/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

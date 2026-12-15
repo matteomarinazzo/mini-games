@@ -443,6 +443,10 @@
             "guess-the-color": {
                 "name": "Guess the Color",
                 "description": "Deux mots pour retrouver une teinte parmi 480. Joue seul contre des IA ou en ligne de 2 à 8 joueurs."
+            },
+            "quiz-poursuit": {
+                "name": "Quiz Poursuit",
+                "description": "Parcours le plateau, réponds aux questions et gagne les six parts de camembert. Seul contre 2 à 5 IA ou en ligne jusqu'à 6 joueurs."
             }
         },
         "badges": {

@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.87.2026-12-14",
-    "lastUpdate": "2026-12-14",
+    "currentVersion": "1.88.2026-12-15",
+    "lastUpdate": "2026-12-15",
     "history": [
+        {
+            "version": "1.88.2026-12-15",
+            "date": "2026-12-15",
+            "changes": [
+                "Ajout du jeu Guess the Color"
+            ]
+        },
         {
             "version": "1.87.2026-12-14",
             "date": "2026-12-14",

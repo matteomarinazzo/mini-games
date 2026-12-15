@@ -969,6 +969,22 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "guess-the-color": {
+      "path": "./games/guess-the-color/index.html",
+      "name": "Guess the Color",
+      "emoji": "🎨",
+      "description": "Deux mots pour retrouver une teinte parmi 480. Joue seul contre des IA ou en ligne de 2 à 8 joueurs.",
+      "tags": [
+        "colors",
+        "reflexion",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "battleship": {
       "path": "./games/battleship/index.html",
       "name": "Bataille navale",

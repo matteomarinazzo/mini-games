@@ -440,6 +440,10 @@
             "market-master": {
                 "name": "Market Master",
                 "description": "Trade on a play-money stock market: buy and sell shares in twelve made-up companies, collect dividends every month and climb the monthly leaderboard. Four starting points: 100, 10,000, 100,000 or free practice."
+            },
+            "guess-the-color": {
+                "name": "Guess the Color",
+                "description": "Two words to find a shade among 480. Play solo against AIs or online with 2 to 8 players."
             }
         },
         "badges": {

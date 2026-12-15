@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.87.2026-12-14.0";
+const CACHE_NAME = "mini-games-cache-v1.88.2026-12-15.0";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -156,6 +156,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/darts.webp',
     'assets/logos/penalty.webp',
     'assets/logos/market-master.webp',
+    'assets/logos/guess-the-color.webp',
 
     // About
     'about/about.html',
@@ -838,7 +839,6 @@ const ASSETS_TO_CACHE = [
     'games/horizon/js/core/render.js',
     'games/horizon/js/core/shop.js',
     'games/horizon/js/core/storage.js',
-    'games/horizon/js/core/storage.js',
     'games/horizon/js/core/upgrades.js',
     'games/horizon/js/core/world.js',
 
@@ -1037,6 +1037,16 @@ const ASSETS_TO_CACHE = [
     'games/market-master/js/menu.js',
     'games/market-master/js/game.js',
     'games/market-master/js/data/events.js',
+
+    // Game: Guess the Color
+    'games/guess-the-color/index.html',
+    'games/guess-the-color/game.html',
+    'games/guess-the-color/css/menu.css',
+    'games/guess-the-color/css/game.css',
+    'games/guess-the-color/js/menu.js',
+    'games/guess-the-color/js/game.js',
+    'games/guess-the-color/js/core/ai.js',
+    'games/guess-the-color/js/data/words.json',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

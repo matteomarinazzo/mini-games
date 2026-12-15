@@ -440,6 +440,10 @@
             "market-master": {
                 "name": "Market Master",
                 "description": "Handle an einer Börse mit Spielgeld: Kaufe und verkaufe Anteile von zwölf erfundenen Unternehmen, kassiere jeden Monat Dividenden und steige in der Monatsrangliste auf. Vier Startwerte: 100, 10 000, 100 000 oder freies Training."
+            },
+            "guess-the-color": {
+                "name": "Guess the Color",
+                "description": "Zwei Wörter, um einen Farbton unter 480 zu finden. Spiele allein gegen KIs oder online mit 2 bis 8 Spielern."
             }
         },
         "badges": {

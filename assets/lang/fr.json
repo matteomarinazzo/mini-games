@@ -447,6 +447,10 @@
             "quiz-poursuit": {
                 "name": "Quiz Poursuit",
                 "description": "Parcours le plateau, réponds aux questions et gagne les six parts de camembert. Seul contre 2 à 5 IA ou en ligne jusqu'à 6 joueurs."
+            },
+            "hook-it-up": {
+                "name": "Hook it Up",
+                "description": "Lance ton grappin, balance-toi entre les obstacles et va le plus loin possible sans tomber dans le vide. Gagne des pièces pour personnaliser ton personnage."
             }
         },
         "badges": {

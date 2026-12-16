@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.88.2026-12-15.4";
+const CACHE_NAME = "mini-games-cache-v1.89.2026-12-16.0";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -157,6 +157,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/market-master.webp',
     'assets/logos/guess-the-color.webp',
     'assets/logos/quiz-poursuit.webp',
+    'assets/logos/hook-it-up.webp',
 
     // About
     'about/about.html',
@@ -1062,6 +1063,14 @@ const ASSETS_TO_CACHE = [
     'games/quiz-poursuit/js/core/storage.js',
     'games/quiz-poursuit/js/core/text.js',
     'games/quiz-poursuit/js/data/words.json',
+
+    // Game: Hook it Up
+    'games/quiz-poursuit/index.html',
+    'games/quiz-poursuit/css/game.css',
+    'games/quiz-poursuit/js/game.js',
+    'games/quiz-poursuit/js/core/art.js',
+    'games/quiz-poursuit/js/core/shop.js',
+    'games/quiz-poursuit/js/core/storage.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

@@ -448,6 +448,10 @@
             "quiz-poursuit": {
                 "name": "Quiz Poursuit",
                 "description": "Move around the board, answer questions and win all six cheese wedges. Play solo against 2 to 5 AIs or online with up to 6 players."
+            },
+            "hook-it-up": {
+                "name": "Hook it Up",
+                "description": "Fire your grappling hook, swing between obstacles and go as far as you can without falling into the void. Earn coins to customize your character."
             }
         },
         "badges": {

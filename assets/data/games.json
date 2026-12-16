@@ -68,6 +68,23 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "hook-it-up": {
+      "path": "./games/hook-it-up/index.html",
+      "name": "Hook it Up",
+      "emoji": "🪝",
+      "description": "Lance ton grappin, balance-toi entre les obstacles et va le plus loin possible sans tomber dans le vide. Gagne des pièces pour personnaliser ton personnage.",
+      "tags": [
+        "arcade",
+        "reflexes",
+        "physics",
+        "skill",
+        "solo"
+      ],
+      "badge": "action",
+      "badgeText": "Action",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "fruit-cutter": {
       "path": "./games/fruit-cutter/index.html",
       "name": "Coupe-Fruits",

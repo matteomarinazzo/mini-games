@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hook it Up – Jeu de grappin et de balancement en ligne | Replay Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="keywords" content="hook it up, jeu de grappin, stickman hook, balancement, jeu en ligne gratuit">
+    <meta name="theme-color" content="#020a18">
+    <meta name="robots" content="index, follow">
+
+    <meta name="description"
+        content="Joue à Hook it Up gratuitement : lance ton grappin, balance-toi et va le plus loin possible sans tomber dans le vide. Jouable sur mobile et ordinateur.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/hook-it-up/index.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Hook it Up – Jeu de grappin et de balancement en ligne | Replay Games">
+    <meta property="og:description"
+        content="Lance ton grappin, balance-toi et va le plus loin possible sans tomber dans le vide.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/hook-it-up/index.html">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/hook-it-up.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hook it Up – Jeu de grappin et de balancement en ligne | Replay Games">
+    <meta name="twitter:description"
+        content="Lance ton grappin, balance-toi et va le plus loin possible sans tomber dans le vide.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/hook-it-up.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Hook it Up",
+      "url": "https://mini-games.ch/games/hook-it-up/index.html",
+      "description": "Joue à Hook it Up gratuitement : lance ton grappin, balance-toi et va le plus loin possible sans tomber dans le vide. Jouable sur mobile et ordinateur.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Arcade Game", "Skill Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Replay Games"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="./css/game.css">
+    <link rel="modulepreload" href="js/core/storage.js">
+    <link rel="modulepreload" href="js/core/shop.js">
+    <link rel="modulepreload" href="js/core/art.js">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+
+    <div id="app" class="boot">
+
+        <header class="hud">
+            <div class="hud-left">
+                <a href="../../index.html" class="icon-btn" id="hubBtn" title="Retour au menu"
+                    aria-label="Retour au menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                </a>
+                <button class="icon-btn" id="rulesBtn" title="Règles du jeu" aria-label="Règles du jeu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="hud-center">
+                <span class="score-label" id="hudLabel">Hook it Up</span>
+                <span class="score-value" id="hudScore" hidden>0 m</span>
+                <div class="level-row" id="levelRow" hidden><b id="levelNow">1</b><span class="level-track"><i id="levelFill"></i></span><b id="levelNext">2</b></div>
+            </div>
+            <div class="hud-right">
+                <div class="coins" aria-live="polite">🪙 <span id="coins">0</span></div>
+                <button class="icon-btn" id="recordsBtn" title="Records" aria-label="Records">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                </button>
+                <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause" hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="4" width="4" height="16" />
+                        <rect x="14" y="4" width="4" height="16" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="play" id="play" hidden>
+            <div class="stage" id="stage">
+                <canvas id="view" role="img" aria-label="Terrain de Hook it Up"></canvas>
+            </div>
+        </main>
+
+        <div class="overlay open" id="startOverlay">
+            <div class="modal start-modal">
+                <div class="gameover-emoji">🪝</div>
+                <h1 class="start-title">Hook it Up</h1>
+                <p class="start-text">Lance ton <strong>grappin</strong>, <strong>balance-toi</strong> et va le plus loin possible.</p>
+                <p class="start-keys">Maintiens le doigt, le clic ou Espace pour t’accrocher.<br>Relâche pour lâcher la corde.</p>
+                <div class="pause-menu">
+                    <button class="btn-sky" id="playBtn">Jouer</button>
+                    <button class="btn-sky btn-resume" id="continueBtn" hidden>Reprendre la partie</button>
+                    <button class="btn-sky secondary" id="shopBtn">🛒 Boutique</button>
+                </div>
+                <p class="start-keys menu-msg" id="menuMsg" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+
+        <div class="overlay" id="shopOverlay">
+            <div class="modal start-modal shop-modal">
+                <button class="modal-close" id="shopClose" aria-label="Fermer">✕</button>
+                <div class="gameover-emoji">🛒</div>
+                <h2 class="start-title">Boutique</h2>
+                <p class="start-text">Solde : 🪙 <strong id="shopCoins">0</strong></p>
+                <div class="tabs" id="shopTabs">
+                    <button class="tab on" data-tab="skins">Couleurs</button>
+                    <button class="tab" data-tab="gear">Accessoires</button>
+                    <button class="tab" data-tab="effects">Traînée</button>
+                </div>
+                <div class="shop-grid" id="shopGrid"></div>
+                <p class="start-keys menu-msg" id="shopMsg" role="status" aria-live="polite"></p>
+                <div class="pause-menu">
+                    <button class="btn-sky secondary" id="shopBack">Retour au menu</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="pauseOverlay">
+            <div class="modal">
+                <h2>Pause</h2>
+                <div class="pause-menu">
+                    <button class="btn-sky" id="resumeBtn">Reprendre</button>
+                    <button class="btn-sky secondary danger" id="abandonBtn">Abandonner</button>
+                    <button class="btn-sky secondary" id="menuPauseBtn">Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="winOverlay">
+            <div class="modal win-modal" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+                <div class="gameover-emoji">💥</div>
+                <div class="gameover-title win-title" id="ovTitle">Dans le vide !</div>
+                <div class="win-record" id="ovRecord" hidden>🏆 Nouveau record !</div>
+                <div class="final-stats">
+                    <div class="stat-row"><span>Distance</span><span class="stat-val" id="ovDist">–</span></div>
+                    <div class="stat-row"><span>Meilleure distance</span><span class="stat-val" id="ovBest">–</span></div>
+                    <div class="stat-row"><span>Pièces gagnées</span><span class="stat-val" id="ovCoins">–</span></div>
+                    <div class="stat-row"><span>Nouveau solde</span><span class="stat-val" id="ovBalance">–</span></div>
+                    <div class="stat-row"><span>Record mondial</span><span class="stat-val" id="ovWorld">–</span></div>
+                </div>
+                <div class="pause-menu">
+                    <button class="btn-sky" id="winAgain">Rejouer</button>
+                    <button class="btn-sky secondary" id="winShop">🛒 Boutique</button>
+                    <button class="btn-sky secondary" id="winMenu">Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="recordsOverlay">
+            <div class="modal records-modal">
+                <button class="modal-close" id="recordsClose" aria-label="Fermer">✕</button>
+                <h2 class="records-title">🏆 Records</h2>
+                <section class="records-section">
+                    <h3>👤 Ma meilleure distance</h3>
+                    <div class="record-grid">
+                        <div class="record-card"><span class="rc-label">Meilleure distance</span><span class="rc-value"
+                                id="recBest">–</span></div>
+                    </div>
+                </section>
+                <section class="records-section">
+                    <h3>🌍 Record mondial</h3>
+                    <div class="record-grid">
+                        <div class="record-card global"><span class="rc-label">Record mondial</span><span
+                                class="rc-value" id="recWorld">–</span><span class="rc-message" id="recMsg"
+                                hidden></span></div>
+                    </div>
+                    <div class="connection-status" id="recStatus">Synchronisation...</div>
+                </section>
+            </div>
+        </div>
+
+        <div class="overlay" id="recordMessagePopup">
+            <div class="modal">
+                <h2>🏆 Record mondial !</h2>
+                <p>Tu as battu le record mondial. Laisse un message pour l'histoire :</p>
+                <div class="message-input-wrapper">
+                    <input type="text" id="recordMsgInput" placeholder="Ton message..." maxlength="50"
+                        autocomplete="off">
+                    <div class="char-counter" id="recordCharCounter">0/50</div>
+                </div>
+                <button class="btn-sky" id="saveRecordMsgBtn">Sauvegarder</button>
+            </div>
+        </div>
+
+        <div class="overlay" id="rulesOverlay">
+            <div class="modal">
+                <button class="modal-close" id="rulesClose" aria-label="Fermer">✕</button>
+                <h2>📖 Règles de Hook it Up</h2>
+                <section>
+                    <h3>🎯 Objectif</h3>
+                    <ul>
+                        <li>Avance vers la droite le <strong>plus loin</strong> possible.</li>
+                        <li>Tomber dans le <strong>vide</strong> termine la partie.</li>
+                        <li>Les <strong>coussins blancs</strong> font rebondir.</li>
+                        <li>Les <strong style="color:#ffc13d">coussins jaunes piégés</strong> ne rebondissent que si tu les touches en boule, sans grappin.</li>
+                        <li>Un <strong>coussin gris</strong> s’active après le rebond sur le coussin situé plus bas.</li>
+                        <li>Franchis les <strong>portes tournantes</strong> et les <strong>sas</strong> au bon moment.</li>
+                        <li>Sur les <strong>sols inclinés</strong> noirs, tu roules en boule.</li>
+                        <li>Évite les sols <strong style="color:#c084fc">violets collants</strong>.</li>
+                        <li>Les <strong>murs</strong>, parfois pivotants, bloquent le passage, même par en dessous.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>🖱️ Commandes</h3>
+                    <ul>
+                        <li><strong>Maintenir</strong> (doigt, clic ou Espace) : lancer le grappin.</li>
+                        <li>Au premier lancer, le grappin se fixe sur le point le plus proche.</li>
+                        <li>Le grappin s’accroche <strong>uniquement</strong> aux ronds en pointillés.</li>
+                        <li><strong>Relâcher</strong> : lâcher la corde. Lâche au bon moment pour prendre de l’élan jusqu’au rond suivant.</li>
+                        <li>Coincé au sol presque à l’arrêt ? <strong>Appuie</strong> pour bondir, puis appuie à nouveau pour le grappin.</li>
+                        <li><strong>Échap</strong> – Pause</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>📏 Score</h3>
+                    <ul>
+                        <li>La distance parcourue en mètres.</li>
+                        <li>10 mètres rapportent 1 pièce, à dépenser dans la boutique.</li>
+                        <li>Ton record est sauvegardé sur cet appareil, le record mondial en ligne.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="./js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

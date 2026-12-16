@@ -448,6 +448,10 @@
             "quiz-poursuit": {
                 "name": "Quiz Poursuit",
                 "description": "Zieh übers Spielbrett, beantworte Fragen und sammle alle sechs Camembert-Stücke. Allein gegen 2 bis 5 KIs oder online mit bis zu 6 Spielern."
+            },
+            "hook-it-up": {
+                "name": "Hook it Up",
+                "description": "Wirf deinen Greifhaken, schwing dich zwischen den Hindernissen hindurch und komm so weit wie möglich, ohne in die Tiefe zu stürzen. Sammle Münzen und gestalte deine Figur."
             }
         },
         "badges": {

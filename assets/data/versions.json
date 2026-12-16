@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.88.2026-12-15",
-    "lastUpdate": "2026-12-15",
+    "currentVersion": "1.89.2026-12-16",
+    "lastUpdate": "2026-12-16",
     "history": [
+        {
+            "version": "1.89.2026-12-16",
+            "date": "2026-12-16",
+            "changes": [
+                "Ajout du jeu Hook it Up"
+            ]
+        },
         {
             "version": "1.88.2026-12-15",
             "date": "2026-12-15",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.90.2026-12-18.0";
+const CACHE_NAME = "mini-games-cache-v1.90.2026-12-18.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -1117,6 +1117,7 @@ const ASSETS_TO_CACHE = [
     'games/the-last-refuge/js/core/locale.js',
     'games/the-last-refuge/js/core/locale-space.js',
     'games/the-last-refuge/js/core/locale-zones.js',
+    'games/the-last-refuge/js/core/title-scene.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

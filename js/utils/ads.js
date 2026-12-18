@@ -249,6 +249,7 @@ function _parseVast(xmlText) {
  */
 export async function showRewardedAd({
     onReward,
+    onClose,
     title = _tr('menu.ad_video_title', 'Publicité à récompense'),
     rewardText = _tr('menu.ad_video_desc', 'Regarde la vidéo jusqu’à la fin pour débloquer ta récompense.'),
 } = {}) {
@@ -320,6 +321,7 @@ export async function showRewardedAd({
         try { if (adDisplayContainer) adDisplayContainer.destroy(); } catch { }
         try { video.pause(); video.removeAttribute('src'); video.load(); } catch { }
         overlay.remove();
+        if (!completed && typeof onClose === 'function') onClose();
     };
 
     // Countdown ticker basé sur le temps restant officiel du SDK IMA

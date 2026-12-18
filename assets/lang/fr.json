@@ -451,6 +451,10 @@
             "hook-it-up": {
                 "name": "Hook it Up",
                 "description": "Lance ton grappin, balance-toi entre les obstacles et va le plus loin possible sans tomber dans le vide. Gagne des pièces pour personnaliser ton personnage."
+            },
+            "the-last-refuge": {
+                "name": "The Last Refuge",
+                "description": "Explore un immense univers spatial, découvre des épaves, affronte des créatures, récupère des ressources et améliore tes vaisseaux pour repousser toujours plus loin les limites de l'exploration."
             }
         },
         "badges": {

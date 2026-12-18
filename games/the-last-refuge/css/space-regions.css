@@ -1,0 +1,101 @@
+/* V9-V11 · region banner, material reserve, chart list and workshop. */
+.region-banner[hidden],.material-strip[hidden],.shop-materials[hidden],.space-map-track[hidden]{display:none!important}
+.region-banner{--region:#9fb4c0;display:flex;align-items:center;gap:11px;width:100%;padding:8px 14px;border:1px solid color-mix(in srgb,var(--region) 42%,transparent);border-radius:13px;background:linear-gradient(150deg,#102636e6,#08131fe6);box-shadow:0 10px 32px #0007;pointer-events:none;backdrop-filter:blur(10px)}
+/* V14 · one fixed place for what the traveller carries and for the zone he crosses: the side of the screen, under
+   the tools. Toasts own the top of the screen; neither of them depends on the other. */
+.zone-dock{position:absolute;z-index:2;top:276px;right:18px;display:flex;flex-direction:column;align-items:flex-end;gap:9px;width:232px;pointer-events:none}
+.region-banner.danger{border-color:#ff8a7899}
+.region-banner-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--region) 16%,transparent);color:var(--region);font-size:17px}
+.region-banner div{display:grid;gap:2px;min-width:0}
+.region-banner b{overflow:hidden;font:700 16px/1.05 var(--display);letter-spacing:.02em;text-overflow:ellipsis;white-space:nowrap}
+.region-banner small{color:#a9c0c8;font-size:9.5px;font-weight:600;line-height:1.25}
+.danger-pips{display:inline-flex;gap:3px;font-style:normal}
+.danger-pips i{width:5px;height:12px;border-radius:2px;background:#ffffff1c}
+.danger-pips i.on{background:#8fe0b6}
+.danger-pips[data-level="2"] i.on{background:#d9dd8b}
+.danger-pips[data-level="3"] i.on{background:#f0c783}
+.danger-pips[data-level="4"] i.on,.danger-pips[data-level="5"] i.on{background:#ff796c;box-shadow:0 0 7px #ff796c77}
+.material-strip{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:100%;pointer-events:none}
+.material-strip span{display:flex;align-items:center;gap:4px;min-height:27px;padding:2px 8px 2px 3px;border:1px solid color-mix(in srgb,var(--material) 34%,transparent);border-radius:9px;background:#07141fd9}
+.material-strip img{width:21px;height:21px}
+.material-strip i{display:grid;place-items:center;width:21px;font-size:13px;font-style:normal}
+.material-strip b{font-size:11px;font-variant-numeric:tabular-nums}
+.space-map-regions-block{display:grid;gap:8px}
+.space-map-regions-block>header{display:flex;align-items:center;justify-content:space-between;color:#8faab5;font-size:9px;font-weight:800;letter-spacing:.12em}
+.space-map-regions-block>header b{color:#bce9ed;font-size:11px;letter-spacing:0}
+.space-map-regions{display:grid;gap:5px;max-height:172px;overflow-y:auto;padding-right:3px}
+.space-map-regions p{margin:0;color:#8faab5;font-size:10px;line-height:1.5}
+.region-row{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;padding:5px 10px 5px 6px;border:1px solid #91c9d322;border-radius:10px;background:#9dd9e508;text-align:left;cursor:pointer;transition:.16s}
+.region-row:hover{border-color:color-mix(in srgb,var(--region) 60%,transparent);background:#9dd9e514}
+.region-row.active{border-color:var(--region);background:color-mix(in srgb,var(--region) 13%,transparent)}
+.region-row:focus-visible,.space-map-track:focus-visible{outline:2px solid #72d7e9;outline-offset:2px}
+.region-row>span{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:8px;background:color-mix(in srgb,var(--region) 15%,transparent);color:var(--region);font-size:15px}
+.region-row>div{display:grid;flex:1;gap:2px;min-width:0}
+.region-row b{overflow:hidden;font-size:11.5px;text-overflow:ellipsis;white-space:nowrap}
+.region-row small{color:#8faab5;font-size:9px;line-height:1.25}
+.space-map-track{width:100%;min-height:40px;margin-top:12px;border:1px solid #f0d18e66;border-radius:10px;background:#f0d18e14;color:#f3dcab;font-size:11px;font-weight:700;cursor:pointer}
+.space-map-track:hover{background:#f0d18e29}
+.shop-materials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;flex:none;margin:0 0 10px}
+.material-chip{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 9px;border:1px solid color-mix(in srgb,var(--material) 30%,transparent);border-radius:10px;background:#07141f}
+.material-chip.empty{opacity:.5}
+.material-chip img{flex:none;width:28px;height:28px}
+.material-chip>span{display:grid;flex:1;min-width:0}
+.material-chip b{font-size:13px;font-variant-numeric:tabular-nums}
+.material-chip small{overflow:hidden;color:#b3c6cd;font-size:9.5px;text-overflow:ellipsis;white-space:nowrap}
+.material-chip em{flex:none;font-size:8px;font-style:normal;font-weight:700}
+.shop-cost .material-cost{display:inline-flex;align-items:center;gap:4px;color:var(--material)}
+.shop-cost .material-cost.short{opacity:.62}
+.material-cost img{width:17px;height:17px}
+.workshop-problem{color:#f1a48e;font-style:normal}
+/* Short screens: beside the tools instead of under them. Phones: right above the message panel, whose height is live. */
+@media(min-width:761px) and (max-height:560px){.zone-dock{top:90px;right:152px}}
+@media(max-width:760px){.zone-dock{top:auto;right:auto;bottom:calc(var(--context-space,112px) + 8px);left:9px;align-items:flex-start;width:auto;max-width:min(330px,calc(100vw - 88px))}.material-strip{justify-content:flex-start}}
+@media(max-width:760px){.region-banner b{font-size:14px}.shop-materials{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.material-chip{flex:none;width:158px}.material-strip b{font-size:10px}.material-strip img{width:18px;height:18px}.space-map-regions{max-height:128px}body.flight-view .material-strip{display:none}}
+
+/* V12 · contamination gauge and live effects of the surroundings. */
+.contamination-stat[hidden],.region-banner-effects[hidden]{display:none!important}
+.shield-stat[hidden]{display:none!important}
+.contamination-stat{--stage:#c8f06a;min-width:0;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--stage) 45%,transparent)}
+.contamination-stat .stat-icon,.contamination-stat .stat-copy b{color:var(--stage)}
+.contamination-stat .stat-copy b{white-space:nowrap}
+.contamination-stat .health-track{position:absolute;right:0;bottom:0;left:0;width:auto;height:3px;border-radius:0}
+.contamination-stat .health-track i{background:var(--stage)}
+.contamination-stat.critical{--stage:#ffb45a;animation:oxygen-warning 1.2s infinite}
+.region-banner{flex-wrap:wrap;row-gap:6px}
+.region-banner>div:not(.region-banner-effects){flex:1 1 90px}
+#regionBannerDanger{margin-left:auto}
+.region-banner-effects{display:flex!important;flex:1 0 100%;flex-wrap:wrap;gap:5px}
+.region-banner-effects span{padding:3px 8px;border-radius:7px;background:#f0c78317;color:#f3d9a8;font-size:9.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.region-banner-effects .alert{background:#ff796c1f;color:#ffaa9c}
+.region-banner-effects .good{background:#86e0a81a;color:#a5ebc0}
+@media(max-width:900px){.contamination-stat{min-width:0}body.space-exterior-view .hud-stats .contamination-stat:not([hidden]){display:flex!important}}
+@media(max-width:760px){body.space-exterior-view .hud-stats .contamination-stat:not([hidden]){display:flex!important}.region-banner-effects span{padding:2px 6px;font-size:9px}}
+
+/* V13 · second action of a locked container and quick supplies. */
+.supply-bar[hidden],.interact-button.secondary[hidden]{display:none!important}
+.interact-button.secondary{border:1px solid #ff9a8c66;background:#ff796c14;color:#ffc2b6}
+.interact-button.secondary:hover{background:#ff796c2b}
+.supply-bar{position:absolute;z-index:3;right:18px;bottom:20px;display:flex;gap:7px}
+.supply-bar button{position:relative;display:grid;place-items:center;width:54px;height:54px;border:1px solid #91c9d333;border-radius:13px;background:#0a1925e6;color:#a9c0c8;cursor:pointer;transition:.16s}
+.supply-bar button.ready{border-color:#86e0a877;color:#d6f5e0}
+.supply-bar button:hover{background:#12293a}
+.supply-bar button:focus-visible{outline:2px solid #72d7e9;outline-offset:2px}
+.supply-bar i{font-size:18px;font-style:normal}
+.supply-bar b{position:absolute;top:4px;right:7px;font-size:10px;font-variant-numeric:tabular-nums}
+.supply-bar kbd{position:absolute;bottom:4px;left:7px;padding:0;border:0;background:none;box-shadow:none;color:#8faab5;font:700 8.5px var(--font)}
+@media(max-width:900px){.supply-bar{right:9px;bottom:calc(max(9px,env(safe-area-inset-bottom)) + 0px);flex-direction:column}.supply-bar button{width:48px;height:48px}.supply-bar kbd{display:none}}
+/* Phones: oxygen and contamination stay readable outside, under a lighter header. */
+@media(max-width:430px){body.space-exterior-view .brand-chip{display:none}body.space-exterior-view .hud-stats .oxygen-stat:not([hidden]){display:flex!important;min-width:0}body.space-exterior-view .hud-stats .oxygen-stat .stat-icon{display:none}body.space-exterior-view .hud-top .contamination-stat:not([hidden]){position:absolute;top:calc(100% + 7px);left:9px}body.space-map-view.space-exterior-view .hud-top .contamination-stat{display:none!important}}
+/* Longer warnings wrap instead of leaving the screen. */
+#gameRoot .toast{width:max-content;max-width:min(560px,calc(100vw - 24px));line-height:1.4;text-align:center;white-space:normal}
+
+/* V14 · a full suit stands out at a glance. */
+.carried-stat.full{border-color:#f0c78388}
+.carried-stat.full .stat-icon,.carried-stat.full b{color:#f0c783}
+/* V14 · toasts keep the top of the screen and stop before the tools, the flight panel and the gauges. */
+@media(max-width:900px){#gameRoot .toast{left:9px;max-width:min(560px,calc(100vw - 118px));transform:translate(0,-8px)}#gameRoot .toast.show{transform:none}}
+@media(min-width:761px) and (max-width:900px){#gameRoot .toast{left:18px;max-width:calc(100vw - 176px)}}
+@media(min-width:761px) and (max-width:1250px){body.flight-view #gameRoot .toast{left:340px;max-width:calc(100vw - 492px);transform:translate(0,-8px)}body.flight-view #gameRoot .toast.show{transform:none}}
+@media(min-width:761px) and (max-height:560px){#gameRoot .toast{left:18px;max-width:calc(100vw - 424px);transform:translate(0,-8px)}#gameRoot .toast.show{transform:none}body.flight-view #gameRoot .toast{left:340px;max-width:calc(100vw - 746px)}}
+@media(max-width:430px){body.space-exterior-view #gameRoot .toast{top:112px}}
+@media(min-width:761px) and (max-height:560px){body.flight-view #gameRoot .context-panel{left:340px;max-width:calc(100vw - 358px)}}

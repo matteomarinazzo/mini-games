@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>The Last Refuge – Exploration et survie spatiale | Replay Games</title>
+
+    <meta name="theme-color" content="#07111d">
+    <meta name="robots" content="noindex">
+
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/space-regions.css?v=v15-20261218">
+    <link rel="stylesheet" href="css/space-navigation.css?v=v15-20261218">
+    <link rel="stylesheet" href="css/interface.css?v=v15f-20261218">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google IMA SDK pour les publicités vidéo récompensées -->
+    <script async src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="game-page">
+    <main id="gameRoot">
+        <canvas id="world" aria-label="Intérieur du vaisseau et exploration spatiale en vue du dessus"></canvas>
+        <header class="hud-top">
+            <div class="hud-left">
+                <a class="hud-home" href="index.html" title="Menu" aria-label="Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                </a>
+                <button class="hud-icon" id="rulesButton" title="Règles du jeu" aria-label="Règles du jeu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="hud-stats">
+                <div class="stat health-stat"><span class="stat-icon">✚</span><span
+                        class="stat-copy"><small>SANTÉ</small><b id="healthLabel">100%</b></span><span
+                        class="health-track"><i id="healthFill"></i></span></div>
+                <div class="stat shield-stat" id="shieldStat" hidden><span class="stat-icon cyan">⬡</span><span
+                        class="stat-copy"><small>BOUCLIER</small><b id="shieldLabel">0 / 0</b></span></div>
+                <div class="stat oxygen-stat" id="oxygenStat" hidden><span class="stat-icon gold">◉</span><span
+                        class="stat-copy"><small>OXYGÈNE</small><b id="oxygenLabel">75 s</b></span></div>
+                <div class="stat contamination-stat" id="contaminationStat" hidden><span class="stat-icon">☣</span><span
+                        class="stat-copy"><small>CONTAMINATION</small><b id="contaminationLabel">0 %</b></span><span
+                        class="health-track"><i id="contaminationFill"></i></span></div>
+                <div class="stat"><span class="stat-icon cyan">◇</span><span class="stat-copy"><small>STOCK ·
+                            ALPHA</small><b id="stockA">0</b></span></div>
+                <div class="stat"><span class="stat-icon gold">◈</span><span class="stat-copy"><small>STOCK ·
+                            BÊTA</small><b id="stockB">0</b></span></div>
+                <div class="stat carried-stat"><span class="stat-icon">▤</span><span
+                        class="stat-copy"><small>INVENTAIRE</small><b id="carried">0 / 10</b></span></div>
+                <div class="stat fuel-stat" title="Carburant du vaisseau piloté"><span
+                        class="stat-icon gold">⛽</span><span class="stat-copy"><small>CARBURANT</small><b
+                            id="fuelLabel">0 / 0</b></span></div>
+            </div>
+            <button class="hud-icon" id="pauseButton" title="Pause" aria-label="Pause">Ⅱ</button>
+        </header>
+
+        <div class="zone-dock" id="zoneDock">
+            <div class="material-strip" id="materialStrip" hidden aria-label="Matériaux en réserve"></div>
+            <div class="region-banner" id="regionBanner" hidden>
+                <span class="region-banner-icon" id="regionBannerIcon">⬡</span>
+                <div><b id="regionBannerName">Région</b><small id="regionBannerKind"></small></div>
+                <span id="regionBannerDanger"></span>
+                <div class="region-banner-effects" id="regionBannerEffects" hidden></div>
+            </div>
+        </div>
+
+        <aside class="world-tools">
+            <button class="tool-button" id="centerButton"
+                title="Centrer sur le personnage"><span>◎</span><small>CENTRER</small></button>
+            <button class="tool-button space-map-tool" id="spaceMapButton"
+                title="Ouvrir la carte spatiale"><span>✧</span><small>ESPACE</small></button>
+            <button class="tool-button shop-tool" id="shopButton"
+                title="Acheter et placer de l'équipement"><span>⌘</span><small>BOUTIQUE</small></button>
+            <button class="tool-button" id="shipStatusButton"
+                title="État et systèmes du vaisseau"><span>▤</span><small>VAISSEAU</small></button>
+            <div class="zoom-tools"><button id="zoomIn" aria-label="Zoom avant">+</button><span
+                    id="zoomLabel">100%</span><button id="zoomOut" aria-label="Zoom arrière">−</button></div>
+            <div class="wave-indicator"><i></i><span><small>MENACES DÉTECTÉES</small><b id="enemyCount">0</b></span>
+            </div>
+        </aside>
+
+        <section class="space-map-panel" id="spaceMapPanel" hidden aria-label="Carte spatiale">
+            <header>
+                <div><small>UNIVERS PERSISTANT</small>
+                    <h1>Carte spatiale</h1>
+                </div>
+                <div class="space-map-header-actions"><button id="spaceMapCollapse" type="button" aria-expanded="true"
+                        aria-label="Replier ou déplier le panneau">▾</button><button id="returnShipButton" type="button"
+                        aria-label="Fermer la carte">×</button></div>
+            </header>
+            <div class="space-map-actions space-map-quick">
+                <button id="spaceMapMe" type="button"><i>◉</i><span>Personnage</span></button>
+                <button id="spaceMapVessel" type="button"><i>⟡</i><span>Vaisseau actuel</span></button>
+                <button id="spaceMapHome" type="button"><i>⌂</i><span>Vaisseau principal</span></button>
+                <button id="spaceMapFit" type="button"><i>⤢</i><span>Tout voir</span></button>
+            </div>
+            <div class="space-map-cycle"><button id="spaceMapPrev" type="button" aria-label="Lieu précédent"
+                    title="Page ↑">‹</button><span id="spaceMapCycle">0</span><button id="spaceMapNext" type="button"
+                    aria-label="Lieu suivant" title="Page ↓">›</button></div>
+            <article class="space-map-selection" id="spaceMapSelection">
+                <div class="space-map-selection-head">
+                    <div class="space-map-selection-icon" id="spaceMapEntityIcon">⌖</div>
+                    <div><small id="spaceMapEntityType">AUCUN LIEU SÉLECTIONNÉ</small>
+                        <h2 id="spaceMapEntityName">Choisissez un lieu</h2>
+                    </div>
+                    <button id="spaceMapClear" class="space-map-clear" type="button"
+                        aria-label="Fermer la fiche">×</button>
+                </div>
+                <div class="space-map-badges" id="spaceMapBadges"></div>
+                <p id="spaceMapEntityDescription">Touchez un symbole de la carte ou une ligne de la liste. Seuls les
+                    lieux découverts apparaissent.</p>
+                <dl id="spaceMapEntityFacts"></dl>
+                <div class="space-map-selection-actions">
+                    <button class="space-map-center" id="spaceMapCenter" type="button" hidden>Centrer la carte</button>
+                    <button class="space-map-track" id="spaceMapTrack" type="button" hidden>Suivre ce cap</button>
+                </div>
+                <button class="space-map-adopt" id="adoptShipButton" hidden>Adopter ce vaisseau</button>
+            </article>
+            <section class="space-map-regions-block">
+                <header><span>LIEUX CONNUS <b id="spaceMapRegionCount">0</b></span></header>
+                <div class="space-map-filters" id="spaceMapFilters" role="group" aria-label="Filtrer les lieux"></div>
+                <div class="space-map-regions" id="spaceMapRegions"></div>
+            </section>
+            <div class="space-map-survey">
+                <div class="space-map-actions"><button id="spaceMapScan" type="button">⌁ <span>Balayage du
+                            secteur</span></button></div>
+                <div class="space-map-discovery"><span>SECTEURS CARTOGRAPHIÉS</span><b id="spaceMapSectorCount">1</b><i
+                        id="spaceMapScanStatus">Périmètre de récupération</i></div>
+                <div class="space-map-event" id="spaceMapEventLog" aria-live="polite">Aucune découverte enregistrée.
+                </div>
+            </div>
+            <footer><span>GLISSER · DÉPLACER LA CARTE</span><span>MOLETTE · ZOOM SUR LE CURSEUR</span><span>EN EVA :
+                    VOUS DEVEZ REJOINDRE LE SAS PHYSIQUEMENT · AUCUNE TÉLÉPORTATION</span></footer>
+        </section>
+
+        <section class="context-panel" aria-live="polite">
+            <div class="context-orb" id="contextOrb">⌖</div>
+            <div class="context-copy"><small id="contextTitle">EXPLORATION</small>
+                <p id="contextText">Cliquez pour déplacer le personnage. Glissez pour explorer librement le même espace
+                    avec la caméra.</p>
+            </div>
+            <button id="interactSecondary" class="interact-button secondary" type="button" hidden></button>
+            <button id="interactButton" class="interact-button" hidden></button>
+        </section>
+        <div class="supply-bar" id="supplyBar" hidden aria-label="Consommables"></div>
+        <aside class="flight-hud" id="flightHud" hidden aria-label="Télémétrie de pilotage">
+            <header><span class="flight-status-light" id="flightStatusLight"></span>
+                <div><small>CONTRÔLE DE VOL</small><b id="flightEngineStatus">MOTEURS ÉTEINTS</b></div>
+            </header>
+            <div class="flight-readouts">
+                <div><small>VITESSE</small><b id="flightSpeed">0 u/s</b></div>
+                <div><small>CAP</small><b id="flightHeading">0°</b></div>
+                <div><small>RÉSERVOIR</small><b id="flightTank">0 / 0</b></div>
+                <div><small>RÉSERVE</small><b id="flightReserve">0</b></div>
+            </div>
+            <p class="flight-alert" id="flightAlert" hidden></p>
+            <small class="flight-controls-hint">ZQSD / WASD ou flèches · clic pour orienter · ESPACE/X freine, même
+                réservoir vide</small>
+            <div class="flight-direction-controls" aria-label="Commandes tactiles de pilotage">
+                <button type="button" data-flight-hold="a" aria-label="Tourner à gauche">↶</button>
+                <button type="button" data-flight-hold="w" aria-label="Poussée avant">↑</button>
+                <button type="button" data-flight-stabilize aria-label="Stabiliser">◎</button>
+                <button type="button" data-flight-hold="s" aria-label="Poussée arrière">↓</button>
+                <button type="button" data-flight-hold="d" aria-label="Tourner à droite">↷</button>
+            </div>
+            <div class="flight-actions">
+                <button id="flightEngineButton" type="button">Couper les moteurs</button>
+                <button id="flightRefuelButton" type="button">Ravitaillement</button>
+                <button id="flightReturnButton" type="button">Retour intérieur</button>
+            </div>
+        </aside>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <div class="overlay" id="rulesOverlay" hidden>
+            <section class="dialog rules-dialog" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+                <button class="close-button" data-close="rulesOverlay" aria-label="Fermer">×</button>
+                <div class="dialog-kicker">GUIDE DE BORD</div>
+                <h1 id="rulesTitle">📖 Règles de The Last Refuge</h1>
+                <div class="rule-list">
+                    <section>
+                        <h3>🎯 Objectif</h3>
+                        <ul>
+                            <li>Explore et restaure le vaisseau pour le rendre habitable et prêt à repartir.</li>
+                            <li>Débloque les salles, élimine les ennemis, puis répare et active les systèmes requis.
+                            </li>
+                            <li>Les systèmes et installations ont leurs propres coûts en ressources Alpha et Bêta.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3>🖱️ Déplacement et caméra</h3>
+                        <ul>
+                            <li><strong>Clic</strong> : ajoute un point au trajet. Les destinations sont suivies dans
+                                l’ordre.</li>
+                            <li><strong>WASD</strong> / <strong>ZQSD</strong> ou flèches : déplacer le personnage
+                                directement.</li>
+                            <li><strong>Glisser</strong> : déplacer la caméra sans déplacer le personnage.
+                                <strong>F</strong> recentre la vue.
+                            </li>
+                            <li><strong>Molette</strong> ou boutons + / − : zoomer sur la zone observée.</li>
+                            <li><strong>Écran tactile</strong> : pose le doigt près du cercle discret en bas à gauche et
+                                glisse dans la direction voulue. En vol, le même geste pivote et pousse le vaisseau; le
+                                bouton de droite freine d’urgence.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3>⚔️ Combat et ressources</h3>
+                        <ul>
+                            <li>Le pistolet laser vise automatiquement l’ennemi visible le plus proche.</li>
+                            <li>Les vestiges Alpha et Bêta sont ramassés automatiquement au contact.</li>
+                            <li>Passe sur le dépôt pour stocker automatiquement les ressources transportées.</li>
+                            <li>Les ennemis suivent les passages accessibles; certains peuvent ouvrir une brèche dans la
+                                coque.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3>🛠️ Réparation et équipement</h3>
+                        <ul>
+                            <li>Approche-toi d’une porte ou d’un système : l’action apparaît en bas de l’écran. Clique
+                                dessus ou appuie sur <kbd>Entrée</kbd>.</li>
+                            <li>Achète l’équipement dans la boutique, puis équipe-le, affecte-le ou place-le séparément.
+                            </li>
+                            <li>Les tourelles ont besoin d’un réacteur actif; les robots dépendent du terminal
+                                logistique.</li>
+                            <li>Équipe une combinaison spatiale avant de sortir. Surveille l’oxygène et rejoins un sas
+                                pour rentrer.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3>☄️ Régions spatiales</h3>
+                        <ul>
+                            <li>Voyage en vaisseau vers les champs d’astéroïdes et de débris : la carte indique les
+                                régions détectées, découvertes et visitées.</li>
+                            <li>En vol, seule la poussée avant ou arrière consomme du carburant : relâche les commandes
+                                et le vaisseau glisse par inertie. Espace ou X freine d’urgence, même réservoir vide.
+                            </li>
+                            <li>En combinaison, clique sur un astéroïde, un débris, une caisse ou un réservoir, ou
+                                approche-toi et appuie sur <kbd>E</kbd>.</li>
+                            <li>Les matériaux et le carburant rejoignent ta réserve globale. Alpha et Bêta occupent les
+                                places de la combinaison : 10 au départ, davantage avec les compartiments vendus dans
+                                l’onglet Combinaison.</li>
+                            <li>L’onglet Atelier de la boutique transforme les matériaux en pièces, réparations et
+                                améliorations.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3>☠️ Faune et dangers</h3>
+                        <ul>
+                            <li>Chaque région abrite ses propres créatures. Certaines restent paisibles tant que tu ne
+                                les déranges pas.</li>
+                            <li>Un anneau orange annonce une explosion : éloigne-toi avant la fin du décompte.</li>
+                            <li>Les zones contaminées épuisent l’oxygène plus vite; un filtre réduit cet effet.</li>
+                            <li>Mourir fait perdre le stock Alpha, Bêta et données ainsi que tous les matériaux. Une
+                                vidéo complète en rend la moitié, une seconde rend tout.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3>🌀 Zones spéciales et récupération</h3>
+                        <ul>
+                            <li>Nébuleuses, spores, orages, radiations et anomalies ont leurs propres effets : le
+                                bandeau affiche ceux qui s’appliquent vraiment, protections comprises.</li>
+                            <li>La contamination redescend à bord, plus vite avec un support vital actif.</li>
+                            <li>Un conteneur verrouillé s’ouvre avec un décodeur; le forcer détruit une partie du
+                                contenu.</li>
+                            <li>Consommables : H trousse de soin, O cellule d’oxygène, C décontaminant.</li>
+                            <li>Sur la carte, Page ↑ et Page ↓ passent d’un lieu connu à l’autre.</li>
+                        </ul>
+                    </section>
+                </div>
+                <button class="dialog-primary" data-close="rulesOverlay">Compris</button>
+            </section>
+        </div>
+        <div class="overlay" id="pauseOverlay" hidden>
+            <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+                <div class="dialog-kicker">RAPPORT DE BORD</div>
+                <h1 id="pauseTitle">Transmission interrompue</h1>
+                <p>Votre progression est sauvegardée automatiquement.</p>
+                <button class="dialog-primary" id="resumeButton">Reprendre</button>
+                <a class="dialog-secondary" href="index.html">Menu</a>
+            </section>
+        </div>
+        <div class="overlay death-overlay" id="deathOverlay" hidden>
+            <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="deathTitle">
+                <div class="death-mark">×</div>
+                <div class="dialog-kicker">SIGNAL VITAL INTERROMPU</div>
+                <h1 id="deathTitle">Combinaison hors service</h1>
+                <p id="deathReason">Signal vital interrompu.</p>
+                <p class="death-ad-status" id="deathAdStatus">Les ressources ont été perdues. Les équipements et le
+                    carburant restent intacts.</p>
+                <button class="btn-boost-ad" id="deathAdButton" type="button">🎬 Regarder une publicité · récupérer la
+                    moitié</button>
+                <button class="dialog-primary" id="respawnButton">Revenir au refuge</button>
+            </section>
+        </div>
+        <div class="overlay shop-overlay" id="shopOverlay" hidden>
+            <section class="shop-dialog" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+                <header class="shop-heading">
+                    <div>
+                        <div class="dialog-kicker" id="shopKicker">ARSENAL DU REFUGE</div>
+                        <h1 id="shopTitle">Équipement</h1>
+                        <p id="shopVesselDescription">Achats payés avec le stock déposé au refuge.</p>
+                    </div>
+                    <button class="close-button" id="closeShopButton" aria-label="Fermer la boutique">×</button>
+                </header>
+                <div class="shop-stock" aria-label="Ressources disponibles">
+                    <span><i class="alpha-icon">◇</i> ALPHA <b id="shopStockA">0</b></span>
+                    <span><i class="beta-icon">◈</i> BÊTA <b id="shopStockB">0</b></span>
+                    <span><i class="research-core-icon">✧</i> DONNÉES <b id="shopStockResearch">0</b></span>
+                    <small>Les achats utilisent uniquement le stock.</small>
+                </div>
+                <nav class="shop-tabs" role="tablist" aria-label="Catégories d'équipement">
+                    <button class="shop-tab active" id="tabTurrets" data-shop-tab="turrets" role="tab"
+                        aria-selected="true">Tourelles</button>
+                    <button class="shop-tab" id="tabSuit" data-shop-tab="suit" role="tab"
+                        aria-selected="false">Combinaison</button>
+                    <button class="shop-tab" id="tabShield" data-shop-tab="shield" role="tab"
+                        aria-selected="false">Bouclier</button>
+                    <button class="shop-tab" id="tabRobots" data-shop-tab="robots" role="tab"
+                        aria-selected="false">Robots</button>
+                    <button class="shop-tab" id="tabInstallations" data-shop-tab="installations" role="tab"
+                        aria-selected="false">Installations</button>
+                    <button class="shop-tab" id="tabWorkshop" data-shop-tab="workshop" role="tab"
+                        aria-selected="false">Atelier</button>
+                    <button class="shop-tab" id="tabExploration" data-shop-tab="exploration" role="tab"
+                        aria-selected="false">Exploration</button>
+                </nav>
+                <p class="shop-tab-help" id="shopTabHelp"></p>
+                <div class="shop-materials" id="shopMaterials" hidden aria-label="Matériaux en réserve"></div>
+                <div class="shop-items" id="shopItems" role="tabpanel"></div>
+                <footer class="shop-footer"><span>La partie est en pause pendant les achats.</span><button
+                        id="closeShopFooter">Reprendre</button></footer>
+            </section>
+        </div>
+        <div class="overlay info-overlay" id="infoOverlay" hidden>
+            <section class="dialog info-dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+                <button class="close-button" id="closeInfoButton" aria-label="Fermer">×</button>
+                <div class="dialog-kicker" id="infoKicker">ÉTAT DU VAISSEAU</div>
+                <h1 id="infoTitle">Systèmes</h1>
+                <div class="info-content" id="infoContent"></div>
+                <button class="dialog-primary" id="closeInfoFooter">Fermer</button>
+            </section>
+        </div>
+        <div class="overlay pilot-overlay" id="pilotOverlay" hidden>
+            <section class="dialog pilot-dialog" role="dialog" aria-modal="true" aria-labelledby="pilotTitle">
+                <button class="close-button" id="pilotCloseButton" aria-label="Fermer">×</button>
+                <div class="dialog-kicker">CONSOLE DE NAVIGATION</div>
+                <h1 id="pilotTitle">Préparer le pilotage</h1>
+                <p id="pilotSummary">Vérification des systèmes de propulsion.</p>
+                <div class="pilot-checklist" id="pilotChecklist"></div>
+                <div class="pilot-fuel-readout"><span>Réservoir <b id="pilotTank">0 / 0</b></span><span>Réserve globale
+                        <b id="pilotReserve">0</b></span></div>
+                <div class="pilot-actions">
+                    <button class="dialog-secondary" id="pilotRefuelButton" type="button">Ravitailler depuis la
+                        réserve</button>
+                    <button class="dialog-secondary" id="pilotEngineButton" type="button">Démarrer les moteurs</button>
+                    <button class="dialog-primary" id="pilotLaunchButton" type="button">Lancer le vaisseau</button>
+                    <button class="dialog-secondary" id="pilotCancelButton" type="button" hidden>Annuler le
+                        démarrage</button>
+                </div>
+                <small class="pilot-help">W / Z : poussée · S : poussée arrière · A / Q et D : tourner · clic : orienter
+                    · Espace / X : frein, même réservoir vide</small>
+            </section>
+        </div>
+        <div class="launch-overlay" id="launchOverlay" hidden aria-live="polite">
+            <div class="launch-cockpit">
+                <div class="dialog-kicker">SÉQUENCE DE DÉPART</div>
+                <h1 id="launchTitle">Initialisation des systèmes</h1>
+                <p id="launchText">Le réacteur se synchronise.</p>
+                <div class="launch-track"><i id="launchFill"></i></div><small id="launchStep">1 / 6</small>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="js/game.js?v=v16b-20261218"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

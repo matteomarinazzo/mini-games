@@ -276,6 +276,23 @@
       "badgeText": "Simulation",
       "rating": "5.0",
       "stars": "★★★★★"
+    },
+    "the-last-refuge": {
+      "path": "./games/the-last-refuge/index.html",
+      "name": "The Last Refuge",
+      "emoji": "🛰️",
+      "description": "Explore un immense univers spatial, découvre des épaves, affronte des créatures, récupère des ressources et améliore tes vaisseaux pour repousser toujours plus loin les limites de l'exploration.",
+      "tags": [
+        "survival",
+        "exploration",
+        "space",
+        "strategy",
+        "solo"
+      ],
+      "badge": "adventure",
+      "badgeText": "Aventure",
+      "rating": "5.0",
+      "stars": "★★★★★"
     }
   },
   "puzzle": {

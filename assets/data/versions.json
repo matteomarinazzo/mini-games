@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.89.2026-12-16",
-    "lastUpdate": "2026-12-16",
+    "currentVersion": "1.90.2026-12-18",
+    "lastUpdate": "2026-12-18",
     "history": [
+        {
+            "version": "1.90.2026-12-18",
+            "date": "2026-12-18",
+            "changes": [
+                "Ajout du jeu The Last Refuge"
+            ]
+        },
         {
             "version": "1.89.2026-12-16",
             "date": "2026-12-16",

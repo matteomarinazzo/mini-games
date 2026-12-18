@@ -1,10 +1,11 @@
-const CACHE_NAME = "mini-games-cache-v1.89.2026-12-16.0";
+const CACHE_NAME = "mini-games-cache-v1.90.2026-12-18.0";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
 const FORCE_UPDATE_GAMES = [
     'color-cipher',
-    'guess-the-color'
+    'guess-the-color',
+    'the-last-refuge'
 ];
 
 const ASSETS_TO_CACHE = [
@@ -158,6 +159,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/guess-the-color.webp',
     'assets/logos/quiz-poursuit.webp',
     'assets/logos/hook-it-up.webp',
+    'assets/logos/the-last-refuge.webp',
 
     // About
     'about/about.html',
@@ -1065,12 +1067,56 @@ const ASSETS_TO_CACHE = [
     'games/quiz-poursuit/js/data/words.json',
 
     // Game: Hook it Up
-    'games/quiz-poursuit/index.html',
-    'games/quiz-poursuit/css/game.css',
-    'games/quiz-poursuit/js/game.js',
-    'games/quiz-poursuit/js/core/art.js',
-    'games/quiz-poursuit/js/core/shop.js',
-    'games/quiz-poursuit/js/core/storage.js',
+    'games/hook-it-up/index.html',
+    'games/hook-it-up/css/game.css',
+    'games/hook-it-up/js/game.js',
+    'games/hook-it-up/js/core/art.js',
+    'games/hook-it-up/js/core/shop.js',
+    'games/hook-it-up/js/core/storage.js',
+
+    // Game: The Last Refuge
+    'games/the-last-refuge/index.html',
+    'games/the-last-refuge/game.html',
+    'games/the-last-refuge/css/menu.css',
+    'games/the-last-refuge/css/game.css',
+    'games/the-last-refuge/css/interface.css',
+    'games/the-last-refuge/css/space-navigation.css',
+    'games/the-last-refuge/css/space-regions.css',
+    'games/the-last-refuge/js/menu.js',
+    'games/the-last-refuge/js/game.js',
+    'games/the-last-refuge/js/core/storage.js',
+    'games/the-last-refuge/js/core/automation.js',
+    'games/the-last-refuge/js/core/economy.js',
+    'games/the-last-refuge/js/core/ad-session.js',
+    'games/the-last-refuge/js/core/death-loss.js',
+    'games/the-last-refuge/js/core/materials.js',
+    'games/the-last-refuge/js/core/salvage.js',
+    'games/the-last-refuge/js/core/places.js',
+    'games/the-last-refuge/js/core/environments.js',
+    'games/the-last-refuge/js/core/creatures.js',
+    'games/the-last-refuge/js/core/flight-fuel.js',
+    'games/the-last-refuge/js/core/ship-blueprints.js',
+    'games/the-last-refuge/js/core/ship-geometry.js',
+    'games/the-last-refuge/js/core/ship-turn.js',
+    'games/the-last-refuge/js/core/space-world.js',
+    'games/the-last-refuge/js/core/space-exploration.js',
+    'games/the-last-refuge/js/core/space-regions.js',
+    'games/the-last-refuge/js/core/cosmos-art.js',
+    'games/the-last-refuge/js/core/creature-art.js',
+    'games/the-last-refuge/js/core/debris-art.js',
+    'games/the-last-refuge/js/core/effects-art.js',
+    'games/the-last-refuge/js/core/environment-art.js',
+    'games/the-last-refuge/js/core/hull-art.js',
+    'games/the-last-refuge/js/core/interior-art.js',
+    'games/the-last-refuge/js/core/loot-art.js',
+    'games/the-last-refuge/js/core/pilot-art.js',
+    'games/the-last-refuge/js/core/space-art.js',
+    'games/the-last-refuge/js/core/surface-art.js',
+    'games/the-last-refuge/js/core/interface-icons.js',
+    'games/the-last-refuge/js/core/touch-controls.js',
+    'games/the-last-refuge/js/core/locale.js',
+    'games/the-last-refuge/js/core/locale-space.js',
+    'games/the-last-refuge/js/core/locale-zones.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────
@@ -1242,6 +1288,20 @@ self.addEventListener('fetch', (event) => {
     if (url.pathname.endsWith('sw.js')) {
         return event.respondWith(
             fetch(request).catch(() => new Response('', { status: 503 }))
+        );
+    }
+
+    // The Last Refuge runtime stays live during testing: refresh only this script from the network,
+    // retaining the installed copy as an offline fallback and leaving the player's save untouched.
+    if (url.pathname.endsWith('/games/the-last-refuge/js/game.js')) {
+        const cachedRuntime = () => caches.match(request, { ignoreSearch: true, ignoreVary: true });
+        return event.respondWith(
+            fetch(request, { cache: 'no-cache' }).then(async (response) => {
+                if (!response.ok) return await cachedRuntime() || response;
+                const clean = cleanRedirectedResponse(response), cache = await caches.open(CACHE_NAME);
+                await cache.put(new Request(`${url.origin}${url.pathname}`), clean.clone()).catch(() => { });
+                return clean;
+            }).catch(async () => await cachedRuntime() || new Response('Hors ligne', { status: 503 }))
         );
     }
 

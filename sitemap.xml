@@ -728,4 +728,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- The Last Refuge -->
+  <url>
+    <loc>https://mini-games.ch/games/the-last-refuge/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

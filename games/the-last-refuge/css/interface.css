@@ -1,0 +1,137 @@
+/* V15 · one visual language for the HUD, the panels, the dialogs and their states. Loaded last: it refines the
+   existing components (same classes, same places), it never moves a control to another part of the screen. */
+:root{--edge:#8bd3e03d;--edge-strong:#8fe4ed8f;--glass:linear-gradient(158deg,#12293af2,#0a1622f5 62%,#0c1a28f2);--lift:0 12px 34px #0009,inset 0 1px #d9f6ff1c;--good:#7fe1b4;--warn:#ffcf7d;--bad:#ff8f7f;--ease:cubic-bezier(.16,1,.3,1)}
+.ui-icon{display:block;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;object-fit:contain}
+.ui-icon .soft{fill:currentColor;fill-opacity:.17;stroke:none}.ui-icon .fill{fill:currentColor;stroke:none}img.ui-icon{width:1.5em;height:1.5em}
+
+/* Panels: same glass, same edge, a lit top corner. */
+.stat,.tool-button,.zoom-tools,.wave-indicator,.hud-home,.hud-icon{border-color:var(--edge);background:var(--glass);box-shadow:inset 0 1px #d9f6ff17,0 6px 18px #0005}
+.hud-top{border-bottom:1px solid #7ccfdd33;background:linear-gradient(180deg,#081623f2,#081623bf 72%,#0816230a);box-shadow:none}
+.context-panel,.flight-hud,.space-map-panel,.region-banner,.dialog,.shop-dialog{border-color:var(--edge);background:var(--glass);box-shadow:var(--lift)}
+.context-panel::before,.flight-hud::before,.dialog::before,.shop-dialog::before{content:"";position:absolute;top:-1px;left:22px;width:74px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),transparent);pointer-events:none}
+.shop-dialog{position:relative}
+
+@media(max-width:1380px) and (min-width:1241px){.hud-top{gap:9px}.hud-stats{gap:6px}.stat{gap:6px;padding:6px 9px}.stat-copy small{letter-spacing:.08em}.health-track{right:9px}}
+/* HUD: the colour of a gauge is the colour of the thing itself. */
+.stat{--tone:#b9ccd3;position:relative}.stat-copy{white-space:nowrap}.stat::after{content:"";position:absolute;inset:auto 11px -1px 11px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--tone),transparent 78%);opacity:.6}
+.stat .stat-icon{display:grid;place-items:center;color:var(--tone)}
+.health-stat{--tone:#7fe1b4}.health-stat.critical{--tone:#ff8f7f}.shield-stat{--tone:#72d7e9}.oxygen-stat{--tone:#8fd4ff}.oxygen-stat .stat-icon{color:var(--tone)}.fuel-stat{--tone:#ffc47b}.carried-stat{--tone:#c9d7d8}.contamination-stat{--tone:var(--stage)}.contamination-stat::after{display:none}
+.stat:has(#stockA){--tone:#73e6dc}.stat:has(#stockB){--tone:#ffb85a}
+.stat-copy small{color:#a3bac3}.stat-copy b{font-variant-numeric:tabular-nums}
+.health-track{background:#ffffff1f;box-shadow:inset 0 0 0 1px #0006}.health-track i{transition:width .35s var(--ease)}
+
+/* Buttons: rest, hover, press, focus and disabled read the same everywhere. */
+.tool-button,.hud-icon,.hud-home,.zoom-tools button,.interact-button,.dialog-primary,.dialog-secondary,.shop-action,.shop-tab,.shop-footer button,.space-map-actions button,.space-map-center,.space-map-track,.space-map-adopt,.space-map-cycle button,.space-map-filters button,.region-row,.flight-actions button,.flight-direction-controls button,.supply-bar button,.close-button{transition:background .18s,border-color .18s,box-shadow .18s,color .18s,filter .18s,transform .18s var(--ease)}
+.tool-button:hover,.hud-icon:hover,.hud-home:hover,.supply-bar button:hover,.close-button:hover{border-color:var(--edge-strong);background:linear-gradient(158deg,#1a3c50f2,#0f2433f5);box-shadow:inset 0 1px #d9f6ff2b,0 8px 22px #0007}
+/* The colour of a main button says what it does: the ship's cyan to go on, green to repair or recover, violet to decode
+   or unlock, red to stop. Gold is kept for the video button alone. */
+.interact-button:not(.secondary),.dialog-primary,.death-overlay .dialog-primary,.space-map-adopt{--from:#72d7e9;--to:#9de9e2;--glow:#55c5d2;border:0;background:linear-gradient(105deg,var(--from),var(--to));color:#07131c;box-shadow:inset 0 1px #ffffff80,0 7px 20px color-mix(in srgb,var(--glow) 18%,transparent)}
+.interact-button[data-tone="mend"]:not(.secondary),.space-map-adopt{--from:#6fdcae;--to:#a5efc4;--glow:#4fc795}
+.interact-button[data-tone="probe"]:not(.secondary){--from:#a3adff;--to:#cdbcff;--glow:#8f95f0}
+.interact-button[data-tone="stop"]:not(.secondary){border:1px solid #ff9a8c80;background:#ff796c1f;color:#ffc2b6;box-shadow:none}
+.interact-button:not(.secondary):hover:not(:disabled),.dialog-primary:hover:not(:disabled),.space-map-adopt:hover:not(:disabled){filter:brightness(1.07);box-shadow:inset 0 1px #ffffffb3,0 9px 26px color-mix(in srgb,var(--glow) 32%,transparent);transform:translateY(-1px)}
+.interact-button[data-tone="stop"]:not(.secondary):hover:not(:disabled){background:#ff796c38;box-shadow:none}
+.space-map-track{border-color:#72d7e966;background:#72d7e914;color:#bdeff5}.space-map-track:hover{background:#72d7e929}
+.space-map-filters button[aria-pressed="true"]{border-color:#72d7e98c;background:#72d7e921;color:#d6f7fb}.space-map-filters button[aria-pressed="true"] b{color:#8fe9f2}
+.dialog-secondary{border-color:var(--edge)}.dialog-secondary:hover:not(:disabled){border-color:var(--edge-strong);background:#72d7e917}
+.shop-action.primary,.shop-tab.active,.shop-footer button{box-shadow:inset 0 1px #ffffff80,0 5px 16px #55c5d22e}
+.shop-action.primary:hover:not(:disabled),.shop-footer button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+:is(.tool-button,.hud-icon,.hud-home,.interact-button,.dialog-primary,.dialog-secondary,.shop-action,.shop-tab,.shop-footer button,.space-map-actions button,.space-map-center,.space-map-track,.space-map-adopt,.space-map-cycle button,.space-map-filters button,.region-row,.flight-actions button,.flight-direction-controls button,.supply-bar button,.close-button):active:not(:disabled){filter:brightness(.94);transform:translateY(1px)}
+:is(button,a,.region-row,.shop-tab):focus-visible{outline:2px solid #8fe9f2;outline-offset:2px}
+:is(.dialog-secondary,.flight-actions button):disabled{opacity:.45;filter:saturate(.5);cursor:not-allowed}
+.close-button{border:1px solid var(--edge);background:#0c1b28}
+
+.tool-button span{display:grid;place-items:center}.tool-button .ui-icon{width:1.35em;height:1.35em}.tool-button small{color:#b5c8cf}.shop-tool span{color:#8fe9c9}
+.wave-indicator{border-color:#ff8f7f42}.wave-indicator b{color:#ffd6cd}
+
+/* Context panel and orb. */
+.context-orb{border-color:var(--edge);background:radial-gradient(circle at 34% 28%,#2a5a6c,#0e2230 72%);box-shadow:inset 0 1px #d9f6ff33,0 0 16px #58c9df2b;color:#bdf3f7}
+.context-copy small{color:#86dfe9}.context-copy p{color:#d7e6e9}
+.contamination-stat .stat-icon .ui-icon{stroke-width:1.9}
+
+/* Flight console: an information is calm, only a warning is orange. */
+.flight-readouts>div{border-color:#9acbd32b;background:linear-gradient(160deg,#16303f99,#0b1a2699)}.flight-readouts b{font-size:13px}
+.flight-alert{border-color:#ffb36b66;background:#6e3c2533;color:#ffdcae}.flight-alert.is-calm{border-color:#7fe1b44d;background:#1c4a3d38;color:#b9f0d4}
+.flight-direction-controls button{border-color:var(--edge)}.flight-actions button{border-color:var(--edge)}
+
+/* Shop, upgrades, installations, workshop. */
+.shop-card{position:relative;border-color:#8ecbdb33;background:linear-gradient(150deg,#15303f,#0c1b28 70%);transition:border-color .18s,box-shadow .18s,transform .18s var(--ease)}
+.shop-card:hover{border-color:#8fe4ed70;box-shadow:inset 0 1px #ffffff14,0 10px 26px #0006}
+.shop-item-icon{border-color:#8fe4ed4d;background:radial-gradient(circle at 32% 26%,#24505f,#0d202d 75%);box-shadow:inset 0 1px #d9f6ff2b;color:#a8f0f2;font-size:19px}
+.shop-description{color:#b7c9d0}.shop-specs>span{position:relative;padding-left:11px}.shop-specs>span::before{content:"";position:absolute;top:.5em;left:1px;width:4px;height:4px;border-radius:1px;background:#72d7e98c;transform:rotate(45deg)}
+.shop-cost>span{display:inline-flex;align-items:center;gap:4px}.shop-cost .ui-icon{width:15px;height:15px}.shop-cost img.ui-icon{width:18px;height:18px}.shop-stock{background:#d9f1f70d}.shop-stock i{display:inline-grid;place-items:center}.shop-missing{padding:5px 8px;border-radius:7px;background:#ff796c14}
+.material-chip{border-color:color-mix(in srgb,var(--material) 42%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--material) 13%,#081622),#07141f 60%)}
+.material-chip img{width:32px;height:32px}.material-strip span{border-color:color-mix(in srgb,var(--material) 46%,transparent);background:#081622e6}.material-strip img{width:23px;height:23px}
+.info-row{border-color:#8ecbdb2e;background:linear-gradient(150deg,#17313f80,#0c1b2880)}
+
+/* Chart. */
+.space-map-selection,.region-row{transition:border-color .18s,background .18s}.space-map-filters button.active,.space-map-filters button[aria-pressed="true"]{box-shadow:inset 0 1px #ffffff26}
+.region-banner-icon{box-shadow:inset 0 1px #ffffff26}.region-banner b{overflow:visible;font-size:15px;line-height:1.12;white-space:normal}
+
+/* Windows open softly. */
+.overlay:not([hidden])>:is(.dialog,.shop-dialog){animation:panel-in .26s var(--ease)}
+@keyframes panel-in{from{opacity:0;transform:translateY(12px) scale(.985)}}
+
+/* Messages: a dot of colour says at once whether the news is good. */
+.toast{--tone:#76dce1;z-index:30;padding-left:32px;border-color:color-mix(in srgb,var(--tone) 48%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 13%,#0b1c29),#0a1724 62%);box-shadow:0 10px 32px #0009,inset 0 1px #ffffff14}
+.toast::before{content:"";position:absolute;top:50%;left:14px;width:8px;height:8px;border-radius:50%;background:var(--tone);box-shadow:0 0 10px var(--tone);transform:translateY(-50%)}
+.toast[data-tone="good"]{--tone:var(--good)}.toast[data-tone="warn"]{--tone:var(--warn)}.toast[data-tone="bad"]{--tone:var(--bad)}
+
+/* End of a life. */
+.death-overlay .dialog{text-align:center;border-color:#ff8f7f52}.death-overlay .dialog::before{left:50%;width:120px;background:linear-gradient(90deg,transparent,#ff8f7f,transparent);transform:translateX(-50%)}
+.death-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border:1px solid #ff8f7f66;border-radius:50%;background:radial-gradient(circle,#ff796c33,#ff796c0a 70%);box-shadow:0 0 34px #ff796c33;color:#ffb3a8;font-size:30px;line-height:1}
+.death-overlay .dialog h1{font-size:34px}.death-overlay .death-ad-status{margin:0 0 16px;padding:11px 13px;border:1px solid #ffffff14;border-radius:11px;background:#ffffff08;color:#dfd6d3}
+.death-overlay .dialog-primary{margin-top:12px}
+/* The golden video button of the mini-games.ch main menu, declaration for declaration (css/style.css, .btn-boost-ad). */
+.btn-boost-ad{padding:9px 16px;border-radius:50px;border:1px solid rgba(255,212,59,.55);background:rgba(255,212,59,.12);color:#ffd43b;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.btn-boost-ad:hover{background:rgba(255,212,59,.24);transform:translateY(-1px)}
+/* States the menu leaves to the browser, plus long translations on small phones. */
+.btn-boost-ad:active{transform:translateY(1px)}.btn-boost-ad:focus-visible{outline:2px solid #ffd43b;outline-offset:3px}.btn-boost-ad:disabled{opacity:.55;cursor:wait;transform:none}.btn-boost-ad[hidden]{display:none}
+.death-overlay .btn-boost-ad{width:100%;min-height:48px;padding-block:5px;border-radius:12px;line-height:1.25;white-space:normal}
+.death-loss{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:-6px 0 16px}.death-loss[hidden]{display:none}
+.death-loss span{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 5px;border:1px solid color-mix(in srgb,var(--material) 40%,transparent);border-radius:9px;background:#07141f;font-size:12px;font-variant-numeric:tabular-nums}
+.death-loss .ui-icon{width:21px;height:21px;color:var(--material)}.death-loss small{color:#9fb4bd;font-size:10.5px}.death-loss .lost{border-color:#ff8f7f3d}.death-loss .lost b{color:#ff9d90}.death-loss .lost .ui-icon{opacity:.55;filter:saturate(.5)}.death-loss .half b{color:var(--warn)}.death-loss .full b{color:var(--good)}
+@media(max-width:760px){.toast{padding-left:28px}.toast::before{left:11px}.death-overlay .dialog h1{font-size:28px}.context-panel::before,.flight-hud::before{display:none}}
+@media(prefers-reduced-motion:reduce){.overlay:not([hidden])>:is(.dialog,.shop-dialog){animation:none}.toast,.shop-card,button{transition:none!important}}
+.space-map-quick button i{display:grid;place-items:center}.supply-bar button i{display:grid;place-items:center;font-style:normal;font-size:20px}
+/* Narrow screens: every gauge stays on screen and the pause button never leaves it. */
+@media(max-width:1240px){.hud-stats{flex:1 1 0;min-width:0;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.hud-stats::-webkit-scrollbar{display:none}.stat{flex:none}.brand-chip{display:none}}
+@media(max-width:1240px) and (min-width:521px){.hud-stats{gap:4px}.hud-stats .stat{min-width:0;gap:5px;padding:5px 8px 5px 6px}.stat-copy small{font-size:7px;letter-spacing:.06em}.stat-copy b{font-size:11.5px}.health-track{position:static;width:26px}.contamination-stat .health-track{position:absolute}}
+@media(max-width:520px){.hud-top{padding-top:max(5px,env(safe-area-inset-top));padding-bottom:5px}.hud-home span{display:none}.hud-home{width:38px;padding:0}.hud-stats{flex-wrap:wrap;align-content:center;gap:4px;overflow:visible}.hud-stats .stat:not([hidden]){display:flex}.hud-stats .stat{min-width:0!important;min-height:23px;padding:2px 6px 2px 4px;gap:4px;border-radius:8px}.stat-icon{font-size:12px}.stat-copy small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stat-copy b{font-size:10.5px;letter-spacing:-.01em}.hud-stats .stat .health-track{position:absolute;right:7px;bottom:-1px;left:7px;width:auto;height:2px}.stat::after{inset:auto 7px -1px 7px;height:1.5px}.health-stat::after{display:none}}
+@media(max-width:380px){.hud-top{gap:4px;padding-left:7px;padding-right:7px}.hud-stats{gap:4px 3px}.hud-stats .stat{padding:2px 5px 2px 3px;gap:3px}.stat-icon{font-size:11px}.stat-copy b{font-size:10px}}
+@media(max-width:760px){body.space-exterior-view .hud-stats .oxygen-stat .stat-icon{display:grid}}
+
+/* Workshop only: what the player owns scrolls with the list and leaves the height of the window to the cards. */
+.shop-items{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.workshop-open .shop-stock,.workshop-open .shop-tab-help{display:none}.workshop-open .shop-tabs{margin:14px 0 10px}
+.workshop-stock{grid-column:1/-1;padding:0 0 12px;margin-bottom:3px;border-bottom:1px solid var(--edge)}.workshop-stock p{margin:0 1px 9px;color:#adc1c8;font-size:11px;line-height:1.45}
+.workshop-stock>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.workshop-stock .material-chip{gap:6px;min-height:38px;padding:3px 7px 3px 5px;border-radius:9px}.workshop-stock .material-chip .ui-icon{flex:none;width:25px;height:25px;color:var(--material)}
+.workshop-stock .material-chip>span{gap:1px;line-height:1.15}.workshop-stock .material-chip b{font-size:13.5px}.workshop-stock .material-chip small{font-size:9.5px}
+@media(max-width:860px){.workshop-stock>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.workshop-stock>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.workshop-stock .material-chip{width:auto;padding-right:4px;gap:4px}.workshop-stock .material-chip .ui-icon{width:22px;height:22px}.workshop-stock .material-chip small{white-space:normal}.workshop-open .shop-tabs{margin:10px 0 8px}}
+
+/* Touch controls: a faint drawing that follows the finger. It never receives the touches itself. */
+.touch-stick[hidden],.touch-brake[hidden]{display:none!important}
+.touch-stick{position:absolute;z-index:2;left:max(20px,env(safe-area-inset-left));bottom:calc(var(--context-space,112px) + 18px);width:104px;height:104px;opacity:.3;pointer-events:none;transition:opacity .25s,transform .22s var(--ease)}
+.touch-stick.active{opacity:.82;transition:opacity .12s}
+.touch-stick svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#bdf3f7;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #04101a)}
+.touch-stick circle{fill:#0b1f2c59;stroke-width:1.2}.touch-stick path{opacity:.75;transition:opacity .12s}.touch-stick path.on{opacity:1;stroke:#fff;stroke-width:3}
+.touch-stick i{position:absolute;top:32px;left:32px;width:40px;height:40px;border:1px solid #d9fbff99;border-radius:50%;background:radial-gradient(circle at 36% 30%,#9feaf27a,#4fb9c938);transition:transform .22s var(--ease)}.touch-stick.active i{transition:none}
+.touch-brake{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:grid;place-items:center;align-content:center;gap:1px;width:64px;height:64px;padding:0;border:1px solid #ff9a8c80;border-radius:50%;background:#2a12168c;color:#ffc2b6;opacity:.62;touch-action:none;cursor:pointer;transition:opacity .15s,background .15s}
+.touch-brake svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}.touch-brake small{font-size:8px;font-weight:800;letter-spacing:.08em}.touch-brake.pressed{background:#ff796c59;opacity:1}
+body.touch-on .flight-direction-controls,body.touch-on .flight-controls-hint{display:none}
+@media(max-width:760px){.touch-stick{bottom:calc(var(--context-space,112px) + var(--dock-space,0px) + 16px)}}
+@media(prefers-reduced-motion:reduce){.touch-stick,.touch-stick i{transition:none}}
+/* Phones held sideways: the flight console folds and the stick keeps its corner. */
+@media(min-width:761px) and (max-height:560px){
+body.touch-on .flight-hud{top:78px;gap:7px;padding:9px 11px}body.touch-on .flight-readouts{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}body.touch-on .flight-readouts>div{min-width:0;padding:5px 6px}body.touch-on .flight-readouts b{font-size:11px;white-space:nowrap}body.touch-on .flight-readouts small{font-size:7px;letter-spacing:.04em}
+body.touch-on .flight-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}body.touch-on .flight-actions #flightReturnButton{grid-column:auto}body.touch-on .flight-actions button{min-height:34px;padding:3px 5px;font-size:9px;line-height:1.15}
+body.flight-view .touch-stick{bottom:max(14px,env(safe-area-inset-bottom))}body.touch-on.flight-view #gameRoot .context-panel{max-width:calc(100vw - 452px)}
+.workshop-open .shop-dialog{padding:13px 18px}.workshop-open .shop-heading p,.workshop-open .shop-heading .dialog-kicker{display:none}.workshop-open .shop-heading h1{margin:0;font-size:24px}.workshop-open .shop-tabs{margin:14px 0 7px}.workshop-open .shop-tab{min-height:34px;padding:4px 8px}.workshop-open .shop-footer{padding-top:7px;margin-top:3px}.workshop-open .shop-footer button{min-height:32px}
+body.flight-view #gameRoot .toast{max-width:max(190px,calc(100vw - 746px))}
+}
+/* End of a life on a short screen: everything fits, and the window scrolls if a translation is longer. */
+.death-overlay{overflow-y:auto}
+@media(max-height:620px){.death-overlay{padding:10px}.death-overlay .dialog{width:min(600px,100%);padding:16px 20px}.death-mark{display:none}.death-overlay .dialog h1{margin:3px 0 4px;font-size:24px}.death-overlay #deathReason{margin:0 0 9px}.death-overlay .death-ad-status{margin-bottom:10px;padding:8px 11px;line-height:1.45}.death-loss{margin:0 0 11px}.death-overlay .dialog-primary{margin-top:9px}}
+@media(max-width:760px){.touch-brake{right:max(9px,env(safe-area-inset-right));width:60px;height:60px}}

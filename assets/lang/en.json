@@ -452,6 +452,10 @@
             "hook-it-up": {
                 "name": "Hook it Up",
                 "description": "Fire your grappling hook, swing between obstacles and go as far as you can without falling into the void. Earn coins to customize your character."
+            },
+            "the-last-refuge": {
+                "name": "The Last Refuge",
+                "description": "Explore a vast universe, discover wrecks, fight creatures, collect resources, and upgrade your ships to venture farther into space."
             }
         },
         "badges": {

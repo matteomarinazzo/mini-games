@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>The Last Refuge – Jeu de survie spatiale et d’exploration | Replay Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="keywords" content="the last refuge, jeu de survie spatiale, exploration spatiale, réparation de vaisseau, jeu en ligne gratuit">
+    <meta name="theme-color" content="#07111d">
+    <meta name="robots" content="index, follow">
+    <meta name="description"
+        content="Joue à The Last Refuge gratuitement : explore un vaisseau abandonné, récupère des ressources, répare ton refuge et défends-le contre les créatures. Jouable sur mobile et ordinateur.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/the-last-refuge/index.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="The Last Refuge – Jeu de survie spatiale et d’exploration | Replay Games">
+    <meta property="og:description"
+        content="Explore un vaisseau abandonné, récupère des ressources et répare ton refuge avant que les créatures ne l’envahissent.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/the-last-refuge/index.html">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/the-last-refuge.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Last Refuge – Jeu de survie spatiale et d’exploration | Replay Games">
+    <meta name="twitter:description"
+        content="Explore un vaisseau abandonné, récupère des ressources et répare ton refuge avant que les créatures ne l’envahissent.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/the-last-refuge.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "The Last Refuge",
+      "url": "https://mini-games.ch/games/the-last-refuge/index.html",
+      "description": "Joue à The Last Refuge gratuitement : explore un vaisseau abandonné, récupère des ressources, répare ton refuge et défends-le contre les créatures. Jouable sur mobile et ordinateur.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Survival Game", "Adventure Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Replay Games"
+      }
+    }
+    </script>
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+    <link rel="stylesheet" href="css/menu.css?v=v16-20261218">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+<body class="title-page">
+    <canvas class="title-scene" id="titleScene" aria-hidden="true"></canvas>
+    <div class="title-shade" aria-hidden="true"></div>
+    <a class="home-link" href="../../index.html" aria-label="Retour à l’accueil du site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4.5l8.5 7M6 10v9.5h12V10"/></svg><span data-t="Accueil">Accueil</span></a>
+
+    <main class="title-menu">
+        <header class="title-head">
+            <h1><span>The Last</span>Refuge</h1>
+            <p data-t="Le vaisseau est votre dernier abri. Gardez-le en vie.">Le vaisseau est votre dernier abri. Gardez-le en vie.</p>
+        </header>
+        <section class="title-actions" aria-label="Menu principal">
+            <article class="save-card" id="saveCard" hidden>
+                <header><b id="saveShip"></b><span id="saveWhen"></span></header>
+                <div class="save-meter"><i id="saveFill"></i></div>
+                <p id="saveSummary"></p>
+                <ul id="saveFacts"></ul>
+            </article>
+            <button class="play-button" id="playButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span><b id="playLabel">Commencer l’exploration</b><small id="playSub">Un vaisseau à réparer, un espace à explorer</small></span></button>
+            <div class="title-more">
+                <button class="quiet-button" id="howButton" type="button" data-t="Comment jouer">Comment jouer</button>
+                <button class="quiet-button" id="newGameButton" type="button" data-t="Nouvelle partie" hidden>Nouvelle partie</button>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="title-dialog" id="howDialog" aria-labelledby="howTitle">
+        <button class="dialog-close" data-close type="button" aria-label="Fermer">×</button>
+        <h2 id="howTitle" data-t="Comment jouer">Comment jouer</h2>
+        <p data-t="Réparez votre vaisseau, sortez en combinaison récolter des ressources, puis partez explorer l’espace.">Réparez votre vaisseau, sortez en combinaison récolter des ressources, puis partez explorer l’espace.</p>
+        <h3 data-t="Commandes">Commandes</h3>
+        <dl class="key-list" id="keyList"></dl>
+        <h3 data-t="Premières minutes">Premières minutes</h3>
+        <ol>
+            <li data-t="Réparez d’abord le réacteur : il alimente les autres systèmes.">Réparez d’abord le réacteur : il alimente les autres systèmes.</li>
+            <li data-t="Achetez la combinaison dans la boutique pour sortir par le sas.">Achetez la combinaison dans la boutique pour sortir par le sas.</li>
+            <li data-t="Dehors, surveillez l’oxygène et rentrez par l’anneau SAS.">Dehors, surveillez l’oxygène et rentrez par l’anneau SAS.</li>
+            <li data-t="Passez sur le dépôt pour stocker ce que vous portez : c’est ce stock qui paie réparations et achats.">Passez sur le dépôt pour stocker ce que vous portez : c’est ce stock qui paie réparations et achats.</li>
+        </ol>
+        <button class="play-button compact" data-close type="button"><b data-t="Compris">Compris</b></button>
+    </dialog>
+
+    <dialog class="title-dialog small" id="eraseDialog" aria-labelledby="eraseTitle">
+        <h2 id="eraseTitle" data-t="Recommencer de zéro ?">Recommencer de zéro ?</h2>
+        <p id="eraseText"></p>
+        <button class="play-button compact" data-close type="button"><b data-t="Garder ma partie">Garder ma partie</b></button>
+        <button class="erase-button" id="eraseButton" type="button" data-t="Effacer et recommencer">Effacer et recommencer</button>
+    </dialog>
+
+    <script type="module" src="js/menu.js?v=v16-20261218"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+</html>

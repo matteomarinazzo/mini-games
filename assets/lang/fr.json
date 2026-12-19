@@ -455,6 +455,10 @@
             "the-last-refuge": {
                 "name": "The Last Refuge",
                 "description": "Explore un immense univers spatial, découvre des épaves, affronte des créatures, récupère des ressources et améliore tes vaisseaux pour repousser toujours plus loin les limites de l'exploration."
+            },
+            "make-it-tidy": {
+                "name": "Make it Tidy",
+                "description": "Range chaque objet à sa place, remets de l'ordre dans des pièces en désordre et transforme le chaos en espaces parfaitement organisés. À toi de tout ranger !"
             }
         },
         "badges": {
@@ -532,7 +536,9 @@
             "programming": "💻 Programmation",
             "idle": "⏳ Idle",
             "party": "🎉 Soirée",
-            "social": "💬 Social"
+            "social": "💬 Social",
+            "casual": "☕ Détente",
+            "tidying": "🧹 Rangement"
         }
     },
     "about": {

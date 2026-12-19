@@ -456,6 +456,10 @@
             "the-last-refuge": {
                 "name": "The Last Refuge",
                 "description": "Explore a vast universe, discover wrecks, fight creatures, collect resources, and upgrade your ships to venture farther into space."
+            },
+            "make-it-tidy": {
+                "name": "Make it Tidy",
+                "description": "Put every object in its place, tidy up messy rooms and turn chaos into perfectly organized spaces. It's time to get everything in order!"
             }
         },
         "badges": {
@@ -533,7 +537,9 @@
             "programming": "💻 Programming",
             "idle": "⏳ Idle",
             "party": "🎉 Party",
-            "social": "💬 Social"
+            "social": "💬 Social",
+            "casual": "☕ Casual",
+            "tidying": "🧹 Tidying"
         }
     },
     "about": {

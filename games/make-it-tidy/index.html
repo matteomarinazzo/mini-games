@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Make it Tidy – Range la pièce en désordre | Replay Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#fff3e0">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <meta name="description"
+        content="Jouez gratuitement à Make it Tidy sur Replay Games. Vide une pièce en plein désordre, catégorie par catégorie, sans jamais remplir ta file de 7 places.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/make-it-tidy/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Make it Tidy – Range la pièce en désordre | Replay Games">
+    <meta property="og:description"
+        content="Vide une pièce en plein désordre, catégorie par catégorie, sans jamais remplir ta file de 7 places.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/make-it-tidy/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/make-it-tidy.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Make it Tidy – Range la pièce en désordre | Replay Games">
+    <meta name="twitter:description"
+        content="Vide une pièce en plein désordre, catégorie par catégorie, sans jamais remplir ta file de 7 places.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/make-it-tidy.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Make it Tidy",
+      "url": "https://mini-games.ch/games/make-it-tidy/",
+      "description": "Jeu de rangement : videz une pièce en désordre, catégorie par catégorie, en gérant une file d'attente de 7 places.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Puzzle Game", "Singleplayer"],
+      "inLanguage": "fr",
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
+    }
+    </script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google IMA HTML5 SDK (publicités vidéo VAST à récompense) -->
+    <script async src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+
+    <main class="play" id="play">
+        <svg class="room" id="room" aria-hidden="true"></svg>
+        <canvas class="objects" id="objects" role="application" aria-label="Pièce en désordre"></canvas>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+    </main>
+
+    <section class="goals hidden" id="goals" aria-label="Objectifs">
+        <button class="goal" data-g="0" type="button"></button>
+        <button class="goal" data-g="1" type="button"></button>
+        <button class="goal goal-bonus" data-g="2" type="button"></button>
+    </section>
+    <div class="guide" id="guide" hidden></div>
+
+    <section class="tray hidden" id="tray" aria-label="File d'attente">
+        <div class="slots" id="slots"></div>
+    </section>
+
+    <div class="fx" id="fx" aria-hidden="true"></div>
+    <div class="cheer" id="cheer" role="status" hidden></div>
+
+    <div class="overlay" id="genOverlay">
+        <div class="modal start-modal">
+            <div class="gen-spin">Mise en désordre…</div>
+        </div>
+    </div>
+
+    <div class="overlay open" id="startOverlay">
+        <div class="modal start-modal">
+            <div class="hero" id="startHero"></div>
+            <h1 class="start-title">Make it Tidy</h1>
+            <p class="start-text">Quel désordre ! Range <strong>toute la pièce</strong>, catégorie par catégorie, sans
+                remplir ta <strong>file de 7 places</strong>.</p>
+            <p class="start-keys">Touche un objet dégagé pour le prendre.<br>Un objet recouvert par un autre est coincé.<br>Échap : pause</p>
+            <div class="diff-row" id="diffRow" role="group" aria-label="Difficulté"></div>
+            <div class="pause-menu">
+                <button class="btn-sky" id="playBtn">Jouer</button>
+                <button class="btn-sky secondary" id="startRulesBtn">Règles</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="pauseOverlay">
+        <div class="modal">
+            <h2>Pause</h2>
+            <div class="pause-menu">
+                <button class="btn-sky" id="resumeBtn">Reprendre</button>
+                <button class="btn-sky secondary" id="restartBtn">Recommencer</button>
+                <button class="btn-sky secondary danger" id="abandonBtn">Abandonner</button>
+                <button class="btn-sky secondary" id="menuPauseBtn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="winOverlay">
+        <div class="modal win-modal">
+            <div class="hero hero-end" id="endHero"></div>
+            <div class="gameover-title win-title" id="winTitle">Pièce rangée !</div>
+            <div class="win-record" id="winRecord" hidden>🏆 Nouveau record !</div>
+            <div class="win-note" id="winNote" hidden></div>
+
+            <div class="final-stats">
+                <div class="stat-row"><span>Temps</span><span class="stat-val" id="winTime">0:00.0</span></div>
+                <div class="stat-row"><span>Objets rangés</span><span class="stat-val" id="winCount">–</span></div>
+                <div class="stat-row"><span>Meilleur temps</span><span class="stat-val" id="winRecTime">–</span></div>
+                <div class="stat-row"><span>Record mondial</span><span class="stat-val" id="winWorld">–</span></div>
+                <div class="stat-row" id="rowGap"><span>Écart avec le record</span><span class="stat-val"
+                        id="winGap">–</span></div>
+                <div class="stat-row"><span>Pièce</span><span class="stat-val" id="winMode">–</span></div>
+            </div>
+            <div class="pause-menu">
+                <button class="btn-sky" id="winAgainBtn">Rejouer</button>
+                <button class="btn-sky secondary" id="winLevelBtn">Changer de difficulté</button>
+                <button class="btn-sky secondary" id="winMenuBtn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="recordsOverlay">
+        <div class="modal records-modal">
+            <button class="modal-close" id="recordsClose" aria-label="Fermer">✕</button>
+            <h2 class="records-title">🏆 Records</h2>
+            <div class="diff-row" id="recTabs" role="group" aria-label="Difficulté"></div>
+            <section class="records-section">
+                <h3>👤 Mon meilleur temps</h3>
+                <div class="record-grid">
+                    <div class="record-card"><span class="rc-label">Meilleur temps</span><span class="rc-value"
+                            id="recBest">–</span></div>
+                    <div class="record-card"><span class="rc-label">Pièces rangées</span><span class="rc-value"
+                            id="recRooms">0</span></div>
+                </div>
+            </section>
+            <section class="records-section">
+                <h3>🌍 Record mondial</h3>
+                <div class="record-grid">
+                    <div class="record-card global"><span class="rc-label">Record mondial</span><span class="rc-value"
+                            id="recWorld">–</span></div>
+                </div>
+                <div class="connection-status" id="recStatus">Synchronisation...</div>
+            </section>
+        </div>
+    </div>
+
+    <div class="overlay" id="rulesOverlay">
+        <div class="modal">
+            <button class="modal-close" id="rulesClose" aria-label="Fermer">✕</button>
+            <h2>📖 Règles de Make it Tidy</h2>
+            <section>
+                <ul>
+                    <li>But : <strong>vider toute la pièce</strong>. La partie est gagnée quand il ne reste plus un
+                        seul objet.</li>
+                    <li>Les <strong>catégories demandées</strong> sont affichées en haut. Touche leurs objets pour les
+                        ranger.</li>
+                    <li>Dès qu'une catégorie est remplie, <strong>une autre la remplace aussitôt</strong>, même si les
+                        autres ne sont pas finies.</li>
+                    <li>Tout autre objet part dans la <strong>file de 7 places</strong>. Il est rangé <strong>tout
+                            seul</strong> quand sa catégorie est demandée.</li>
+                    <li>Un objet <strong>recouvert</strong>, même un peu, ne peut pas être pris : dégage d'abord ce qui est posé
+                        dessus.</li>
+                    <li>Le <strong>bonus vidéo</strong> ouvre une 3<sup>e</sup> catégorie jusqu'à la fin de la pièce, si la vidéo
+                        est regardée en entier.</li>
+                    <li>La <strong>8<sup>e</sup> place</strong> de la file, à droite, se débloque aussi avec une vidéo. Chaque bonus
+                        sert une fois par pièce.</li>
+                    <li>File pleine et un objet de trop : <strong>la partie est perdue</strong>.</li>
+                    <li>Chaque pièce peut être vidée sans les bonus. Échap : pause.</li>
+                </ul>
+            </section>
+            <h3>Catégories</h3>
+            <p class="sub">Touche un objectif pendant la partie pour revoir ses objets.</p>
+            <div class="catalog" id="catalog"></div>
+        </div>
+    </div>
+
+    <div class="overlay" id="recordMessagePopup">
+        <div class="modal">
+            <h2>🏆 Record mondial !</h2>
+            <p>Tu as battu le record mondial. Laisse un message pour l'histoire :</p>
+            <div class="message-input-wrapper">
+                <input type="text" id="recordMsgInput" placeholder="Ton message..." maxlength="50" autocomplete="off">
+                <div class="char-counter" id="recordCharCounter">0/50</div>
+            </div>
+            <button class="btn-sky" id="saveRecordMsgBtn">Sauvegarder</button>
+        </div>
+    </div>
+
+    <div class="hud">
+        <div class="hud-left">
+            <a href="../../index.html" class="icon-btn" title="Retour au menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </a>
+            <button class="icon-btn" id="rulesBtn" title="Règles du jeu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+            </button>
+        </div>
+        <div class="hud-center">
+            <span class="score-label" id="modeLine">Make it Tidy</span>
+            <span class="score-value" id="timeValue">0:00.0</span>
+        </div>
+        <div class="hud-right">
+            <button class="icon-btn" id="recordsBtn" title="Record mondial">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+            </button>
+            <button class="icon-btn" id="pauseBtn" title="Pause">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

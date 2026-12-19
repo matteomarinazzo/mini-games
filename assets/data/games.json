@@ -423,6 +423,22 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "make-it-tidy": {
+      "path": "./games/make-it-tidy/index.html",
+      "name": "Make it Tidy",
+      "emoji": "🧹",
+      "description": "Range chaque objet à sa place, remets de l'ordre dans des pièces en désordre et transforme le chaos en espaces parfaitement organisés !",
+      "tags": [
+        "puzzle",
+        "tidying",
+        "casual",
+        "solo"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "target-count": {
       "path": "./games/target-count/index.html",
       "name": "Compte Cible",

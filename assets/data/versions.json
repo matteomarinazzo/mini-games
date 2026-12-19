@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.90.2026-12-18",
-    "lastUpdate": "2026-12-18",
+    "currentVersion": "1.91.2026-12-19",
+    "lastUpdate": "2026-12-19",
     "history": [
+        {
+            "version": "1.91.2026-12-19",
+            "date": "2026-12-19",
+            "changes": [
+                "Ajout du jeu Make it Tidy"
+            ]
+        },
         {
             "version": "1.90.2026-12-18",
             "date": "2026-12-18",

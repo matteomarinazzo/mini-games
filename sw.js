@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.90.2026-12-18.1";
+const CACHE_NAME = "mini-games-cache-v1.91.2026-12-19.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -160,6 +160,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/quiz-poursuit.webp',
     'assets/logos/hook-it-up.webp',
     'assets/logos/the-last-refuge.webp',
+    'assets/logos/make-it-tidy.webp',
 
     // About
     'about/about.html',
@@ -1118,6 +1119,14 @@ const ASSETS_TO_CACHE = [
     'games/the-last-refuge/js/core/locale-space.js',
     'games/the-last-refuge/js/core/locale-zones.js',
     'games/the-last-refuge/js/core/title-scene.js',
+
+    // Game: Make it Tidy
+    'games/make-it-tidy/index.html',
+    'games/make-it-tidy/css/game.css',
+    'games/make-it-tidy/js/game.js',
+    'games/make-it-tidy/js/core/generator.js',
+    'games/make-it-tidy/js/core/objects.js',
+    'games/make-it-tidy/js/core/poses.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

@@ -460,6 +460,10 @@
             "make-it-tidy": {
                 "name": "Make it Tidy",
                 "description": "Put every object in its place, tidy up messy rooms and turn chaos into perfectly organized spaces. It's time to get everything in order!"
+            },
+            "archery": {
+                "name": "Archery 3D",
+                "description": "Aim with precision, master your bow and hit the target across 10 different maps. Challenge the AI or compete against other players in multiplayer!"
             }
         },
         "badges": {

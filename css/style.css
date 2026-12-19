@@ -1728,18 +1728,67 @@ body.no-scroll {
 }
 
 /* ==========================================================================
-   EXPANSION DES CARTES (HOVER PC FLOTTANT 250ms & TAP MOBILE IN-FLOW)
+   EXPANSION DES CARTES (HOVER PC LATÉRAL MÊME HAUTEUR & TAP MOBILE IN-FLOW)
    ========================================================================== */
 
-/* État flottant PC (sans décaler la grille) */
+/* État élargi PC (même hauteur, sans décaler les lignes ni le pied de carte) */
 #mainGamesGrid .game-card.is-expanded-hover {
-  height: auto;
-  transform: translateY(-6px) scale(1.025);
+  content-visibility: visible;
+  transform: none;
   background: linear-gradient(160deg, rgba(24, 24, 46, 0.97) 0%, rgba(13, 13, 28, 0.97) 100%);
   border-color: rgba(255, 255, 255, 0.34);
-  box-shadow: 0 28px 65px -10px rgba(0, 0, 0, 0.78),
-    0 0 34px rgba(102, 126, 234, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  box-shadow: 0 22px 52px -12px rgba(0, 0, 0, 0.72),
+    0 0 30px rgba(102, 126, 234, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Cartes voisines rétrécies sur la même ligne (et phase de repli animé) */
+#mainGamesGrid .game-card.is-row-collapsing {
+  content-visibility: visible;
+  overflow: hidden;
+  transform: none !important;
+}
+
+#mainGamesGrid .game-card.is-row-shrunk {
+  content-visibility: visible;
+  overflow: hidden;
+  transform: none !important;
+  opacity: 0.78;
+}
+
+#mainGamesGrid .game-card.is-row-shrunk .card-title-row {
+  gap: 6px;
+}
+
+#mainGamesGrid .game-card.is-row-shrunk .card-title {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#mainGamesGrid .game-card.is-row-shrunk .card-tags {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+#mainGamesGrid .game-card.is-row-shrunk .btn-play {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#mainGamesGrid .game-card.is-row-shrunk-tight .card-tags {
+  display: none;
+}
+
+#mainGamesGrid .game-card.is-row-shrunk-tight .card-footer {
+  padding-left: 10px;
+  padding-right: 10px;
+  justify-content: center;
+}
+
+#mainGamesGrid .game-card.is-row-shrunk-tight .rating {
+  display: none;
 }
 
 /* État déplié Mobile (dans le flux) */
@@ -1752,6 +1801,28 @@ body.no-scroll {
 }
 
 /* ── 1. Mode GRILLE (défaut) ── */
+#mainGamesGrid.display-grid .game-card.is-expanded-hover .card-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+#mainGamesGrid.display-grid .game-card .card-image {
+  transition: height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#mainGamesGrid.display-grid .game-card .card-image img {
+  transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#mainGamesGrid.display-grid .game-card.is-expanded-hover .card-image {
+  height: 165px;
+}
+
+#mainGamesGrid.display-grid .game-card.is-expanded-hover .card-image img {
+  width: 100px;
+  height: 100px;
+}
+
 #mainGamesGrid.display-grid .game-card.is-expanded-hover .card-description,
 #mainGamesGrid.display-grid .game-card.is-expanded-mobile .card-description {
   display: block;
@@ -1761,7 +1832,64 @@ body.no-scroll {
   color: rgba(255, 255, 255, 0.88);
 }
 
+#mainGamesGrid.display-grid .game-card.is-expanded-hover .card-description {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+#mainGamesGrid.display-grid .game-card.is-row-shrunk-tight .card-image img {
+  width: 92px;
+  height: 92px;
+}
+
+#mainGamesGrid.display-grid .game-card.is-row-shrunk-tight .card-content {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
 /* ── 2. Mode COMPACT ── */
+#mainGamesGrid.display-compact .game-card.is-expanded-hover {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-image {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  width: 112px;
+  height: 100%;
+  border-bottom: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-header {
+  max-width: 98px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-context-badges {
+  top: 34px;
+  left: 8px;
+  right: auto;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-content {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 14px 4px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-footer {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 4px 14px 10px;
+  margin-top: 0;
+}
+
 #mainGamesGrid.display-compact .game-card.is-expanded-mobile {
   grid-column: 1 / -1;
 }
@@ -1779,32 +1907,69 @@ body.no-scroll {
   -webkit-line-clamp: unset;
   line-clamp: unset;
   overflow: visible;
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.4;
   color: rgba(255, 255, 255, 0.88);
-  margin: 8px 0 10px;
+  margin: 4px 0 6px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-description {
+  overflow-y: auto;
+  min-height: 0;
 }
 
 #mainGamesGrid.display-compact .game-card.is-expanded-hover .card-tags,
 #mainGamesGrid.display-compact .game-card.is-expanded-mobile .card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 8px;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-expanded-hover .card-tags {
+  overflow: hidden;
+  max-height: 22px;
 }
 
 #mainGamesGrid.display-compact .game-card.is-expanded-hover .tag,
 #mainGamesGrid.display-compact .game-card.is-expanded-mobile .tag {
-  padding: 3px 8px;
-  font-size: 10px;
+  padding: 2px 7px;
+  font-size: 9.5px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-row-shrunk-tight .card-image img {
+  width: 60px;
+  height: 60px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-row-shrunk-tight .card-content {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+#mainGamesGrid.display-compact .game-card.is-row-shrunk-tight .btn-play {
+  padding: 5px 10px;
+  font-size: 10.5px;
 }
 
 /* ── 3. Mode LISTE ── */
-#mainGamesGrid.display-list .game-card.is-expanded-hover,
+#mainGamesGrid.display-list .game-card.is-expanded-hover {
+  align-items: center;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  overflow: hidden;
+}
+
 #mainGamesGrid.display-list .game-card.is-expanded-mobile {
   align-items: flex-start;
   padding-top: 14px;
   padding-bottom: 14px;
+}
+
+#mainGamesGrid.display-list .game-card.is-expanded-hover .card-content {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 #mainGamesGrid.display-list .game-card.is-expanded-hover .card-title,
@@ -1814,7 +1979,42 @@ body.no-scroll {
   text-overflow: unset;
 }
 
-#mainGamesGrid.display-list .game-card.is-expanded-hover .card-description,
+#mainGamesGrid.display-list .game-card.is-expanded-hover .card-title {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+#mainGamesGrid.display-list .game-card.is-expanded-hover .heart-btn {
+  width: 24px;
+  height: 24px;
+}
+
+#mainGamesGrid.display-list .game-card.is-expanded-hover .heart-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+#mainGamesGrid.display-list .game-card.is-expanded-hover .card-description {
+  white-space: normal;
+  overflow-y: auto;
+  text-overflow: unset;
+  opacity: 0.92;
+  font-size: 12px;
+  line-height: 1.3;
+  margin: 2px 0 3px;
+  min-height: 0;
+}
+
+#mainGamesGrid.display-list .game-card.is-expanded-hover .card-tags {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+#mainGamesGrid.display-list .game-card.is-expanded-hover .tag {
+  padding: 1px 6px;
+  font-size: 9.5px;
+}
+
 #mainGamesGrid.display-list .game-card.is-expanded-mobile .card-description {
   white-space: normal;
   overflow: visible;
@@ -1833,9 +2033,34 @@ body.no-scroll {
 }
 
 /* ── 4. Mode VITRINE (Showcase) ── */
-#mainGamesGrid.display-showcase .game-card.is-expanded-hover .card-image,
+#mainGamesGrid.display-showcase .game-card .card-image {
+  transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), min-width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#mainGamesGrid.display-showcase .game-card .card-image img {
+  transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#mainGamesGrid.display-showcase .game-card.is-expanded-hover {
+  overflow: hidden;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-expanded-hover .card-image {
+  width: 145px;
+  min-width: 145px;
+  height: 100%;
+  min-height: 0;
+}
+
 #mainGamesGrid.display-showcase .game-card.is-expanded-mobile .card-image {
   height: auto;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-expanded-hover .card-content {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px 18px 12px;
 }
 
 #mainGamesGrid.display-showcase .game-card.is-expanded-hover .card-description,
@@ -1845,6 +2070,53 @@ body.no-scroll {
   line-clamp: unset;
   overflow: visible;
   color: rgba(255, 255, 255, 0.88);
+}
+
+#mainGamesGrid.display-showcase .game-card.is-expanded-hover .card-description {
+  line-height: 1.45;
+  margin: 6px 0 10px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-row-shrunk .card-image {
+  width: 110px;
+  min-width: 110px;
+  min-height: 0;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-row-shrunk .card-image img {
+  width: 72px;
+  height: 72px;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-row-shrunk .card-content {
+  padding: 14px 12px 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-row-shrunk .card-footer {
+  padding: 10px 12px 14px;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-row-shrunk-tight .card-image {
+  width: 76px;
+  min-width: 76px;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-row-shrunk-tight .card-image img {
+  width: 50px;
+  height: 50px;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-row-shrunk-tight .card-footer {
+  padding: 8px;
+}
+
+#mainGamesGrid.display-showcase .game-card.is-row-shrunk-tight .btn-play {
+  padding: 8px 14px;
+  font-size: 12px;
 }
 
 /* ── BOUTON HEADER ───────────────────────────────────────── */

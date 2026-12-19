@@ -460,6 +460,10 @@
             "make-it-tidy": {
                 "name": "Make it Tidy",
                 "description": "Bringe jeden Gegenstand an seinen Platz, räume unordentliche Zimmer auf und verwandle das Chaos in perfekt organisierte Räume. Sorge für Ordnung!"
+            },
+            "archery": {
+                "name": "Bogenschießen 3D",
+                "description": "Ziele präzise, meistere deinen Bogen und triff das Ziel auf 10 verschiedenen Maps. Tritt gegen die KI oder andere Spieler im Mehrspieler-Modus an!"
             }
         },
         "badges": {

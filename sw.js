@@ -1,11 +1,8 @@
-const CACHE_NAME = "mini-games-cache-v1.91.2026-12-19.1";
+const CACHE_NAME = "mini-games-cache-v1.91.2026-12-19.6";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
 const FORCE_UPDATE_GAMES = [
-    'color-cipher',
-    'guess-the-color',
-    'the-last-refuge'
 ];
 
 const ASSETS_TO_CACHE = [
@@ -161,6 +158,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/hook-it-up.webp',
     'assets/logos/the-last-refuge.webp',
     'assets/logos/make-it-tidy.webp',
+    'assets/logos/archery.webp',
 
     // About
     'about/about.html',
@@ -1127,6 +1125,18 @@ const ASSETS_TO_CACHE = [
     'games/make-it-tidy/js/core/generator.js',
     'games/make-it-tidy/js/core/objects.js',
     'games/make-it-tidy/js/core/poses.js',
+
+    // Game: Archery 3D
+    'games/archery/index.html',
+    'games/archery/game.html',
+    'games/archery/css/menu.css',
+    'games/archery/css/game.css',
+    'games/archery/js/archery.js',
+    'games/archery/js/menu.js',
+    'games/archery/js/game.js',
+    'games/archery/js/net.js',
+    'games/archery/js/core/render.js',
+    'games/archery/js/core/scene.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

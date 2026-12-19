@@ -6,6 +6,8 @@
             "version": "1.91.2026-12-19",
             "date": "2026-12-19",
             "changes": [
+                "Ajout du jeu tir à l'arc 3D",
+                "Amélioration de l'animation pour voir les gamecards en entier",
                 "Ajout du jeu Make it Tidy"
             ]
         },

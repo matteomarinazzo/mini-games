@@ -814,8 +814,8 @@
       "description": "Glisse, relâche et plante trois fléchettes sur la cible. 5 manches, 10 maps à débloquer, des cibles qui bougent, tournent ou pivotent. Seul, contre des IA ou en ligne jusqu'à 8 joueurs.",
       "tags": [
         "sports",
-        "precision",
         "physics",
+        "precision",
         "solo",
         "multiplayer"
       ],
@@ -829,6 +829,23 @@
       "name": "Penalty 3D",
       "emoji": "⚽",
       "description": "Glisse, relâche et marque : 5 tirs, 10 maps à débloquer, un gardien qui plonge, des murs et des corners. Seul, contre des IA ou en ligne jusqu'à 8 joueurs.",
+      "tags": [
+        "sports",
+        "physics",
+        "precision",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
+    "archery": {
+      "path": "./games/archery/index.html",
+      "name": "Tir à l'arc 3D",
+      "emoji": "🏹",
+      "description": "Vise avec précision, maîtrise ton arc et touche la cible dans 10 maps différentes. Affronte l'IA ou d'autres joueurs en multijoueur !",
       "tags": [
         "sports",
         "physics",

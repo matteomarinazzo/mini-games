@@ -765,6 +765,10 @@ function generateGameCards() {
   const gamesGrid = document.querySelector("#mainGamesGrid");
   if (!gamesGrid) return;
 
+  if (typeof window._collapseExpandedGameCards === "function") {
+    window._collapseExpandedGameCards();
+  }
+
   // Vider complètement la grille (supprime les jeux hardcodés du HTML initial et évite tout doublon)
   gamesGrid.innerHTML = "";
 
@@ -1051,6 +1055,10 @@ function initGameGridDelegation() {
       return;
     }
 
+    if (e.target.closest(".rating")) {
+      return;
+    }
+
     if (
       e.target.closest(".btn-play") ||
       e.target.closest(".card-overlay") ||
@@ -1093,43 +1101,90 @@ function initGameCardExpansion() {
   const HOVER_DELAY_MS = 250;
   const MOVE_THRESHOLD_PX = 6;
   const SCROLL_COOLDOWN_MS = 250;
+  const COLLAPSE_CLEANUP_MS = 295;
+  const ROW_TRANSITION =
+    "left 0.28s cubic-bezier(0.16, 1, 0.3, 1), width 0.28s cubic-bezier(0.16, 1, 0.3, 1), padding 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease";
   let hoverTimer = null;
+  let collapseTimer = null;
+  let isCollapsing = false;
   let pendingHoverCard = null;
   let activeHoverCard = null;
-  let activeSpacer = null;
+  let activeRowItems = [];
+  let activeSpacers = [];
   let anchorX = 0;
   let anchorY = 0;
   let lastPointerX = -1;
   let lastPointerY = -1;
   let lastScrollAt = 0;
 
-  function collapseHoverCard() {
+  function clearPendingHover() {
     if (hoverTimer) {
       clearTimeout(hoverTimer);
       hoverTimer = null;
     }
     pendingHoverCard = null;
+  }
 
-    if (activeHoverCard) {
-      activeHoverCard.classList.remove("is-expanded-hover");
-      activeHoverCard.style.position = "";
-      activeHoverCard.style.left = "";
-      activeHoverCard.style.top = "";
-      activeHoverCard.style.width = "";
-      activeHoverCard.style.maxWidth = "";
-      activeHoverCard.style.margin = "";
-      activeHoverCard.style.zIndex = "";
-      activeHoverCard = null;
-    }
+  function resetCardInlineStyles(el) {
+    el.classList.remove(
+      "is-expanded-hover",
+      "is-row-shrunk",
+      "is-row-shrunk-tight",
+      "is-row-collapsing"
+    );
+    el.style.position = "";
+    el.style.left = "";
+    el.style.top = "";
+    el.style.width = "";
+    el.style.maxWidth = "";
+    el.style.height = "";
+    el.style.minHeight = "";
+    el.style.margin = "";
+    el.style.zIndex = "";
+    el.style.transition = "";
+  }
 
-    if (activeSpacer && activeSpacer.parentNode) {
-      activeSpacer.parentNode.removeChild(activeSpacer);
+  function clearRowImmediate() {
+    if (collapseTimer) {
+      clearTimeout(collapseTimer);
+      collapseTimer = null;
     }
-    activeSpacer = null;
+    isCollapsing = false;
+    activeRowItems.forEach((item) => resetCardInlineStyles(item.el));
+    activeRowItems = [];
+    activeHoverCard = null;
+
+    activeSpacers.forEach((spacer) => {
+      if (spacer && spacer.parentNode) spacer.parentNode.removeChild(spacer);
+    });
+    activeSpacers = [];
+  }
+
+  function collapseHoverCard() {
+    clearPendingHover();
+    if (!activeRowItems.length || isCollapsing) return;
+
+    isCollapsing = true;
+    const prevExpanded = activeHoverCard;
+    activeHoverCard = null;
+
+    activeRowItems.forEach((item) => {
+      const el = item.el;
+      if (!el || !el.isConnected) return;
+      el.classList.remove("is-expanded-hover", "is-row-shrunk", "is-row-shrunk-tight");
+      el.classList.add("is-row-collapsing");
+      el.style.zIndex = el === prevExpanded ? "60" : "55";
+      el.style.transition = ROW_TRANSITION;
+      el.style.left = `${item.left}px`;
+      el.style.width = `${item.width}px`;
+    });
+
+    collapseTimer = setTimeout(clearRowImmediate, COLLAPSE_CLEANUP_MS);
   }
 
   function collapseAllExpandedCards() {
-    collapseHoverCard();
+    clearPendingHover();
+    clearRowImmediate();
     gamesGrid.querySelectorAll(".game-card.is-expanded-mobile").forEach((c) => {
       c.classList.remove("is-expanded-mobile");
     });
@@ -1137,51 +1192,210 @@ function initGameCardExpansion() {
 
   window._collapseExpandedGameCards = collapseAllExpandedCards;
 
-  function expandHoverCard(card) {
-    if (!card || !card.isConnected || card.offsetParent === null) return;
-    if (activeHoverCard === card) return;
+  function getDisplayMode() {
+    if (gamesGrid.classList.contains("display-compact")) return "compact";
+    if (gamesGrid.classList.contains("display-list")) return "list";
+    if (gamesGrid.classList.contains("display-showcase")) return "showcase";
+    return "grid";
+  }
 
-    collapseHoverCard();
+  function distributeShrink(items, needed, minWidth) {
+    const shrunk = new Array(items.length).fill(0);
+    let remaining = needed;
+    const active = items.map((_, i) => i);
 
-    const rect = card.getBoundingClientRect();
-    const gridRect = gamesGrid.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    while (remaining > 0.5 && active.length > 0) {
+      const share = remaining / active.length;
+      let cappedAny = false;
 
-    const spacer = document.createElement("div");
-    spacer.className = "game-card-hover-spacer";
-    spacer.setAttribute("aria-hidden", "true");
-    spacer.style.width = `${rect.width}px`;
-    spacer.style.height = `${rect.height}px`;
-    spacer.style.flexShrink = "0";
-    spacer.style.pointerEvents = "none";
-    spacer.style.visibility = "hidden";
-    card.parentNode.insertBefore(spacer, card);
+      for (let k = active.length - 1; k >= 0; k--) {
+        const i = active[k];
+        const capacity = Math.max(0, items[i].rect.width - minWidth - shrunk[i]);
+        if (capacity <= 0.5) {
+          active.splice(k, 1);
+          cappedAny = true;
+        } else if (share >= capacity) {
+          shrunk[i] += capacity;
+          remaining -= capacity;
+          active.splice(k, 1);
+          cappedAny = true;
+        }
+      }
 
-    const isCompact = gamesGrid.classList.contains("display-compact");
-    let targetWidth = rect.width;
-    let targetLeft = rect.left;
-
-    if (isCompact) {
-      targetWidth = Math.max(rect.width, Math.min(280, window.innerWidth - 24));
-      targetLeft = rect.left - (targetWidth - rect.width) / 2;
-      targetLeft = Math.max(12, Math.min(targetLeft, window.innerWidth - targetWidth - 12));
+      if (!cappedAny) {
+        for (const i of active) {
+          shrunk[i] += share;
+        }
+        remaining = 0;
+      }
     }
 
-    card.style.position = "absolute";
-    card.style.left = `${targetLeft - gridRect.left}px`;
-    card.style.top = `${rect.top - gridRect.top}px`;
-    card.style.width = `${targetWidth}px`;
-    card.style.maxWidth = `${targetWidth}px`;
-    card.style.margin = "0";
-    card.style.zIndex = "60";
-    card.classList.add("is-expanded-hover");
+    return { shrunk, remaining };
+  }
+
+  function expandHoverCard(card) {
+    if (!card || !card.isConnected || card.offsetParent === null) return;
+    if (!isCollapsing && activeHoverCard === card) return;
+
+    clearRowImmediate();
+
+    const mode = getDisplayMode();
+    const cardRect = card.getBoundingClientRect();
+    const gridRect = gamesGrid.getBoundingClientRect();
+    if (!cardRect.width || !cardRect.height) return;
+
+    // Récupérer toutes les cartes visibles sur la même ligne horizontale
+    const allCards = Array.from(
+      gamesGrid.querySelectorAll(".game-card:not(.random-game):not(.hidden-spacer)")
+    ).filter((el) => el.offsetParent !== null && !el.classList.contains("is-hidden") && !el.classList.contains("is-hidden-desktop"));
+
+    const row = allCards
+      .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+      .filter((item) => item.rect.width > 0 && item.rect.height > 0 && Math.abs(item.rect.top - cardRect.top) < 8)
+      .sort((a, b) => a.rect.left - b.rect.left);
+
+    const idx = row.findIndex((item) => item.el === card);
+    if (idx === -1) return;
+
+    const colGap = parseFloat(getComputedStyle(gamesGrid).columnGap) || 14;
+
+    // Inclure un éventuel espace vide à droite (ex. dernière ligne incomplète ou .hidden-spacer)
+    const rowLeft = row[0].rect.left;
+    let rowRight = row[row.length - 1].rect.right;
+    if (mode !== "list") {
+      const hiddenSpacers = Array.from(gamesGrid.querySelectorAll(".game-card.hidden-spacer"));
+      hiddenSpacers.forEach((sp) => {
+        const sr = sp.getBoundingClientRect();
+        if (sr.width > 0 && Math.abs(sr.top - cardRect.top) < 8 && sr.right > rowRight) {
+          rowRight = sr.right;
+        }
+      });
+    }
+
+    // Config par mode d'affichage (même hauteur, extension latérale)
+    let desiredW = cardRect.width;
+    let minNeighborW = 190;
+    let tightThreshold = 225;
+    if (mode === "grid") {
+      desiredW = Math.min(Math.max(cardRect.width + 190, 500), 620);
+      minNeighborW = 185;
+      tightThreshold = 245;
+    } else if (mode === "compact") {
+      desiredW = Math.min(Math.max(cardRect.width + 260, 440), 540);
+      minNeighborW = 105;
+      tightThreshold = 155;
+    } else if (mode === "showcase") {
+      desiredW = Math.min(Math.max(cardRect.width + 200, 680), 820);
+      minNeighborW = 240;
+      tightThreshold = 340;
+    }
+
+    const widths = row.map((item) => item.rect.width);
+    const totalRowSpan = rowRight - rowLeft;
+    const totalGap = colGap * Math.max(0, row.length - 1);
+    const origSumW = widths.reduce((sum, w) => sum + w, 0);
+    const extraFreeSpace = Math.max(0, totalRowSpan - totalGap - origSumW);
+
+    if (row.length > 1 && mode !== "list") {
+      let needed = Math.max(0, desiredW - widths[idx]);
+      let absorbed = 0;
+
+      // Utiliser d'abord l'éventuel espace libre sur la ligne (sans rétrécir les voisins)
+      const freeUsed = Math.min(needed, extraFreeSpace);
+      needed -= freeUsed;
+      absorbed += freeUsed;
+
+      // Priorité : rétrécir les cartes à droite ; si on est tout à droite (ou pas assez), rétrécir celles à gauche
+      const rightItems = row.slice(idx + 1);
+      const leftItems = row.slice(0, idx).reverse();
+
+      if (needed > 0.5 && rightItems.length > 0) {
+        const res = distributeShrink(rightItems, needed, minNeighborW);
+        res.shrunk.forEach((amount, k) => {
+          widths[idx + 1 + k] -= amount;
+        });
+        absorbed += needed - res.remaining;
+        needed = res.remaining;
+      }
+
+      if (needed > 0.5 && leftItems.length > 0) {
+        const res = distributeShrink(leftItems, needed, minNeighborW);
+        res.shrunk.forEach((amount, k) => {
+          widths[idx - 1 - k] -= amount;
+        });
+        absorbed += needed - res.remaining;
+        needed = res.remaining;
+      }
+
+      widths[idx] += absorbed;
+    } else if (extraFreeSpace > 0 && mode !== "list") {
+      widths[idx] = Math.min(desiredW, widths[idx] + extraFreeSpace);
+    }
+
+    // Poser des spacers invisibles pour figer la grille (aucun décalage vertical des lignes suivantes)
+    const spacers = row.map((item) => {
+      const spacer = document.createElement("div");
+      spacer.className = "game-card-hover-spacer";
+      spacer.setAttribute("aria-hidden", "true");
+      spacer.style.width = `${item.rect.width}px`;
+      spacer.style.height = `${item.rect.height}px`;
+      spacer.style.maxWidth = "100%";
+      spacer.style.margin = mode === "grid" ? "0 auto" : "0";
+      spacer.style.flexShrink = "0";
+      spacer.style.pointerEvents = "none";
+      spacer.style.visibility = "hidden";
+      item.el.parentNode.insertBefore(spacer, item.el);
+      return spacer;
+    });
+
+    // Position initiale identique (même hauteur, même top) avant transition latérale
+    row.forEach((item) => {
+      const el = item.el;
+      el.style.transition = "none";
+      el.style.position = "absolute";
+      el.style.left = `${item.rect.left - gridRect.left}px`;
+      el.style.top = `${item.rect.top - gridRect.top}px`;
+      el.style.width = `${item.rect.width}px`;
+      el.style.maxWidth = "none";
+      el.style.height = `${item.rect.height}px`;
+      el.style.minHeight = "0";
+      el.style.margin = "0";
+      el.style.zIndex = el === card ? "60" : "55";
+    });
+
+    void gamesGrid.offsetWidth;
+
+    let cursorX = rowLeft;
+    row.forEach((item, i) => {
+      const el = item.el;
+      const targetW = widths[i];
+      el.style.transition = ROW_TRANSITION;
+      el.style.left = `${cursorX - gridRect.left}px`;
+      el.style.width = `${targetW}px`;
+
+      if (el === card) {
+        el.classList.add("is-expanded-hover");
+      } else {
+        el.classList.add("is-row-shrunk");
+        if (targetW < tightThreshold) {
+          el.classList.add("is-row-shrunk-tight");
+        }
+      }
+
+      cursorX += targetW + colGap;
+    });
 
     activeHoverCard = card;
-    activeSpacer = spacer;
+    activeRowItems = row.map((item) => ({
+      el: item.el,
+      left: item.rect.left - gridRect.left,
+      width: item.rect.width,
+    }));
+    activeSpacers = spacers;
   }
 
   function scheduleExpand(card, clientX, clientY) {
-    if (hoverTimer) clearTimeout(hoverTimer);
+    clearPendingHover();
     pendingHoverCard = card;
     anchorX = clientX;
     anchorY = clientY;
@@ -1197,6 +1411,10 @@ function initGameCardExpansion() {
     }, HOVER_DELAY_MS);
   }
 
+  function isInteractiveControl(target) {
+    return !!target.closest(".rating, .heart-btn, .btn-play");
+  }
+
   gamesGrid.addEventListener("pointerover", (e) => {
     if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -1206,7 +1424,12 @@ function initGameCardExpansion() {
 
     const card = e.target.closest(".game-card:not(.random-game):not(.hidden-spacer)");
     if (!card || !gamesGrid.contains(card)) return;
-    if (card === activeHoverCard || card === pendingHoverCard) return;
+    if (card === activeHoverCard) return;
+    if (isInteractiveControl(e.target)) {
+      clearPendingHover();
+      return;
+    }
+    if (card === pendingHoverCard) return;
 
     scheduleExpand(card, e.clientX, e.clientY);
   });
@@ -1221,12 +1444,8 @@ function initGameCardExpansion() {
     if (!card || !gamesGrid.contains(card)) return;
     if (card === activeHoverCard) return;
 
-    if (Date.now() - lastScrollAt < SCROLL_COOLDOWN_MS) {
-      if (hoverTimer) {
-        clearTimeout(hoverTimer);
-        hoverTimer = null;
-      }
-      pendingHoverCard = null;
+    if (Date.now() - lastScrollAt < SCROLL_COOLDOWN_MS || isInteractiveControl(e.target)) {
+      clearPendingHover();
       return;
     }
 
@@ -1247,9 +1466,7 @@ function initGameCardExpansion() {
     if (e.relatedTarget && card.contains(e.relatedTarget)) return;
 
     if (card === pendingHoverCard) {
-      clearTimeout(hoverTimer);
-      hoverTimer = null;
-      pendingHoverCard = null;
+      clearPendingHover();
     }
     if (card === activeHoverCard) {
       collapseHoverCard();
@@ -1258,11 +1475,7 @@ function initGameCardExpansion() {
 
   function handleScrollActivity() {
     lastScrollAt = Date.now();
-    if (hoverTimer) {
-      clearTimeout(hoverTimer);
-      hoverTimer = null;
-    }
-    pendingHoverCard = null;
+    clearPendingHover();
 
     if (activeHoverCard && lastPointerX >= 0 && lastPointerY >= 0) {
       requestAnimationFrame(() => {
@@ -1282,7 +1495,7 @@ function initGameCardExpansion() {
 
   window.addEventListener("scroll", handleScrollActivity, { passive: true, capture: true });
   window.addEventListener("wheel", handleScrollActivity, { passive: true });
-  window.addEventListener("resize", collapseHoverCard);
+  window.addEventListener("resize", clearRowImmediate);
 }
 
 // Lancer un jeu

@@ -459,6 +459,10 @@
             "make-it-tidy": {
                 "name": "Make it Tidy",
                 "description": "Range chaque objet à sa place, remets de l'ordre dans des pièces en désordre et transforme le chaos en espaces parfaitement organisés. À toi de tout ranger !"
+            },
+            "archery": {
+                "name": "Tir à l'arc 3D",
+                "description": "Vise avec précision, maîtrise ton arc et touche la cible dans 10 maps différentes. Affronte l'IA ou d'autres joueurs en multijoueur !"
             }
         },
         "badges": {

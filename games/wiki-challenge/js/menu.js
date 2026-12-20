@@ -165,20 +165,21 @@ async function restoreSavedRoom() {
 // ═══════════════════════════════════════════════════
 // PSEUDO (mêmes clés que Where Am I : jeu + mg_player_name partagé)
 // ═══════════════════════════════════════════════════
-const savedName = localStorage.getItem(NAME_KEY) || localStorage.getItem('mg_player_name') || '';
-if (savedName) playerNameInput.value = savedName;
+// Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours.
+const cutName = v => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+const siteName = () => cutName(localStorage.getItem('mg_player_name'));
+const myName = () => { const n = siteName(); return n && n !== 'Joueur' ? n : cutName(localStorage.getItem(NAME_KEY)) || n; };
+const saveName = n => { localStorage.setItem(NAME_KEY, n); if (n && n !== siteName()) localStorage.setItem('mg_player_name', n); };
+playerNameInput.value = myName();
 playerNameInput.addEventListener('input', () => {
-    const n = playerNameInput.value.trim();
-    localStorage.setItem(NAME_KEY, n);
-    if (n) localStorage.setItem('mg_player_name', n);
+    saveName(cutName(playerNameInput.value));
 });
 
 function getPlayerName() {
-    const n = playerNameInput.value.trim();
+    const n = cutName(playerNameInput.value);
     if (!n) { playerNameInput.focus(); playerNameInput.style.borderColor = 'var(--rose)'; return null; }
     playerNameInput.style.borderColor = '';
-    localStorage.setItem(NAME_KEY, n);
-    localStorage.setItem('mg_player_name', n);
+    saveName(n);
     return n;
 }
 

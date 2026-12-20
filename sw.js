@@ -1,8 +1,9 @@
-const CACHE_NAME = "mini-games-cache-v1.91.2026-12-19.6";
+const CACHE_NAME = "mini-games-cache-v1.91.2026-12-20.4";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
 const FORCE_UPDATE_GAMES = [
+    'skyjo'
 ];
 
 const ASSETS_TO_CACHE = [
@@ -159,6 +160,9 @@ const ASSETS_TO_CACHE = [
     'assets/logos/the-last-refuge.webp',
     'assets/logos/make-it-tidy.webp',
     'assets/logos/archery.webp',
+    'assets/logos/golf.webp',
+    'assets/logos/logic-lab.webp',
+    'assets/logos/pup-n-fly.webp',
 
     // About
     'about/about.html',
@@ -1137,6 +1141,56 @@ const ASSETS_TO_CACHE = [
     'games/archery/js/net.js',
     'games/archery/js/core/render.js',
     'games/archery/js/core/scene.js',
+
+    // Game: Golf 3D
+    'games/golf/index.html',
+    'games/golf/game.html',
+    'games/golf/css/menu.css',
+    'games/golf/css/game.css',
+    'games/golf/js/menu.js',
+    'games/golf/js/game.js',
+    'games/golf/js/net.js',
+    'games/golf/js/core/golf.js',
+    'games/golf/js/core/render.js',
+    'games/golf/js/core/scene.js',
+    'games/golf/js/core/world.js',
+
+    // Game: Logic Lab
+    'games/logic-lab/index.html',
+    'games/logic-lab/game.html',
+    'games/logic-lab/css/menu.css',
+    'games/logic-lab/css/game.css',
+    'games/logic-lab/js/menu.js',
+    'games/logic-lab/js/game.js',
+    'games/logic-lab/js/core/cmos-bench.js',
+    'games/logic-lab/js/core/cmos-camera.js',
+    'games/logic-lab/js/core/cmos-engine.js',
+    'games/logic-lab/js/core/cmos-game.js',
+    'games/logic-lab/js/core/cmos-levels.js',
+    'games/logic-lab/js/core/cmos-renderer.js',
+    'games/logic-lab/js/core/cmos-tutorials.js',
+    'games/logic-lab/js/core/logic-editor.js',
+    'games/logic-lab/js/core/logic-engine.js',
+    'games/logic-lab/js/core/logic-levels.js',
+    'games/logic-lab/js/core/logic-simulation.js',
+    'games/logic-lab/js/core/logic-tutorials.js',
+    'games/logic-lab/js/core/logic-workspace.js',
+    'games/logic-lab/js/core/storage.js',
+    'games/logic-lab/js/core/vhdl-editor.js',
+    'games/logic-lab/js/core/vhdl-engine.js',
+    'games/logic-lab/js/core/vhdl-game.js',
+    'games/logic-lab/js/core/vhdl-levels.js',
+    'games/logic-lab/js/core/vhdl-tutorials.js',
+
+    // Game: Pup'n'Fly
+    'games/pup-n-fly/index.html',
+    'games/pup-n-fly/css/game.css',
+    'games/pup-n-fly/js/game.js',
+    'games/pup-n-fly/js/core/art.js',
+    'games/pup-n-fly/js/core/audio.js',
+    'games/pup-n-fly/js/core/quests.js',
+    'games/pup-n-fly/js/core/shop.js',
+    'games/pup-n-fly/js/core/world.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

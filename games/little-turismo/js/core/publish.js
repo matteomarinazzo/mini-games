@@ -12,7 +12,7 @@ const cacheWrite = (k, v) => { try { localStorage.setItem(ck(k), JSON.stringify(
 async function ensure() { if (!await Net.publicationReady()) throw Error('Connexion Firebase requise'); const u = authUid(); if (!u || Net.N.uid !== u) throw Error('Session Firebase incohérente : reconnectez-vous'); return u }
 const read = Net.publicationRead;
 const digest = async s => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).slice(0, 10).map(x => x.toString(16).padStart(2, '0')).join('') };
-const getDisplayName = () => { try { return localStorage.getItem('mg_display_name') || localStorage.getItem('mg_player_name') || ''; } catch { return ''; } };
+const getDisplayName = () => { try { const n = (localStorage.getItem('mg_player_name') || '').trim(); return n && n !== 'Joueur' ? n : localStorage.getItem('mg_display_name') || n; } catch { return ''; } };
 
 export async function publishItem(kind, d, enabled = true) {
   if (!d?.id) throw Error('Création locale invalide');

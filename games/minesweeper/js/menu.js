@@ -132,14 +132,19 @@ customToggle.addEventListener('click', () => {
 roomCodeInput.addEventListener('input', () => { roomCodeInput.value = roomCodeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
 
 // ── PSEUDO ──
-const savedName = localStorage.getItem(NAME_KEY) || localStorage.getItem('mg_player_name') || '';
-if (savedName) nameInput.value = savedName;
+// Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours.
+const cutName = v => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+const siteName = () => cutName(localStorage.getItem('mg_player_name'));
+const myName = () => { const n = siteName(); return n && n !== 'Joueur' ? n : cutName(localStorage.getItem(NAME_KEY)) || n; };
+const saveName = n => { localStorage.setItem(NAME_KEY, n); if (n && n !== siteName()) localStorage.setItem('mg_player_name', n); };
+nameInput.value = myName();
+nameInput.addEventListener('input', () => { const n = cutName(nameInput.value); if (n) saveName(n); });
 function getPlayerName() {
-    const n = nameInput.value.trim();
+    const n = cutName(nameInput.value);
     if (!n) { nameInput.focus(); nameInput.style.borderColor = 'var(--danger)'; setStatus(createStatus, t('minesweeper.menu.error_name', 'Entrez un nom de soldat avant de continuer.')); return null; }
     nameInput.style.borderColor = '';
     setStatus(createStatus, '');
-    localStorage.setItem(NAME_KEY, n); localStorage.setItem('mg_player_name', n);
+    saveName(n);
     return n;
 }
 
@@ -177,8 +182,8 @@ async function restoreSavedRoom() {
 // ── SOLO ──
 function startSolo() {
     const cfg = getConfig();
-    const name = nameInput.value.trim() || 'Soldat';
-    localStorage.setItem(NAME_KEY, name);
+    const typed = cutName(nameInput.value), name = typed || 'Soldat';
+    if (typed) saveName(typed);
     window.location.href = `game.html?${new URLSearchParams({ mode: 'solo', w: cfg.w, h: cfg.h, mines: cfg.mines, name })}`;
 }
 

@@ -14,7 +14,8 @@
   const ON = SS.mode === 'multi';
   let run = !ON && DB.run && typeof DB.run === 'object' && DB.run.v === 1 ? DB.run : null;
   const IA = ON || (run ? run.ia === true : SS.mode === 'ia'), NAI = clamp(Math.round(run ? run.n - 1 : +SS.ai) || 1, 1, 3);
-  const players = [{ name: DB.name || 'Toi', ai: false }].concat(IA ? Array.from({ length: NAI }, (x, i) => ({ name: 'IA ' + (i + 1), ai: true })) : []);
+  const myName = M.name.get();
+  const players = [{ name: myName && myName !== 'Joueur' ? myName : 'Toi', ai: false }].concat(IA ? Array.from({ length: NAI }, (x, i) => ({ name: 'IA ' + (i + 1), ai: true })) : []);
   const DYE = [[.95, .78, .3], [.82, .22, .16], [.2, .46, .85], [.22, .66, .3], [.95, .5, .12], [.56, .34, .85], [.92, .4, .6], [.2, .72, .76]], PC = ['#f0cd62', '#d9533f', '#5b93dd', '#56b867', '#f09440', '#a77be0', '#ee86ab', '#4dc4cf'];
   let cfg = ON ? N.read() : null; if (ON && !(cfg && N.validCode(cfg.roomCode)) && N.validCode(DB.room)) cfg = { roomCode: DB.room };
   if (ON && !(cfg && N.validCode(cfg.roomCode))) { location.replace('index.html'); return; }

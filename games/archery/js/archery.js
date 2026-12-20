@@ -15,6 +15,13 @@
     try { localStorage.setItem(KEY, JSON.stringify(s.d)); return true; } catch (e) { return false; }
   }
   M.store = { read: () => read().d, patch };
+  /** Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours. */
+  const NAME = 'mg_player_name', cut = (v) => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+  const site = () => { try { return cut(localStorage.getItem(NAME)); } catch (e) { return ''; } };
+  M.name = {
+    get: () => { const n = site(); return n && n !== 'Joueur' ? n : cut(read().d.name) || n; },
+    set: (v) => { v = cut(v); if (!v) return; patch({ name: v }); if (v !== site()) try { localStorage.setItem(NAME, v); } catch (e) { /* stockage indisponible */ } },
+  };
 
   // ── Maps : toujours une seule cible. base = centre de la face, x/y/z = [amplitude, période, phase], pend = [longueur, amplitude, période], rock = [angle, période] ──
   // discs = boucliers mobiles devant la cible : { p: position, r: rayon, x/y: oscillation, top: hauteur où la chaîne est accrochée }

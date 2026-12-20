@@ -73,16 +73,12 @@
   $('#jcode').oninput = (e) => { e.target.value = N.code(e.target.value); };
   const stx = (m) => { $('#st').textContent = m || ''; };
   const newPlayer = (nm) => ({ name: nm, score: 0, uid: N.F.uid, joined: N.ts(), lastSeen: N.ts(), away: false });
-  (() => {
-    const d = N.readStore(); let v = d && typeof d.name === 'string' ? d.name : '';
-    if (!v) { try { v = localStorage.getItem(N.NAME_KEY) || ''; } catch (e) { } if (v) N.patchStore('name', v); }
-    $('#name').value = v;
-  })();
-  $('#name').oninput = () => N.patchStore('name', $('#name').value.trim());
+  $('#name').value = N.name.get();
+  $('#name').oninput = (e) => N.name.set(e.target.value);
   function pseudo() {
     const v = $('#name').value.trim();
     if (!v) { $('#name').focus(); stx(tx.pseudo); return null; }
-    N.patchStore('name', v);
+    N.name.set(v);
     return v;
   }
   async function startPublicWatch() {

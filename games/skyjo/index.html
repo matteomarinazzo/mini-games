@@ -3,10 +3,10 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Skyjo – Le moins de points gagne | Replay Games</title>
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#04122a">
 
     <meta name="description"
         content="Skyjo en solo contre 1 à 7 adversaires IA ou en ligne jusqu'à 8 joueurs : mode Classique ou Crazy. Retournez et échangez vos cartes pour finir avec le moins de points !">
@@ -68,7 +68,7 @@
     </script>
 </head>
 
-<body class="sm">
+<body class="studio-body menu-body">
     <a href="../../index.html" class="home-button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -76,70 +76,137 @@
         </svg>
         <span>Accueil</span>
     </a>
-    <main class="box">
-        <div class="title-wrap">
-            <h1>Skyjo</h1>
-        </div>
-        <p class="sub">Le moins de points gagne.</p>
+    <div class="bg-animation">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
 
-        <input class="fld" id="name" maxlength="15" placeholder="Votre pseudo" autocomplete="nickname"
-            aria-label="Pseudo" style="margin-bottom:16px;">
-
-        <div class="tabs">
-            <button class="on" id="tSolo" type="button">Solo</button>
-            <button id="tMulti" type="button">Multijoueur</button>
-        </div>
-
-        <!-- Section Solo -->
-        <section id="solo">
-            <div class="mode-toggle">
-                <span class="mode-label">Mode de jeu</span>
-                <div class="mode-sw" role="radiogroup" aria-label="Mode de jeu solo">
-                    <button class="mode-btn on" id="sClassic" type="button" role="radio"
-                        aria-checked="true">Classique</button>
-                    <button class="mode-btn" id="sCrazy" type="button" role="radio" aria-checked="false">Crazy</button>
-                </div>
+    <div class="container main-menu gs-menu" id="mainMenu">
+        <header class="header animate-up">
+            <div class="logo">
+                <span class="logo-icon">🃏</span>
+                <h1>Skyjo</h1>
             </div>
+            <p class="subtitle">Le moins de points gagne.</p>
+        </header>
 
-            <h2 id="lbl">Nombre de joueurs</h2>
-            <div class="nums" id="nums" role="radiogroup" aria-labelledby="lbl"></div>
-            <button class="play" id="playBtn" type="button">Jouer</button>
+        <section class="gs-tabs animate-up">
+            <button class="gs-tab active" id="tabSolo" data-tab="solo"><span>👤</span> <span>Jouer en
+                    local</span></button>
+            <button class="gs-tab" id="tabMulti" data-tab="multi"><span>👥</span> <span>Jouer en multijoueur</span>
+                <span class="pub-badge" id="multiPubBadge" hidden>0</span></button>
         </section>
 
-        <!-- Section Multijoueur -->
-        <section id="multi" hidden>
-            <div class="mode-toggle">
-                <span class="mode-label">Mode pour les nouvelles rooms</span>
-                <div class="mode-sw" role="radiogroup" aria-label="Mode de jeu multijoueur">
-                    <button class="mode-btn on" id="mClassic" type="button" role="radio"
-                        aria-checked="true">Classique</button>
-                    <button class="mode-btn" id="mCrazy" type="button" role="radio" aria-checked="false">Crazy</button>
+        <section class="gs-options animate-up-2" id="soloOptions">
+            <div class="wc-rules">
+                <h3>Comment jouer ?</h3>
+                <ol>
+                    <li>12 cartes cachées chacun, <strong>2 révélées</strong> au départ.</li>
+                    <li>À ton tour : <strong>pioche</strong> ou prends la <strong>défausse</strong>, puis échange avec une
+                        de tes cartes.</li>
+                    <li>Carte piochée inutile ? Défausse-la et <strong>retourne</strong> une carte cachée.</li>
+                    <li><strong>3 cartes identiques</strong> dans une colonne : elle disparaît.</li>
+                    <li>À 100 points, la partie s’arrête : le total le plus bas gagne.</li>
+                </ol>
+            </div>
+            <div class="gs-name-row">
+                <div class="gq-option-label">Mode</div>
+                <div class="gs-subtabs" id="soloMode">
+                    <button type="button" class="gs-subtab active" data-v="classic">Classique</button>
+                    <button type="button" class="gs-subtab" data-v="crazy">Crazy</button>
                 </div>
             </div>
-
-            <button class="play" id="createBtn" type="button">Créer une room</button>
-            <p class="or">ou</p>
-            <div class="jr">
-                <input class="fld" id="code" maxlength="6" placeholder="CODE" autocomplete="off"
-                    autocapitalize="characters" aria-label="Code de la room">
-                <button class="play" id="joinBtn" type="button">Rejoindre</button>
+            <div class="gs-name-row">
+                <div class="gq-option-label">Joueurs</div>
+                <div class="sk-nums" id="cntRow">
+                    <button type="button" class="gs-subtab active" data-v="2">2</button>
+                    <button type="button" class="gs-subtab" data-v="3">3</button>
+                    <button type="button" class="gs-subtab" data-v="4">4</button>
+                    <button type="button" class="gs-subtab" data-v="5">5</button>
+                    <button type="button" class="gs-subtab" data-v="6">6</button>
+                    <button type="button" class="gs-subtab" data-v="7">7</button>
+                    <button type="button" class="gs-subtab" data-v="8">8</button>
+                </div>
             </div>
-            <button class="play sec" id="resumeBtn" type="button" hidden>Reprendre la partie en cours</button>
-            <p class="st" id="st" aria-live="polite"></p>
+            <button class="btn btn-primary gs-start-btn" id="soloStartBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>Jouer en Solo</span>
+            </button>
         </section>
-    </main>
 
-    <!-- Modal Salle d'attente Multi -->
-    <div class="ov" id="wait" hidden>
-        <div class="box">
+        <section class="gs-options animate-up-2" id="multiOptions" style="display:none">
+            <div class="gs-name-row">
+                <label class="gq-option-label" for="playerNameInput">Votre pseudo</label>
+                <input type="text" id="playerNameInput" placeholder="Entrez votre pseudo..." maxlength="15"
+                    class="gs-name-input" autocomplete="nickname" />
+            </div>
+
+            <button class="btn btn-secondary sk-resume" id="resumeBtn" hidden>Reprendre la partie en cours</button>
+
+            <div class="gs-subtabs" id="multiSubTabs">
+                <button type="button" class="gs-subtab active" id="subCreate">🏠 Créer</button>
+                <button type="button" class="gs-subtab" id="subJoin">🚪 Rejoindre <span class="pub-badge" id="pubBadge"
+                        hidden>0</span></button>
+            </div>
+
+            <div class="gs-multi-card" id="createSection">
+                <div class="gs-multi-icon">🏠</div>
+                <h3>Créer une partie</h3>
+                <p>Tu obtiens un code à partager (2 à 8 joueurs).</p>
+                <button class="btn btn-primary" id="createRoomBtn">Créer la salle</button>
+                <p class="gs-status" id="createStatus"></p>
+            </div>
+
+            <div class="gs-multi-card" id="joinSection" style="display:none">
+                <div class="pub-section">
+                    <div class="pub-header"><span class="pub-label">Rooms publiques</span><span class="pub-count"
+                            id="pubCount">0 en ligne</span></div>
+                    <div class="pub-box">
+                        <div class="pub-list" id="pubList"></div>
+                    </div>
+                    <div class="pub-nav">
+                        <button type="button" class="pub-nav-btn" id="pubPrev" disabled>‹ Précédent</button>
+                        <span class="pub-page" id="pubPage">Page 1 / 1</span>
+                        <button type="button" class="pub-nav-btn" id="pubNext" disabled>Suivant ›</button>
+                    </div>
+                    <p class="gs-status" id="pubStatus"></p>
+                </div>
+
+                <div class="pub-divider"><span>ou avec un code</span></div>
+
+                <h3>Rejoindre avec un code</h3>
+                <div class="gs-join-row">
+                    <input type="text" id="roomCodeInput" placeholder="Code" maxlength="4" class="gs-room-input"
+                        autocomplete="off" autocapitalize="characters" />
+                    <button class="btn btn-secondary" id="joinRoomBtn">Rejoindre</button>
+                </div>
+                <p class="gs-status" id="joinStatus"></p>
+            </div>
+        </section>
+    </div>
+
+    <div class="overlay" id="waitingOverlay" style="display:none">
+        <div class="popup gs-waiting-popup">
             <h2>Salle d'attente</h2>
-            <div class="room-mode-tag" id="wmode">Mode Classique</div>
-            <div class="code" id="wcode">—</div>
-            <button class="play sec" id="copyBtn" type="button" style="margin:0 0 14px">Copier le code</button>
-            <div class="chips" id="chips"></div>
-            <p class="hint" id="whint"></p>
-            <button class="play" id="startBtn" type="button" hidden>Lancer la partie</button>
-            <button class="play sec" id="leaveBtn" type="button">Quitter la room</button>
+            <div class="gs-room-code-display">
+                <span class="gs-room-label">Code de la salle</span>
+                <div class="gs-room-code" id="displayRoomCode">—</div>
+                <button class="btn btn-outline gs-copy-btn" id="copyCodeBtn">📋 Copier</button>
+            </div>
+            <label class="pub-check" id="waitPublicWrap" hidden><input type="checkbox" id="waitPublic"> Room publique
+                (visible par tous)</label>
+            <div class="ct-mode" id="modeRow">
+                <button type="button" class="gs-subtab active" data-m="classic">Classique</button>
+                <button type="button" class="gs-subtab" data-m="crazy">Crazy</button>
+            </div>
+            <div class="gs-waiting-players" id="waitingPlayers"></div>
+            <p class="gs-waiting-hint" id="waitingHint">2 à 8 joueurs.</p>
+            <p class="gs-status" id="waitingStatus"></p>
+            <button class="btn btn-primary" id="startBtn" hidden>Lancer la partie</button>
+            <button class="btn btn-outline gs-leave-btn" id="leaveRoomBtn">Quitter la salle</button>
         </div>
     </div>
 

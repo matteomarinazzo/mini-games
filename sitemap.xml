@@ -752,4 +752,28 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- Golf 3D -->
+  <url>
+    <loc>https://mini-games.ch/games/golf/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Pup'n'Fly -->
+  <url>
+    <loc>https://mini-games.ch/games/pup-n-fly/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Logic Lab -->
+  <url>
+    <loc>https://mini-games.ch/games/logic-lab/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

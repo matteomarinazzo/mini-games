@@ -11,7 +11,7 @@
     maxPlayers: Math.max(2, Math.min(8, parseInt(o.maxPlayers, 10) || 8)), fillWithAI: o.fillWithAI === true, resume: o.resume === true,
   });
 
-  const PREFIX = 'penalty_', SAVED = 'penalty_room', NAME_KEY = 'penalty_player_name', HB = 10000, OFF = 35000, DEAD = 5 * 60 * 1000;
+  const PREFIX = 'penalty_', SAVED = 'penalty_room', NAME_KEY = 'mg_player_name', HB = 10000, OFF = 35000, DEAD = 5 * 60 * 1000;
   const F = { fb: null, cfg: null, net: null, uid: null, offset: 0 };
   const gameIdOf = (c) => PREFIX + c, serverNow = () => Date.now() + F.offset;
   const ts = () => { const f = F.cfg.getServerTimestamp(); return f ? f() : Date.now(); };
@@ -27,6 +27,13 @@
   };
   const readStore = () => { try { const raw = localStorage.getItem('penalty'); if (raw === null) return {}; const d = JSON.parse(raw); return d && typeof d === 'object' && !Array.isArray(d) ? d : null; } catch (e) { return null; } };
   const patchStore = (k, v) => { const d = readStore(); if (!d) return; d[k] = v; try { localStorage.setItem('penalty', JSON.stringify(d)); } catch (e) { /* ignore */ } };
+  /** Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours. */
+  const cut = (v) => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+  const stored = (k) => { try { return cut(localStorage.getItem(k)); } catch (e) { return ''; } };
+  const name = {
+    get: () => { const n = stored(NAME_KEY); return n && n !== 'Joueur' ? n : cut((readStore() || {}).name) || stored('penalty_player_name') || n; },
+    set: (v) => { v = cut(v); if (!v) return; patchStore('name', v); try { if (v !== stored(NAME_KEY)) localStorage.setItem(NAME_KEY, v); } catch (e) { /* stockage indisponible */ } },
+  };
   const readSavedRoom = () => { const d = readStore(); if (d && typeof d.room === 'string') return d.room || null; try { return localStorage.getItem(SAVED) || null; } catch (e) { return null; } };
   const saveRoom = (c) => patchStore('room', c);
   const clearSavedRoom = () => patchStore('room', '');
@@ -102,7 +109,7 @@
   }
 
   M.net = {
-    key: K, defaults: D, code, F, NAME_KEY, HB,
+    key: K, defaults: D, code, F, name, HB,
     read() { try { const v = JSON.parse(sessionStorage.getItem(K)); return v && typeof v === 'object' ? norm(v) : null; } catch (e) { return null; } },
     write(p) { const c = norm({ ...D, ...(this.read() || {}), ...p }); try { sessionStorage.setItem(K, JSON.stringify(c)); } catch (e) { /* stockage indisponible */ } return c; },
     genCode() { let s = ''; for (let i = 0; i < 6; i++) s += AL[Math.floor(Math.random() * AL.length)]; return s; },

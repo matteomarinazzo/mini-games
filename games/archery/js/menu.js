@@ -49,11 +49,12 @@
 
   const st = (m) => { $('#st').textContent = m || ''; };
   const newPlayer = (nm) => ({ name: nm, score: 0, uid: N.F.uid, joined: N.ts(), lastSeen: N.ts(), away: false });
-  $('#name').value = typeof D0.name === 'string' ? D0.name : '';
+  $('#name').value = K.name.get();
+  $('#name').oninput = (e) => K.name.set(e.target.value);
   function pseudo() {
     const v = $('#name').value.trim();
     if (!v) { $('#name').focus(); st('Entre un pseudo.'); return null; }
-    ST.patch({ name: v });
+    K.name.set(v);
     return v;
   }
 

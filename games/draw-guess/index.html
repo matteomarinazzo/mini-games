@@ -115,18 +115,22 @@
         const modeChain = document.getElementById('modeChain');
         const nameInput = document.getElementById('playerNameInput');
 
-        const savedName = localStorage.getItem('drawguess_name') || localStorage.getItem('mg_player_name') || localStorage.getItem('battleship_playerName') || "";
-        if (savedName) nameInput.value = savedName;
+        // Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours.
+        const cutName = v => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+        const siteName = () => cutName(localStorage.getItem('mg_player_name'));
+        const myName = () => { const n = siteName(); return n && n !== 'Joueur' ? n : cutName(localStorage.getItem('drawguess_name')) || n || cutName(localStorage.getItem('battleship_playerName')); };
+        const saveName = n => { localStorage.setItem('drawguess_name', n); if (n && n !== siteName()) localStorage.setItem('mg_player_name', n); };
+        nameInput.value = myName();
+        nameInput.addEventListener('input', () => { const n = cutName(nameInput.value); if (n) saveName(n); });
 
         function checkName() {
-            const name = nameInput.value.trim();
+            const name = cutName(nameInput.value);
             if (!name) {
                 alert("Veuillez entrer un prénom !");
                 nameInput.focus();
                 return null;
             }
-            localStorage.setItem('drawguess_name', name);
-            localStorage.setItem('mg_player_name', name);
+            saveName(name);
             return name;
         }
 

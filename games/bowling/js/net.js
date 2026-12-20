@@ -8,13 +8,20 @@
     maxPlayers: Math.max(2, Math.min(8, parseInt(o.maxPlayers, 10) || 8)), fillWithAI: o.fillWithAI === true, resume: o.resume === true,
   });
 
-  const PREFIX = 'bowling_', SAVED = 'bowling_room', NAME_KEY = 'bowling_player_name', HB = 10000, OFF = 35000, DEAD = 5 * 60 * 1000, PUB_PATH = 'rooms/bowling_public';
+  const PREFIX = 'bowling_', SAVED = 'bowling_room', NAME_KEY = 'mg_player_name', HB = 10000, OFF = 35000, DEAD = 5 * 60 * 1000, PUB_PATH = 'rooms/bowling_public';
   const F = { fb: null, cfg: null, net: null, uid: null, offset: 0 };
   const gameIdOf = (c) => PREFIX + c, serverNow = () => Date.now() + F.offset;
   const ts = () => { const f = F.cfg.getServerTimestamp(); return f ? f() : Date.now(); };
   const isOffline = (p) => !!p && typeof p.lastSeen === 'number' && serverNow() - p.lastSeen > OFF;
   const isPresent = (p) => !!p && !p.away && !isOffline(p);
   const isDead = (d) => { const ps = Object.values(d.players || {}); return !ps.length || ps.every((p) => typeof p.lastSeen === 'number' && serverNow() - p.lastSeen > DEAD); };
+  /** Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours. */
+  const cut = (v) => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+  const stored = (k) => { try { return cut(localStorage.getItem(k)); } catch (e) { return ''; } };
+  const name = {
+    get: () => { const n = stored(NAME_KEY); return n && n !== 'Joueur' ? n : stored('bowling_player_name') || n; },
+    set: (v) => { v = cut(v); if (!v) return; try { localStorage.setItem('bowling_player_name', v); if (v !== stored(NAME_KEY)) localStorage.setItem(NAME_KEY, v); } catch (e) { /* stockage indisponible */ } },
+  };
   const order = (d) => Object.entries(d.players || {}).sort((a, b) => (a[1].joined || 0) - (b[1].joined || 0));
   const hostOf = (d) => {
     const l = (d.players || {})[d.leaderId];
@@ -82,7 +89,7 @@
   }
 
   B.net = {
-    key: K, defaults: D, code, F, NAME_KEY, HB,
+    key: K, defaults: D, code, F, name, HB,
     read() { try { const v = JSON.parse(sessionStorage.getItem(K)); return v && typeof v === 'object' ? norm(Object.assign({}, D, v)) : null; } catch (e) { return null; } },
     write(p) { const c = norm(Object.assign({}, D, this.read(), p)); try { sessionStorage.setItem(K, JSON.stringify(c)); } catch (e) { return c; } return c; },
     clock() { return (F.uid ? serverNow() : Date.now()) / 1000; },

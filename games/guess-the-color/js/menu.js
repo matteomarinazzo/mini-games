@@ -29,16 +29,20 @@ function switchSub(s) {
 for (const k in tabs) tabs[k][0].onclick = () => switchTab(k);
 for (const k in subs) subs[k][0].onclick = () => switchSub(k);
 
-try { nameIn.value = cache.name || localStorage.getItem(NAME_KEY) || ''; } catch {}
+// Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours.
+const cut = v => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+const siteName = () => { try { return cut(localStorage.getItem(NAME_KEY)); } catch { return ''; } };
+const myName = () => { const n = siteName(); return n && n !== 'Joueur' ? n : cut(cache.name) || n; };
+const saveName = n => { save({ name: n }); if (n !== siteName()) try { localStorage.setItem(NAME_KEY, n); } catch {} };
+nameIn.value = myName();
 nameIn.oninput = () => {
-  const n = nameIn.value.trim();
-  if (n) { nameIn.style.borderColor = ''; save({ name: n }); try { localStorage.setItem(NAME_KEY, n); } catch {} }
+  const n = cut(nameIn.value);
+  if (n) { nameIn.style.borderColor = ''; saveName(n); }
 };
 function getName() {
-  const n = nameIn.value.trim();
+  const n = cut(nameIn.value);
   if (!n) { switchTab('multi'); nameIn.focus(); nameIn.style.borderColor = 'var(--rose)'; return null; }
-  save({ name: n });
-  try { localStorage.setItem(NAME_KEY, n); } catch {}
+  saveName(n);
   return n;
 }
 $('roomCodeInput').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 6); };

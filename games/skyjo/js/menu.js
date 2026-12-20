@@ -1,224 +1,208 @@
-/** Menu Skyjo V3 : solo + multijoueur (sélection de mode Classique / Crazy). */
 import * as NT from './net.js';
-const $ = id => document.getElementById(id);
 
-// ── Solo ──
-const KEY = 'skyjo', NKEY = 'skyjo_n', MKEY = 'skyjo_mode';
-let n = 2;
-try { n = Math.min(8, Math.max(2, parseInt(localStorage.getItem(NKEY)) || 2)); } catch { /* ignore */ }
+const $ = id => document.getElementById(id), PAGE = 8, N = NT.N;
+const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } } };
+const opt = { m: ls.get('skyjo_mode') === 'crazy' ? 'crazy' : 'classic', n: Math.min(8, Math.max(2, parseInt(ls.get('skyjo_n')) || 2)) };
+const tabs = { solo: [$('tabSolo'), $('soloOptions')], multi: [$('tabMulti'), $('multiOptions')] };
+const subs = { create: [$('subCreate'), $('createSection')], join: [$('subJoin'), $('joinSection')] };
+const nameIn = $('playerNameInput'), overlay = $('waitingOverlay');
+let tab = 'solo', cur = null, room = null, unsub = null, hb = null, stopPub = null, busy = false, going = false;
+let pubs = [], page = 0, lastPub = '';
 
-let soloMode = 'classic';
-try { soloMode = localStorage.getItem(MKEY) === 'crazy' ? 'crazy' : 'classic'; } catch { /* ignore */ }
-
-function updateSoloModeUI() {
-    const isCrazy = soloMode === 'crazy';
-    $('sClassic').classList.toggle('on', !isCrazy);
-    $('sClassic').setAttribute('aria-checked', !isCrazy);
-    $('sCrazy').classList.toggle('on', isCrazy);
-    $('sCrazy').classList.toggle('crazy-on', isCrazy);
-    $('sCrazy').setAttribute('aria-checked', isCrazy);
+function pick(set, k) {
+    for (const x in set) { set[x][0].classList.toggle('active', x === k); set[x][1].style.display = x === k ? 'flex' : 'none'; }
 }
-$('sClassic').addEventListener('click', () => { soloMode = 'classic'; try { localStorage.setItem(MKEY, soloMode); } catch { } updateSoloModeUI(); });
-$('sCrazy').addEventListener('click', () => { soloMode = 'crazy'; try { localStorage.setItem(MKEY, soloMode); } catch { } updateSoloModeUI(); });
-updateSoloModeUI();
+function switchTab(t) { tab = t; pick(tabs, t); if (t === 'multi') watchPub(); }
+for (const k in tabs) tabs[k][0].onclick = () => switchTab(k);
+for (const k in subs) subs[k][0].onclick = () => pick(subs, k);
 
-const box = $('nums');
-function paint() {
-    box.querySelectorAll('button').forEach(b => {
-        const on = Number(b.dataset.n) === n;
-        b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
-    });
+/* Solo */
+function seg(id, key) {
+    const row = $(id), paint = () => { for (const b of row.children) { b.classList.toggle('active', b.dataset.v === String(opt[key])); b.setAttribute('aria-pressed', b.dataset.v === String(opt[key])); } };
+    row.onclick = e => { const b = e.target.closest('[data-v]'); if (b) { opt[key] = key === 'n' ? +b.dataset.v : b.dataset.v; paint(); } };
+    paint();
 }
-for (let i = 2; i <= 8; i++) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.n = i; b.textContent = i; b.setAttribute('role', 'radio');
-    b.addEventListener('click', () => { n = i; paint(); });
-    box.appendChild(b);
-}
-paint();
-
-$('playBtn').addEventListener('click', () => {
-    const v = $('name').value.trim();
-    if (v && v.toLowerCase() !== 'vous') {
-        try { localStorage.setItem(NT.NAME_KEY, v); } catch { /* ignore */ }
-    }
-    try { localStorage.setItem(NKEY, n); localStorage.removeItem(KEY); } catch { /* ignore */ }
+seg('soloMode', 'm'); seg('cntRow', 'n');
+$('soloStartBtn').onclick = () => {
+    ls.set('skyjo_n', opt.n); ls.set('skyjo_mode', opt.m);
+    try { localStorage.removeItem('skyjo'); } catch { /* ignore */ }
     const seed = new URLSearchParams(location.search).get('seed');
-    location.href = `game.html?players=${n}&mode=${soloMode}` + (seed ? `&seed=${encodeURIComponent(seed)}` : '');
-});
-
-// ── Onglets Solo / Multi ──
-function tab(m) {
-    $('tSolo').classList.toggle('on', !m); $('tMulti').classList.toggle('on', m);
-    $('solo').hidden = m; $('multi').hidden = !m;
-}
-$('tSolo').addEventListener('click', () => tab(false));
-$('tMulti').addEventListener('click', () => tab(true));
-
-// ── Multi Mode (création) ──
-let multiMode = 'classic';
-function updateMultiModeUI() {
-    const isCrazy = multiMode === 'crazy';
-    $('mClassic').classList.toggle('on', !isCrazy);
-    $('mClassic').setAttribute('aria-checked', !isCrazy);
-    $('mCrazy').classList.toggle('on', isCrazy);
-    $('mCrazy').classList.toggle('crazy-on', isCrazy);
-    $('mCrazy').setAttribute('aria-checked', isCrazy);
-}
-$('mClassic').addEventListener('click', () => { multiMode = 'classic'; updateMultiModeUI(); });
-$('mCrazy').addEventListener('click', () => { multiMode = 'crazy'; updateMultiModeUI(); });
-updateMultiModeUI();
-
-// ── Multi ──
-let cur = null, unsub = null, hb = null, redirecting = false, busy = false, roomData = null;
-const st = m => { $('st').textContent = m || ''; };
-const gen = () => { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from({ length: 6 }, () => c[Math.floor(Math.random() * c.length)]).join(''); };
-const newPlayer = nm => ({ name: nm, score: 0, uid: NT.N.uid, joined: NT.ts(), lastSeen: NT.ts(), away: false });
-const order = d => Object.entries(d.players || {}).sort((a, b) => (a[1].joined || 0) - (b[1].joined || 0));
-const hostOf = d => {
-    const l = d.players[d.leaderId];
-    if (l && (d.leaderId === NT.N.uid || NT.isPresent(l))) return d.leaderId;
-    const f = order(d).find(([u, p]) => u === NT.N.uid || NT.isPresent(p));
-    return f ? f[0] : null;
+    location.href = `game.html?players=${opt.n}&mode=${opt.m}` + (seed ? `&seed=${encodeURIComponent(seed)}` : '');
 };
-$('name').value = (() => { try { return localStorage.getItem(NT.NAME_KEY) || ''; } catch { return ''; } })();
-function pseudo() {
-    const v = $('name').value.trim();
-    if (!v) { $('name').focus(); st('Entrez un pseudo.'); return null; }
-    try { localStorage.setItem(NT.NAME_KEY, v); } catch { /* ignore */ }
-    return v;
+
+/* Pseudo */
+nameIn.value = ls.get(NT.NAME_KEY) || '';
+nameIn.oninput = () => { const n = nameIn.value.trim(); if (n) { nameIn.style.borderColor = ''; ls.set(NT.NAME_KEY, n); } };
+function getName() {
+    const n = nameIn.value.trim();
+    if (!n) { switchTab('multi'); nameIn.focus(); nameIn.style.borderColor = 'var(--rose)'; return null; }
+    ls.set(NT.NAME_KEY, n);
+    return n;
+}
+$('roomCodeInput').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); };
+
+/* Rooms publiques */
+async function watchPub() {
+    if (stopPub) return;
+    stopPub = 1;
+    stopPub = (await NT.initFb()) ? NT.watchPublic(l => { pubs = l; renderPub(); }) : null;
+}
+setInterval(() => { if (!stopPub && tab === 'multi') watchPub(); }, 4000);
+function renderPub() {
+    const total = pubs.length, pages = Math.max(1, Math.ceil(total / PAGE)), el = $('pubList');
+    page = Math.max(0, Math.min(page, pages - 1));
+    for (const b of [$('pubBadge'), $('multiPubBadge')]) { b.textContent = total; b.hidden = !total; }
+    $('pubCount').textContent = `${total} en ligne`;
+    $('pubPrev').disabled = page === 0; $('pubNext').disabled = page >= pages - 1;
+    $('pubPage').textContent = `Page ${page + 1} / ${pages}`;
+    if (!total) {
+        el.innerHTML = '<div class="pub-empty"><i>🃏</i><p>Aucune room publique.</p><small>Crée une room publique pour être rejoint.</small></div>';
+        return;
+    }
+    el.replaceChildren(...pubs.slice(page * PAGE, page * PAGE + PAGE).map(r => {
+        const c = document.createElement('button');
+        c.type = 'button'; c.className = 'pub-card';
+        c.innerHTML = '<div class="pub-card-left"><span class="pub-host-name"></span><div class="pub-card-meta"><span class="pub-code"></span><span class="pub-players"></span><span class="pub-mode"></span></div></div><span class="pub-card-join">Rejoindre ›</span>';
+        c.querySelector('.pub-host-name').textContent = r.host || 'Joueur';
+        c.querySelector('.pub-code').textContent = r.code;
+        c.querySelector('.pub-players').textContent = `👥 ${r.n}/${NT.MAX}`;
+        c.querySelector('.pub-mode').textContent = r.mode === 'crazy' ? 'Crazy' : 'Classique';
+        c.onclick = () => join(r.code, $('pubStatus'));
+        return c;
+    }));
+}
+renderPub();
+$('pubPrev').onclick = () => { page--; renderPub(); };
+$('pubNext').onclick = () => { page++; renderPub(); };
+
+const isHost = () => !!room && NT.hostOf(room) === N.uid;
+function pushPub(force) {
+    if (!cur || !room || room.state !== 'waiting' || !isHost()) return;
+    const n = NT.here(room).length, on = !!room.public && n < NT.MAX, key = `${on}|${n}|${NT.modeOf(room)}`;
+    if (key === lastPub && !(force && on)) return;
+    if (!on && !lastPub) { lastPub = key; return; }
+    lastPub = key;
+    NT.setPublic(cur, on ? { host: room.players[N.uid].name || 'Joueur', n, mode: NT.modeOf(room) } : null);
 }
 
-$('createBtn').addEventListener('click', async () => {
-    if (busy) return; const nm = pseudo(); if (!nm) return;
-    busy = true; st('Connexion…');
-    try {
-        if (!(await NT.initFb())) { st('Multijoueur indisponible hors ligne.'); return; }
-        let made = null;
-        for (let i = 0; i < 3 && !made; i++) {
-            const code = gen();
-            const isCrazy = multiMode === 'crazy';
-            const ok = await NT.N.fb.createRoom(NT.gameIdOf(code), {
-                code, state: 'waiting', mode: multiMode, rules: { crazy: isCrazy }, leaderId: NT.N.uid,
-                maxPlayers: 8, numPlayers: 8, createdAt: NT.ts(), players: { [NT.N.uid]: newPlayer(nm) }
-            });
-            if (ok) made = code;
-        }
-        if (!made) throw new Error('createRoom');
-        st(''); enter(made);
-    } catch (e) { console.error(e); st('Création impossible.'); }
-    finally { busy = false; }
+/* Créer / rejoindre */
+async function online(st, wait, fail, fn) {
+    if (busy) return;
+    const nm = getName(); if (!nm) return;
+    busy = true; st.textContent = wait;
+    try { st.textContent = (await NT.initFb()) ? (await fn(nm)) || '' : 'Multijoueur indisponible hors ligne.'; }
+    catch (e) { console.error(e); st.textContent = fail; } finally { busy = false; }
+}
+$('createRoomBtn').onclick = () => online($('createStatus'), 'Connexion…', 'Création impossible.', async nm => { enter(await NT.create(nm)); });
+const join = (code, st) => code.length !== 4 ? void (st.textContent = 'Code invalide.') : online(st, 'Recherche…', 'Impossible de rejoindre.', async nm => {
+    const id = NT.gameIdOf(code), d = await N.fb.getRoom(id);
+    if (!d) return 'Room introuvable.';
+    if (d.players?.[N.uid]) return void await rejoin(code, d);
+    if (NT.isDead(d)) { await N.fb.deleteRoom(id); return 'Room introuvable.'; }
+    if (d.state !== 'waiting') return 'La partie a déjà commencé.';
+    if (NT.order(d).length >= NT.MAX) return 'Room pleine (8 joueurs).';
+    if (await N.fb.joinRoom(id, NT.newPlayer(nm)) !== true) return 'Impossible de rejoindre.';
+    enter(code);
 });
+const handleJoin = () => join($('roomCodeInput').value.trim().toUpperCase(), $('joinStatus'));
+$('joinRoomBtn').onclick = handleJoin;
+$('roomCodeInput').onkeydown = e => { if (e.key === 'Enter') handleJoin(); };
 
-$('joinBtn').addEventListener('click', join);
-$('code').addEventListener('keydown', e => { if (e.key === 'Enter') join(); });
-async function join() {
-    if (busy) return; const nm = pseudo(); if (!nm) return;
-    const code = $('code').value.trim().toUpperCase();
-    if (code.length !== 6) { st('Code invalide.'); return; }
-    busy = true; st('Recherche…');
-    try {
-        if (!(await NT.initFb())) { st('Multijoueur indisponible hors ligne.'); return; }
-        const id = NT.gameIdOf(code), d = await NT.N.fb.getRoom(id);
-        if (!d) { st('Room introuvable.'); return; }
-        if (d.players?.[NT.N.uid]) { await rejoin(code, d); st(''); return; }
-        if (NT.isDead(d)) { await NT.N.fb.deleteRoom(id); st('Room introuvable.'); return; }
-        if (d.state !== 'waiting') { st('La partie a déjà commencé.'); return; }
-        if (Object.keys(d.players || {}).length >= 8) { st('Room pleine (8 joueurs).'); return; }
-        const r = await NT.N.fb.joinRoom(id, newPlayer(nm));
-        if (r !== true) { console.warn('joinRoom', r); st('Impossible de rejoindre.'); return; }
-        st(''); enter(code);
-    } catch (e) { console.error(e); st('Impossible de rejoindre.'); }
-    finally { busy = false; }
-}
-
-/** Retour d'un joueur déjà inscrit : reprend son siège (away=false). */
 async function rejoin(code, d) {
-    if (d.state === 'playing') {
-        await NT.N.fb.updateRoom(NT.gameIdOf(code), { [`players/${NT.N.uid}/away`]: false, [`players/${NT.N.uid}/lastSeen`]: NT.ts() });
-        go(code);
-    } else enter(code);
+    if (d.state !== 'playing') return enter(code);
+    await N.fb.updateRoom(NT.gameIdOf(code), { [`players/${N.uid}/away`]: false, [`players/${N.uid}/lastSeen`]: NT.ts() });
+    go(code);
 }
-
-// Reprise après actualisation / retour au menu
 (async function restore() {
     const c = NT.readSavedRoom();
     if (!c || !(await NT.initFb())) return;
-    const d = await NT.N.fb.getRoom(NT.gameIdOf(c));
-    if (!d || !d.players?.[NT.N.uid]) { NT.clearSavedRoom(); return; }
-    tab(true);
-    if (d.state === 'playing') {
-        $('resumeBtn').hidden = false;
-        $('resumeBtn').onclick = () => rejoin(c, d).catch(() => st('Reprise impossible.'));
-    } else enter(c);
+    const d = await N.fb.getRoom(NT.gameIdOf(c));
+    if (!d?.players?.[N.uid]) { NT.clearSavedRoom(); return; }
+    switchTab('multi');
+    if (d.state !== 'playing') return enter(c);
+    $('resumeBtn').hidden = false;
+    $('resumeBtn').onclick = () => rejoin(c, d).catch(() => { $('createStatus').textContent = 'Reprise impossible.'; });
 })();
 
+/* Salle d'attente */
+function cleanup() { if (unsub) unsub(); unsub = null; clearInterval(hb); }
 function enter(code) {
-    cur = code; roomData = null; redirecting = false; NT.saveRoom(code);
-    if (unsub) unsub();
+    cleanup();
+    cur = code; room = null; going = false; lastPub = ''; NT.saveRoom(code); NT.beat(code);
     unsub = NT.watch(code, d => onRoom(code, d));
-    clearInterval(hb); NT.beat(code); hb = setInterval(() => NT.beat(code), NT.HEARTBEAT_MS);
+    hb = setInterval(() => { NT.beat(code); pushPub(true); }, NT.HEARTBEAT_MS);
 }
-function reset(m) {
-    if (unsub) unsub(); unsub = null; clearInterval(hb);
-    $('wait').hidden = true; cur = null; roomData = null; NT.clearSavedRoom(); st(m || '');
+function closeWait(msg) {
+    cleanup(); cur = null; room = null; NT.clearSavedRoom();
+    overlay.style.display = 'none'; $('joinStatus').textContent = $('waitingStatus').textContent = '';
+    if (msg) { pick(subs, 'join'); $('joinStatus').textContent = msg; }
 }
 function go(code) {
-    if (redirecting) return; redirecting = true;
-    if (unsub) unsub(); unsub = null; clearInterval(hb);
+    if (going) return;
+    going = true; cleanup();
     location.href = `game.html?room=${encodeURIComponent(code)}`;
 }
 function onRoom(code, d) {
-    if (code !== cur || redirecting) return;
-    if (!d || !d.players?.[NT.N.uid]) { reset(d ? 'Vous avez quitté la room.' : 'La room a été fermée.'); return; }
-    roomData = d;
-    if (d.state === 'playing') { go(code); return; }
-    showWait();
+    if (code !== cur || going) return;
+    if (!d?.players?.[N.uid]) return closeWait(d ? 'Tu as quitté la room.' : 'La room a été fermée.');
+    room = d;
+    if (d.state === 'playing') return go(code);
+    showWait(); pushPub();
 }
 function showWait() {
-    const d = roomData; if (!d) return;
-    $('wait').hidden = false; $('wcode').textContent = cur;
-    const isCrazy = d.mode === 'crazy' || d.rules?.crazy;
-    $('wmode').textContent = isCrazy ? 'Mode Crazy' : 'Mode Classique';
-    $('wmode').classList.toggle('crazy', isCrazy);
-
-    $('chips').replaceChildren(...order(d).map(([u, p]) => {
-        const c = document.createElement('div');
-        c.className = 'chip' + (u === NT.N.uid ? ' me' : '') + (u !== NT.N.uid && !NT.isPresent(p) ? ' off' : '');
-        c.textContent = (p.name || 'Joueur') + (u === d.leaderId ? ' ★' : '') + (u === NT.N.uid ? ' (vous)' : '');
+    const n = NT.here(room).length, host = isHost(), hid = NT.hostOf(room), m = NT.modeOf(room);
+    overlay.style.display = 'flex';
+    $('displayRoomCode').textContent = cur;
+    $('waitPublicWrap').hidden = !host;
+    $('waitPublic').checked = !!room.public;
+    for (const b of $('modeRow').children) { b.classList.toggle('active', b.dataset.m === m); b.disabled = !host; }
+    $('waitingPlayers').replaceChildren(...NT.order(room).map(([u, p]) => {
+        const c = document.createElement('div'), me = u === N.uid;
+        c.className = 'gs-player-chip' + (me ? ' me' : !NT.isPresent(p) ? ' offline' : '') + (u === hid ? ' leader' : '');
+        c.textContent = (p.name || 'Joueur') + (me ? ' (toi)' : '');
         return c;
     }));
-    const present = order(d).filter(([u, p]) => u === NT.N.uid || NT.isPresent(p)).length, host = hostOf(d) === NT.N.uid;
-    $('startBtn').hidden = !host; $('startBtn').disabled = present < 2;
-    $('whint').textContent = `${present} joueur${present > 1 ? 's' : ''} (2 à 8). ` + (host ? (present < 2 ? 'Attendez au moins un autre joueur.' : 'Vous pouvez lancer la partie.') : 'L’hôte lance la partie.');
+    $('startBtn').hidden = !host; $('startBtn').disabled = n < 2;
+    $('waitingHint').textContent = `${n}/${NT.MAX} · ` + (!host ? 'L’hôte lance la partie.' : n < 2 ? 'Attends un autre joueur.' : 'Tu peux lancer la partie.');
 }
-setInterval(() => { if (roomData && !$('wait').hidden) showWait(); }, 5000);
+setInterval(() => { if (room && overlay.style.display !== 'none') showWait(); }, 5000);
 
-$('startBtn').addEventListener('click', async () => {
-    if (busy || !cur) return; busy = true;
+$('waitPublic').onchange = e => {
+    if (!isHost()) return;
+    room.public = e.target.checked;
+    lastPub = lastPub || 'x'; pushPub(true);
+    N.fb.updateRoom(NT.gameIdOf(cur), { public: room.public });
+};
+$('modeRow').onclick = e => {
+    const b = e.target.closest('[data-m]');
+    if (b && isHost()) N.fb.updateRoom(NT.gameIdOf(cur), { mode: b.dataset.m, rules: { crazy: b.dataset.m === 'crazy' } });
+};
+$('startBtn').onclick = async () => {
+    if (busy || !cur) return;
+    busy = true;
     try {
-        const id = NT.gameIdOf(cur), d = await NT.N.fb.getRoom(id);
+        const code = cur, id = NT.gameIdOf(code), d = await N.fb.getRoom(id);
         if (!d || d.state !== 'waiting') return;
-        const ps = order(d), keep = ps.filter(([u, p]) => u === NT.N.uid || NT.isPresent(p)).map(x => x[0]);
-        if (keep.length < 2) return;
-        const seed = (Math.random() * 4294967296) >>> 0;
-        const rMode = d.mode || (d.rules?.crazy ? 'crazy' : 'classic');
+        const seats = NT.here(d).map(x => x[0]).slice(0, NT.MAX);
+        if (seats.length < 2) { $('waitingStatus').textContent = 'Il faut au moins 2 joueurs.'; return; }
         const u = {
-            state: 'playing', leaderId: NT.N.uid,
-            'log/0': { s: -1, a: { type: 'start', seed, seats: keep, mode: rMode }, t: NT.serverNow() }
+            state: 'playing', public: false, leaderId: N.uid,
+            'log/0': { s: -1, a: { type: 'start', seed: (Math.random() * 4294967296) >>> 0, seats, mode: NT.modeOf(d) }, t: NT.serverNow() }
         };
-        ps.forEach(([x]) => { if (!keep.includes(x)) u[`players/${x}`] = null; });
-        await NT.N.fb.updateRoom(id, u);
-    } catch (e) { console.error(e); }
-    finally { busy = false; }
-});
-$('leaveBtn').addEventListener('click', async () => {
-    if (!cur) return; const c = cur; redirecting = true;
-    if (unsub) unsub(); unsub = null; clearInterval(hb);
+        for (const [x] of NT.order(d)) if (!seats.includes(x)) u[`players/${x}`] = null;
+        if (d.public) await NT.setPublic(code, null);
+        await N.fb.updateRoom(id, u);
+    } catch (e) { console.error(e); } finally { busy = false; }
+};
+$('leaveRoomBtn').onclick = async () => {
+    if (!cur) return;
+    const c = cur; going = true; cleanup();
     try { await NT.leaveRoom(c, false); } catch (e) { console.error(e); }
-    redirecting = false; reset('');
-});
-$('copyBtn').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(cur || ''); $('copyBtn').textContent = 'Copié !'; } catch { $('copyBtn').textContent = 'Copie impossible'; }
-    setTimeout(() => { $('copyBtn').textContent = 'Copier le code'; }, 2000);
-});
+    going = false; closeWait('');
+};
+$('copyCodeBtn').onclick = async () => {
+    const b = $('copyCodeBtn');
+    try { await navigator.clipboard.writeText(cur || ''); b.textContent = 'Copié !'; } catch { b.textContent = 'Copie impossible'; }
+    setTimeout(() => { b.textContent = '📋 Copier'; }, 2000);
+};
+addEventListener('beforeunload', () => { if (cur && !going && isHost() && room.public) NT.setPublic(cur, null); });

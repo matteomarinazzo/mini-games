@@ -56,11 +56,12 @@
 
   const st = (m) => { $('#st').textContent = m || ''; };
   const newPlayer = (nm) => ({ name: nm, score: 0, uid: N.F.uid, joined: N.ts(), lastSeen: N.ts(), away: false });
-  try { $('#name').value = localStorage.getItem(N.NAME_KEY) || ''; } catch (e) { /* ignore */ }
+  $('#name').value = N.name.get();
+  $('#name').oninput = (e) => N.name.set(e.target.value);
   function pseudo() {
     const v = $('#name').value.trim();
     if (!v) { $('#name').focus(); st('Entre un pseudo.'); return null; }
-    try { localStorage.setItem(N.NAME_KEY, v); } catch (e) { /* ignore */ }
+    N.name.set(v);
     return v;
   }
 

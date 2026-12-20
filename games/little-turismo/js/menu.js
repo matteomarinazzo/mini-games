@@ -846,20 +846,23 @@ async function installAsset(ref, kind, owner = 'guest') {
 // ── Multijoueur : l'hôte configure uniquement les qualifications et le nombre d'IA.
 let activeRoom = null, roomData = null, stopRoomWatch = null, roomBusy = false, roomLoadNotice = '';
 const roomStatus = (s) => { const el = $('multiStatus'); if (el) el.textContent = s || ''; };
+// Pseudo commun à tout le site (mg_player_name) ; les anciennes clés du jeu ne servent que de secours.
+const cutName = v => (typeof v === 'string' ? v.trim().slice(0, 16).trim() : '');
+const storedName = k => { try { return cutName(localStorage.getItem(k)); } catch { return ''; } };
+const savedPlayerName = () => { const n = storedName('mg_player_name'); return n && n !== 'Joueur' ? n : storedName('mg_display_name') || storedName('little-turismo-name') || n; };
+const savePlayerName = n => {
+  try { localStorage.setItem('mg_display_name', n); if (n !== storedName('mg_player_name')) localStorage.setItem('mg_player_name', n); } catch { /* stockage indisponible */ }
+};
 const playerName = () => {
-  const n = $('multiName').value.trim().slice(0, 16);
+  const n = cutName($('multiName').value);
   if (!n) { roomStatus('Entre un pseudo.'); $('multiName').focus(); return null; }
-  try { localStorage.setItem('mg_display_name', n); localStorage.setItem('mg_player_name', n); } catch { /* stockage indisponible */ }
+  savePlayerName(n);
   return n;
 };
-try {
-  $('multiName').value = localStorage.getItem('mg_display_name')
-    || localStorage.getItem('mg_player_name')
-    || localStorage.getItem('little-turismo-name') || '';
-} catch { /* stockage indisponible */ }
+$('multiName').value = savedPlayerName();
 $('multiName').addEventListener('input', () => {
-  const n = $('multiName').value.trim().slice(0, 16);
-  try { if (n) { localStorage.setItem('mg_display_name', n); localStorage.setItem('mg_player_name', n); } } catch { /* ignore */ }
+  const n = cutName($('multiName').value);
+  if (n) savePlayerName(n);
 });
 
 $('copyRoomCode')?.addEventListener('click', async () => {

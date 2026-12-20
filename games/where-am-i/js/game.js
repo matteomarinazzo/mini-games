@@ -76,7 +76,9 @@ const ZONE_SEEDS = {
 // STATE
 // ═══════════════════════════════════════════════════
 let myUID = null;
-let myName = localStorage.getItem('whereAmI_name') || 'Joueur';
+// Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours.
+const mgName = (localStorage.getItem('mg_player_name') || '').trim().slice(0, 15).trim();
+let myName = (mgName && mgName !== 'Joueur' ? mgName : localStorage.getItem('whereAmI_name')) || 'Joueur';
 let roomData = null;
 
 let currentRound = 0;

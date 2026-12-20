@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Logic Lab — logique numérique, VHDL et circuits CMOS | Replay Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#08111f">
+
+    <meta name="description"
+        content="Explore la logique numérique, le VHDL et les circuits CMOS dans Logic Lab, un jeu éducatif gratuit pour découvrir la conception électronique.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/logic-lab/index.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Logic Lab — logique numérique, VHDL et circuits CMOS | Replay Games">
+    <meta property="og:description"
+        content="Explore la logique numérique, le VHDL et les circuits CMOS dans Logic Lab, un jeu éducatif gratuit pour découvrir la conception électronique.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/logic-lab/index.html">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/logo.png">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Logic Lab — logique numérique, VHDL et circuits CMOS | Replay Games">
+    <meta name="twitter:description"
+        content="Explore la logique numérique, le VHDL et les circuits CMOS dans Logic Lab, un jeu éducatif gratuit pour découvrir la conception électronique.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/logo.png">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Logic Lab",
+      "url": "https://mini-games.ch/games/logic-lab/",
+      "description": "Un jeu éducatif pour découvrir la logique numérique, le VHDL et la conception de circuits CMOS.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Educational", "Logic", "Puzzle", "Electronics"],
+      "inLanguage": "fr",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Replay Games"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="ix">
+    <a href="../../index.html" class="home-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Accueil</span>
+    </a>
+
+    <header class="hero">
+        <pre class="snip" aria-label="Schéma logique"><span class="k">INPUT</span> A ──┐
+          <span class="g">AND</span> ── <span class="s">OUTPUT</span>
+INPUT B ──┘</pre>
+        <h1>Logic <b>Lab</b></h1>
+        <p>From Logic Gates to Silicon Circuits</p>
+        <div class="prog" id="heroProgress">
+            <div class="bar" id="heroProgressBar" role="progressbar" aria-label="Progression du parcours LOGIC" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="fill"></i></div>
+            <span id="prog">0 / 6 niveaux terminés</span>
+        </div>
+    </header>
+
+    <main id="selectionScreen" class="screen selection-screen">
+        <nav class="tracks" id="tracks" aria-label="Parcours"></nav>
+        <section class="track-panel" aria-live="polite">
+            <div class="track-heading">
+                <div>
+                    <p class="eyebrow" id="trackKicker"></p>
+                    <h2 id="trackTitle"></h2>
+                    <p class="track-description" id="trackDescription"></p>
+                </div>
+                <div class="track-progress">
+                    <span class="progress-count" id="trackCount">0 / 6</span>
+                    <span class="progress-label">niveaux terminés</span>
+                </div>
+            </div>
+            <div class="track-bar" id="trackProgress" role="progressbar" aria-label="Progression du parcours LOGIC" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="trackFill"></i></div>
+        </section>
+        <div class="chapter-list" id="path"></div>
+    </main>
+
+    <footer class="page-footer">Logic Lab <span aria-hidden="true">·</span> Une expérience Replay Games</footer>
+    <script type="module" src="js/menu.js"></script>
+</body>
+
+</html>

@@ -8,6 +8,15 @@ const St = {
 const D = St.load();
 const save = () => { D.v = 1; St.save(D); };
 const onl = () => (D.online && typeof D.online === 'object' ? D.online : {});
+// Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours.
+const NAME_KEY = 'mg_player_name', cut = v => (typeof v === 'string' ? v.trim().slice(0, MAXL).trim() : '');
+const siteName = () => { try { return cut(localStorage.getItem(NAME_KEY)); } catch { return ''; } };
+const myName = () => { const n = siteName(); return n && n !== 'Joueur' ? n : cut(onl().name) || n; };
+const saveName = n => {
+  D.online = { ...onl(), name: n };
+  save();
+  if (n && n !== siteName()) try { localStorage.setItem(NAME_KEY, n); } catch {}
+};
 
 const $ = id => document.getElementById(id);
 const tabs = { solo: [$('tabSolo'), $('soloOptions')], multi: [$('tabMulti'), $('multiOptions')] };
@@ -34,18 +43,16 @@ for (const k in subs) subs[k][0].onclick = () => switchSub(k);
 
 $('soloStartBtn').onclick = () => { D.tab = 'solo'; save(); location.href = 'game.html'; };
 
-nameIn.value = onl().name || '';
+nameIn.value = myName();
 nameIn.oninput = () => {
-  const n = nameIn.value.trim().slice(0, MAXL);
-  D.online = { ...onl(), name: n };
+  const n = cut(nameIn.value);
   if (n) nameIn.style.borderColor = '';
-  save();
+  saveName(n);
 };
 function getName() {
-  const n = nameIn.value.trim().slice(0, MAXL);
+  const n = cut(nameIn.value);
   if (!n) { switchTab('multi'); nameIn.focus(); nameIn.style.borderColor = 'var(--rose)'; return null; }
-  D.online = { ...onl(), name: n };
-  save();
+  saveName(n);
   return n;
 }
 $('roomCodeInput').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 6); };

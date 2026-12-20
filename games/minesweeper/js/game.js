@@ -20,6 +20,9 @@ if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
 }
 
 const GAME_PREFIX = 'minesweeper_', SAVED_ROOM_KEY = 'minesweeper_room', NAME_KEY = 'minesweeper_playerName';
+// Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours.
+const cutName = v => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+const savedName = () => { const n = cutName(localStorage.getItem('mg_player_name')); return n && n !== 'Joueur' ? n : cutName(localStorage.getItem(NAME_KEY)) || n; };
 const HEARTBEAT_MS = 20000, OFFLINE_AFTER_MS = 75000, COUNTDOWN_MS = 3000;
 
 const qs = new URLSearchParams(location.search);
@@ -364,7 +367,7 @@ async function goMenu() {
 function newSolo() {
     const w = clamp(parseInt(qs.get('w')) || 9, 5, 60), h = clamp(parseInt(qs.get('h')) || 9, 5, 60);
     const mines = clamp(parseInt(qs.get('mines')) || 10, 1, Math.min(Math.floor(w * h * .85), w * h - 9));
-    myName = qs.get('name') || localStorage.getItem(NAME_KEY) || 'Soldat'; builtFor = '';
+    myName = qs.get('name') || savedName() || 'Soldat'; builtFor = '';
     flags = new Set(); soloStart = 0; frozenMs = null; paused = false; committedKey = pendingKey = null; clearTimeout(resultTimer);
     G = { w, h, total: w * h, mines: null, nums: null, mineCount: mines, seats: [{ uid: 'solo', name: myName }], reveals: { solo: {} } };
     $('gameOverOverlay').style.display = 'none'; $('timerDisplay').textContent = '00:00';
@@ -472,7 +475,7 @@ function watchOffset() {
     if (SOLO) { $('waitingOverlay').style.display = 'none'; newSolo(); return; }
     const ready = await firebaseReady, user = ready ? auth.currentUser : null;
     if (!user) { toast('Firebase indisponible'); setTimeout(bail, 1500); return; }
-    myUID = user.uid; myName = localStorage.getItem(NAME_KEY) || 'Soldat';
+    myUID = user.uid; myName = savedName() || 'Soldat';
     await watchOffset();
     roomUnsub = getOnValue()(getRef()(database, `rooms/${gameId()}`), s => onSnap(s.val()), err => console.warn('listener room:', err));
     hbTimer = setInterval(beat, HEARTBEAT_MS); beat();

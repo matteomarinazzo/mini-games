@@ -464,6 +464,18 @@
             "archery": {
                 "name": "Bogenschießen 3D",
                 "description": "Ziele präzise, meistere deinen Bogen und triff das Ziel auf 10 verschiedenen Maps. Tritt gegen die KI oder andere Spieler im Mehrspieler-Modus an!"
+            },
+            "golf": {
+                "name": "Golf 3D",
+                "description": "Golf in 3D: 7 Plätze mit 9 bis 18 Löchern. Spiele im klassischen Modus mit Teleportation zum nächsten Loch oder fahre mit dem Golfcart selbst zum nächsten Punkt. Allein, gegen KI oder online."
+            },
+            "pup-n-fly": {
+                "name": "Pup'n'Fly",
+                "description": "Schleudere deinen Hund mit dem Hammer los und lass ihn durch 12 Welten so weit wie möglich hüpfen. Erfülle Missionen und rüste ihn im Shop aus."
+            },
+            "logic-lab": {
+                "name": "Logic Lab",
+                "description": "Baue Logikschaltungen, schreibe VHDL-Code und verbinde CMOS-Komponenten, um die richtigen LEDs zum Leuchten zu bringen. Meistere Herausforderungen und entdecke die digitale Elektronik in drei Spielmodi."
             }
         },
         "badges": {

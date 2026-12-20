@@ -4,6 +4,8 @@ const K = 'guess-the-color';
 const read = () => { try { const o = JSON.parse(localStorage.getItem(K)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch { return {}; } };
 const cache = read();
 const NAME_KEY = 'mg_player_name';
+const cut = v => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+const myName = def => { let n = ''; try { n = cut(localStorage.getItem(NAME_KEY)); } catch { } return n && n !== 'Joueur' ? n : cut(cache.name) || def; };
 const ROWS = 'ABCDEFGHIJKLMNOP', W = 30, H = 16;
 const $ = id => document.getElementById(id);
 const cid = i => ROWS[Math.floor(i / W)] + (i % W + 1);
@@ -340,7 +342,7 @@ async function solo(count) {
 
   uid = 'me'; code = savedSolo?.code || ('solo' + Date.now());
   const names = [...NAMES].sort(() => Math.random() - .5);
-  const bots = savedSolo?.bots || {}, players = savedSolo?.data?.players || { me: { name: cache.name || 'Toi' } };
+  const bots = savedSolo?.bots || {}, players = savedSolo?.data?.players || { me: { name: myName('Toi') } };
   if (!savedSolo) {
     for (let i = 1; i < count; i++) {
       const id = 'bot' + i;
@@ -519,7 +521,7 @@ async function init() {
   Net = await import('./net.js');
   if (!(await Net.init())) return leaveTo('Multijoueur indisponible hors ligne.');
   uid = Net.F.uid;
-  try { name = cache.name || localStorage.getItem(NAME_KEY) || 'Joueur'; } catch { name = 'Joueur'; }
+  name = myName('Joueur');
   if (await Net.join(code, name)) return leaveTo('Impossible de rejoindre.');
   Net.watch(code, onRoom);
   setInterval(() => { if (!gone && room?.players?.[uid] && beatN++ % 3 === 0) Net.beat(code, room); }, 5000);

@@ -106,9 +106,9 @@ let phaseFinished = false;
 let currentCarouselIndex = 0;
 let shownChainNotifications = new Set();
 
-let playerName = localStorage.getItem('drawguess_name')
-    || localStorage.getItem('mg_player_name')
-    || 'Joueur';
+// Pseudo commun à tout le site (mg_player_name) ; l'ancien pseudo du jeu ne sert que de secours.
+const mgName = (localStorage.getItem('mg_player_name') || '').trim().slice(0, 15).trim();
+let playerName = (mgName && mgName !== 'Joueur' ? mgName : localStorage.getItem('drawguess_name')) || 'Joueur';
 // Sync both keys so they stay consistent
 localStorage.setItem('drawguess_name', playerName);
 

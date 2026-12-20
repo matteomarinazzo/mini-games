@@ -464,6 +464,18 @@
             "archery": {
                 "name": "Archery 3D",
                 "description": "Aim with precision, master your bow and hit the target across 10 different maps. Challenge the AI or compete against other players in multiplayer!"
+            },
+            "golf": {
+                "name": "Golf 3D",
+                "description": "3D golf: 7 courses with 9 to 18 holes. Play in classic mode and teleport to the next hole, or drive the golf cart yourself to reach each point. Play solo, against AI or online."
+            },
+            "pup-n-fly": {
+                "name": "Pup'n'Fly",
+                "description": "Launch your dog with a hammer and bounce it as far as you can across 12 worlds. Complete missions and gear it up in the shop."
+            },
+            "logic-lab": {
+                "name": "Logic Lab",
+                "description": "Build logic circuits, write VHDL code and assemble CMOS components to light up the correct LEDs. Complete challenges and discover the world of digital electronics across three game modes."
             }
         },
         "badges": {

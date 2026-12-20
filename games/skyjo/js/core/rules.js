@@ -338,15 +338,15 @@ export function legalActions(s) {
     return L;
 }
 
-/** Vue d'un joueur : cartes cachées masquées pour les adversaires. */
+/** Vue d'un joueur : toute carte cachée est masquée, les siennes comprises. */
 export function viewFor(s, seat) {
     return {
         n: s.n, me: seat, cur: s.cur, phase: s.phase, stage: s.turn.stage, mode: s.mode,
         drawn: s.turn.drawn ? { ...s.turn.drawn } : null,
         discard: s.discard.slice(), removed: s.removed.slice(), deckCount: s.deck.length,
         canDraw: s.deck.length > 0 || s.discard.length > 1, closer: s.closer, totals: s.totals.slice(),
-        players: s.players.map((p, i) => ({
-            grid: p.grid.map(c => (c ? (c.up || i === seat ? { up: true, v: c.v, joker: c.joker || null } : { up: false }) : null))
+        players: s.players.map(p => ({
+            grid: p.grid.map(c => (c ? (c.up ? { up: true, v: c.v, joker: c.joker || null } : { up: false }) : null))
         }))
     };
 }

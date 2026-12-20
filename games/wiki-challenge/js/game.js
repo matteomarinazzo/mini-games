@@ -556,7 +556,8 @@ async function init() {
     }
     tickTimer = setInterval(tick, 500);
     if (SOLO) {
-        const name = localStorage.getItem('wikiChallenge_name') || localStorage.getItem('mg_player_name') || 'Toi';
+        const mgName = (localStorage.getItem('mg_player_name') || '').trim().slice(0, 15).trim();
+        const name = (mgName && mgName !== 'Joueur' ? mgName : localStorage.getItem('wikiChallenge_name') || mgName) || 'Toi';
         data = { state: 'playing', currentRound: 1, leaderId: 'solo', players: { solo: { name, status: 'searching' } } };
         onData(data);
         return;

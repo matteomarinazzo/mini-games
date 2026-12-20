@@ -15,24 +15,18 @@ const saved = () => { try { return st?.getItem(SAVED) || ''; } catch { return ''
 const remember = c => { try { st?.setItem(SAVED, c); } catch { } };
 const forget = () => { try { st?.removeItem(SAVED); } catch { } };
 const safeMode = m => (Object.hasOwn(MODES, m) ? m : '8ball');
-// Afficher le nom mg_player_name et utiliser celui là sauf si le joueur le change
-const nameVal = () => {
-  const v = $('netName').value.trim();
-  if (v) {
-    if (st) writePrefs(st, { name: v });
-    return v;
-  }
-  const mgName = localStorage.getItem('mg_player_name');
-  if (mgName) {
-    if (st) writePrefs(st, { name: mgName });
-
-    return mgName;
-  }
-  console.log('Nom du joueur non trouvé dans localStorage', mgName);
-  return '';
-};
-
-$('netName').value = nameVal();
+// Afficher le nom mg_player_name et utiliser celui là sauf si le joueur le change (l'ancien nom du billard ne sert que de secours)
+const NAME_KEY = 'mg_player_name', cut = v => (typeof v === 'string' ? v.trim().slice(0, 15).trim() : '');
+const siteName = () => { try { return cut(st?.getItem(NAME_KEY)); } catch { return ''; } };
+const myName = () => { const n = siteName(); return n && n !== 'Joueur' ? n : cut(st && readPrefs(st).name) || n; };
+const nameVal = () => cut($('netName').value) || myName();
+function saveName(n) {
+  if (!n || !st) return;
+  writePrefs(st, { name: n });
+  if (n !== siteName()) try { st.setItem(NAME_KEY, n); } catch { }
+}
+$('netName').value = myName();
+$('netName').addEventListener('input', e => saveName(cut(e.target.value)));
 const view = lob => { $('netStep1').hidden = lob; $('netStep2').hidden = !lob; $('netTitle').textContent = lob ? 'Salon en ligne' : 'Jouer en ligne'; };
 function summary(m, opts) {
   const l = RULES.filter(r => opts?.[r.id] && isAvailable(r.id, m)).map(r => r.title);
@@ -41,7 +35,7 @@ function summary(m, opts) {
 
 export function show(id) {
   mode = safeMode(id); view(false); say('');
-  $('netName').value = (st && readPrefs(st).name) || ''; $('netCode').value = '';
+  $('netName').value = myName(); $('netCode').value = '';
   $('netModeInfo').textContent = 'Si tu crées le salon : ' + summary(mode, normalize(getRules(st), mode)) + '. Une partie rejointe reprend le mode et les règles de l\'hôte.';
   const sv = saved(); $('netResume').hidden = !sv; if (sv) $('netResume').textContent = 'Reprendre le salon ' + sv;
 }
@@ -52,7 +46,7 @@ async function create() {
   say('Création du salon…', true); busy(true);
   try {
     net ??= await import('./core/online.js');
-    localStorage.setItem('mg_player_name', nameVal());
+    saveName(nameVal());
     const { code, uid } = await net.createLobby(mode, normalize(getRules(st), mode), nameVal());
     remember(code); openLobby(code, uid, true); say('');
   } catch (e) { say(e.message); } finally { busy(false); }
@@ -61,7 +55,7 @@ async function join(code, resume = false) {
   say('Connexion au salon…', true); busy(true);
   try {
     net ??= await import('./core/online.js');
-    localStorage.setItem('mg_player_name', nameVal());
+    saveName(nameVal());
     const r = await net.joinLobby(code, nameVal(), resume);
     remember(r.code);
     if (r.room.state !== 'waiting') { location.href = `game.html?mode=${safeMode(r.room.config?.mode)}&room=${r.code}`; return; }   // partie lancée : retour direct

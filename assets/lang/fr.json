@@ -463,6 +463,18 @@
             "archery": {
                 "name": "Tir à l'arc 3D",
                 "description": "Vise avec précision, maîtrise ton arc et touche la cible dans 10 maps différentes. Affronte l'IA ou d'autres joueurs en multijoueur !"
+            },
+            "golf": {
+                "name": "Golf 3D",
+                "description": "Golf en 3D : 7 parcours de 9 à 18 trous. Joue en mode classique avec téléportation au prochain trou ou conduis la voiturette de golf pour rejoindre chaque point. Seul, contre l'IA ou en ligne."
+            },
+            "pup-n-fly": {
+                "name": "Pup'n'Fly",
+                "description": "Lance ton chien d'un coup de marteau et fais-le rebondir le plus loin possible à travers 12 mondes. Réussis des missions et équipe-le dans la boutique."
+            },
+            "logic-lab": {
+                "name": "Logic Lab",
+                "description": "Construis des circuits logiques, écris du code VHDL et assemble des composants CMOS pour allumer les bonnes LED. Relève des défis et découvre les secrets de l'électronique numérique à travers trois modes de jeu."
             }
         },
         "badges": {

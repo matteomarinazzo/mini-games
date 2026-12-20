@@ -1,4 +1,4 @@
-/** Skyjo V3 (Classique & Crazy, Solo + Multijoueur).
+/** Skyjo (Classique & Crazy, Solo + Multijoueur).
  *  L'UI reflète purement le moteur core/rules.js sans aucun texte superflu.
  *  Chaque geste est direct : la carte se lève au-dessus de sa pile et se pose sur la grille ou la défausse. */
 import * as R from './core/rules.js';
@@ -12,7 +12,7 @@ const NAMES = ['Vous', 'Luna', 'Orion', 'Vega', 'Atlas', 'Nova', 'Sirius', 'Lyra
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 const ROOM = (q.get('room') || '').toUpperCase().slice(0, 6) || null;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"' }[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function load() {
@@ -31,11 +31,13 @@ if (!ROOM) {
     if (!S) {
         const n = Math.min(8, Math.max(2, parseInt(q.get('players')) || 2));
         const mode = q.get('mode') === 'crazy' ? 'crazy' : 'classic';
-        const seed = q.has('seed') ? parseInt(q.get('seed')) >>> 0 : (Math.random() * 4294967296) >>> 0;
-        S = R.newGame(n, seed, mode);
-        S.profiles = makeProfiles(seed, n);
-        save();
+        soloGame(n, mode, q.has('seed') ? parseInt(q.get('seed')) >>> 0 : undefined);
     }
+}
+function soloGame(n, mode, seed = (Math.random() * 4294967296) >>> 0) {
+    S = R.newGame(n, seed, mode);
+    S.profiles = makeProfiles(seed, n);
+    save();
 }
 
 let ME = 0, seats = [], rd = null, applied = [], turnStart = 0, tkey = '', wIdx = -1, wAt = 0, pend = { i: -1 };
@@ -93,11 +95,22 @@ function buildBoard() {
     }
 }
 
+/** Réduit les cartes jusqu'à ce que toute la table tienne à l'écran. */
+function fit() {
+    const tb = document.querySelector('.table');
+    let k = 1.04;
+    do { k -= .04; tb.style.setProperty('--k', k.toFixed(2)); }
+    while (k > .5 && (tb.scrollHeight > tb.clientHeight + 1 || tb.scrollWidth > tb.clientWidth + 1));
+}
+window.addEventListener('resize', fit);
+if (document.fonts) document.fonts.ready.then(fit);
+
 // ── Rendu Visuel ──
 function render() {
     if (!S) return;
     const k2 = `${S.seed}|${S.round}|${S.n}|${ME}|${S.mode}`;
-    if (k2 !== bk) { bk = k2; buildBoard(); }
+    const fresh = k2 !== bk;
+    if (fresh) { bk = k2; buildBoard(); }
 
     const st = S.turn.stage, pg = playing(), hum = canAct();
     const hasHid = S.players[ME].grid.some(c => c && !c.up);
@@ -139,7 +152,8 @@ function render() {
         pn.querySelector('.tag').textContent = absent(s) ? 'IA' : S.closer === s ? '★' : '';
     }
 
-    // HUD : seulement le nom de celui qui joue
+    // HUD
+    $('roundLbl').textContent = `Manche ${S.round}${S.mode === 'crazy' ? ' · Crazy' : ''}`;
     const tp = $('turnPlayer');
     if (pg) {
         if (S.phase === 'reveal') {
@@ -191,6 +205,7 @@ function render() {
     const discTg = canTakeDisc || canDiscHeld;
     discBtn.classList.toggle('tg', discTg);
     discBtn.disabled = !discTg;
+    if (fresh) fit();
 }
 
 // ── Animations de vol de cartes et de colonnes ──
@@ -260,10 +275,10 @@ function animateDrawCard(faceHtml, drawBtn, duration = 300) {
         `;
         f.innerHTML = `
             <div class="draw-in" style="width:100%;height:100%;position:relative;transform-style:preserve-3d;will-change:transform;transition:transform ${duration}ms cubic-bezier(0.2, 0, 0.2, 1);">
-                <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;">
+                <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:11.6%/8.3%;overflow:hidden;">
                     ${BACK}
                 </div>
-                <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;transform:rotateY(180deg);">
+                <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:11.6%/8.3%;overflow:hidden;transform:rotateY(180deg);">
                     ${faceHtml}
                 </div>
             </div>
@@ -678,7 +693,7 @@ function showEnd() {
         const isMe = i === ME;
         const isWinner = over && S.winners.includes(i);
         const rankLabel = rank === 0 ? (over ? '1er 🏆' : '1er 👑') : `${rank + 1}e`;
-        const rankColor = rank === 0 ? '#facc15' : 'var(--dim)';
+        const rankColor = rank === 0 ? 'var(--gold)' : 'var(--ui-pale)';
         const pseudo = playerPseudo(i);
         const nameDisplay = isMe ? `${esc(pseudo)} (Vous)` : esc(pseudo);
         return `
@@ -686,7 +701,7 @@ function showEnd() {
             <td style="text-align:left;font-weight:900;color:${rankColor};">${rankLabel}</td>
             <td style="text-align:left;font-weight:${isMe ? '800' : '600'};">${nameDisplay}</td>
             <td style="text-align:right;">${dbl ? `${h.raw[i]} ×2 = ` : ''}<strong>${h.scores[i]}</strong></td>
-            <td style="text-align:right;font-weight:900;color:var(--accent);">${S.totals[i]}</td>
+            <td style="text-align:right;font-weight:900;color:var(--gold);">${S.totals[i]}</td>
           </tr>
         `;
     }).join('');
@@ -705,13 +720,11 @@ function showEnd() {
     }
 
     let btns;
-    if (!ROOM) {
-        btns = `<div class="pause-menu"><button class="btn-sky" id="endBtn" type="button">${over ? 'Retour au menu' : 'Manche suivante'}</button></div>`;
-    } else if (over) {
-        const ok = seats.filter(u => u === NT.N.uid || NT.isPresent(rd.players[u])).length >= 2;
-        btns = `<div class="pause-menu"><button class="btn-sky" id="endBtn" type="button"${ok ? '' : ' disabled'}>Rejouer</button><button class="btn-sky secondary" id="endMenu" type="button">Quitter</button></div>${ok ? '' : '<p class="note" style="margin-top:10px">Il faut au moins 2 joueurs présents pour rejouer.</p>'}`;
+    if (!ROOM || !over) {
+        btns = `<div class="pause-menu"><button class="btn-sky" id="endBtn" type="button">${over ? 'Rejouer' : 'Manche suivante'}</button><button class="btn-sky secondary" id="endMenu" type="button">Menu</button></div>`;
     } else {
-        btns = `<div class="pause-menu"><button class="btn-sky" id="endBtn" type="button">Manche suivante</button><button class="btn-sky secondary" id="endMenu" type="button">Quitter</button></div>`;
+        const ok = seats.filter(u => u === NT.N.uid || NT.isPresent(rd.players[u])).length >= 2;
+        btns = `<div class="pause-menu"><button class="btn-sky" id="endBtn" type="button"${ok ? '' : ' disabled'}>Rejouer</button><button class="btn-sky secondary" id="endMenu" type="button">Menu</button></div>${ok ? '' : '<p class="note" style="margin-top:10px">Il faut au moins 2 joueurs présents pour rejouer.</p>'}`;
     }
 
     $('endBox').innerHTML = `
@@ -741,15 +754,13 @@ function showEnd() {
             else put({ s: ME, a: { type: 'next' }, t: NT.serverNow() });
             return;
         }
+        if (over) return restartSolo();
         $('endOverlay').classList.remove('open');
-        if (over) {
-        if (!ROOM && S.winners.includes(ME)) import('../../../js/utils/dailyChallenge.js').then(m => m.checkDailyChallenge({ gameId: 'skyjo', wonVsAi: true })).catch(() => {}); clear(); location.href = 'index.html'; return; }
         R.nextRound(S);
         save();
         loop();
     });
-    const em = $('endMenu');
-    if (em) em.addEventListener('click', exit);
+    $('endMenu').addEventListener('click', exit);
 }
 
 // ── Overlays (Règles, Pause, Quitter) ──
@@ -764,18 +775,29 @@ $('rulesClose').addEventListener('click', () => {
 });
 
 $('pauseBtn').addEventListener('click', () => {
+    $('restartBtn').hidden = !!ROOM && !(rd && rd.leaderId === NT.N.uid);
     pauseO = true; setPaused(); hold(); $('pauseOverlay').classList.add('open');
 });
 $('resumeBtn').addEventListener('click', () => {
     pauseO = false; setPaused(); $('pauseOverlay').classList.remove('open'); if (S) loop();
 });
-$('quitBtn').addEventListener('click', () => {
-    if (ROOM) { exit(); return; }
-    if (confirm('Quitter la partie ? La progression sera perdue.')) {
-        clear();
-        location.href = 'index.html';
-    }
+$('restartBtn').addEventListener('click', () => {
+    $('resumeBtn').click();
+    if (ROOM) restart(); else restartSolo();
 });
+$('menuBtn').addEventListener('click', exit);
+$('backBtn').addEventListener('click', () => {
+    if (!S || !playing() || confirm('Quitter la partie ?')) exit();
+});
+document.querySelectorAll('[data-joker]').forEach(e => { e.innerHTML = cardFace({ v: 0, joker: e.dataset.joker }); });
+
+function restartSolo() {
+    clearTimeout(to);
+    auto = false; key = ''; tOn = false;
+    $('endOverlay').classList.remove('open');
+    soloGame(S.n, S.mode);
+    loop();
+}
 
 for (const id of ['rulesOverlay', 'pauseOverlay']) {
     const el = $(id);
@@ -788,10 +810,12 @@ for (const id of ['rulesOverlay', 'pauseOverlay']) {
 }
 
 async function exit() {
+    if (leaving) return;
     leaving = true;
+    if (!ROOM) { clear(); location.href = 'index.html'; return; }
     if (unsub) { unsub(); unsub = null; }
     clearInterval(hbT);
-    try { await NT.leaveRoom(ROOM, true); } catch (e) { console.warn(e); }
+    try { await Promise.race([NT.leaveRoom(ROOM, true), new Promise(r => setTimeout(r, 3000))]); } catch (e) { console.warn(e); }
     NT.clearSavedRoom();
     location.href = 'index.html';
 }

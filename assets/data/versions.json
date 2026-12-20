@@ -6,9 +6,14 @@
             "version": "1.91.2026-12-19",
             "date": "2026-12-19",
             "changes": [
-                "Ajout du jeu tir à l'arc 3D",
+                "Ajout du jeu Pup'n'Fly",
+                "Ajout du jeu Logic Lab",
+                "13 jeux modifiés : gestion pseudo via mg_player_name",
+                "Ajout du jeu Golf 3D",
+                "Ajout du jeu Tir à l'arc 3D",
                 "Amélioration de l'animation pour voir les gamecards en entier",
-                "Ajout du jeu Make it Tidy"
+                "Ajout du jeu Make it Tidy",
+                "Refonte visuelle de Skyjo"
             ]
         },
         {

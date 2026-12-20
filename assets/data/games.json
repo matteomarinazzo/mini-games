@@ -68,6 +68,23 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "pup-n-fly": {
+      "path": "./games/pup-n-fly/index.html",
+      "name": "Pup'n'Fly",
+      "emoji": "🐶",
+      "description": "Lance ton chien d'un coup de marteau et fais-le rebondir le plus loin possible à travers 12 mondes. Réussis des missions et équipe-le dans la boutique.",
+      "tags": [
+        "arcade",
+        "reflexes",
+        "physics",
+        "skill",
+        "solo"
+      ],
+      "badge": "action",
+      "badgeText": "Action",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "hook-it-up": {
       "path": "./games/hook-it-up/index.html",
       "name": "Hook it Up",
@@ -317,6 +334,23 @@
       "name": "Code the Cube",
       "emoji": "🧊",
       "description": "Écris un peu de code pour remplir un cube 3D, case par case, et colle à la forme demandée. 63 niveaux, du premier return aux sphères creuses.",
+      "tags": [
+        "logic",
+        "puzzle",
+        "programming",
+        "reflexion",
+        "solo"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
+    "logic-lab": {
+      "path": "./games/logic-lab/index.html",
+      "name": "Logic Lab",
+      "emoji": "💡",
+      "description": "Construis des circuits logiques, écris du VHDL et assemble des composants CMOS pour allumer les bonnes LED. Trois modes, des dizaines de défis et une progression pour apprendre l'électronique numérique !",
       "tags": [
         "logic",
         "puzzle",
@@ -770,6 +804,23 @@
       ],
       "badge": "classic",
       "badgeText": "Classique",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
+    "golf": {
+      "path": "./games/golf/index.html",
+      "name": "Golf 3D",
+      "emoji": "⛳",
+      "description": "Golf en 3D : 7 parcours de 9 à 18 trous. Joue en mode classique avec téléportation au prochain trou ou conduis ta voiturette pour rejoindre chaque point. Seul, contre des IA ou en ligne.",
+      "tags": [
+        "sports",
+        "physics",
+        "precision",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
       "rating": "5.0",
       "stars": "★★★★★"
     },

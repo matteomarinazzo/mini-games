@@ -475,6 +475,10 @@
             "logic-lab": {
                 "name": "Logic Lab",
                 "description": "Construis des circuits logiques, écris du code VHDL et assemble des composants CMOS pour allumer les bonnes LED. Relève des défis et découvre les secrets de l'électronique numérique à travers trois modes de jeu."
+            },
+            "void": {
+                "name": "Void",
+                "description": "Dirige un trou noir, avale la ville objet par objet et deviens le plus grand face à 12 adversaires ! Deux modes : Classique (2 minutes) et Battle Royale, dans 6 villes en 3D."
             }
         },
         "badges": {

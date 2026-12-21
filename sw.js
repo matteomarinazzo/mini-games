@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.91.2026-12-20.6";
+const CACHE_NAME = "mini-games-cache-v1.92.2026-12-21.4";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -163,6 +163,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/golf.webp',
     'assets/logos/logic-lab.webp',
     'assets/logos/pup-n-fly.webp',
+    'assets/logos/void.webp',
 
     // About
     'about/about.html',
@@ -1191,6 +1192,18 @@ const ASSETS_TO_CACHE = [
     'games/pup-n-fly/js/core/quests.js',
     'games/pup-n-fly/js/core/shop.js',
     'games/pup-n-fly/js/core/world.js',
+
+    // Game: Void
+    'games/void/index.html',
+    'games/void/css/game.css',
+    'games/void/js/game.js',
+    'games/void/js/core/ai.js',
+    'games/void/js/core/audio.js',
+    'games/void/js/core/city.js',
+    'games/void/js/core/gl.js',
+    'games/void/js/core/meta.js',
+    'games/void/js/core/shop.js',
+    'games/void/js/core/world.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

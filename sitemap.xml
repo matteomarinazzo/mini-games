@@ -776,4 +776,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+   <!-- Void -->
+  <url>
+    <loc>https://mini-games.ch/games/void/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

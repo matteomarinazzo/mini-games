@@ -476,6 +476,10 @@
             "logic-lab": {
                 "name": "Logic Lab",
                 "description": "Build logic circuits, write VHDL code and assemble CMOS components to light up the correct LEDs. Complete challenges and discover the world of digital electronics across three game modes."
+            },
+            "void": {
+                "name": "Void",
+                "description": "Control a black hole, swallow the city piece by piece and grow bigger than your 12 opponents! Two modes: Classic (2 minutes) and Battle Royale, across 6 cities in 3D."
             }
         },
         "badges": {

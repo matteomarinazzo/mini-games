@@ -1443,6 +1443,22 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "void": {
+      "path": "./games/void/index.html",
+      "name": "Void",
+      "emoji": "🕳️",
+      "description": "Dirige un trou noir, avale la ville objet par objet et deviens le plus grand face à 12 adversaires !",
+      "tags": [
+        "arcade",
+        "reflexes",
+        "survival",
+        "solo"
+      ],
+      "badge": "action",
+      "badgeText": "Action",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "tap-to-fly": {
       "path": "./games/tap-to-fly/index.html",
       "name": "Tap to Fly",

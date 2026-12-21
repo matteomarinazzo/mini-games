@@ -476,6 +476,10 @@
             "logic-lab": {
                 "name": "Logic Lab",
                 "description": "Baue Logikschaltungen, schreibe VHDL-Code und verbinde CMOS-Komponenten, um die richtigen LEDs zum Leuchten zu bringen. Meistere Herausforderungen und entdecke die digitale Elektronik in drei Spielmodi."
+            },
+            "void": {
+                "name": "Void",
+                "description": "Steuere ein schwarzes Loch, verschlinge die Stadt Stück für Stück und werde größer als deine 12 Gegner! Zwei Modi: Klassisch (2 Minuten) und Battle Royale, in 6 Städten in 3D."
             }
         },
         "badges": {

@@ -32,5 +32,5 @@ if (online) {
     else restartLocal();
   };
   $('menuBtn').onclick = () => { open('pauseOverlay', false); pauseLocal(false); leave(); };
-  initLocal($('view'), step);
+  initLocal($('view'), step, $('dock'));
 }

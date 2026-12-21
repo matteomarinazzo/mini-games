@@ -111,7 +111,7 @@ export function modal(o) {
 }
 export const closeModals = () => [...stack].reverse().forEach(c => c());
 export function confirmBox(title, text, ok, fn, danger = true) {
-  return modal({ title, body: el('p', 'uc-modal-text', text), actions: [{ label: ok, fn, kind: danger ? 'danger' : '' }, { label: 'Annuler', kind: 'ghost' }] });
+  return modal({ title, body: el('p', 'uc-modal-text', text), actions: [{ label: ok, fn, kind: danger ? 'danger' : 'gold' }, { label: 'Annuler', kind: 'ghost' }] });
 }
 export function toast(msg, ok) {
   const t = el('div', ok ? 'toast toast-success' : 'toast', msg);

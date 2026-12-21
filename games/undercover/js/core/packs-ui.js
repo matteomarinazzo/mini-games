@@ -46,7 +46,7 @@ export function presentPack(p, done) {
     const ad = el('div', 'pk-ad');
     ad.append(icon('video', 28), el('span', '', 'Regarde une courte publicité vidéo jusqu’à la fin : le pack est débloqué à vie sur cet appareil, et toute ta salle en profite quand tu es l’hôte.'));
     body.push(ad);
-    modal({ title: 'Nouveau pack', body, actions: [{ label: withIcon('video', 'Regarder la pub vidéo'), kind: 'gold', fn: () => watchAd(p, done) }, { label: 'Plus tard', kind: 'ghost' }] });
+    modal({ title: 'Nouveau pack', body, actions: [{ label: 'Regarder la pub vidéo', kind: 'gold', fn: () => watchAd(p, done) }, { label: 'Plus tard', kind: 'ghost' }] });
   } else modal({ title: 'Pack', body, actions: [{ label: 'Fermer', kind: 'ghost' }] });
 }
 

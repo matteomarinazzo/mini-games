@@ -1,13 +1,15 @@
 // Local mode: one device passed from hand to hand (same flow as Flip or Spill).
 import { CIV, MW, MINP, MAXP, MAXL, ROLE_NAME, CAMP_NAME, checkRoles, cleanCfg, pickPair, deal, speakOrder, winner, winners, sameWord, cleanWord } from './engine.js';
 import { S, save, loadPacks, selectedPacks, buildPool, pushRecent, recordGame, cutName } from './store.js';
-import { el, btn, icon, withIcon, roleArt, roleCard, confirmBox, modal, toast, fmt, vibe } from './ui.js';
+import { el, btn, icon, roleArt, roleCard, confirmBox, toast, fmt, vibe } from './ui.js';
 import { packPicker } from './packs-ui.js';
 import { settingsBoxes } from './setup-ui.js';
 
-const SCREENS = ['pass', 'card', 'start', 'clue', 'talk', 'vote', 'tie', 'elim', 'guess', 'guessed', 'noelim', 'over', 'summary'];
-const STEP = { setup: 'Réglages', pass: 'Distribution', card: 'Distribution', start: 'C’est parti', clue: 'Indices', talk: 'Discussion', vote: 'Vote', tie: 'Égalité', elim: 'Élimination', guess: 'Mr White', guessed: 'Mr White', noelim: 'Égalité', over: 'Fin de partie', summary: 'Résumé' };
-let V = null, setStep = () => {}, T = [], paused = false;
+const SCREENS = ['pass', 'card', 'clue', 'talk', 'vote', 'elim', 'guess', 'guessed', 'noelim', 'over', 'summary'];
+const STEP = { setup: 'Réglages', pass: 'Distribution', card: 'Distribution', clue: 'Indices', talk: 'Discussion', vote: 'Vote', elim: 'Élimination', guess: 'Mr White', guessed: 'Mr White', noelim: 'Vote', over: 'Fin de partie', summary: 'Résumé' };
+let V = null, DK = null, setStep = () => {}, T = [], paused = false;
+// Action bar fixed under the stage: the main button always sits at the same place (secondary ones above it).
+const dock = (...b) => DK.append(...b.filter(Boolean));
 
 const later = (f, ms) => T.push(setTimeout(f, ms));
 const every = (f, ms) => T.push(setInterval(f, ms));
@@ -23,6 +25,7 @@ function validGame(g) {
   if (!Array.isArray(g.pair) || g.pair.length !== 2 || !g.roles || ids.some(id => !g.roles[id])) return false;
   if (!Array.isArray(g.alive) || g.alive.some(id => !ids.includes(id)) || !Array.isArray(g.order) || !Array.isArray(g.elim)) return false;
   if (['pass', 'card'].includes(g.screen) && !(g.deal >= 0 && g.deal < ids.length)) return false;
+  if (g.peek) return false;
   return true;
 }
 
@@ -98,12 +101,12 @@ function setup(v) {
   pb.append(el('h3', '', 'Packs de mots'), pk);
 
   const err = n >= MINP ? checkRoles(n, c.uc, c.mw) : `Ajoute au moins ${MINP} joueurs.`;
-  const fin = el('div', 'full start-zone'), hint = el('p', 'uc-err center', err);
-  const start = btn(withIcon('play', 'Lancer la partie'), () => newGame(), 'uc-btn gold big');
+  const fin = el('div', 'full start-zone'), start = btn('Lancer la partie', () => newGame(), 'uc-btn gold big');
   start.disabled = !!err;
-  fin.append(start, hint);
+  fin.append(el('p', 'uc-err center', err));
   w.append(nb, rb, pb, ob, fin);
   v.append(w);
+  dock(start);
   packPicker(pk, () => {});
 }
 
@@ -123,107 +126,65 @@ function newGame() {
 
 /* ---------- Distribution ---------- */
 function pass(v, g) {
-  const p = g.peek ? g.players.find(x => x.id === g.peek.id) : g.players[g.deal];
-  v.append(el('div', 'pass-icon', ''), bigName('Passe le téléphone à', p.name, 'Les autres, ne regardez pas l’écran.'));
+  const p = g.players[g.deal];
+  v.append(el('div', 'pass-icon', ''), bigName('Passe le téléphone à', p.name, 'Les autres, ne regardez pas l’écran.'), el('p', 'note', `${g.deal + 1} / ${g.players.length}`));
   v.firstChild.append(icon('phone', 44));
-  if (!g.peek) v.append(el('p', 'note', `${g.deal + 1} / ${g.players.length}`));
-  v.append(btn(`Je suis ${p.name}`, () => go('card'), 'uc-btn gold big'));
+  dock(btn(`Je suis ${p.name}`, () => go('card'), 'uc-btn gold big'));
 }
 function card(v, g) {
-  const id = g.peek ? g.peek.id : g.players[g.deal].id, role = g.roles[id];
-  const word = role === MW ? '' : role === CIV ? g.pair[0] : g.pair[1];
-  const done = btn(withIcon('eyeoff', 'Cacher et passer'), () => {
-    if (g.peek) { const back = g.peek.back; delete g.peek; go(back); return; }
-    if (g.deal + 1 < g.players.length) go('pass', { deal: g.deal + 1 });
-    else go('start', { deal: 0 });
-  }, 'uc-btn big');
-  done.hidden = true;
-  const reveal = btn(withIcon('eye', 'Découvrir mon rôle'), null, 'uc-btn gold big');
-  const rc = roleCard(role, word, g.cfg.know, () => { reveal.hidden = true; later(() => { done.hidden = false; }, 500); });
-  reveal.onclick = rc.flip;
-  v.append(el('p', 'lead', nameOf(id)), rc.wrap, reveal, done);
+  const id = g.players[g.deal].id, role = g.roles[id], word = role === MW ? '' : role === CIV ? g.pair[0] : g.pair[1];
+  const next = () => (g.deal + 1 < g.players.length ? go('pass', { deal: g.deal + 1 }) : go('clue', { deal: 0, turn: 0 }));
+  // One button, same place: "Découvrir mon rôle" then "Cacher et passer".
+  const b = btn('Découvrir mon rôle', null, 'uc-btn gold big');
+  const rc = roleCard(role, word, g.cfg.know, () => {
+    b.textContent = 'Cacher et passer'; b.disabled = true;
+    b.onclick = next;
+    later(() => { b.disabled = false; }, 500);
+  });
+  b.onclick = rc.flip;
+  v.append(el('p', 'lead', nameOf(id)), rc.wrap);
+  dock(b);
 }
 
 /* ---------- Rounds ---------- */
-function orderList(g, done) {
-  const l = el('ol', 'order');
-  g.order.forEach((id, i) => {
-    const li = el('li', i < done ? 'done' : i === done ? 'cur' : '');
-    li.append(avatar(nameOf(id), 'sm'), el('span', '', nameOf(id)));
-    if (i < done) li.append(icon('check', 16));
-    l.append(li);
-  });
-  return l;
-}
-function peekBtn(g) {
-  return btn(withIcon('eye', 'Revoir mon mot'), () => {
-    const list = el('div', 'pgrid');
-    const close = modal({ title: 'Qui veut revoir son mot ?', body: list });
-    for (const p of aliveP()) list.append(pcard(p, { onClick: () => { close(); go('pass', { peek: { id: p.id, back: g.screen } }); } }));
-  }, 'uc-btn ghost small');
-}
-function start(v, g) {
-  v.append(el('div', 'hero-ic', ''), el('h2', 'title', 'Tout le monde a son rôle'), el('p', 'lead', 'Chacun donne un indice à son tour, puis on discute et on vote.'));
-  v.firstChild.append(icon('mask', 52));
-  v.append(el('p', 'note', 'Ordre de parole'), orderList(g, -1), btn(withIcon('mic', 'Commencer le tour 1'), () => go('clue', { turn: 0 }), 'uc-btn gold big'));
-}
 function clue(v, g) {
-  const id = g.order[g.turn], last = g.turn >= g.order.length - 1;
-  v.append(el('span', 'tag', `Tour ${g.round}`), bigName('Au tour de', nameOf(id), 'Donne un indice sur ton mot, sans le dire.'));
-  v.append(btn(withIcon(last ? 'chat' : 'arrow', last ? 'Place à la discussion' : 'Indice donné'), () => {
-    if (last) go('talk', { talkEnd: g.cfg.talk ? Date.now() + g.cfg.talk * 1000 : 0 });
-    else go('clue', { turn: g.turn + 1 });
-  }, 'uc-btn gold big'));
-  v.append(orderList(g, g.turn), peekBtn(g));
+  v.append(el('span', 'tag', `Tour ${g.round}`), bigName('Au tour de', nameOf(g.order[0]), 'de donner le premier indice.'),
+    el('p', 'lead', 'Puis chacun donne le sien dans le sens des aiguilles d’une montre, sans dire son mot.'));
+  dock(btn('Place à la discussion', () => go('talk', { talkEnd: g.cfg.talk ? Date.now() + g.cfg.talk * 1000 : 0 }), 'uc-btn gold big'));
 }
 function talk(v, g) {
   v.append(el('span', 'tag', `Tour ${g.round}`), el('h2', 'title', 'Discussion'), el('p', 'lead', 'Qui vous semble suspect ? Débattez librement.'));
-  const toVote = () => go('vote', { sel: null, cand: null, voteEnd: g.cfg.vote ? Date.now() + g.cfg.vote * 1000 : 0 });
+  const toVote = () => go('vote', { sel: null, voteEnd: g.cfg.vote ? Date.now() + g.cfg.vote * 1000 : 0 });
   if (g.talkEnd) v.append(timerEl(() => G().talkEnd, g.cfg.talk, () => { vibe([60, 40, 60]); toVote(); }));
   const grid = el('div', 'pgrid');
   grid.append(...g.players.map(p => pcard(p)));
-  v.append(grid, btn(withIcon('vote', 'Passer au vote'), toVote, 'uc-btn gold big'), peekBtn(g));
+  v.append(grid);
+  dock(btn('Passer au vote', toVote, 'uc-btn gold big'));
 }
 function vote(v, g) {
-  const cand = g.cand || g.alive;
-  v.append(el('span', 'tag', g.cand ? 'Second vote' : `Tour ${g.round}`), el('h2', 'title', g.cand ? 'Départagez-les' : 'Votez à main levée'),
-    el('p', 'lead', g.cand ? 'Nouveau vote entre les joueurs à égalité.' : 'Puis désignez le joueur qui a reçu le plus de voix.'));
+  v.append(el('span', 'tag', `Tour ${g.round}`), el('h2', 'title', 'Votez à main levée'),
+    el('p', 'lead', 'Puis désignez le joueur éliminé. Vous pouvez aussi n’éliminer personne.'));
   if (g.voteEnd) {
     const out = el('p', 'uc-err center');
-    v.append(timerEl(() => G().voteEnd, g.cfg.vote, () => { vibe([60, 40, 60]); out.textContent = 'Temps écoulé : désignez un joueur.'; }), out);
+    v.append(timerEl(() => G().voteEnd, g.cfg.vote, () => { vibe([60, 40, 60]); out.textContent = 'Temps écoulé : désignez un joueur ou personne.'; }), out);
   }
   const grid = el('div', 'pgrid');
-  for (const p of aliveP()) {
-    const ok = cand.includes(p.id);
-    const c = pcard(p, ok ? { on: g.sel === p.id, onClick: () => { g.sel = g.sel === p.id ? null : p.id; save(); render(); } } : {});
-    if (!ok) c.classList.add('off');
-    grid.append(c);
-  }
+  for (const p of aliveP()) grid.append(pcard(p, { on: g.sel === p.id, onClick: () => { g.sel = g.sel === p.id ? null : p.id; save(); render(); } }));
   const elim = btn(g.sel ? `Éliminer ${nameOf(g.sel)}` : 'Choisis un joueur', () => {
     if (!g.sel) return;
     confirmBox(`Éliminer ${nameOf(g.sel)} ?`, 'Le joueur désigné par le vote quitte la partie.', 'Éliminer', () => eliminate(g.sel));
   }, 'uc-btn danger big');
   elim.disabled = !g.sel;
-  const tie = g.cand
-    ? btn('Encore égalité : personne n’est éliminé', () => { g.log.push({ round: g.round, id: null }); go('noelim', { sel: null, cand: null }); }, 'uc-btn ghost')
-    : btn('Égalité', () => go('tie', { sel: null, tieSel: [] }), 'uc-btn ghost');
-  v.append(grid, elim, tie);
-}
-function tie(v, g) {
-  g.tieSel = Array.isArray(g.tieSel) ? g.tieSel : [];
-  v.append(el('h2', 'title', 'Égalité'), el('p', 'lead', 'Sélectionne les joueurs à égalité de voix.'));
-  const grid = el('div', 'pgrid');
-  for (const p of aliveP()) grid.append(pcard(p, { on: g.tieSel.includes(p.id), onClick: () => { g.tieSel = g.tieSel.includes(p.id) ? g.tieSel.filter(x => x !== p.id) : [...g.tieSel, p.id]; save(); render(); } }));
-  const b = btn('Lancer le second vote', () => go('vote', { cand: g.tieSel.slice(), sel: null, voteEnd: g.cfg.vote ? Date.now() + g.cfg.vote * 1000 : 0 }), 'uc-btn gold big');
-  b.disabled = g.tieSel.length < 2;
-  v.append(grid, b, btn('Retour au vote', () => go('vote', { cand: null }), 'uc-btn ghost'));
+  const none = btn('Personne n’est éliminé', () => { g.log.push({ round: g.round, id: null }); go('noelim', { sel: null }); }, 'uc-btn ghost');
+  v.append(grid);
+  dock(none, elim);
 }
 function eliminate(id) {
   const g = G();
   g.alive = g.alive.filter(x => x !== id);
   g.elim.push({ id, round: g.round });
   g.log.push({ round: g.round, id });
-  go('elim', { last: id, sel: null, cand: null, tieSel: null });
+  go('elim', { last: id, sel: null });
 }
 function elim(v, g) {
   const id = g.last, role = g.roles[id], showRole = g.cfg.reveal || role === MW;
@@ -233,12 +194,10 @@ function elim(v, g) {
     r.append(roleArt(role, 120), el('span', 'reveal-l', 'était'), el('strong', 'reveal-r', ROLE_NAME[role]));
     v.append(r);
   } else v.append(el('p', 'lead', 'Son rôle reste secret.'));
-  const b = role === MW
-    ? btn(withIcon('search', 'Tentative de Mr White'), () => go('guess'), 'uc-btn gold big')
-    : btn('Continuer', () => afterElim(), 'uc-btn gold big');
-  b.hidden = true;
-  later(() => { b.hidden = false; }, 900);
-  v.append(b);
+  const b = role === MW ? btn('Tentative de Mr White', () => go('guess'), 'uc-btn gold big') : btn('Continuer', () => afterElim(), 'uc-btn gold big');
+  b.disabled = true;
+  later(() => { b.disabled = false; }, 900);
+  dock(b);
 }
 function nextRound() {
   const g = G(), r = g.round + 1;
@@ -249,9 +208,9 @@ function afterElim() {
   if (w) finish(w); else nextRound();
 }
 function noelim(v) {
-  v.append(el('div', 'hero-ic', ''), el('h2', 'title', 'Personne n’est éliminé'), el('p', 'lead', 'Encore une égalité. On repart pour un tour !'));
+  v.append(el('div', 'hero-ic', ''), el('h2', 'title', 'Personne n’est éliminé'), el('p', 'lead', 'Pas d’élimination ce tour. On repart pour un tour d’indices !'));
   v.firstChild.append(icon('refresh', 48));
-  v.append(btn('Tour suivant', nextRound, 'uc-btn gold big'));
+  dock(btn('Tour suivant', nextRound, 'uc-btn gold big'));
 }
 function guess(v, g) {
   const id = g.last, input = el('input'), err = el('p', 'uc-err center');
@@ -262,9 +221,8 @@ function guess(v, g) {
     confirmBox('Valider ta réponse ?', `« ${w} » : tu n’as qu’une seule tentative.`, 'Valider', () => go('guessed', { guess: { id, word: w, ok: sameWord(w, g.pair[0]) } }), false);
   };
   input.onkeydown = e => { if (e.key === 'Enter') send(); };
-  v.append(roleArt(MW, 96), bigName('Dernière chance,', nameOf(id), 'Devine le mot des Civils pour gagner immédiatement.'), input, err,
-    btn(withIcon('check', 'Valider'), send, 'uc-btn gold big'),
-    btn('Abandonner la tentative', () => confirmBox('Abandonner ?', 'Mr White est éliminé sans tenter sa chance.', 'Abandonner', () => go('guessed', { guess: { id, word: '', ok: false } })), 'uc-btn ghost'));
+  v.append(roleArt(MW, 96), bigName('Dernière chance,', nameOf(id), 'Devine le mot des Civils pour gagner immédiatement.'), input, err);
+  dock(btn('Abandonner la tentative', () => confirmBox('Abandonner ?', 'Mr White est éliminé sans tenter sa chance.', 'Abandonner', () => go('guessed', { guess: { id, word: '', ok: false } })), 'uc-btn ghost'), btn('Valider', send, 'uc-btn gold big'));
   later(() => input.focus(), 50);
 }
 function guessed(v, g) {
@@ -272,7 +230,7 @@ function guessed(v, g) {
   v.append(el('div', 'verdict ' + (ok ? 'ok' : 'ko'), ok ? 'Bonne réponse !' : 'Raté !'));
   if (g.guess?.word) v.append(el('p', 'lead', `Mr White a proposé « ${g.guess.word} ».`));
   v.append(el('p', 'lead', ok ? 'Mr White remporte la partie.' : 'Mr White est définitivement éliminé.'));
-  v.append(btn('Continuer', () => (ok ? finish(MW) : afterElim()), 'uc-btn gold big'));
+  dock(btn('Continuer', () => (ok ? finish(MW) : afterElim()), 'uc-btn gold big'));
 }
 
 /* ---------- End ---------- */
@@ -303,10 +261,8 @@ function words(g) {
 function over(v, g) {
   const camp = g.winner, h = el('div', 'win ' + camp);
   h.append(roleArt(camp, 130), el('span', 'win-l', 'Victoire'), el('strong', 'win-c', CAMP_NAME[camp]));
-  v.append(h, words(g), rolesTable(g));
-  const acts = el('div', 'acts');
-  acts.append(btn('Rejouer', replay, 'uc-btn gold big'), btn('Résumé de la partie', () => go('summary'), 'uc-btn'), btn('Modifier les réglages', toSetup, 'uc-btn ghost'));
-  v.append(acts);
+  v.append(h, words(g), rolesTable(g), btn('Modifier les réglages', toSetup, 'uc-btn ghost'));
+  dock(btn('Résumé de la partie', () => go('summary'), 'uc-btn'), btn('Rejouer', replay, 'uc-btn gold big'));
 }
 function summary(v, g) {
   v.append(el('h2', 'title', 'Résumé'), el('p', 'lead', `${CAMP_NAME[g.winner]} · ${g.round} tour${g.round > 1 ? 's' : ''} · ${g.players.length} joueurs`), words(g));
@@ -320,28 +276,27 @@ function summary(v, g) {
   }
   if (g.guess) { const li = el('li'); li.append(el('span', 'tl-r', 'Mr White'), el('span', 'tl-n', g.guess.word ? `« ${g.guess.word} »` : 'Pas de réponse'), el('span', 'verdict-s ' + (g.guess.ok ? 'ok' : 'ko'), g.guess.ok ? 'Trouvé' : 'Raté')); tl.append(li); }
   v.append(el('p', 'note', 'Éliminations'), tl, rolesTable(g));
-  const acts = el('div', 'acts');
-  acts.append(btn('Rejouer', replay, 'uc-btn gold big'), btn('Retour', () => go('over'), 'uc-btn ghost'));
-  v.append(acts);
+  dock(btn('Retour', () => go('over'), 'uc-btn'), btn('Rejouer', replay, 'uc-btn gold big'));
 }
 function replay() { S.names = G().players.map(p => p.name); newGame(); }
 function toSetup() { S.game = null; save(); render(); }
 
-const VIEWS = { pass, card, start, clue, talk, vote, tie, elim, guess, guessed, noelim, over, summary };
+const VIEWS = { pass, card, clue, talk, vote, elim, guess, guessed, noelim, over, summary };
 function render(focus) {
   stop();
   const g = G(), s = g ? g.screen : 'setup';
-  V.replaceChildren();
+  V.replaceChildren(); DK.replaceChildren();
   V.className = 'view v-' + s;
   setStep(s === 'clue' || s === 'talk' || s === 'vote' ? `Tour ${g.round} · ${STEP[s]}` : STEP[s]);
   if (s === 'setup') setup(V); else VIEWS[s](V, g);
+  DK.hidden = !DK.childElementCount;
   if (focus) V.querySelector('input[type=text]')?.focus();
   document.querySelector('.stage')?.scrollTo(0, 0);
 }
 
 /* ---------- API for game.js ---------- */
-export async function initLocal(view, stepCb) {
-  V = view; setStep = stepCb;
+export async function initLocal(view, stepCb, dockEl) {
+  V = view; setStep = stepCb; DK = dockEl;
   await loadPacks();
   if (!validGame(S.game)) S.game = null;
   save();

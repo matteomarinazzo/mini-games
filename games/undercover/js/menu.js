@@ -238,7 +238,7 @@ function drawLobby() {
   if (!host && !err) hint.className = 'note center';
   nodes.push(hint);
   if (host) {
-    const sb = btn(withIcon('play', 'Lancer la partie'), start, 'uc-btn gold big');
+    const sb = btn('Lancer la partie', start, 'uc-btn gold big');
     sb.disabled = !!err;
     nodes.push(sb);
   }

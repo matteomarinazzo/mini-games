@@ -6,7 +6,7 @@ import { S, save, recordGame, loadPacks, selectedPacks, buildPool, pushRecent } 
 import { el, btn, icon, withIcon, roleArt, roleCard, confirmBox, modal, toast, fmt, vibe } from './ui.js';
 
 const STEP = { deal: 'Distribution', clue: 'Indices', talk: 'Discussion', vote: 'Vote', runoff: 'Second vote', count: 'Dépouillement', guess: 'Mr White', result: 'Résultat', over: 'Fin de partie' };
-const GUESS_S = 90, COUNT_MS = 10000;
+const GUESS_S = 90, COUNT_MS = 10000, NONE = '-'; // NONE: ballot "nobody"
 let N = null, V = null, setStep = () => {}, code = '', me = '', room = null, g = null, sec = null, secId = '', T = [], sig = '', gone = false, busy = false;
 let seen = '', sel = null, selKey = '', ticked = '', recorded = '', guessText = '', clueText = '', clueKey = '', done = { k: '', at: 0 }, driving = false;
 
@@ -73,10 +73,16 @@ function eliminate(id, u) {
   return afterElim(u, a);
 }
 function resolve(ballots) {
-  const { counts, top } = tally(ballots), u = { 'game/tally': counts, 'game/ballots': ballots, 'game/commits': null, 'game/reveals': null, 'game/deadline': 0 };
+  const { counts } = tally(ballots), u = { 'game/tally': counts, 'game/ballots': ballots, 'game/commits': null, 'game/reveals': null, 'game/deadline': 0 };
+  // "Personne" (NONE) wins when it has at least as many votes as the most voted player.
+  const skip = counts[NONE] || 0, max = Math.max(0, ...Object.entries(counts).filter(([k]) => k !== NONE).map(([, n]) => n));
+  const top = max ? Object.keys(counts).filter(k => k !== NONE && counts[k] === max) : [];
+  const none = why => put({ ...u, 'game/phase': 'result', 'game/result': { type: 'none', why }, 'game/last': '', 'game/log': [...N.arr(g.log), { round: g.round, id: '', why }] });
+  if (skip && skip >= max) return none('skip');
+  if (!top.length) return none('novote');
   if (top.length === 1) return eliminate(top[0], u);
-  if (top.length > 1 && g.from === 'vote') return put({ ...u, 'game/phase': 'runoff', 'game/cand': top, 'game/result': { type: 'tie', ids: top }, 'game/deadline': g.cfg.vote ? N.now() + g.cfg.vote * 1000 : 0 });
-  return put({ ...u, 'game/phase': 'result', 'game/result': { type: 'none' }, 'game/last': '', 'game/log': [...N.arr(g.log), { round: g.round, id: '', why: 'tie' }] });
+  if (g.from === 'vote') return put({ ...u, 'game/phase': 'runoff', 'game/cand': top, 'game/result': { type: 'tie', ids: top }, 'game/deadline': g.cfg.vote ? N.now() + g.cfg.vote * 1000 : 0 });
+  return none('tie');
 }
 function advance(u = {}) {
   const t = g.turn + 1;
@@ -98,7 +104,7 @@ async function count() {
   const cand = g.cand ? N.arr(g.cand) : null, ballots = {};
   for (const id of who) {
     const r = rv[id];
-    if (!r || r.t === id || !g.alive?.[r.t] || (cand && !cand.includes(r.t))) continue;
+    if (!r || (r.t !== NONE && (r.t === id || !g.alive?.[r.t] || (cand && !cand.includes(r.t))))) continue;
     if ((await N.sha(ballot(g.id, g.round, g.from, id, r.t, r.s))) === lk.commits[id]) ballots[id] = r.t;
   }
   return resolve(ballots);
@@ -298,7 +304,10 @@ function vClue(v) {
 function vTalk(v) {
   v.append(el('span', 'tag', `Tour ${g.round}`), el('h2', 'title', 'Discussion'), el('p', 'lead', 'Relisez les indices et débattez : qui cache un autre mot ?'));
   if (g.deadline) v.append(timer(g.cfg.talk));
-  v.append(cluesEl(), grid(N.arr(g.seats)), isDealer() ? btn(withIcon('vote', 'Passer au vote'), () => act(openVote), 'uc-btn gold big') : waiting('L’hôte lancera le vote.'), myCardBtn());
+  v.append(cluesEl(), grid(N.arr(g.seats)));
+  if (isDealer()) v.append(btn(withIcon('vote', 'Passer au vote'), () => act(openVote), 'uc-btn gold big'), btn('Nouveau tour d’indices sans voter', () => act(nextRound), 'uc-btn ghost'));
+  else v.append(waiting('L’hôte lancera le vote ou un nouveau tour d’indices.'));
+  v.append(myCardBtn());
 }
 function vVote(v) {
   const run = g.phase === 'runoff', ids = alive(), cand = run ? N.arr(g.cand) : ids, cm = g.commits || {}, n = ids.filter(id => cm[id]).length;
@@ -318,7 +327,8 @@ function vVote(v) {
       confirmBox(`Voter contre ${nameOf(t)} ?`, 'Ton vote est définitif.', 'Confirmer', () => act(() => cast(t)), false);
     }, 'uc-btn danger big');
     b.disabled = !sel;
-    v.append(b);
+    const skip = btn('N’éliminer personne', () => confirmBox('N’éliminer personne ?', 'Si « personne » a autant de voix que le joueur le plus désigné, aucun joueur n’est éliminé. Ton vote est définitif.', 'Confirmer', () => act(() => cast(NONE)), false), 'uc-btn ghost');
+    v.append(b, skip);
   }
   v.append(cluesEl());
   const missing = ids.filter(id => !cm[id]);
@@ -346,7 +356,7 @@ function vGuess(v) {
   input.onkeydown = e => { if (e.key === 'Enter') send(); };
   v.append(roleArt(MW, 96), bigName('Démasqué !', 'Ta dernière chance', 'Devine le mot des Civils pour gagner immédiatement.'));
   if (g.deadline) v.append(timer(GUESS_S));
-  v.append(input, err, btn(withIcon('check', 'Valider'), send, 'uc-btn gold big'), btn('Abandonner la tentative', () => confirmBox('Abandonner ?', 'Tu es éliminé sans tenter ta chance.', 'Abandonner', () => act(() => put({ 'game/guess': { id: me, word: '' } }))), 'uc-btn ghost'));
+  v.append(input, err, btn('Valider', send, 'uc-btn gold big'), btn('Abandonner la tentative', () => confirmBox('Abandonner ?', 'Tu es éliminé sans tenter ta chance.', 'Abandonner', () => act(() => put({ 'game/guess': { id: me, word: '' } }))), 'uc-btn ghost'));
   later(() => { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }, 50);
 }
 function tallyEl() {
@@ -355,14 +365,14 @@ function tallyEl() {
   for (const id of ids) {
     const r = el('div', 'tally-row'), bar = el('span', 'tally-bar');
     bar.style.setProperty('--w', c[id] / max);
-    r.append(el('span', 'tally-n', nameOf(id)), bar, el('strong', '', `${c[id]} voix`));
+    r.append(el('span', 'tally-n', id === NONE ? 'Personne' : nameOf(id)), bar, el('strong', '', `${c[id]} voix`));
     w.append(r);
   }
   const bal = g.ballots || {};
   if (Object.keys(bal).length) {
     const d = el('details', 'ballots'), l = el('ul');
     d.append(el('summary', '', 'Qui a voté contre qui ?'));
-    for (const [a, t] of Object.entries(bal)) l.append(el('li', '', `${nameOf(a)} → ${nameOf(t)}`));
+    for (const [a, t] of Object.entries(bal)) l.append(el('li', '', `${nameOf(a)} → ${t === NONE ? 'personne' : nameOf(t)}`));
     d.append(l); w.append(d);
   }
   return w;
@@ -376,7 +386,7 @@ function vResult(v) {
     if (role) { const d = el('div', 'reveal ' + role); d.append(roleArt(role, 110), el('span', 'reveal-l', 'était'), el('strong', 'reveal-r', ROLE_NAME[role])); v.append(d); }
     else v.append(el('p', 'lead', 'Son rôle reste secret.'));
     if (g.guess?.id === r.id) v.append(el('div', 'verdict ko', g.guess.word ? `Raté : « ${g.guess.word} »` : 'Pas de réponse'));
-  } else v.append(el('h2', 'title', 'Personne n’est éliminé'), el('p', 'lead', 'Égalité persistante. On repart pour un tour.'));
+  } else v.append(el('h2', 'title', 'Personne n’est éliminé'), el('p', 'lead', { skip: 'Le vote a choisi de n’éliminer personne. On repart pour un tour.', novote: 'Aucun vote exprimé. On repart pour un tour.' }[r.why] || 'Égalité persistante. On repart pour un tour.'));
   v.append(tallyEl(), isDealer() ? btn('Tour suivant', () => act(nextRound), 'uc-btn gold big') : waiting('L’hôte lance le tour suivant.'));
 }
 function vOver(v) {

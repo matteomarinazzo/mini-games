@@ -27,8 +27,10 @@
 <body class="hg-body game-body">
     <div class="hud">
         <div class="hud-left">
-            <a class="icon-btn" id="menuBtn" href="index.html" title="Retour à Logic Lab" aria-label="Retour à l’index de Logic Lab">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a class="icon-btn" id="menuBtn" href="index.html" title="Retour à Logic Lab"
+                aria-label="Retour à l’index de Logic Lab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="15 18 9 12 15 6" />
                 </svg>
             </a>
@@ -38,8 +40,10 @@
             <span class="score-value" id="scoreValue">1 / 6</span>
         </div>
         <div class="hud-right">
-            <button class="icon-btn" id="rulesButton" type="button" title="Livret" aria-label="Ouvrir le livret de règles">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button class="icon-btn" id="rulesButton" type="button" title="Livret"
+                aria-label="Ouvrir le livret de règles">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
@@ -49,105 +53,152 @@
 
     <div class="hg-info" role="status">
         <strong id="levelTitle"></strong><span class="info-separator" aria-hidden="true"> · </span>
-        <span id="levelGoal"></span><span class="hg-level-constraint" id="levelConstraint" hidden></span><span class="info-separator" aria-hidden="true"> · </span>
+        <span id="levelGoal"></span><span class="hg-level-constraint" id="levelConstraint" hidden></span><span
+            class="info-separator" aria-hidden="true"> · </span>
         <span id="levelState">Éditeur prêt</span>
     </div>
 
     <div class="work">
         <main class="game-shell" id="logicLayout">
-        <div class="game-layout">
-            <aside class="panel palette-panel" data-tutorial="palette" aria-label="Palette de composants">
-                <div class="panel-title"><span class="eyebrow">CONSTRUIRE</span><h2>Composants</h2></div>
-                <p class="panel-note">Choisis une porte, puis place-la dans l’espace de travail.</p>
-                <div class="palette-list">
-                    <button class="palette-item" type="button" data-component="and" data-tutorial="and-palette" aria-label="Sélectionner une porte AND">
-                        <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true"><path d="M12 8H44A27 27 0 0 1 44 62H12Z" /></svg>
-                        <span><strong>AND</strong><small>ET logique</small></span>
-                    </button>
-                    <button class="palette-item" type="button" data-component="or" data-tutorial="or-palette" aria-label="Sélectionner une porte OR">
-                        <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true"><path d="M10 8Q31 35 10 62Q51 62 90 35Q51 8 10 8Z" /></svg>
-                        <span><strong>OR</strong><small>OU logique</small></span>
-                    </button>
-                    <button class="palette-item" type="button" data-component="not" data-tutorial="not-palette" aria-label="Sélectionner une porte NOT">
-                        <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true"><path d="M12 8 72 35 12 62Z" /><circle cx="80" cy="35" r="7" /></svg>
-                        <span><strong>NOT</strong><small>Inverseur</small></span>
-                    </button>
-                    <button class="palette-item" type="button" data-component="nand" data-tutorial="nand-palette" aria-label="Sélectionner une porte NAND">
-                        <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true"><path d="M8 8H39A27 27 0 0 1 39 62H8Z" /><circle cx="74" cy="35" r="6" /></svg>
-                        <span><strong>NAND</strong><small>AND inversée</small></span>
-                    </button>
-                    <button class="palette-item" type="button" data-component="nor" data-tutorial="nor-palette" aria-label="Sélectionner une porte NOR">
-                        <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true"><path d="M7 8Q28 35 7 62Q48 62 82 35Q48 8 7 8Z" /><circle cx="89" cy="35" r="6" /></svg>
-                        <span><strong>NOR</strong><small>OR inversée</small></span>
-                    </button>
-                    <button class="palette-item" type="button" data-component="xor" data-tutorial="xor-palette" aria-label="Sélectionner une porte XOR">
-                        <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true"><path d="M2 8Q23 35 2 62M10 8Q31 35 10 62Q51 62 90 35Q51 8 10 8Z" /></svg>
-                        <span><strong>XOR</strong><small>OU exclusif</small></span>
-                    </button>
-                    <button class="palette-item" type="button" data-component="xnor" data-tutorial="xnor-palette" aria-label="Sélectionner une porte XNOR">
-                        <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true"><path d="M2 8Q23 35 2 62M7 8Q28 35 7 62Q48 62 82 35Q48 8 7 8Z" /><circle cx="89" cy="35" r="6" /></svg>
-                        <span><strong>XNOR</strong><small>XOR inversée</small></span>
-                    </button>
-                    <button class="palette-item" type="button" data-component="led" data-tutorial="led-palette output-palette" aria-label="Sélectionner une LED">
-                        <svg class="palette-led" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" /><path d="M17 39h14m-12 5h10M18 10l-4-5m18 5 4-5M9 24H3m42 0h-6" /></svg>
-                        <span><strong>LED</strong><small>Sortie Y</small></span>
-                    </button>
-                    <button class="palette-item" type="button" data-component="output" data-tutorial="output-palette" aria-label="Sélectionner une sortie">
-                        <svg class="palette-led" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="7" /><path d="M14 24h20m-7-7 7 7-7 7" /></svg>
-                        <span><strong>OUTPUT</strong><small>Sortie nommée</small></span>
-                    </button>
-                </div>
-            </aside>
+            <div class="game-layout">
+                <aside class="panel palette-panel" data-tutorial="palette" aria-label="Palette de composants">
+                    <div class="panel-title"><span class="eyebrow">CONSTRUIRE</span>
+                        <h2>Composants</h2>
+                    </div>
+                    <p class="panel-note">Choisis une porte, puis place-la dans l’espace de travail.</p>
+                    <div class="palette-list">
+                        <button class="palette-item" type="button" data-component="and" data-tutorial="and-palette"
+                            aria-label="Sélectionner une porte AND">
+                            <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true">
+                                <path d="M12 8H44A27 27 0 0 1 44 62H12Z" />
+                            </svg>
+                            <span><strong>AND</strong><small>ET logique</small></span>
+                        </button>
+                        <button class="palette-item" type="button" data-component="or" data-tutorial="or-palette"
+                            aria-label="Sélectionner une porte OR">
+                            <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true">
+                                <path d="M10 8Q31 35 10 62Q51 62 90 35Q51 8 10 8Z" />
+                            </svg>
+                            <span><strong>OR</strong><small>OU logique</small></span>
+                        </button>
+                        <button class="palette-item" type="button" data-component="not" data-tutorial="not-palette"
+                            aria-label="Sélectionner une porte NOT">
+                            <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true">
+                                <path d="M12 8 72 35 12 62Z" />
+                                <circle cx="80" cy="35" r="7" />
+                            </svg>
+                            <span><strong>NOT</strong><small>Inverseur</small></span>
+                        </button>
+                        <button class="palette-item" type="button" data-component="nand" data-tutorial="nand-palette"
+                            aria-label="Sélectionner une porte NAND">
+                            <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true">
+                                <path d="M8 8H39A27 27 0 0 1 39 62H8Z" />
+                                <circle cx="74" cy="35" r="6" />
+                            </svg>
+                            <span><strong>NAND</strong><small>AND inversée</small></span>
+                        </button>
+                        <button class="palette-item" type="button" data-component="nor" data-tutorial="nor-palette"
+                            aria-label="Sélectionner une porte NOR">
+                            <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true">
+                                <path d="M7 8Q28 35 7 62Q48 62 82 35Q48 8 7 8Z" />
+                                <circle cx="89" cy="35" r="6" />
+                            </svg>
+                            <span><strong>NOR</strong><small>OR inversée</small></span>
+                        </button>
+                        <button class="palette-item" type="button" data-component="xor" data-tutorial="xor-palette"
+                            aria-label="Sélectionner une porte XOR">
+                            <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true">
+                                <path d="M2 8Q23 35 2 62M10 8Q31 35 10 62Q51 62 90 35Q51 8 10 8Z" />
+                            </svg>
+                            <span><strong>XOR</strong><small>OU exclusif</small></span>
+                        </button>
+                        <button class="palette-item" type="button" data-component="xnor" data-tutorial="xnor-palette"
+                            aria-label="Sélectionner une porte XNOR">
+                            <svg class="palette-gate" viewBox="0 0 100 70" aria-hidden="true">
+                                <path d="M2 8Q23 35 2 62M7 8Q28 35 7 62Q48 62 82 35Q48 8 7 8Z" />
+                                <circle cx="89" cy="35" r="6" />
+                            </svg>
+                            <span><strong>XNOR</strong><small>XOR inversée</small></span>
+                        </button>
+                        <button class="palette-item" type="button" data-component="led"
+                            data-tutorial="led-palette output-palette" aria-label="Sélectionner une LED">
+                            <svg class="palette-led" viewBox="0 0 48 48" aria-hidden="true">
+                                <circle cx="24" cy="24" r="15" />
+                                <path d="M17 39h14m-12 5h10M18 10l-4-5m18 5 4-5M9 24H3m42 0h-6" />
+                            </svg>
+                            <span><strong>LED</strong><small>Sortie Y</small></span>
+                        </button>
+                        <button class="palette-item" type="button" data-component="output"
+                            data-tutorial="output-palette" aria-label="Sélectionner une sortie">
+                            <svg class="palette-led" viewBox="0 0 48 48" aria-hidden="true">
+                                <rect x="5" y="8" width="38" height="32" rx="7" />
+                                <path d="M14 24h20m-7-7 7 7-7 7" />
+                            </svg>
+                            <span><strong>OUTPUT</strong><small>Sortie nommée</small></span>
+                        </button>
+                    </div>
+                </aside>
 
-            <section class="panel workspace-panel" data-tutorial="workspace" aria-label="Espace de construction du circuit">
-                <div class="workspace-heading workspace-lab-heading">
-                    <span class="eyebrow">LABORATOIRE</span>
-                    <span class="workspace-mode" id="workspaceMode">SÉLECTION</span>
-                </div>
-                <div class="editor-toolbar">
-                    <div class="tool-actions">
-                        <button class="tool-button" id="deleteSelected" type="button" disabled>Supprimer sélection</button>
-                        <button class="tool-button" id="cancelWire" type="button" disabled>Annuler le fil</button>
-                        <button class="tool-button tool-button-muted" id="resetCircuit" type="button" aria-label="Réinitialiser le montage">Réinitialiser</button>
+                <section class="panel workspace-panel" data-tutorial="workspace"
+                    aria-label="Espace de construction du circuit">
+                    <div class="workspace-heading workspace-lab-heading">
+                        <span class="eyebrow">LABORATOIRE</span>
+                        <span class="workspace-mode" id="workspaceMode">SÉLECTION</span>
                     </div>
-                    <div class="editor-status" aria-live="polite">
-                        <p class="editor-help" id="editorHelp">Clique un composant pour le sélectionner. Clique sur un fil pour le supprimer.</p>
-                        <p class="editor-feedback" id="editorFeedback" role="status"></p>
+                    <div class="editor-toolbar">
+                        <div class="tool-actions">
+                            <button class="tool-button" id="deleteSelected" type="button" disabled>Supprimer
+                                sélection</button>
+                            <button class="tool-button" id="cancelWire" type="button" disabled>Annuler le fil</button>
+                            <button class="tool-button tool-button-muted" id="resetCircuit" type="button"
+                                aria-label="Réinitialiser le montage">Réinitialiser</button>
+                        </div>
+                        <div class="editor-status" aria-live="polite">
+                            <p class="editor-help" id="editorHelp">Clique un composant pour le sélectionner. Clique sur
+                                un fil pour le supprimer.</p>
+                            <p class="editor-feedback" id="editorFeedback" role="status"></p>
+                        </div>
                     </div>
-                </div>
-                <h2 class="workspace-board-title">Espace de construction</h2>
-                <div class="board" id="board" aria-label="Grille de construction du circuit">
-                    <div class="board-grid" aria-hidden="true"></div>
-                    <div class="output-zone" id="outputZone" data-tutorial="output-zone">
-                        <span class="output-zone-dot"></span><strong>SORTIE</strong><small>Place la LED ici</small>
+                    <h2 class="workspace-board-title">Espace de construction</h2>
+                    <div class="board" id="board" aria-label="Grille de construction du circuit">
+                        <div class="board-grid" aria-hidden="true"></div>
+                        <div class="output-zone" id="outputZone" data-tutorial="output-zone">
+                            <span class="output-zone-dot"></span><strong>SORTIE</strong><small>Place la LED ici</small>
+                        </div>
+                        <svg class="wire-layer" id="wireLayer" viewBox="0 0 1000 620" preserveAspectRatio="none"
+                            aria-label="Fils du circuit">
+                            <g id="wireGroup"></g>
+                            <path id="wirePreview" class="wire-preview" d="" hidden />
+                        </svg>
+                        <div class="nodes-layer" id="nodesLayer"></div>
+                        <div class="board-tip" id="boardTip">A et B sont des entrées fixes · déplace les portes en les
+                            faisant glisser</div>
                     </div>
-                    <svg class="wire-layer" id="wireLayer" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-label="Fils du circuit">
-                        <g id="wireGroup"></g>
-                        <path id="wirePreview" class="wire-preview" d="" hidden />
-                    </svg>
-                    <div class="nodes-layer" id="nodesLayer"></div>
-                    <div class="board-tip" id="boardTip">A et B sont des entrées fixes · déplace les portes en les faisant glisser</div>
-                </div>
-            </section>
+                </section>
 
-            <aside class="panel inspector-panel" data-tutorial="simulation" aria-label="Simulation et table de vérité">
-                <div class="panel-title"><span class="eyebrow">OBSERVER</span><h2>Simulation</h2></div>
-                <div class="led-readout" id="ledReadout" aria-live="polite">
-                    <span class="readout-led" id="readoutLed"></span>
-                    <span><small id="readoutLabel">ÉTAT DE LA LED</small><strong id="ledValue">—</strong></span>
-                </div>
-                <div class="truth-box" data-tutorial="truth-table">
-                    <div class="truth-heading"><strong>Table de vérité</strong><span id="truthHint">Objectif</span></div>
-                    <table>
-                        <thead id="truthHead"></thead>
-                        <tbody id="truthRows"></tbody>
-                    </table>
-                </div>
-                <button class="action-button validate-button" id="validateButton" type="button">Vérifier le circuit</button>
-                <p class="validation-feedback" id="validationFeedback" role="status" aria-live="polite"></p>
-            </aside>
-        </div>
-    </main>
+                <aside class="panel inspector-panel" data-tutorial="simulation"
+                    aria-label="Simulation et table de vérité">
+                    <div class="panel-title"><span class="eyebrow">OBSERVER</span>
+                        <h2>Simulation</h2>
+                    </div>
+                    <div class="led-readout" id="ledReadout" aria-live="polite">
+                        <span class="readout-led" id="readoutLed"></span>
+                        <span><small id="readoutLabel">ÉTAT DE LA LED</small><strong id="ledValue">—</strong></span>
+                    </div>
+                    <div class="truth-box" data-tutorial="truth-table">
+                        <div class="truth-heading"><strong>Table de vérité</strong><span id="truthHint">Objectif</span>
+                        </div>
+                        <table>
+                            <thead id="truthHead"></thead>
+                            <tbody id="truthRows"></tbody>
+                        </table>
+                    </div>
+                    <button class="action-button validate-button" id="validateButton" type="button">Vérifier le
+                        circuit</button>
+                    <p class="validation-feedback" id="validationFeedback" role="status" aria-live="polite"></p>
+                </aside>
+            </div>
+        </main>
         <section class="game-shell vhdl-shell" id="vhdlLayout" hidden>
             <div class="level-heading">
                 <div>
@@ -159,18 +210,26 @@
             </div>
             <div class="vhdl-layout">
                 <aside class="panel vhdl-guide" data-tutorial="vhdl-guide" aria-label="Consigne et aide VHDL">
-                    <div class="panel-title"><span class="eyebrow">OBJECTIF</span><h2>Consigne</h2></div>
+                    <div class="panel-title"><span class="eyebrow">OBJECTIF</span>
+                        <h2>Consigne</h2>
+                    </div>
                     <p class="vhdl-concept" id="vhdlConcept"></p>
                     <div class="vhdl-tip" id="vhdlTip"></div>
-                    <div class="vhdl-support-note"><strong>Moteur pédagogique</strong><p>Ce laboratoire simule un sous-ensemble combinatoire de VHDL. Il ne remplace pas un compilateur matériel.</p></div>
+                    <div class="vhdl-support-note"><strong>Moteur pédagogique</strong>
+                        <p>Ce laboratoire simule un sous-ensemble combinatoire de VHDL. Il ne remplace pas un
+                            compilateur matériel.</p>
+                    </div>
                 </aside>
 
                 <section class="panel vhdl-editor-panel" data-tutorial="vhdl-editor" aria-label="Éditeur de code VHDL">
                     <div class="workspace-heading">
-                        <div><span class="eyebrow">ÉCRIRE</span><h2>Éditeur VHDL</h2></div>
+                        <div><span class="eyebrow">ÉCRIRE</span>
+                            <h2>Éditeur VHDL</h2>
+                        </div>
                         <div class="vhdl-heading-actions">
                             <span class="workspace-mode" id="vhdlEditorState">ÉDITION LIBRE</span>
-                            <button class="tool-button tool-button-muted" id="resetVhdlCode" type="button">Réinitialiser</button>
+                            <button class="tool-button tool-button-muted" id="resetVhdlCode"
+                                type="button">Réinitialiser</button>
                         </div>
                     </div>
                     <div class="vhdl-filebar"><span>logic_block.vhd</span><span>VHDL · std_logic</span></div>
@@ -178,23 +237,32 @@
                         <pre class="vhdl-line-numbers" id="vhdlLineNumbers" aria-hidden="true">1</pre>
                         <div class="vhdl-code-stack">
                             <pre class="vhdl-highlight" id="vhdlHighlight" aria-hidden="true"></pre>
-                            <textarea id="vhdlCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Code VHDL" aria-describedby="vhdlEditorHelp"></textarea>
+                            <textarea id="vhdlCode" spellcheck="false" autocapitalize="off" autocomplete="off"
+                                autocorrect="off" wrap="off" aria-label="Code VHDL"
+                                aria-describedby="vhdlEditorHelp"></textarea>
                         </div>
                     </div>
-                    <p class="vhdl-editor-help" id="vhdlEditorHelp">Écris une entité et une architecture. Les instructions sont terminées par un point-virgule.</p>
+                    <p class="vhdl-editor-help" id="vhdlEditorHelp">Écris une entité et une architecture. Les
+                        instructions sont terminées par un point-virgule.</p>
                 </section>
 
-                <aside class="panel vhdl-inspector" data-tutorial="vhdl-truth" aria-label="Résultats et table de vérité">
-                    <div class="panel-title"><span class="eyebrow">VÉRIFIER</span><h2>Table de vérité</h2></div>
-                    <div class="vhdl-output-readout" id="vhdlOutputReadout" aria-live="polite">Modifie le code puis vérifie-le.</div>
+                <aside class="panel vhdl-inspector" data-tutorial="vhdl-truth"
+                    aria-label="Résultats et table de vérité">
+                    <div class="panel-title"><span class="eyebrow">VÉRIFIER</span>
+                        <h2>Table de vérité</h2>
+                    </div>
+                    <div class="vhdl-output-readout" id="vhdlOutputReadout" aria-live="polite">Modifie le code puis
+                        vérifie-le.</div>
                     <div class="truth-box vhdl-truth-box">
-                        <div class="truth-heading"><strong>Résultat attendu et obtenu</strong><span id="vhdlTruthHint">En attente</span></div>
+                        <div class="truth-heading"><strong>Résultat attendu et obtenu</strong><span
+                                id="vhdlTruthHint">En attente</span></div>
                         <table>
                             <thead id="vhdlTruthHead"></thead>
                             <tbody id="vhdlTruthRows"></tbody>
                         </table>
                     </div>
-                    <button class="action-button validate-button vhdl-verify-button" id="verifyVhdl" type="button" data-tutorial="vhdl-verify">Vérifier le code</button>
+                    <button class="action-button validate-button vhdl-verify-button" id="verifyVhdl" type="button"
+                        data-tutorial="vhdl-verify">Vérifier le code</button>
                     <p class="vhdl-feedback" id="vhdlFeedback" role="status" aria-live="polite"></p>
                     <div class="vhdl-diagnostics" id="vhdlDiagnostics" role="status" aria-live="polite"></div>
                 </aside>
@@ -208,67 +276,111 @@
                     <p class="level-goal" id="cmosGoal"></p>
                     <p class="cmos-constraint" id="cmosConstraint"></p>
                 </div>
-                <div class="cmos-level-progress"><p id="cmosLevelState"></p><span><i id="cmosProgressBar"></i></span><small id="cmosLevelCount"></small>
-                    <div class="cmos-level-actions"><button class="tool-button" id="cmosPrevious" type="button">← Précédent</button><button class="tool-button" id="cmosNext" type="button">Suivant →</button></div>
+                <div class="cmos-level-progress">
+                    <p id="cmosLevelState"></p><span><i id="cmosProgressBar"></i></span><small
+                        id="cmosLevelCount"></small>
+                    <div class="cmos-level-actions"><button class="tool-button" id="cmosPrevious" type="button">←
+                            Précédent</button><button class="tool-button" id="cmosNext" type="button">Suivant →</button>
+                    </div>
                 </div>
             </div>
             <div class="cmos-layout">
                 <aside class="panel cmos-parts-panel" aria-label="Cartes interchangeables du banc">
-                    <div class="panel-title"><span class="eyebrow">CARTES</span><h2>Modules du banc</h2></div>
-                    <p class="panel-note">Insère ou retire une carte de ses rails. Retirer une carte débranche ses fils.</p>
-                    <div class="cmos-card-list">
-                        <button class="cmos-card-button" data-cmos-card="switches" type="button"><span class="cmos-card-glyph switches-glyph" aria-hidden="true">8</span><span><strong>Entrées</strong><small>8 interrupteurs</small></span><b id="cmosCardStatus-switches">En place</b></button>
-                        <button class="cmos-card-button" data-cmos-card="gates" type="button"><span class="cmos-card-glyph gates-glyph" aria-hidden="true">6</span><span><strong>Portes</strong><small>6 emplacements</small></span><b id="cmosCardStatus-gates">En place</b></button>
-                        <button class="cmos-card-button" data-cmos-card="leds" type="button"><span class="cmos-card-glyph leds-glyph" aria-hidden="true">8</span><span><strong>Sorties</strong><small>8 LED</small></span><b id="cmosCardStatus-leds">En place</b></button>
+                    <div class="panel-title"><span class="eyebrow">CARTES</span>
+                        <h2>Modules du banc</h2>
                     </div>
-                    <div class="cmos-gate-heading"><span class="eyebrow">CONFIGURATION</span><h3>Emplacements de portes</h3></div>
+                    <p class="panel-note">Insère ou retire une carte de ses rails. Retirer une carte débranche ses fils.
+                    </p>
+                    <div class="cmos-card-list">
+                        <button class="cmos-card-button" data-cmos-card="switches" type="button"><span
+                                class="cmos-card-glyph switches-glyph"
+                                aria-hidden="true">8</span><span><strong>Entrées</strong><small>8
+                                    interrupteurs</small></span><b id="cmosCardStatus-switches">En place</b></button>
+                        <button class="cmos-card-button" data-cmos-card="gates" type="button"><span
+                                class="cmos-card-glyph gates-glyph"
+                                aria-hidden="true">6</span><span><strong>Portes</strong><small>6
+                                    emplacements</small></span><b id="cmosCardStatus-gates">En place</b></button>
+                        <button class="cmos-card-button" data-cmos-card="leds" type="button"><span
+                                class="cmos-card-glyph leds-glyph"
+                                aria-hidden="true">8</span><span><strong>Sorties</strong><small>8 LED</small></span><b
+                                id="cmosCardStatus-leds">En place</b></button>
+                    </div>
+                    <div class="cmos-gate-heading"><span class="eyebrow">CONFIGURATION</span>
+                        <h3>Emplacements de portes</h3>
+                    </div>
                     <p class="panel-note">Chaque position peut accueillir une porte différente.</p>
                     <div class="cmos-gate-controls" id="cmosGateControls"></div>
                     <details class="cmos-pinout-note">
                         <summary>Repère DIP-14 · 74HC00 / 74HC08</summary>
-                        <p>Sur ces circuits de référence : GND = broche 7, VCC = broche 14. Les quatre portes utilisent respectivement 1A/1B/1Y (1/2/3), 2A/2B/2Y (4/5/6), 3A/3B/3Y (9/10/8) et 4A/4B/4Y (12/13/11). Les prises A, B et Y affichées ici sont celles du banc didactique, pas une promesse de correspondance avec l’ordre de ses connecteurs.</p>
+                        <p>Sur ces circuits de référence : GND = broche 7, VCC = broche 14. Les quatre portes utilisent
+                            respectivement 1A/1B/1Y (1/2/3), 2A/2B/2Y (4/5/6), 3A/3B/3Y (9/10/8) et 4A/4B/4Y (12/13/11).
+                            Les prises A, B et Y affichées ici sont celles du banc didactique, pas une promesse de
+                            correspondance avec l’ordre de ses connecteurs.</p>
                     </details>
                 </aside>
 
                 <section class="panel cmos-scene-panel" aria-label="Banc didactique 3D">
                     <div class="workspace-heading">
-                        <div><span class="eyebrow">LABORATOIRE</span><h2>Banc logique modulaire</h2></div>
-                        <button class="tool-button tool-button-muted" id="cmosResetCamera" type="button">Recentrer la vue</button>
+                        <div><span class="eyebrow">LABORATOIRE</span>
+                            <h2>Banc logique modulaire</h2>
+                        </div>
+                        <button class="tool-button tool-button-muted" id="cmosResetCamera" type="button">Recentrer la
+                            vue</button>
                     </div>
                     <div class="cmos-scene-toolbar">
                         <span>Glisser : orbiter · Molette : zoomer · Clic droit : déplacer</span>
                         <span id="cmosCableSummary">Aucun câble branché.</span>
                     </div>
                     <div class="cmos-viewport" id="cmosViewport">
-                        <canvas id="cmosCanvas" aria-label="Scène WebGL du banc CMOS. Glisse pour orbiter, utilise la molette pour zoomer et clique sur les connecteurs pour câbler."></canvas>
+                        <canvas id="cmosCanvas"
+                            aria-label="Scène WebGL du banc CMOS. Glisse pour orbiter, utilise la molette pour zoomer et clique sur les connecteurs pour câbler."></canvas>
                         <div class="cmos-label-layer" id="cmosLabels" aria-hidden="true"></div>
                     </div>
-                    <div class="cmos-scene-footer"><span>Clique deux connecteurs pour les relier. Les câbles affichent leur valeur : cyan = 1, gris = 0, tiret = indéterminée.</span><button class="tool-button" id="cmosCancelWire" type="button">Annuler le branchement</button></div>
+                    <div class="cmos-scene-footer"><span>Clique deux connecteurs pour les relier. Les câbles affichent
+                            leur valeur : cyan = 1, gris = 0, tiret = indéterminée.</span><button class="tool-button"
+                            id="cmosCancelWire" type="button">Annuler le branchement</button></div>
                     <p class="cmos-feedback" id="cmosFeedback" role="status" aria-live="polite"></p>
                 </section>
 
                 <aside class="panel cmos-inspector" aria-label="Simulation et table de vérité CMOS">
-                    <div class="panel-title"><span class="eyebrow">ALIMENTER</span><h2>État des cartes</h2></div>
+                    <div class="panel-title"><span class="eyebrow">ALIMENTER</span>
+                        <h2>État des cartes</h2>
+                    </div>
                     <div class="cmos-power-list">
-                        <p><span>Interrupteurs</span><strong id="cmosPower-switches">À alimenter · +5 V et GND</strong></p>
-                        <p><span>Carte de portes</span><strong id="cmosPower-gates">À alimenter · +5 V et GND</strong></p>
+                        <p><span>Interrupteurs</span><strong id="cmosPower-switches">À alimenter · +5 V et GND</strong>
+                        </p>
+                        <p><span>Carte de portes</span><strong id="cmosPower-gates">À alimenter · +5 V et GND</strong>
+                        </p>
                         <p><span>Carte de LED</span><strong id="cmosPower-leds">À alimenter · +5 V et GND</strong></p>
                     </div>
-                    <div class="cmos-output-readout"><span>Sorties observées</span><strong id="cmosLedReadout">Y → —</strong></div>
+                    <div class="cmos-output-readout"><span>Sorties observées</span><strong id="cmosLedReadout">Y →
+                            —</strong></div>
                     <div class="truth-box cmos-truth-box" data-tutorial="cmos-truth-table">
-                        <div class="truth-heading"><strong>Table de vérité</strong><span id="cmosTruthHint">En attente</span></div>
-                        <div class="cmos-truth-scroll"><table><thead id="cmosTruthHead"></thead><tbody id="cmosTruthRows"></tbody></table></div>
+                        <div class="truth-heading"><strong>Table de vérité</strong><span id="cmosTruthHint">En
+                                attente</span></div>
+                        <div class="cmos-truth-scroll">
+                            <table>
+                                <thead id="cmosTruthHead"></thead>
+                                <tbody id="cmosTruthRows"></tbody>
+                            </table>
+                        </div>
                     </div>
-                    <button class="action-button validate-button cmos-verify-button" id="cmosVerify" type="button">Vérifier le circuit</button>
+                    <button class="action-button validate-button cmos-verify-button" id="cmosVerify"
+                        type="button">Vérifier le circuit</button>
                     <p class="cmos-validation" id="cmosValidation" role="status" aria-live="polite"></p>
-                    <div class="cmos-wire-tools"><span id="cmosWireSelection">Clique un câble pour le sélectionner.</span><button class="tool-button" id="cmosDeleteWire" type="button" disabled>Supprimer le câble</button></div>
+                    <div class="cmos-wire-tools"><span id="cmosWireSelection">Clique un câble pour le
+                            sélectionner.</span><button class="tool-button" id="cmosDeleteWire" type="button"
+                            disabled>Supprimer le câble</button></div>
                 </aside>
             </div>
             <section class="panel cmos-tutorial" id="cmosTutorial" hidden aria-live="polite">
-                <div><span class="eyebrow" id="cmosTutorialTitle">DIDACTICIEL</span><small id="cmosTutorialStep"></small></div>
+                <div><span class="eyebrow" id="cmosTutorialTitle">DIDACTICIEL</span><small
+                        id="cmosTutorialStep"></small></div>
                 <h2 id="cmosTutorialHeading"></h2>
                 <p id="cmosTutorialText"></p>
-                <div class="cmos-tutorial-actions"><button class="tool-button" id="cmosTutorialPrevious" type="button">Précédent</button><button class="action-button" id="cmosTutorialNext" type="button">Continuer</button></div>
+                <div class="cmos-tutorial-actions"><button class="tool-button" id="cmosTutorialPrevious"
+                        type="button">Précédent</button><button class="action-button" id="cmosTutorialNext"
+                        type="button">Continuer</button></div>
             </section>
         </section>
     </div>
@@ -279,7 +391,8 @@
         <p id="coachText"></p>
         <pre id="coachCode" hidden></pre>
         <div class="coach-fb" id="coachFeedback" role="status"></div>
-        <div class="coach-act"><button class="btn-sky secondary" id="coachPrevious" type="button" hidden>Précédent</button><button class="btn-sky" id="coachNext" type="button">Continuer</button></div>
+        <div class="coach-act"><button class="btn-sky secondary" id="coachPrevious" type="button"
+                hidden>Précédent</button><button class="btn-sky" id="coachNext" type="button">Continuer</button></div>
     </section>
 
     <div class="book-overlay" id="bookOverlay">
@@ -287,25 +400,33 @@
             <button class="book-close" id="bookClose" type="button" aria-label="Fermer le livret">✕</button>
             <h2 id="bookTitle">📖 Livret de règles</h2>
             <div class="book-tabs" id="bookTabs" role="tablist" aria-label="Sections du livret">
-                <button class="book-tab on" type="button" data-tab="jouer" role="tab" aria-selected="true">Jouer</button>
+                <button class="book-tab on" type="button" data-tab="jouer" role="tab"
+                    aria-selected="true">Jouer</button>
                 <button class="book-tab" type="button" data-tab="but" role="tab" aria-selected="false">But</button>
-                <button class="book-tab" type="button" data-tab="portes" role="tab" aria-selected="false">Portes</button>
-                <button class="book-tab" type="button" data-tab="exemples" role="tab" aria-selected="false">Exemples</button>
+                <button class="book-tab" type="button" data-tab="portes" role="tab"
+                    aria-selected="false">Portes</button>
+                <button class="book-tab" type="button" data-tab="exemples" role="tab"
+                    aria-selected="false">Exemples</button>
             </div>
             <div class="book-panel on" id="book-jouer" role="tabpanel">
                 <ul>
-                    <li>Choisis un composant dans la palette, puis clique dans la grille pour le placer. Tu peux déplacer les portes en les faisant glisser.</li>
-                    <li>Clique sur une broche de sortie, puis sur une broche d’entrée pour tirer un fil. Les signaux se propagent d’une porte à l’autre.</li>
-                    <li>Clique sur <strong>A</strong> ou <strong>B</strong> pour basculer son état entre <strong>0</strong> et <strong>1</strong>.</li>
+                    <li>Choisis un composant dans la palette, puis clique dans la grille pour le placer. Tu peux
+                        déplacer les portes en les faisant glisser.</li>
+                    <li>Clique sur une broche de sortie, puis sur une broche d’entrée pour tirer un fil. Les signaux se
+                        propagent d’une porte à l’autre.</li>
+                    <li>Clique sur <strong>A</strong> ou <strong>B</strong> pour basculer son état entre
+                        <strong>0</strong> et <strong>1</strong>.</li>
                     <li>Relie une porte à chaque sortie dans la zone de droite pour observer les résultats.</li>
-                    <li>« Vérifier le circuit » teste automatiquement chaque ligne de la table et signale les résultats incorrects.</li>
+                    <li>« Vérifier le circuit » teste automatiquement chaque ligne de la table et signale les résultats
+                        incorrects.</li>
                 </ul>
             </div>
             <div class="book-panel" id="book-but" role="tabpanel">
                 <ul>
                     <li>Construis le circuit demandé dans l’objectif du niveau.</li>
                     <li>La table de vérité indique le résultat attendu pour chaque combinaison des entrées.</li>
-                    <li>Le niveau est validé lorsque les portes requises sont reliées et que le résultat correspond à toutes les lignes.</li>
+                    <li>Le niveau est validé lorsque les portes requises sont reliées et que le résultat correspond à
+                        toutes les lignes.</li>
                     <li>Termine un niveau pour débloquer le suivant dans le parcours.</li>
                 </ul>
             </div>
@@ -314,8 +435,10 @@
                     <li><strong>AND</strong> renvoie 1 seulement si ses deux entrées valent 1.</li>
                     <li><strong>OR</strong> renvoie 1 si au moins une de ses entrées vaut 1.</li>
                     <li><strong>NOT</strong> inverse son entrée : 0 devient 1 et 1 devient 0.</li>
-                    <li><strong>NAND</strong> inverse le résultat de AND ; <strong>NOR</strong> inverse celui de OR.</li>
-                    <li><strong>XOR</strong> renvoie 1 lorsque ses deux entrées sont différentes ; <strong>XNOR</strong> renvoie 1 lorsqu’elles sont identiques.</li>
+                    <li><strong>NAND</strong> inverse le résultat de AND ; <strong>NOR</strong> inverse celui de OR.
+                    </li>
+                    <li><strong>XOR</strong> renvoie 1 lorsque ses deux entrées sont différentes ; <strong>XNOR</strong>
+                        renvoie 1 lorsqu’elles sont identiques.</li>
                     <li>La sortie d’une porte peut alimenter plusieurs entrées : un même signal peut se ramifier.</li>
                     <li>Les sorties nommées Y et Z permettent de vérifier plusieurs fonctions dans un même circuit.</li>
                 </ul>
@@ -323,7 +446,8 @@
             <div class="book-panel" id="book-exemples" role="tabpanel">
                 <ul>
                     <li><code>A AND B</code> : relie A et B à AND, puis AND à la LED.</li>
-                    <li><code>(A OR B) AND A</code> : relie A et B à OR, sa sortie à AND, puis A à la seconde entrée de AND.</li>
+                    <li><code>(A OR B) AND A</code> : relie A et B à OR, sa sortie à AND, puis A à la seconde entrée de
+                        AND.</li>
                     <li><code>(NOT A) AND B</code> : relie A à NOT, la sortie de NOT et B à AND, puis AND à la LED.</li>
                 </ul>
             </div>
@@ -333,7 +457,8 @@
     <div class="modal-backdrop" id="completionModal" hidden>
         <section class="modal-card completion-card" role="dialog" aria-modal="true" aria-labelledby="completionTitle">
             <div class="complete-mark" aria-hidden="true">✓</div>
-            <p class="eyebrow">SIGNAL VALIDÉ</p><h2 id="completionTitle">Niveau terminé !</h2>
+            <p class="eyebrow">SIGNAL VALIDÉ</p>
+            <h2 id="completionTitle">Niveau terminé !</h2>
             <p id="completionText"></p>
             <div class="completion-actions">
                 <button class="action-button" id="nextLevelButton" type="button">Niveau suivant →</button>
@@ -343,6 +468,7 @@
     </div>
 
     <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
 </body>
 
 </html>

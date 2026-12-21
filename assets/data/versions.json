@@ -1,7 +1,14 @@
 {
-    "currentVersion": "1.92.2026-12-21",
+    "currentVersion": "1.93.2026-12-21",
     "lastUpdate": "2026-12-21",
     "history": [
+        {
+            "version": "1.93.2026-12-21",
+            "date": "2026-12-21",
+            "changes": [
+                "Ajout du jeu Undercover"
+            ]
+        },
         {
             "version": "1.92.2026-12-21",
             "date": "2026-12-21",

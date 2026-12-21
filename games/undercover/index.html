@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Undercover – Jeu de déduction et de soirée | Replay Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0d0b14">
+
+    <meta name="keywords" content="undercover, jeu undercover, mr white, jeu de mots, jeu de déduction, jeu de soirée, jeu d'ambiance, jeu à plusieurs sur un téléphone, jeu en ligne gratuit">
+    <meta name="description"
+        content="Undercover : chacun reçoit un mot secret, sauf les intrus. Donnez des indices, débattez et votez pour démasquer les Undercover et Mr White, sur un seul téléphone ou en ligne.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/undercover/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Undercover – Jeu de déduction et de soirée | Replay Games">
+    <meta property="og:description"
+        content="Chacun reçoit un mot secret, sauf les intrus. Indices, débat, vote : démasquez les Undercover et Mr White, sur un téléphone ou en ligne.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/undercover/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/undercover.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Undercover – Jeu de déduction et de soirée | Replay Games">
+    <meta name="twitter:description"
+        content="Chacun reçoit un mot secret, sauf les intrus. Indices, débat, vote : démasquez les Undercover et Mr White.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/undercover.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Undercover",
+      "url": "https://mini-games.ch/games/undercover/",
+      "description": "Jeu de déduction sociale : chacun reçoit un mot secret, sauf les intrus. Indices, débat et vote pour démasquer les Undercover et Mr White.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Party", "Social deduction"],
+      "inLanguage": "fr",
+      "playMode": ["MultiPlayer"],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Replay Games",
+        "url": "https://mini-games.ch"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="modulepreload" href="js/core/engine.js">
+    <link rel="modulepreload" href="js/core/store.js">
+    <link rel="modulepreload" href="js/core/ui.js">
+    <link rel="modulepreload" href="js/core/packs-ui.js">
+    <link rel="modulepreload" href="js/core/setup-ui.js">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+    <!-- Publicités vidéo récompensées (déblocage des packs) -->
+    <script async src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="menu-body">
+    <a href="../../index.html" class="home-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Accueil</span>
+    </a>
+    <div class="bg-animation" aria-hidden="true">
+        <div class="spot spot-1"></div>
+        <div class="spot spot-2"></div>
+        <div class="spot spot-3"></div>
+    </div>
+
+    <div class="container main-menu" id="mainMenu">
+        <header class="header animate-up">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 8c3-1 6-1 10 1 4-2 7-2 10-1 0 5-2 9-5 9-2 0-3-2-5-2s-3 2-5 2c-3 0-5-4-5-9z" />
+                        <circle cx="7.5" cy="11" r="1.6" />
+                        <circle cx="16.5" cy="11" r="1.6" />
+                    </svg>
+                </span>
+                <h1>Undercover</h1>
+            </div>
+            <p class="subtitle">Un mot secret, des indices… et des intrus parmi vous.</p>
+        </header>
+
+        <nav class="gs-tabs animate-up" role="tablist">
+            <button class="gs-tab active" id="tabSolo" role="tab">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" /><line x1="11" y1="18" x2="13" y2="18" /></svg>
+                <span>Un appareil</span>
+            </button>
+            <button class="gs-tab" id="tabMulti" role="tab">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" /></svg>
+                <span>En ligne</span><span class="pub-badge" id="multiPubBadge" hidden>0</span>
+            </button>
+            <button class="gs-tab" id="tabPacks" role="tab">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>
+                <span>Packs</span>
+            </button>
+        </nav>
+
+        <section class="gs-options animate-up-2" id="soloOptions">
+            <div class="roles3">
+                <div class="role3 civil"><span id="artCivil"></span><strong>Civil</strong><p>Reçoit le mot commun et traque les intrus.</p></div>
+                <div class="role3 undercover"><span id="artUc"></span><strong>Undercover</strong><p>A un mot proche et se fond dans la masse.</p></div>
+                <div class="role3 mrwhite"><span id="artMw"></span><strong>Mr White</strong><p>N’a aucun mot et improvise. Démasqué, il peut encore deviner.</p></div>
+            </div>
+            <div class="wc-rules">
+                <h3>Comment jouer sur un seul appareil ?</h3>
+                <ol>
+                    <li>Entrez les <strong>prénoms</strong>, choisissez les rôles et les packs.</li>
+                    <li><strong>Passez le téléphone</strong> : chacun découvre son rôle en secret, puis le cache.</li>
+                    <li>Chacun donne <strong>un indice</strong> sur son mot, puis débat librement.</li>
+                    <li>Votez à <strong>main levée</strong> et indiquez dans l’appli qui est éliminé.</li>
+                </ol>
+            </div>
+            <button class="uc-btn gold big gs-start-btn" id="soloStartBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                <span>Jouer</span>
+            </button>
+        </section>
+
+        <section class="gs-options animate-up-2" id="multiOptions" hidden>
+            <div class="gs-name-row">
+                <label class="gs-label" for="playerNameInput">Ton pseudo</label>
+                <input type="text" id="playerNameInput" placeholder="Pseudo…" maxlength="16" class="gs-name-input" autocomplete="nickname" />
+            </div>
+            <p class="online-off" id="onlineOff" hidden>Le mode en ligne n’est pas disponible pour le moment. Le jeu sur un appareil reste jouable.</p>
+            <p class="online-note">Chacun joue sur son téléphone. Parlez-vous par appel, Discord ou en vrai : l’appli gère les rôles, les tours et les votes.</p>
+
+            <div class="gs-subtabs">
+                <button type="button" class="gs-subtab active" id="subCreate">Créer</button>
+                <button type="button" class="gs-subtab" id="subJoin">Rejoindre <span class="pub-badge" id="pubBadge" hidden>0</span></button>
+            </div>
+
+            <div class="gs-multi-card" id="createSection">
+                <h3>Créer une room</h3>
+                <input type="text" id="roomNameInput" maxlength="30" placeholder="Nom de la room (facultatif)" autocomplete="off" />
+                <p class="note">Tu obtiens un code à partager (20 joueurs max). Dans le salon, coche « Room publique » pour l’afficher dans la liste.</p>
+                <button class="uc-btn gold needs-online" id="createRoomBtn">Créer la salle</button>
+                <p class="gs-status" id="createStatus"></p>
+            </div>
+
+            <div class="gs-multi-card" id="joinSection" hidden>
+                <div class="pub-section">
+                    <div class="pub-header"><span class="pub-label">Rooms publiques</span><span class="pub-count" id="pubCount">0 room</span></div>
+                    <div class="pub-box">
+                        <div class="pub-list" id="pubList"></div>
+                    </div>
+                    <div class="pub-nav">
+                        <button type="button" class="pub-nav-btn" id="pubPrev" disabled>‹ Précédent</button>
+                        <span class="pub-page" id="pubPage">Page 1 / 1</span>
+                        <button type="button" class="pub-nav-btn" id="pubNext" disabled>Suivant ›</button>
+                    </div>
+                    <p class="gs-status" id="pubStatus"></p>
+                </div>
+                <div class="pub-divider"><span>ou avec un code</span></div>
+                <div class="gs-join-row">
+                    <input type="text" id="roomCodeInput" placeholder="CODE" maxlength="6" class="gs-room-input" autocomplete="off" autocapitalize="characters" />
+                    <button class="uc-btn gold needs-online" id="joinRoomBtn">Rejoindre</button>
+                </div>
+                <p class="gs-status" id="joinStatus"></p>
+            </div>
+        </section>
+
+        <section class="gs-options animate-up-2" id="packsOptions" hidden>
+            <div id="packLib"></div>
+        </section>
+
+        <section class="stats-bar animate-up-2" id="statsBar" aria-label="Statistiques"></section>
+    </div>
+
+    <div class="overlay" id="lobby" hidden>
+        <div class="popup lobby-popup" id="lobbyBox" role="dialog" aria-modal="true" aria-label="Salon"></div>
+    </div>
+
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

@@ -479,6 +479,10 @@
             "void": {
                 "name": "Void",
                 "description": "Dirige un trou noir, avale la ville objet par objet et deviens le plus grand face à 12 adversaires ! Deux modes : Classique (2 minutes) et Battle Royale, dans 6 villes en 3D."
+            },
+            "undercover": {
+                "name": "Undercover",
+                "description": "Chacun reçoit un mot secret, sauf les intrus. Donnez des indices, débattez et votez pour démasquer les Undercover et Mr White. Sur un téléphone ou en ligne jusqu'à 20 joueurs."
             }
         },
         "badges": {

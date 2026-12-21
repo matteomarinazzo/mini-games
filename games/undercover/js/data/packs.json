@@ -1,0 +1,181 @@
+{
+  "v": 1,
+  "packs": [
+    {
+      "id": "base", "name": "Classique", "icon": "⭐", "free": true,
+      "desc": "Le pack de départ : des mots du quotidien, faciles à décrire et parfaits pour une première partie.",
+      "pairs": [
+        "Chien|Loup", "Pizza|Burger", "Plage|Piscine", "Avion|Hélicoptère", "Chocolat|Bonbon", "Football|Rugby", "Minecraft|Roblox", "Café|Thé", "Montagne|Colline", "Train|Métro",
+        "Chat|Tigre", "Pomme|Poire", "Fourchette|Cuillère", "Lune|Soleil", "Guitare|Violon", "Vélo|Trottinette", "Lit|Canapé", "Livre|Magazine", "Crayon|Stylo", "Neige|Pluie",
+        "Hiver|Automne", "Mer|Lac", "Rivière|Canal", "Bateau|Sous-marin", "Voiture|Moto", "Bus|Tramway", "Médecin|Infirmier", "Professeur|Directeur", "Policier|Pompier", "Château|Palais",
+        "Musée|Bibliothèque", "Cinéma|Théâtre", "Restaurant|Cantine", "Hôpital|Pharmacie", "Boulangerie|Pâtisserie", "Croissant|Pain au chocolat", "Fromage|Beurre", "Lait|Yaourt", "Glace|Sorbet", "Gâteau|Tarte",
+        "Crêpe|Gaufre", "Frites|Chips", "Pâtes|Riz", "Sushi|Ramen", "Tomate|Poivron", "Carotte|Radis", "Banane|Mangue", "Fraise|Framboise", "Orange|Citron", "Ananas|Noix de coco",
+        "Raisin|Cerise", "Jus d'orange|Limonade", "Vin|Bière", "Anniversaire|Mariage", "Noël|Halloween", "Bougie|Lampe", "Téléphone|Tablette", "Ordinateur|Console", "Télévision|Radio", "Netflix|YouTube",
+        "Instagram|TikTok", "WhatsApp|Messenger", "Photo|Vidéo", "Montre|Bracelet", "Lunettes|Lentilles", "Chapeau|Casquette", "Écharpe|Cravate", "Chaussures|Pantoufles", "Jean|Short", "Robe|Jupe",
+        "Pyjama|Peignoir", "Parapluie|Imperméable", "Valise|Sac à dos", "Clé|Cadenas", "Porte|Fenêtre", "Escalier|Ascenseur", "Jardin|Parc", "Forêt|Jungle", "Désert|Savane", "Île|Presqu'île",
+        "Volcan|Geyser", "Étoile|Planète", "Fusée|Satellite", "Fantôme|Zombie", "Vampire|Loup-garou", "Sorcière|Fée", "Pirate|Viking", "Chevalier|Samouraï", "Roi|Empereur", "Princesse|Reine",
+        "Dragon|Dinosaure", "Licorne|Pégase", "Requin|Dauphin", "Baleine|Orque", "Abeille|Guêpe", "Papillon|Libellule", "Serpent|Lézard", "Cheval|Âne", "Vache|Chèvre", "Poule|Canard",
+        "Hibou|Aigle", "Singe|Gorille", "Ours|Panda", "Souris|Hamster", "Tennis|Badminton", "Basket|Handball", "Ski|Snowboard", "Natation|Plongée", "Boxe|Judo", "Échecs|Dames",
+        "Cartes|Dés", "Puzzle|Lego", "Poupée|Peluche", "Toboggan|Balançoire", "Cirque|Zoo", "Clown|Magicien", "Camping|Hôtel", "Tente|Cabane", "École|Université", "Devoirs|Examen",
+        "Piano|Accordéon", "Chanteur|Rappeur", "Concert|Festival", "Peinture|Dessin", "Appareil photo|Caméra", "Brosse à dents|Dentifrice", "Savon|Shampoing", "Douche|Baignoire", "Frigo|Congélateur", "Four|Micro-ondes",
+        "Aspirateur|Balai", "Marteau|Tournevis", "Ciseaux|Couteau", "Assiette|Bol", "Verre|Tasse", "Ketchup|Mayonnaise", "Sel|Poivre", "Sucre|Miel", "Confiture|Pâte à tartiner", "Robot|Extraterrestre"
+      ]
+    },
+    {
+      "id": "animaux", "name": "Animaux", "icon": "🦊",
+      "desc": "De la savane aux océans : des bêtes qui se ressemblent juste assez pour semer le doute.",
+      "pairs": [
+        "Crocodile|Alligator", "Girafe|Zèbre", "Éléphant|Mammouth", "Kangourou|Koala", "Chameau|Dromadaire", "Renard|Raton laveur", "Écureuil|Hérisson", "Tortue|Escargot", "Méduse|Pieuvre", "Crabe|Homard",
+        "Crevette|Écrevisse", "Perroquet|Toucan", "Flamant rose|Cygne", "Corbeau|Pie", "Pigeon|Mouette", "Moustique|Mouche", "Fourmi|Termite", "Araignée|Scorpion", "Coccinelle|Scarabée", "Chauve-souris|Papillon de nuit",
+        "Taupe|Marmotte", "Castor|Loutre", "Lama|Alpaga", "Bouquetin|Chamois", "Cochon|Sanglier", "Taureau|Bison", "Panthère|Guépard", "Jaguar|Léopard", "Hyène|Chacal", "Paon|Faisan",
+        "Autruche|Émeu", "Poisson rouge|Poisson-clown", "Saumon|Truite", "Anguille|Murène", "Hippocampe|Étoile de mer", "Ver de terre|Limace", "Caméléon|Iguane", "Cobra|Python", "Moineau|Mésange", "Husky|Berger allemand",
+        "Lynx|Puma", "Paresseux|Tamanoir"
+      ]
+    },
+    {
+      "id": "nourriture", "name": "Nourriture", "icon": "🍝",
+      "desc": "Plats, desserts et boissons : de quoi ouvrir l'appétit et brouiller les pistes.",
+      "pairs": [
+        "Raclette|Fondue", "Lasagnes|Gratin", "Quiche|Tarte flambée", "Kebab|Tacos", "Hot-dog|Sandwich", "Croque-monsieur|Panini", "Omelette|Œuf au plat", "Risotto|Paella", "Couscous|Tajine", "Steak|Côtelette",
+        "Poulet|Dinde", "Saucisse|Merguez", "Jambon|Bacon", "Thon|Sardine", "Moule|Huître", "Salade|Taboulé", "Brocoli|Chou-fleur", "Haricot vert|Petit pois", "Pomme de terre|Patate douce", "Champignon|Truffe",
+        "Oignon|Ail", "Basilic|Persil", "Moutarde|Wasabi", "Smoothie|Milkshake", "Donut|Muffin", "Cookie|Brownie", "Macaron|Meringue", "Éclair|Religieuse", "Tiramisu|Mousse au chocolat", "Crème brûlée|Flan",
+        "Popcorn|Barbe à papa", "Sucette|Chewing-gum", "Céréales|Porridge", "Coca-Cola|Pepsi", "Fanta|Sprite", "Brioche|Pain de mie", "Bretzel|Baguette", "Chocolat chaud|Thé glacé", "Spaghetti bolognaise|Carbonara", "Nuggets|Cordon bleu"
+      ]
+    },
+    {
+      "id": "films", "name": "Films et séries", "icon": "🎬",
+      "desc": "Blockbusters, dessins animés et séries cultes : à toi de jouer les critiques.",
+      "pairs": [
+        "Harry Potter|Le Seigneur des anneaux", "Star Wars|Star Trek", "Titanic|Avatar", "Le Roi lion|Le Livre de la jungle", "La Reine des neiges|Raiponce", "Toy Story|Cars", "Shrek|L'Âge de glace", "Batman|Superman", "Spider-Man|Iron Man", "Avengers|X-Men",
+        "Jurassic Park|King Kong", "Les Simpson|Les Griffin", "Friends|How I Met Your Mother", "Stranger Things|Mercredi", "Game of Thrones|The Witcher", "Breaking Bad|Narcos", "La Casa de Papel|Lupin", "Squid Game|Hunger Games", "Pirates des Caraïbes|Indiana Jones", "Fast and Furious|Taxi",
+        "Rocky|Karaté Kid", "James Bond|Mission impossible", "Le Parrain|Scarface", "Matrix|Inception", "Retour vers le futur|Terminator", "Gladiator|Troie", "Bob l'éponge|Oggy et les cafards", "Les Minions|Les Lapins crétins", "Astérix|Tintin", "Dragon Ball|Naruto",
+        "Pokémon|Digimon", "Sherlock Holmes|Hercule Poirot", "Les Bronzés|Les Visiteurs", "Intouchables|Bienvenue chez les Ch'tis", "Mulan|Pocahontas", "Aladdin|Hercule", "Cendrillon|Blanche-Neige", "La Belle et la Bête|La Petite Sirène", "Coco|Vaiana", "Wall-E|Là-haut",
+        "Ratatouille|Le Monde de Nemo", "Dark Vador|Voldemort", "Joker|Harley Quinn", "Le Petit Prince|Pinocchio"
+      ]
+    },
+    {
+      "id": "jeux-video", "name": "Jeux vidéo", "icon": "🎮",
+      "desc": "Consoles, héros et grands classiques : pour les joueurs du canapé comme pour les pros.",
+      "pairs": [
+        "Mario|Luigi", "Sonic|Pac-Man", "Fortnite|PUBG", "Call of Duty|Battlefield", "FIFA|PES", "GTA|Red Dead Redemption", "Tetris|Candy Crush", "Among Us|Fall Guys", "League of Legends|Dota 2", "Overwatch|Valorant",
+        "Counter-Strike|Rainbow Six", "Les Sims|Animal Crossing", "Mario Kart|Crash Team Racing", "Zelda|Skyrim", "Assassin's Creed|Prince of Persia", "Tomb Raider|Uncharted", "Street Fighter|Tekken", "Super Smash Bros|Brawlhalla", "PlayStation|Xbox", "Nintendo Switch|Steam Deck",
+        "Game Boy|Nintendo DS", "Manette|Joystick", "Clavier|Souris", "Rocket League|Trackmania", "Clash Royale|Clash of Clans", "Brawl Stars|Subway Surfers", "Angry Birds|Flappy Bird", "Kirby|Yoshi", "Bowser|Ganon", "Peach|Daisy",
+        "Pikachu|Rondoudou", "Creeper|Enderman", "Halo|Destiny", "Resident Evil|Silent Hill", "Dark Souls|Elden Ring", "Hollow Knight|Celeste", "Stardew Valley|Harvest Moon", "Wii|GameCube", "Space Invaders|Asteroids", "Twitch|YouTube Gaming",
+        "Checkpoint|Sauvegarde", "Boss final|Mini-boss"
+      ]
+    },
+    {
+      "id": "sport", "name": "Sport", "icon": "⚽",
+      "desc": "Terrains, pistes et bassins : des disciplines voisines pour transpirer de stress.",
+      "pairs": [
+        "Golf|Minigolf", "Hockey|Curling", "Volley|Water-polo", "Escalade|Alpinisme", "Surf|Kitesurf", "Skateboard|Roller", "BMX|VTT", "Formule 1|MotoGP", "Rallye|Karting", "Squash|Padel",
+        "Baseball|Cricket", "Football américain|Rugby", "Karaté|Taekwondo", "Lutte|Sumo", "Escrime|Kendo", "Tir à l'arc|Fléchettes", "Bowling|Pétanque", "Billard|Snooker", "Saut en hauteur|Saut à la perche", "Lancer du poids|Lancer du disque",
+        "Sprint|Relais", "Gymnastique|Trampoline", "Yoga|Pilates", "Musculation|CrossFit", "Aviron|Canoë", "Voile|Planche à voile", "Plongeon|Natation synchronisée", "Équitation|Polo", "Parachute|Parapente", "Saut à ski|Bobsleigh",
+        "Biathlon|Ski de fond", "Patinage artistique|Danse sur glace", "Arbitre|Entraîneur", "Coupe du monde|Jeux olympiques", "Médaille|Trophée", "Penalty|Coup franc", "But|Panier", "Carton jaune|Carton rouge", "Marathon|Trail", "Échauffement|Étirement"
+      ]
+    },
+    {
+      "id": "geographie", "name": "Géographie", "icon": "🌍",
+      "desc": "Villes, pays et merveilles du monde : un tour de la planète sans quitter le salon.",
+      "pairs": [
+        "Paris|Londres", "Rome|Athènes", "Madrid|Barcelone", "Berlin|Vienne", "Genève|Lausanne", "Zurich|Bâle", "New York|Los Angeles", "Tokyo|Séoul", "Pékin|Shanghai", "Sydney|Melbourne",
+        "Rio de Janeiro|Buenos Aires", "Le Caire|Marrakech", "Venise|Amsterdam", "Suisse|Autriche", "France|Belgique", "Italie|Espagne", "Canada|États-Unis", "Brésil|Argentine", "Japon|Chine", "Inde|Thaïlande",
+        "Égypte|Maroc", "Australie|Nouvelle-Zélande", "Mexique|Colombie", "Norvège|Suède", "Islande|Groenland", "Alpes|Pyrénées", "Himalaya|Andes", "Sahara|Gobi", "Amazone|Nil", "Méditerranée|Atlantique",
+        "Océan Pacifique|Océan Indien", "Tour Eiffel|Big Ben", "Statue de la Liberté|Christ Rédempteur", "Pyramides|Sphinx", "Colisée|Parthénon", "Muraille de Chine|Machu Picchu", "Everest|Mont Blanc", "Cervin|Eiger", "Léman|Lac de Constance", "Hawaï|Tahiti",
+        "Corse|Sardaigne", "Laponie|Sibérie"
+      ]
+    },
+    {
+      "id": "technologie", "name": "Technologie", "icon": "💻",
+      "desc": "Appareils, applis et réseaux : le pack des geeks et des accros au smartphone.",
+      "pairs": [
+        "iPhone|Samsung Galaxy", "Apple|Microsoft", "Google|Bing", "Windows|macOS", "Android|iOS", "Wi-Fi|Bluetooth", "USB|HDMI", "Disque dur|Cloud", "Imprimante|Scanner", "Écran|Projecteur",
+        "Casque|Écouteurs", "Enceinte|Barre de son", "Webcam|Micro", "Drone|Avion téléguidé", "Robot aspirateur|Tondeuse robot", "Intelligence artificielle|Algorithme", "ChatGPT|Siri", "Alexa|Google Home", "Facebook|LinkedIn", "Snapchat|BeReal",
+        "Discord|Slack", "Zoom|Teams", "Gmail|Outlook", "Mot de passe|Code PIN", "Virus|Bug", "Hacker|Développeur", "Application|Site web", "Navigateur|Moteur de recherche", "Emoji|Sticker", "Batterie|Chargeur",
+        "Prise|Rallonge", "Câble|Antenne", "GPS|Boussole", "Calculatrice|Boulier", "Réalité virtuelle|Réalité augmentée", "Bitcoin|Ethereum", "QR code|Code-barres", "Montre connectée|Bracelet connecté", "Liseuse|Livre audio", "Imprimante 3D|Découpe laser"
+      ]
+    },
+    {
+      "id": "celebrites", "name": "Célébrités", "icon": "🌟",
+      "desc": "Stars du sport, de la musique, du cinéma et de l'histoire : qui est qui ?",
+      "pairs": [
+        "Lionel Messi|Cristiano Ronaldo", "Zinédine Zidane|Kylian Mbappé", "Roger Federer|Rafael Nadal", "Usain Bolt|Michael Phelps", "Michael Jordan|LeBron James", "Beyoncé|Rihanna", "Taylor Swift|Ariana Grande", "Michael Jackson|Elvis Presley", "Freddie Mercury|David Bowie", "Stromae|Angèle",
+        "Céline Dion|Mylène Farmer", "Johnny Hallyday|Eddy Mitchell", "Leonardo DiCaprio|Brad Pitt", "Tom Cruise|Keanu Reeves", "Jim Carrey|Adam Sandler", "Omar Sy|Jamel Debbouze", "Louis de Funès|Bourvil", "Charlie Chaplin|Buster Keaton", "Albert Einstein|Isaac Newton", "Léonard de Vinci|Michel-Ange",
+        "Picasso|Van Gogh", "Mozart|Beethoven", "Napoléon|Jules César", "Cléopâtre|Néfertiti", "Steve Jobs|Bill Gates", "Elon Musk|Mark Zuckerberg", "Steven Spielberg|George Lucas", "Shakespeare|Molière", "Victor Hugo|Jules Verne", "Squeezie|Cyprien",
+        "MrBeast|PewDiePie", "Lady Gaga|Madonna", "Eminem|Snoop Dogg", "Ed Sheeran|Justin Bieber", "Billie Eilish|Dua Lipa", "Shakira|Jennifer Lopez", "Neymar|Ronaldinho", "Tony Parker|Victor Wembanyama", "Mike Tyson|Mohamed Ali", "Neil Armstrong|Thomas Pesquet"
+      ]
+    },
+    {
+      "id": "quotidien", "name": "Vie quotidienne", "icon": "🏠",
+      "desc": "Routines, corvées et petits plaisirs : tout ce qui remplit nos journées.",
+      "pairs": [
+        "Petit-déjeuner|Brunch", "Déjeuner|Goûter", "Dîner|Apéro", "Vaisselle|Lessive", "Repassage|Couture", "Poubelle|Recyclage", "Courses|Shopping", "Supermarché|Marché", "Facture|Ticket de caisse", "Banque|Poste",
+        "Embouteillage|Travaux", "Parking|Garage", "Voisin|Colocataire", "Sieste|Grasse matinée", "Rêve|Cauchemar", "Insomnie|Ronflement", "Coiffeur|Barbier", "Maquillage|Vernis à ongles", "Rasoir|Épilateur", "Parfum|Déodorant",
+        "Lundi|Vendredi", "Déménagement|Rénovation", "Jardinage|Bricolage", "Promenade|Randonnée", "Pique-nique|Barbecue", "Karaoké|Blind test", "Jeu de société|Escape game", "Série|Film", "Podcast|Émission de radio", "SMS|Appel",
+        "Email|Courrier", "Facteur|Livreur", "Uber|Taxi", "Covoiturage|Auto-stop", "Clés|Portefeuille", "Monnaie|Billet", "Carte bancaire|Chèque", "Rendez-vous|Réunion", "Bureau|Télétravail", "Pause café|Pause déjeuner"
+      ]
+    },
+    {
+      "id": "objets", "name": "Objets", "icon": "🧰",
+      "desc": "Bureau, cuisine, atelier et garde-robe : des objets familiers qui se confondent vite.",
+      "pairs": [
+        "Agrafeuse|Trombone", "Scotch|Colle", "Gomme|Taille-crayon", "Règle|Équerre", "Compas|Rapporteur", "Cahier|Classeur", "Enveloppe|Timbre", "Bouteille|Gourde", "Coussin|Oreiller", "Couverture|Couette",
+        "Drap|Nappe", "Rideau|Store", "Tapis|Paillasson", "Lampadaire|Lustre", "Horloge|Sablier", "Calendrier|Agenda", "Ventilateur|Climatiseur", "Radiateur|Cheminée", "Allumette|Briquet", "Seau|Arrosoir",
+        "Pelle|Râteau", "Échelle|Escabeau", "Brouette|Chariot", "Perceuse|Visseuse", "Clou|Vis", "Pinceau|Rouleau", "Éponge|Serpillière", "Poêle|Casserole", "Fouet|Spatule", "Passoire|Entonnoir",
+        "Grille-pain|Gaufrier", "Bouilloire|Cafetière", "Tire-bouchon|Décapsuleur", "Cintre|Porte-manteau", "Sonnette|Klaxon", "Jumelles|Longue-vue", "Loupe|Microscope", "Trousse|Cartable", "Bague|Collier", "Gants|Moufles",
+        "Bonnet|Béret", "Ceinture|Bretelles"
+      ]
+    },
+    {
+      "id": "metiers", "name": "Métiers", "icon": "👩‍🔧",
+      "desc": "Du fournil au tribunal : des professions proches pour des descriptions piégeuses.",
+      "pairs": [
+        "Boulanger|Pâtissier", "Boucher|Charcutier", "Cuisinier|Serveur", "Avocat|Juge", "Pilote|Hôtesse de l'air", "Dentiste|Orthodontiste", "Vétérinaire|Zoologiste", "Architecte|Ingénieur", "Plombier|Électricien", "Maçon|Charpentier",
+        "Peintre|Sculpteur", "Photographe|Cameraman", "Journaliste|Présentateur", "Acteur|Réalisateur", "Policier|Détective", "Espion|Hacker", "Astronaute|Pilote de chasse", "Agriculteur|Jardinier", "Fleuriste|Paysagiste", "Esthéticienne|Masseur",
+        "Kinésithérapeute|Ostéopathe", "Pharmacien|Chimiste", "Instituteur|Éducateur", "Bibliothécaire|Libraire", "Caissier|Vendeur", "Banquier|Comptable", "Secrétaire|Réceptionniste", "Chauffeur de taxi|Chauffeur de bus", "Mécanicien|Carrossier", "Styliste|Couturier",
+        "DJ|Musicien", "Archéologue|Paléontologue", "Météorologue|Astronome", "Pêcheur|Marin", "Capitaine|Amiral", "Youtubeur|Streamer", "Influenceur|Blogueur", "Psychologue|Coach", "Sage-femme|Puéricultrice", "Notaire|Huissier"
+      ]
+    },
+    {
+      "id": "nature", "name": "Nature", "icon": "🌿",
+      "desc": "Plantes, paysages et phénomènes : la nature dans tous ses états.",
+      "pairs": [
+        "Arbre|Buisson", "Chêne|Sapin", "Rose|Tulipe", "Tournesol|Marguerite", "Cactus|Aloe vera", "Fougère|Lierre", "Bambou|Palmier", "Prairie|Champ", "Marais|Étang", "Grotte|Gouffre",
+        "Falaise|Canyon", "Glacier|Banquise", "Avalanche|Éboulement", "Tempête|Ouragan", "Tonnerre|Éclair", "Arc-en-ciel|Aurore boréale", "Brouillard|Nuage", "Rosée|Givre", "Lever de soleil|Coucher de soleil", "Pleine lune|Éclipse",
+        "Étoile filante|Comète", "Sable|Gravier", "Galet|Rocher", "Coquillage|Corail", "Vague|Marée", "Source|Puits", "Oasis|Mirage", "Tremblement de terre|Tsunami", "Feuille|Pétale", "Racine|Tronc",
+        "Graine|Bourgeon", "Pomme de pin|Gland", "Printemps|Été", "Toundra|Taïga", "Grêle|Verglas", "Lave|Fumée", "Mousse|Lichen", "Ruisseau|Torrent"
+      ]
+    },
+    {
+      "id": "musique", "name": "Musique", "icon": "🎵",
+      "desc": "Styles, instruments et groupes mythiques : monte le son et écoute bien les autres.",
+      "pairs": [
+        "Rock|Metal", "Rap|Slam", "Jazz|Blues", "Reggae|Ska", "Électro|Techno", "Classique|Opéra", "Disco|Funk", "Country|Folk", "K-pop|J-pop", "Saxophone|Trompette",
+        "Flûte|Clarinette", "Violoncelle|Contrebasse", "Ukulélé|Banjo", "Tambourin|Maracas", "Harmonica|Kazoo", "Synthétiseur|Orgue", "Platines|Table de mixage", "Chorale|Orchestre", "Refrain|Couplet", "Album|Single",
+        "Vinyle|Cassette", "CD|MP3", "Spotify|Deezer", "Partition|Paroles", "Note|Accord", "Métronome|Diapason", "Beatles|Rolling Stones", "Queen|ABBA", "Daft Punk|David Guetta", "Nirvana|Metallica",
+        "Coldplay|U2", "Imagine Dragons|OneRepublic", "Eurovision|The Voice", "Guitare électrique|Basse", "Boys band|Girls band", "Clip|Concert live", "Harpe|Lyre", "Xylophone|Triangle"
+      ]
+    },
+    {
+      "id": "difficile", "name": "Difficile", "icon": "🧠",
+      "desc": "Des mots presque jumeaux : réservé aux joueurs aguerris qui pèsent chaque indice.",
+      "pairs": [
+        "Pingouin|Manchot", "Grenouille|Crapaud", "Lapin|Lièvre", "Corbeau|Corneille", "Phoque|Otarie", "Guêpe|Frelon", "Cerf|Chevreuil", "Âne|Mulet", "Mandarine|Clémentine", "Citron|Citron vert",
+        "Courgette|Concombre", "Navet|Betterave", "Échalote|Oignon rouge", "Persil|Coriandre", "Confiture|Gelée", "Margarine|Beurre", "Sirop|Jus", "Moto|Scooter", "Canoë|Kayak", "Voilier|Catamaran",
+        "Yacht|Paquebot", "Montgolfière|Dirigeable", "Stylo-plume|Stylo-bille", "Fusain|Pastel", "Chaise|Tabouret", "Fauteuil|Pouf", "Tableau|Affiche", "Poème|Chanson", "Roman|Nouvelle", "Bande dessinée|Manga",
+        "Cave|Grenier", "Villa|Chalet", "Appartement|Studio", "Rue|Avenue", "Ville|Village", "Mer|Océan", "Gel douche|Bain moussant", "Chaussettes|Collants", "Pull|Gilet", "Veste|Manteau",
+        "Sandales|Tongs", "Hôtel|Auberge", "Sorcier|Magicien", "Elfe|Lutin", "Ogre|Troll", "Momie|Zombie", "Brume|Brouillard", "Tornade|Cyclone"
+      ]
+    },
+    {
+      "id": "absurde", "name": "Absurde", "icon": "🦄",
+      "desc": "Des associations improbables et des situations loufoques pour des fous rires garantis.",
+      "pairs": [
+        "Moustache|Sourcil", "Pet|Rot", "Bisou|Câlin", "Chatouille|Grattouille", "Slip|Chaussette", "Nombril|Coude", "Papy|Mamie", "Belle-mère|Belle-sœur", "Dinosaure|Poulet", "Yéti|Bigfoot",
+        "Monstre du Loch Ness|Kraken", "Père Noël|Lapin de Pâques", "Petite souris|Marchand de sable", "Super-héros|Super-méchant", "Fourchette|Baguettes", "Papier toilette|Mouchoir", "Brosse à cheveux|Peigne", "Coton-tige|Cure-dent", "Ongle|Cheveu", "Hoquet|Éternuement",
+        "Bâillement|Soupir", "Grimace|Clin d'œil", "Applaudissement|Claquement de doigts", "Danse du ventre|Moonwalk", "Charentaises|Crocs", "Pizza froide|Restes de la veille", "Lundi matin|Dimanche soir", "Moustique|Voisin bruyant", "Nain de jardin|Flamant rose en plastique", "Boule à facettes|Lampe à lave",
+        "Chaussette orpheline|Clé perdue", "Cornichon|Olive", "Ananas sur la pizza|Frites dans le sandwich", "Mime|Statue humaine", "Canard en plastique|Bouée licorne", "Licorne|Lama", "Selfie|Grimace de profil", "Réveil qui sonne|Alarme incendie", "Toupet|Perruque", "Pyjama licorne|Combinaison de ski"
+      ]
+    }
+  ]
+}

@@ -480,6 +480,10 @@
             "void": {
                 "name": "Void",
                 "description": "Control a black hole, swallow the city piece by piece and grow bigger than your 12 opponents! Two modes: Classic (2 minutes) and Battle Royale, across 6 cities in 3D."
+            },
+            "undercover": {
+                "name": "Undercover",
+                "description": "Everyone gets a secret word, except the impostors. Give clues, debate and vote to unmask the Undercover agents and Mr. White. On one phone or online with up to 20 players."
             }
         },
         "badges": {

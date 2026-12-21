@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.92.2026-12-21.4";
+const CACHE_NAME = "mini-games-cache-v1.93.2026-12-21.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -164,6 +164,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/logic-lab.webp',
     'assets/logos/pup-n-fly.webp',
     'assets/logos/void.webp',
+    'assets/logos/undercover.webp',
 
     // About
     'about/about.html',
@@ -1204,6 +1205,23 @@ const ASSETS_TO_CACHE = [
     'games/void/js/core/meta.js',
     'games/void/js/core/shop.js',
     'games/void/js/core/world.js',
+
+    // Game: Undercover
+    'games/undercover/index.html',
+    'games/undercover/game.html',
+    'games/undercover/css/menu.css',
+    'games/undercover/css/game.css',
+    'games/undercover/js/menu.js',
+    'games/undercover/js/game.js',
+    'games/undercover/js/net.js',
+    'games/undercover/js/data/packs.json',
+    'games/undercover/js/core/engine.js',
+    'games/undercover/js/core/store.js',
+    'games/undercover/js/core/ui.js',
+    'games/undercover/js/core/packs-ui.js',
+    'games/undercover/js/core/setup-ui.js',
+    'games/undercover/js/core/local.js',
+    'games/undercover/js/core/online.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

@@ -480,6 +480,10 @@
             "void": {
                 "name": "Void",
                 "description": "Steuere ein schwarzes Loch, verschlinge die Stadt Stück für Stück und werde größer als deine 12 Gegner! Zwei Modi: Klassisch (2 Minuten) und Battle Royale, in 6 Städten in 3D."
+            },
+            "undercover": {
+                "name": "Undercover",
+                "description": "Alle erhalten ein geheimes Wort, nur die Eindringlinge nicht. Gebt Hinweise, diskutiert und stimmt ab, um die Undercover und Mr. White zu entlarven. Auf einem Handy oder online mit bis zu 20 Spielern."
             }
         },
         "badges": {

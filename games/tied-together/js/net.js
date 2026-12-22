@@ -67,10 +67,14 @@ export class Session {
   constructor(c, seats, ep, sim, host, cb) {
     Object.assign(this, { c, seats, ep, sim, host, cb }); this.me = seats.indexOf(F.uid); this.S0 = sim.save(); this.B0 = sim.back.slice(); this.off = []; this.lt = 0; this.seq = 1; this.hist = [{ s: 0, t: 0, b: 0 }]; this.sent = -1; this.sentAt = 0;
     this.inp = seats.map(() => 0); this.queue = seats.map(() => []); this.ack = seats.map(() => 0); this.ackT = seats.map(() => 0); this.heard = seats.map(() => performance.now()); this.lastSnap = performance.now(); this.cp = -2; this.pend = null; this.fixes = 0;
-    this.off.push(watch(c, (v) => this.onSnap(v), '/live/s'), watch(c, (v) => { this.full = v; }, '/live/f'));
+    this.off.push(watch(c, (v) => this.onSnap(v), '/live/s'), watch(c, (v) => { this.full = v; if (!this.host) this.gears(); }, '/live/f'));
     seats.forEach((u, i) => { if (u !== F.uid) this.off.push(watch(c, (v) => this.onInput(i, v), '/live/i/' + u)); });
   }
   stop() { for (const f of this.off) try { f && f(); } catch { /* déjà fermé */ } this.off = []; }
+  /** Mécanismes au dernier checkpoint, tels qu'enregistrés dans la room. */
+  gears() { const f = typeof this.full === 'string' ? this.full.split('|') : []; if (+f[0] !== this.ep || +f[1] !== this.sim.S[1]) return; const b = unpack(f[2], this.B0); if (b.every(Number.isFinite)) this.sim.back = b; }
+  /** Retour après un rechargement, hôte compris : on repart de l'état enregistré dans la room, jamais d'un niveau neuf. */
+  restore(live) { const p = typeof live?.s === 'string' ? live.s.split('|') : []; if (p.length < 4 || +p[0] !== this.ep) return false; const S = unpack(p[3], this.S0); if (!S.every(Number.isFinite)) return false; this.sim.load(S); this.full = live.f; this.gears(); return true; }
   onInput(i, v) { if (typeof v !== 'string') return; const [e, s, b] = v.split(':').map(Number); if (e !== this.ep) return; this.heard[i] = performance.now(); if (this.host) { const q = this.queue[i]; if (s < (q.at(-1)?.s ?? this.ack[i])) q.length = 0; if (q.length < 6) q.push({ s, b }); else q[5] = { s, b }; } }
   sendInput(b, force) { const n = performance.now(); if (!force && b === this.sent && n - this.sentAt < 500) return; this.sent = b; this.sentAt = n; const s = this.seq++; this.hist.push({ s, t: this.lt, b }); if (this.hist.length > 90) this.hist.splice(0, 30); put(this.c, { [`live/i/${F.uid}`]: `${this.ep}:${s}:${b}` }); }
   bitsAt(t) { let b = 0; for (const h of this.hist) { if (h.t > t) break; b = h.b; } return b; }
@@ -93,7 +97,7 @@ export class Session {
   correct(p) {
     const s = this.sim, S = unpack(p[3], this.S0), [ack, age] = (p[2].split(',')[this.me] || '0.0').split('.').map(Number), T0 = S[0], was = s.S[0];
     const h = this.hist.find((q) => q.s === ack); let k = h ? this.lt - h.t - age : 6; if (Math.abs(T0 + k - was) <= 2) k = was - T0; k = Math.max(0, Math.min(40, k)); const base = this.lt - k;
-    const before = this.cb.before?.(); s.load(S); if (this.full) { const f = this.full.split('|'); if (+f[0] === this.ep && +f[1] === S[1]) s.back = unpack(f[2], this.B0); }
+    const before = this.cb.before?.(); s.load(S); this.gears();
     s.quiet = true; const inp = this.seats.map((u, i) => s.p(i, 10)); for (let j = 1; j <= k; j++) { if (s.S[3] > 0 || s.S[4]) break; inp[this.me] = this.bitsAt(base + j); s.step(inp); } s.quiet = false; this.fixes++; this.cb.after?.(before);
   }
   /** Reprise de l'autorité quand l'hôte a disparu : la simulation locale devient la référence. */

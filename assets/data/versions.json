@@ -6,6 +6,7 @@
             "version": "1.94.2026-12-22",
             "date": "2026-12-22",
             "changes": [
+                "Together : Correction perte données DB",
                 "Ajout du jeu Tied Together",
                 "Ajout du jeu Ping Pong 3D"
             ]

@@ -84,17 +84,18 @@ function stopAll() { net?.stop(); for (const f of stopFns) try { f && f(); } cat
 const wait = (t, x) => { $('wTtl').textContent = t; $('wTxt').textContent = x || ''; $('mWait').hidden = false; }, unwait = () => { $('mWait').hidden = true; };
 /** L'hôte lance un niveau : nouvelle époque, tout le monde repart du même état. */
 async function launch(g) { if (busy) return; busy = true; const live = room.seats.filter((u) => room.players[u]), seats = live.length ? live : room.seats; try { await N.put(cfg.code, { lv: g, game: { lv: g, ep: (room.game?.ep || 0) + 1, seats: seats.join(',') }, live: null }); } catch (e) { console.warn(e); } finally { busy = false; } }
-async function openGame(g) {
+async function openGame(g, live) {
   if (room.game && room.game.ep === g.ep) return; if (sim && !over && g.lv === lv + 1) record(); room.game = g; room.seats = g.seats.split(','); n = room.seats.length; names = room.seats.map((u) => (room.players[u]?.name || 'Joueur').slice(0, 15)); net?.stop(); net = null; const g0 = sim; sim = null; void g0; if (!room.seats.includes(N.F.uid)) { location.href = 'index.html'; return; }
   $('stage').classList.add('out'); await start(g.lv); const s = sim; paused = !$('mPause').hidden || !$('mRules').hidden;
   net = new N.Session(cfg.code, room.seats, g.ep, s, room.leaderId === N.F.uid, { before: smooth, after(b) { b.forEach((q, i) => { const dx = q[0] - s.p(i, X) - 13, dy = q[1] - s.p(i, Y) - 13; off[i] = Math.hypot(dx, dy) > 130 ? [0, 0] : [dx, dy]; }); }, presence(i, ok) { toast(ok ? `${names[i]} est de retour` : `${names[i]} est déconnecté`); } });
-  const any = input.any.bind(input); input.any = () => { let b = any(); if (net?.forceReset > 0) { net.forceReset--; b |= 16; } return b; }; unwait(); toast(net.host ? 'Tu es l’hôte' : `Hôte : ${room.players[room.leaderId]?.name || 'Joueur'}`);
+  const kept = live && net.restore(live);
+  const any = input.any.bind(input); input.any = () => { let b = any(); if (net?.forceReset > 0) { net.forceReset--; b |= 16; } return b; }; unwait(); toast(kept ? 'Partie reprise là où elle en était' : net.host ? 'Tu es l’hôte' : `Hôte : ${room.players[room.leaderId]?.name || 'Joueur'}`);
 }
 async function goOnline() {
   wait('Connexion…'); if (!(await N.init())) { wait('Hors ligne', 'Le multijoueur en ligne a besoin d’une connexion.'); return; }
   const d = await N.F.fb.getRoom(N.idOf(cfg.code)); if (!d || !d.players?.[N.F.uid]) { N.saveRoom(''); wait('Room introuvable', 'La room a été fermée.'); return; } if (d.state !== 'playing' || !d.game) { location.href = 'index.html'; return; }
   room = { players: d.players, leaderId: d.leaderId, seats: [] }; N.saveRoom(cfg.code); await N.back(cfg.code); hb = setInterval(() => N.beat(cfg.code), N.HB);
-  await openGame(d.game);
+  await openGame(d.game, d.live);
   stopFns.push(N.watch(cfg.code, (v) => { if (v) room.players = v; else { stopAll(); N.saveRoom(''); wait('Partie terminée', 'La room a été fermée.'); } }, '/players'), N.watch(cfg.code, (v) => { if (!v || v === room.leaderId) return; room.leaderId = v; const me = v === N.F.uid; if (net) { if (me && !net.host) net.promote(); else if (!me && net.host) net.demote(); } toast(me ? 'Tu deviens l’hôte' : `Nouvel hôte : ${room.players[v]?.name || 'Joueur'}`); roles(); }, '/leaderId'), N.watch(cfg.code, (v) => { if (v) openGame(v).catch(lost); }, '/game'), N.watch(cfg.code, (v) => { if (v === 'waiting' && !toLobby) { stopAll(); location.href = 'index.html'; } }, '/state'));
   setInterval(() => { if (!net || !sim) return; if (over && net.host && performance.now() >= nextAt) next(); if (net.hostSilent()) { if (net.heir(room.leaderId) === net.me) N.put(cfg.code, { leaderId: N.F.uid }); else wait('Connexion à l’hôte…', 'La partie reprend dès que l’hôte répond.'); } else if (!$('mWait').hidden && room.players[N.F.uid]) unwait(); const alone = net.host && sim.onList().length < 2; if (alone && !over) { if ($('mWait').hidden) wait('En attente des autres', 'La corde a besoin d’au moins deux joueurs.'); } }, 1000);
   // onglet masqué : l'hôte continue de simuler grâce à un minuteur hors page

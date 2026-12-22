@@ -9,7 +9,7 @@ const P = {
 };
 
 const eats = (a, b, sd = 0) => a.lvl - b.lvl >= 1 || a.R >= b.R * 1.2 || (sd > 0 && a.lvl === b.lvl && a.xp >= b.xp * sd && a.xp > b.xp);
-const spd = (R) => 6.6 + 1.55 * Math.pow(R, .75);
+const spd = (R) => 11.6 * Math.pow(Math.max(R, .8) / .8, -.075);
 
 export class Brain {
     constructor(h, w, k) {

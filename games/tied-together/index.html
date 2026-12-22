@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tied Together – Jeu de plateforme coopératif gratuit, 2 à 8 joueurs | Replay Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b0d12">
+
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <meta name="description" content="Tous attachés à la même corde : 2 à 8 joueurs, 5 mondes et 100 niveaux de plateforme coopératifs, sur le même écran ou en ligne. Gratuit, sans installation.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/tied-together/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Tied Together – Jeu de plateforme coopératif gratuit, 2 à 8 joueurs | Replay Games">
+    <meta property="og:description" content="Une corde, 2 à 8 joueurs et 100 niveaux : sautez, tirez, balancez-vous et arrivez tous ensemble. Même écran ou en ligne.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/tied-together/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/tied-together.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tied Together – Jeu de plateforme coopératif gratuit, 2 à 8 joueurs | Replay Games">
+    <meta name="twitter:description" content="Une corde, 2 à 8 joueurs et 100 niveaux : sautez, tirez, balancez-vous et arrivez tous ensemble. Même écran ou en ligne.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/tied-together.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Tied Together",
+      "url": "https://mini-games.ch/games/tied-together/",
+      "description": "Jeu de plateforme 2D coopératif : tous les joueurs sont attachés par une corde physique et doivent atteindre la sortie ensemble. 5 mondes, 100 niveaux, 2 à 8 joueurs.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Platformer", "Cooperative Game", "Multiplayer"],
+      "inLanguage": "fr",
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
+    }
+    </script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <a href="../../index.html" class="home-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Accueil</span>
+    </a>
+    <div class="bg-animation">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
+
+    <div class="container main-menu gs-menu">
+        <header class="header animate-up">
+            <div class="logo">
+                <span class="logo-icon"><img id="logoImg" alt=""></span>
+                <h1>Tied Together</h1>
+            </div>
+            <p class="subtitle">Reliés par une corde, avancez ensemble.</p>
+        </header>
+
+        <section class="gs-tabs animate-up">
+            <button class="gs-tab active" id="tabLocal"><span>👤</span> <span>Jouer en local</span></button>
+            <button class="gs-tab" id="tabMulti"><span>👥</span> <span>Jouer en multijoueur</span> <span class="pub-badge" id="multiPubBadge" hidden>0</span></button>
+        </section>
+
+        <section class="gs-options animate-up-2" id="localOptions">
+            <div class="wc-rules">
+                <h3>Comment jouer ?</h3>
+                <ol>
+                    <li>Le niveau est gagné quand <strong>tout le monde</strong> est dans la sortie en même temps.</li>
+                    <li>La corde ne s’allonge jamais et s’enroule sur les bords. Un ami pend dans le vide ? <strong>Éloigne-toi du bord</strong> pour le hisser.</li>
+                    <li>Touche <strong>Action</strong> : s’ancrer au sol, s’accrocher à un crochet ou basculer un levier.</li>
+                    <li>On ne se traverse pas : marche vers un ami pour le <strong>pousser</strong>, éloigne-toi corde tendue pour le <strong>tirer</strong>. Plus il y a de monde à entraîner, plus c’est lent.</li>
+                    <li>Une plaque ou une clé commande ce qui porte <strong>la même couleur</strong>. Un chiffre indique le nombre de joueurs nécessaires.</li>
+                    <li>Une chute et toute l’équipe repart du dernier <strong>checkpoint</strong>.</li>
+                </ol>
+            </div>
+            <button class="btn btn-secondary gs-start-btn" id="runLocal" hidden></button>
+            <div class="gs-name-row">
+                <div class="gq-option-label">Joueurs</div>
+                <div class="gs-subtabs tt-n" id="cntRow"></div>
+            </div>
+            <div class="gs-name-row">
+                <div class="gq-option-label">Commandes</div>
+                <div class="tt-team" id="team"></div>
+                <button class="btn btn-outline tt-keys-btn" id="keysBtn" type="button">Touches et options</button>
+            </div>
+            <div class="gs-name-row">
+                <div class="gq-option-label">Monde</div>
+                <div class="gs-subtabs tt-worlds" id="worldRow"></div>
+            </div>
+            <div class="gs-name-row">
+                <div class="gq-option-label">Niveau <small id="lvCount"></small></div>
+                <div class="tt-levels" id="levels"></div>
+                <p class="tt-hint" id="lvHint"></p>
+            </div>
+            <button class="btn btn-primary gs-start-btn" id="playLocal">Jouer en local</button>
+        </section>
+
+        <section class="gs-options animate-up-2" id="multiOptions" style="display:none">
+            <div class="gs-name-row">
+                <label class="gq-option-label" for="name">Votre pseudo</label>
+                <input type="text" id="name" placeholder="Entrez votre pseudo..." maxlength="15" class="gs-name-input" autocomplete="nickname">
+            </div>
+
+            <button class="btn btn-secondary gs-start-btn" id="resumeBtn" hidden>Reprendre la partie en cours</button>
+
+            <div class="gs-subtabs">
+                <button type="button" class="gs-subtab active" id="subCreate">🏠 Créer</button>
+                <button type="button" class="gs-subtab" id="subJoin">🚪 Rejoindre <span class="pub-badge" id="pubBadge" hidden>0</span></button>
+            </div>
+
+            <div class="gs-multi-card" id="createSection">
+                <div class="gs-multi-icon">🏠</div>
+                <h3>Créer une partie</h3>
+                <p>Tu obtiens un code à partager (2 à 8 joueurs).</p>
+                <button class="btn btn-primary" id="createBtn">Créer la salle</button>
+                <p class="gs-status" id="createStatus"></p>
+            </div>
+
+            <div class="gs-multi-card" id="joinSection" style="display:none">
+                <div class="pub-section">
+                    <div class="pub-header"><span class="pub-label">Rooms publiques</span><span class="pub-count" id="pubCount">0 en ligne</span></div>
+                    <div class="pub-box">
+                        <div class="pub-list" id="pubList"></div>
+                    </div>
+                    <div class="pub-nav">
+                        <button type="button" class="pub-nav-btn" id="pubPrev" disabled>‹ Précédent</button>
+                        <span class="pub-page" id="pubPage">Page 1 / 1</span>
+                        <button type="button" class="pub-nav-btn" id="pubNext" disabled>Suivant ›</button>
+                    </div>
+                </div>
+
+                <div class="pub-divider"><span>ou avec un code</span></div>
+
+                <h3>Rejoindre avec un code</h3>
+                <div class="gs-join-row">
+                    <input type="text" id="jcode" placeholder="Code" maxlength="6" class="gs-room-input" autocomplete="off" autocapitalize="characters">
+                    <button class="btn btn-secondary" id="joinBtn">Rejoindre</button>
+                </div>
+                <p class="gs-status" id="joinStatus"></p>
+            </div>
+        </section>
+    </div>
+
+    <div class="overlay" id="waitOverlay" style="display:none">
+        <div class="popup gs-waiting-popup">
+            <h2>Salle d’attente</h2>
+            <div class="gs-room-code-display">
+                <span class="gs-room-label">Code de la salle</span>
+                <div class="gs-room-code" id="wcode">—</div>
+                <button class="btn btn-outline gs-copy-btn" id="copyBtn">Copier</button>
+            </div>
+            <div class="tt-scroll">
+                <label class="pub-check" id="waitPublicWrap" hidden><input type="checkbox" id="waitPublic"> Room publique (visible par tous)</label>
+                <div class="tt-pick" id="wpick" hidden><select class="tt-select" id="wWorld" aria-label="Monde"></select><select class="tt-select" id="wLevel" aria-label="Niveau"></select></div>
+                <p class="tt-lv" id="wlv"></p>
+                <div class="gs-waiting-players" id="chips"></div>
+            </div>
+            <p class="gs-waiting-hint" id="whint">2 à 8 joueurs.</p>
+            <button class="btn btn-primary" id="startBtn" hidden>Lancer la partie</button>
+            <button class="btn btn-outline gs-leave-btn" id="leaveBtn">Quitter la salle</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="keysOverlay" style="display:none">
+        <div class="popup gs-waiting-popup tt-keys-popup">
+            <h2>Touches et options</h2>
+            <div class="tt-scroll">
+                <div class="tt-opts">
+                    <label class="pub-check"><span id="sndTxt">Son : activé</span> <input type="checkbox" data-opt="sound"></label>
+                    <label class="pub-check">Secousses de l’écran <input type="checkbox" data-opt="shake"></label>
+                    <label class="pub-check">Conseils au début des niveaux <input type="checkbox" data-opt="hints"></label>
+                </div>
+                <p>Touche une case, puis appuie sur la nouvelle touche. En ligne, les claviers 1 et 2 et toute manette pilotent ton personnage.</p>
+                <p class="tt-warn" id="kwarn" hidden></p>
+                <div id="klist"></div>
+                <button class="btn btn-outline" id="kreset">Rétablir les touches</button>
+            </div>
+            <button class="btn btn-primary" id="keysClose">Fermer</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ping Pong 3D – Jeu de tennis de table en ligne gratuit, solo, contre l’IA et multijoueur | Replay Games</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0b1221">
+
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <meta name="description" content="Jouez gratuitement au ping-pong en 3D : raquette libre à la souris ou au doigt, effets lifté, coupé et latéral, cinq tournois en solo, matchs contre l’IA et duels en ligne.">
+
+    <link rel="canonical" href="https://mini-games.ch/games/ping-pong/" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Ping Pong 3D – Jeu de tennis de table en ligne gratuit, solo, contre l’IA et multijoueur | Replay Games">
+    <meta property="og:description" content="Raquette libre, vraie physique de balle et effets : affronte l’IA, gravis 5 tournois ou défie un ami en ligne.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/ping-pong/">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/ping-pong.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ping Pong 3D – Jeu de tennis de table en ligne gratuit, solo, contre l’IA et multijoueur | Replay Games">
+    <meta name="twitter:description" content="Raquette libre, vraie physique de balle et effets : affronte l’IA, gravis 5 tournois ou défie un ami en ligne.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/ping-pong.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Ping Pong 3D",
+      "alternateName": ["Tennis de table 3D", "Table Tennis 3D"],
+      "url": "https://mini-games.ch/games/ping-pong/",
+      "description": "Tennis de table en 3D : raquette contrôlée librement, physique de la balle avec rotation, règles officielles, cinq tournois à élimination directe, matchs contre l’IA et duels en ligne.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Sports Game", "Table Tennis Game", "Singleplayer", "Multiplayer"],
+      "inLanguage": "fr",
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
+    }
+    </script>
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <header class="top">
+        <a href="../../index.html" class="icon-btn" title="Retour au menu" aria-label="Retour"><svg width="20"
+                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+            </svg></a>
+        <span class="top-title">Ping Pong 3D</span>
+        <button class="icon-btn" id="rulesBtn" title="Règles" aria-label="Règles"><svg width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg></button>
+    </header>
+    <main class="wrap">
+        <div class="hero">
+            <svg class="logo" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="45" fill="#14407f" stroke="rgba(255,255,255,.2)" stroke-width="2" />
+                <path d="M5 61h86a45 45 0 0 1-86 0z" fill="#1d58ad" /><path d="M5 60h86" stroke="#fff" stroke-width="2.5" />
+                <g transform="rotate(-38 42 48)"><rect x="37.5" y="60" width="9" height="25" rx="3.5" fill="#d9a766" /><rect x="40.5" y="63" width="3" height="20" fill="#8a4b22" /><ellipse cx="42" cy="42" rx="22" ry="23.5" fill="#1a1c22" /><ellipse cx="42" cy="41" rx="20.5" ry="21.5" fill="#d3313c" /><path d="M25 53h34l-3 6H28z" fill="#d9a766" /></g>
+                <circle cx="73" cy="29" r="8.5" fill="#ffb27d" /><circle cx="70.5" cy="26.5" r="2.6" fill="#fff" opacity=".8" />
+            </svg>
+            <h1>Ping Pong <span>3D</span></h1>
+            <p class="sub" id="tot">0 titre sur 5</p>
+        </div>
+        <div class="panel">
+            <section class="view" id="v-home">
+                <h2 class="ttl">Choisis ta partie</h2>
+                <button class="door" type="button" data-go="solo"><b>Solo</b><small>cinq tournois à gagner</small></button>
+                <button class="door" type="button" data-go="ia"><b>Multijoueur IA</b><small>sans room</small></button>
+                <button class="door" type="button" data-go="multi"><b>Multijoueur</b><small>à distance</small></button>
+            </section>
+            <section class="view" id="v-solo" hidden>
+                <button class="back" type="button" data-back>‹ Retour</button>
+                <h2 class="ttl">Solo</h2>
+                <p class="lead">cinq tournois à gagner</p>
+                <label>Tournoi</label>
+                <div class="maps" id="maps"></div>
+                <p class="best" id="next" hidden></p>
+                <div class="bar"><button class="big" id="play" type="button">Jouer</button><button class="big alt" id="runSolo" type="button" hidden>Reprendre la partie en cours</button></div>
+            </section>
+            <section class="view" id="v-ia" hidden>
+                <button class="back" type="button" data-back>‹ Retour</button>
+                <h2 class="ttl">Multijoueur IA</h2>
+                <p class="lead">sans room</p>
+                <label>Map</label>
+                <div class="maps" id="imaps"></div>
+                <label>Manches gagnantes</label>
+                <div class="seg" id="iwin"><button type="button" data-n="1">1</button><button type="button"
+                        data-n="2">2</button><button type="button" data-n="3">3</button></div>
+                <div class="bar"><button class="big" id="playIa" type="button">Jouer</button><button class="big alt" id="runIa" type="button" hidden>Reprendre la partie en cours</button></div>
+            </section>
+            <section class="view" id="v-multi" hidden>
+                <button class="back" type="button" data-back>‹ Retour</button>
+                <h2 class="ttl">Multijoueur</h2>
+                <p class="lead">à distance</p>
+                <label for="name">Pseudo</label>
+                <input class="fld" id="name" maxlength="15" placeholder="Ton pseudo" autocomplete="nickname">
+                <div class="seg" id="rtabs"><button class="on" type="button" data-t="create">Créer</button><button
+                        type="button" data-t="join">Rejoindre <span id="pubBadge" class="pub-badge" hidden>0</span></button></div>
+                <div id="pubAlert" class="pub-alert" hidden>
+                    <button type="button" id="pubAlertBtn"><span id="pubAlertTxt">1 room publique disponible</span> <span>›</span></button>
+                </div>
+                <div id="rcreate">
+                    <label>Map</label>
+                    <div class="maps" id="rmaps"></div>
+                    <label>Manches gagnantes</label>
+                    <div class="seg" id="rwin"><button type="button" data-n="1">1</button><button type="button"
+                        data-n="2">2</button><button type="button" data-n="3">3</button></div>
+                    <div class="bar"><button class="big" id="createBtn" type="button">Créer la room</button></div>
+                </div>
+                <div id="rjoin" hidden>
+                    <div class="pub-section">
+                        <div class="pub-header">
+                            <span class="pub-label">Rooms publiques</span>
+                            <span class="pub-count" id="pubCount">0 en ligne</span>
+                        </div>
+                        <div class="pub-box">
+                            <div class="pub-list" id="pubList"></div>
+                        </div>
+                        <div class="pub-nav" id="pubNav">
+                            <button type="button" class="pub-nav-btn" id="pubPrev" disabled
+                                aria-label="Page précédente">‹ Précédent</button>
+                            <span class="pub-page" id="pubPage">Page 1 / 1</span>
+                            <button type="button" class="pub-nav-btn" id="pubNext" disabled
+                                aria-label="Page suivante">Suivant ›</button>
+                        </div>
+                    </div>
+                    <div class="pub-divider"><span>ou avec un code privé</span></div>
+                    <label for="jcode">Code de la room</label>
+                    <input id="jcode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="ABC123">
+                    <button class="big" id="joinBtn" type="button">Rejoindre avec le code</button>
+                </div>
+                <button class="big alt" id="resumeBtn" type="button" hidden>Reprendre la partie en cours</button>
+                <p class="hint" id="st" aria-live="polite"></p>
+            </section>
+            <section class="view" id="v-wait" hidden>
+                <h2 class="ttl">Salle d’attente</h2>
+                <p class="lead" id="wmode"></p>
+                <div class="code" id="wcode">—</div>
+                <button class="big alt" id="copyBtn" type="button">Copier le code</button>
+                <label class="chk" id="waitPublicWrap" hidden style="margin: 12px auto 4px; justify-content: center;"><input type="checkbox" id="waitPublic"> Room publique (visible par tous)</label>
+                <div class="chips" id="chips"></div>
+                <p class="hint" id="whint"></p>
+                <button class="big" id="startBtn" type="button" hidden>Lancer la partie</button>
+                <button class="big alt" id="leaveBtn" type="button">Quitter la room</button>
+            </section>
+        </div>
+    </main>
+    <div class="overlay" id="rulesOverlay">
+        <div class="modal">
+            <button class="modal-close" id="rulesClose" aria-label="Fermer">✕</button>
+            <h2>📖 Règles</h2>
+            <section>
+                <h3>🎯 Objectif</h3>
+                <ul>
+                    <li>Renvoie la balle sur la moitié adverse. Une manche se gagne à <strong>11 points</strong>, avec <strong>2 points d’écart</strong>.</li>
+                    <li>Le service change tous les <strong>2 points</strong>, puis à chaque point à partir de 10-10.</li>
+                    <li>La balle doit rebondir <strong>une fois</strong> de ton côté avant que tu la frappes.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🖱️ Sur ordinateur</h3>
+                <ul>
+                    <li><strong>Souris</strong> : place la raquette là où la balle arrive (cercle jaune).</li>
+                    <li><strong>Clic gauche</strong> : frapper. <strong>Clic droit</strong> : coup coupé. Le geste de la souris pendant la frappe compte.</li>
+                    <li><strong>WASD ou flèches</strong> : te déplacer.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>📱 Sur mobile</h3>
+                <ul>
+                    <li><strong>Pouce gauche</strong> : te déplacer. <strong>Doigt droit</strong> : glisser pour placer la raquette.</li>
+                    <li>Un <strong>geste vif</strong> frappe dans sa direction. Un toucher bref frappe droit. Bouton « Coupé » pour couper.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🌀 Effets</h3>
+                <ul>
+                    <li><strong>Vers le haut</strong> : lifté, la balle plonge et accélère au rebond.</li>
+                    <li><strong>Coupé</strong> : la balle flotte, freine au rebond et tombe dans le filet si tu la renvoies trop doucement.</li>
+                    <li><strong>De côté</strong> : la balle part dans cette direction et tourne.</li>
+                    <li>Trop fort sur une balle basse : elle sort. Garde les grosses frappes pour les balles hautes.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🏓 Service</h3>
+                <ul>
+                    <li>Un premier clic lance la balle, un second la frappe quand elle redescend.</li>
+                    <li>Elle doit rebondir <strong>chez toi puis chez l’adversaire</strong>. Si elle touche le filet et reste bonne, on rejoue.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>🏆 Solo</h3>
+                <ul>
+                    <li>Gagne tous les matchs d’un tournoi pour ouvrir le suivant et sa map. Une défaite élimine : tu repars d’un nouveau tirage.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

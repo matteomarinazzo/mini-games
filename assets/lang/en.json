@@ -484,6 +484,14 @@
             "undercover": {
                 "name": "Undercover",
                 "description": "Everyone gets a secret word, except the impostors. Give clues, debate and vote to unmask the Undercover agents and Mr. White. On one phone or online with up to 20 players."
+            },
+            "tied-together": {
+                "name": "Tied Together",
+                "description": "Tied by a rope, move forward together: jumps, swings, buttons and crates. 100 co-op levels for 2 to 8 players, on the same screen or online."
+            },
+            "ping-pong": {
+                "name": "Ping Pong 3D",
+                "description": "3D table tennis with real spin: topspin, backspin and sidespin. Win five solo tournaments, play against the AI or challenge a friend online."
             }
         },
         "badges": {

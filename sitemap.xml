@@ -792,4 +792,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+   <!-- Tied Together -->
+  <url>
+    <loc>https://mini-games.ch/games/tied-together/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+   <!-- Ping Pong 3D -->
+  <url>
+    <loc>https://mini-games.ch/games/ping-pong/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

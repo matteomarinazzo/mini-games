@@ -909,6 +909,23 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "ping-pong": {
+      "path": "./games/ping-pong/index.html",
+      "name": "Ping Pong 3D",
+      "emoji": "🏓",
+      "description": "Tennis de table en 3D avec de vrais effets : lifté, coupé, latéral. Gagne cinq tournois en solo, joue contre l'IA ou défie un ami en ligne.",
+      "tags": [
+        "sports",
+        "physics",
+        "precision",
+        "solo",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "petanque": {
       "path": "./games/petanque/index.html",
       "name": "Pétanque 3D",
@@ -984,6 +1001,22 @@
         "party",
         "social",
         "random",
+        "multiplayer"
+      ],
+      "badge": "fun",
+      "badgeText": "Fun !",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
+    "tied-together": {
+      "path": "./games/tied-together/index.html",
+      "name": "Tied Together",
+      "emoji": "🧶",
+      "description": "Attachés par une corde, avancez ensemble : sauts, balancements, boutons et caisses. 100 niveaux de coopération pour 2 à 8 joueurs, sur le même écran ou en ligne.",
+      "tags": [
+        "platformer",
+        "physics",
+        "puzzle",
         "multiplayer"
       ],
       "badge": "fun",

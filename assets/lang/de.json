@@ -484,6 +484,14 @@
             "undercover": {
                 "name": "Undercover",
                 "description": "Alle erhalten ein geheimes Wort, nur die Eindringlinge nicht. Gebt Hinweise, diskutiert und stimmt ab, um die Undercover und Mr. White zu entlarven. Auf einem Handy oder online mit bis zu 20 Spielern."
+            },
+            "tied-together": {
+                "name": "Tied Together",
+                "description": "Durch ein Seil verbunden kommt ihr nur gemeinsam voran: Sprünge, Schwünge, Knöpfe und Kisten. 100 Koop-Level für 2 bis 8 Spieler, am selben Bildschirm oder online."
+            },
+            "ping-pong": {
+                "name": "Ping Pong 3D",
+                "description": "Tischtennis in 3D mit echtem Spin: Topspin, Unterschnitt und Seitenschnitt. Gewinne fünf Solo-Turniere, spiele gegen die KI oder fordere Freunde online heraus."
             }
         },
         "badges": {

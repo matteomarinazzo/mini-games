@@ -1,0 +1,69 @@
+/* Ping Pong 3D – game.css : HUD, fenêtres et boutons communs aux jeux de sport 3D, palette bleu nuit et orange balle. */
+:root {
+  --ui-bg: rgba(11, 18, 33, .9); --ui-border: rgba(110, 146, 205, .32); --ui-text: #f1f5ff; --ui-pale: #aebcd8; --ui-accent: #ff9a5c;
+  --ui-ok: #7be0a0; --void: #0b1221; --transition: all .25s cubic-bezier(.4, 0, .2, 1);
+  --font: 'Fredoka', 'Nunito', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; --hud: calc(52px + env(safe-area-inset-top, 0px));
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; font-family: var(--font); color: var(--ui-text); background: var(--void); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+#stage { position: absolute; inset: var(--hud) 0 0; overflow: hidden; }
+
+/* ─── HUD : retour, règles | infos | pause ─── */
+#hud { position: absolute; top: 0; left: 0; right: 0; z-index: 100; height: var(--hud); padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--ui-bg); border-bottom: 1px solid var(--ui-border); }
+.hud-l, .hud-r { display: flex; align-items: center; gap: 8px; }
+.hud-c { flex: 1; display: flex; justify-content: center; align-items: stretch; gap: 6px; min-width: 0; }
+.cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 54px; padding: 3px 10px; border-radius: 10px; background: rgba(255, 154, 92, .07); border: 1px solid rgba(255, 154, 92, .14); line-height: 1; }
+.cell .lbl { font-size: 9px; text-transform: uppercase; letter-spacing: .6px; color: var(--ui-pale); white-space: nowrap; }
+.cell b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cell.pl { flex: 0 1 190px; min-width: 0; flex-direction: row; gap: 10px; padding: 3px 12px; position: relative; }
+.cell.pl > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; } .cell.pl.r { flex-direction: row-reverse; text-align: right; }
+.cell.pl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; line-height: 1.15; }
+.cell.pl b { min-width: 1.35em; text-align: center; font-size: 27px; color: var(--ui-accent); }
+.sets { display: flex; gap: 4px; height: 6px; } .r .sets { justify-content: flex-end; } .sets i { width: 16px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .16); } .sets i.on { background: var(--ui-ok); }
+.cell.pl.sv { border-color: var(--ui-accent); background: rgba(255, 154, 92, .16); } .cell.pl.sv::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffb27d 55%, #d9702f); box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+.icon-btn { width: 36px; height: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid var(--ui-border); background: rgba(255, 154, 92, .12); transition: var(--transition); }
+.icon-btn:hover { background: rgba(255, 154, 92, .25); }
+.icon-btn:active { transform: scale(.94); }
+.icon-btn svg { pointer-events: none; }
+@media (max-width: 720px) { .cell { min-width: 40px; padding: 3px 7px; } .cell b { font-size: 15px; } .cell.pl { padding: 3px 8px; gap: 6px; } .cell.pl b { font-size: 22px; } .hud-c { gap: 4px; } .hud-l .icon-btn + .icon-btn { margin-left: -2px; } }
+@media (max-width: 560px) { .cell.opt { display: none; } }
+
+/* ─── Zone de jeu ─── */
+#stage { background: var(--void); touch-action: none; } .cap #stage { cursor: none; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#msg { position: absolute; left: 50%; top: 15%; transform: translate(-50%, -8px); display: flex; flex-direction: column; gap: 2px; min-width: 200px; padding: 10px 24px; text-align: center; border-radius: 16px; background: var(--ui-bg); border: 1px solid var(--ui-border); opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+#msg.on { opacity: 1; transform: translate(-50%, 0); } #msg b { font-size: 24px; } #msg span { font-size: 15px; color: var(--ui-pale); } #msg span:empty { display: none; } #msg.ok b { color: var(--ui-ok); } #msg.ko b { color: #ff8d97; }
+#hint { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); max-width: 92%; padding: 9px 18px; border-radius: 999px; background: var(--ui-bg); border: 1px solid var(--ui-border); font-size: 15px; font-weight: 700; text-align: center; pointer-events: none; }
+.coarse #hint { bottom: 10px; padding: 7px 14px; font-size: 13px; } .coarse #msg { top: 4%; padding: 6px 18px; } .coarse #msg b { font-size: 18px; } .coarse #msg span { font-size: 13px; }
+#last { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 14px; padding: 6px 12px; border-radius: 10px; background: var(--ui-bg); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; opacity: 0; pointer-events: none; } #last.on { animation: last 1.7s ease forwards; } @keyframes last { 0%, 70% { opacity: .95; } 100% { opacity: 0; } }
+#load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: var(--ui-pale); background: var(--void); }
+#joy { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); background: rgba(11, 18, 33, .35); opacity: 0; transition: opacity .15s; pointer-events: none; } #joy.on { opacity: 1; } #joy i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255, 255, 255, .75); }
+#pads { display: none; } .coarse #pads { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 10px; }
+#pads button { width: 86px; height: 62px; border-radius: 18px; border: 2px solid rgba(255, 255, 255, .5); background: rgba(11, 18, 33, .5); font-size: 15px; font-weight: 700; } #pads button:active { background: rgba(255, 154, 92, .6); }
+
+/* ─── Fenêtres ─── */
+.modal { position: absolute; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(4, 8, 16, .72); }
+.card { width: 100%; max-width: 400px; max-height: 92%; overflow-y: auto; touch-action: pan-y; padding: 24px; text-align: center; background: linear-gradient(160deg, #182846, #0c1527); border: 1px solid var(--ui-border); border-radius: 22px; box-shadow: 0 24px 64px rgba(0, 0, 0, .7); }
+.card h2 { font-size: 24px; color: var(--ui-accent); margin-bottom: 14px; }
+.card h3 { font-size: 15px; color: var(--ui-accent); margin: 12px 0 6px; text-align: left; }
+.card ul { padding-left: 18px; text-align: left; }
+.card li { font-size: 14px; line-height: 1.6; margin-bottom: 3px; color: var(--ui-pale); }
+.card li strong { color: var(--ui-text); }
+.card section { border-bottom: 1px solid rgba(255, 255, 255, .07); padding-bottom: 10px; }
+.card p { font-size: 15px; line-height: 1.5; color: var(--ui-pale); margin: 6px 0; }
+.card button { display: block; width: 100%; margin: 12px 0 0; min-height: 48px; padding: 12px; border-radius: 14px; border: none; font-size: 17px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #2f74e6, #1a3f9c); box-shadow: 0 6px 18px rgba(8, 24, 70, .55); transition: var(--transition); }
+.card button:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.card button.secondary { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); box-shadow: none; }
+.res { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0 4px; }
+.res div { display: flex; flex-direction: column; gap: 4px; padding: 10px 6px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
+.res small { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--ui-pale); } .res b { font-size: 17px; font-variant-numeric: tabular-nums; }
+#eScore { font-size: 40px; font-weight: 700; color: var(--ui-text); line-height: 1.1; } #eGift { padding: 9px 12px; border-radius: 12px; color: var(--ui-ok); font-weight: 700; background: rgba(123, 224, 160, .1); border: 1px solid rgba(123, 224, 160, .4); }
+
+/* ─── Mobile tenu en portrait : tout pivote en paysage, comme les autres jeux ─── */
+@media (orientation: portrait) and (max-width: 700px) and (pointer: coarse) {
+  body { position: fixed; top: 0; left: 0; width: var(--vh, 100dvh); height: var(--vw, 100dvw); transform-origin: 0 0; transform: rotate(90deg) translateY(-100%); }
+  :root { --hud: 48px; } #hud { padding-top: 0; } .cell.opt { display: flex; }
+}
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 154, 92, .45) transparent; }

@@ -9,7 +9,7 @@ export const NEED = (L) => (globalThis.NK ? globalThis.NK(L) : (5 + 1.2 * L) * M
 export const XP_AT = []; { let s = 0; XP_AT[1] = 0; for (let L = 1; L <= MAXL; L++) { s += NEED(L); XP_AT[L + 1] = s; } }
 export const levelOf = (xp) => { let L = 1; while (L < MAXL && xp >= XP_AT[L + 1]) L++; return L; };
 export const progressOf = (xp, L) => (L >= MAXL ? 1 : (xp - XP_AT[L]) / (XP_AT[L + 1] - XP_AT[L]));
-export const speedOf = (R) => 6.6 + 1.55 * Math.pow(R, .75);
+export const speedOf = (R) => 11.6 * Math.pow(Math.max(R, .8) / .8, -.075);
 // Mort subite (Battle Royale, zone au minimum) : à niveau égal, la masse décide (20 % de plus, puis toute avance).
 export const canEat = (a, b, sd = 0) => a.lvl - b.lvl >= 1 || a.R >= b.R * 1.2 || (sd > 0 && a.lvl === b.lvl && a.xp >= b.xp * sd && a.xp > b.xp);
 const NAMES = ['Nova', 'Orbit', 'Quasar', 'Pulsar', 'Nébula', 'Zénith', 'Comète', 'Astra', 'Vega', 'Sirius', 'Kosmo', 'Éclipse', 'Photon', 'Gravité', 'Abysse', 'Météore', 'Cosmo', 'Lyra', 'Titan', 'Hélios', 'Draco', 'Andro', 'Rigel', 'Altaïr'];
@@ -88,7 +88,7 @@ export class World {
         this.t += dt;
         if (this.mode === 'royale' && this.t > ZONE.start) {
             this.zoneR = Math.max(ZONE.min, this.H * 1.5 - (this.H * 1.5 - ZONE.min) * Math.min(1, (this.t - ZONE.start) / ZONE.dur));
-            const end = ZONE.start + ZONE.dur; if (this.t > end) { if (!this.sd) this.ev.push({ e: 'sudden' }); this.sd = this.t > end + ZONE.sudden ? 1.0001 : 1.2; }
+            const end = ZONE.start + ZONE.dur; if (this.t > end) { this.zoneR = Math.max(4, ZONE.min - (ZONE.min - 4) * Math.min(1, (this.t - end) / 60)); if (!this.sd) this.ev.push({ e: 'sudden' }); this.sd = this.t > end + ZONE.sudden ? 1.0001 : 1.2; }
         }
         for (const h of this.holes) {
             if (!h.alive) continue;

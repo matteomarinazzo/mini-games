@@ -103,7 +103,7 @@ view3d.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'mouse') { mouse.on = true; mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; return; }
     if (e.pointerId !== touch.id) return;
     let dx = e.clientX - r.left - touch.ox, dy = e.clientY - r.top - touch.oy; const l = Math.hypot(dx, dy), M = 60;
-    if (l > M) { touch.ox += dx / l * (l - M); touch.oy += dy / l * (l - M); dx = dx / l * M; dy = dy / l * M; }
+    if (l > M) { dx = dx / l * M; dy = dy / l * M; }
     touch.dx = dx; touch.dy = dy;
 });
 const endTouch = (e) => { if (e.pointerId === touch.id) { touch.id = -1; touch.dx = touch.dy = 0; } };

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+    <title>Tied Together – Jeu de plateforme coopératif gratuit, 2 à 8 joueurs | Replay Games</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#1b152a">
+
+    <script>(function () { var r = document.documentElement; function f() { r.style.setProperty('--vh', innerHeight + 'px'); r.style.setProperty('--vw', innerWidth + 'px') } f(); addEventListener('resize', f); addEventListener('orientationchange', f) })();</script>
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <header id="hud">
+        <div class="hud-l"><button class="icon-btn" id="bBack" title="Retour au menu" aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg></button><button class="icon-btn" id="bRules" title="Règles" aria-label="Règles"><svg width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg></button></div>
+        <div class="hud-c">
+            <div class="cell lvl"><span class="lbl" id="hLv">Niveau</span><b id="hName">–</b><div class="track"><i id="hBar"></i></div></div>
+            <div class="cell"><span class="lbl">Temps</span><b id="hTime">0:00</b></div>
+            <div class="cell"><span class="lbl">Checkpoint</span><b id="hCp">–</b></div>
+            <div class="cell fall"><span class="lbl">Chutes</span><b id="hFall">0</b></div>
+            <div class="cell who" id="hWho"></div>
+        </div>
+        <div class="hud-r"><button class="icon-btn" id="bPause" title="Pause" aria-label="Pause"><svg width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                </svg></button></div>
+    </header>
+    <div id="stage">
+        <canvas id="cv"></canvas>
+        <div id="banner"></div>
+        <div id="toast"></div>
+        <div id="load">On déroule la pelote…</div>
+        <div id="touch" hidden><div class="pad p0"><div class="side" style="display:flex;gap:inherit"><button type="button" data-p="0" data-b="1" aria-label="Gauche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19" /></svg></button><button type="button" data-p="0" data-b="2" aria-label="Droite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19" /></svg></button></div></div><div class="pad p0"><button type="button" data-p="0" data-b="8" aria-label="Action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11a5 5 0 1 0 10 0" /></svg></button><button type="button" data-p="0" data-b="4" aria-label="Saut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 14 12 7 19 14" /></svg></button></div><div class="pad p1"><div class="side" style="display:flex;gap:inherit"><button type="button" data-p="1" data-b="1" aria-label="Gauche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19" /></svg></button><button type="button" data-p="1" data-b="2" aria-label="Droite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19" /></svg></button></div></div><div class="pad p1"><button type="button" data-p="1" data-b="8" aria-label="Action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11a5 5 0 1 0 10 0" /></svg></button><button type="button" data-p="1" data-b="4" aria-label="Saut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 14 12 7 19 14" /></svg></button></div></div>
+    </div>
+    <div class="modal" id="mPause" hidden>
+        <div class="card">
+            <h2>Pause</h2>
+            <p id="pInfo" hidden>La partie continue pour les autres joueurs.</p>
+            <button id="bResume">Reprendre</button><button class="secondary" id="bCheck">Retour au checkpoint</button><button class="secondary" id="bRestart">Recommencer</button><button class="secondary" id="bLobby" hidden>Salle d’attente</button><button class="secondary" id="bSound"></button><button class="secondary" id="bMenu">Menu</button>
+        </div>
+    </div>
+    <div class="modal" id="mRules" hidden>
+        <div class="card">
+            <h2>Règles</h2>
+            <section>
+                <h3>Objectif</h3>
+                <ul>
+                    <li>Vous êtes de petites pelotes reliées par <strong>un seul fil</strong>. Le niveau est gagné quand <strong>tout le monde</strong> est dans la sortie en même temps.</li>
+                    <li>Si un joueur touche un piège ou tombe hors de l’écran, l’équipe repart du dernier <strong>checkpoint</strong>.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>La corde</h3>
+                <ul>
+                    <li>Sa longueur ne change jamais. Elle s’enroule sur les bords et les poulies.</li>
+                    <li>Un ami pend dans le vide ? <strong>Éloigne-toi du bord</strong> pour le hisser. Lui pousse vers la paroi pour s’agripper.</li>
+                    <li>Un joueur immobile retient deux amis. <strong>Ancré</strong>, il en retient cinq.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>Commandes</h3>
+                <ul>
+                    <li><strong>Gauche, droite, saut</strong> : chaque joueur a ses touches, sa manette ou ses boutons.</li>
+                    <li><strong>Action</strong> au sol : s’ancrer (maintenir). En l’air près d’un crochet : s’y suspendre. Devant un levier : le basculer.</li>
+                    <li>On ne se traverse pas : marcher vers un ami le <strong>pousse</strong>, s’éloigner corde tendue le <strong>tire</strong>, sauf s’il est ancré. Plus il y a de monde à entraîner, plus c’est lent.</li>
+                    <li>On peut <strong>monter sur la tête</strong> d’un ami pour sauter plus haut, ou pour passer de l’autre côté.</li>
+                    <li>Coincés ? <strong>R</strong> maintenu une seconde (la moitié de l’équipe en ligne), ou « Retour au checkpoint » dans la pause.</li>
+                </ul>
+            </section>
+            <section>
+                <h3>Mécanismes</h3>
+                <ul>
+                    <li>Une plaque, un levier ou une clé commande ce qui porte <strong>la même couleur</strong>.</li>
+                    <li>Un chiffre sur une plaque ou une caisse : c’est le <strong>nombre de joueurs</strong> nécessaires.</li>
+                </ul>
+            </section>
+            <button id="bRulesClose">Fermer</button>
+        </div>
+    </div>
+    <div class="modal" id="mWait" hidden>
+        <div class="card">
+            <h2 id="wTtl">Connexion…</h2>
+            <p id="wTxt"></p><button class="secondary" id="bMenu3">Menu</button>
+        </div>
+    </div>
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

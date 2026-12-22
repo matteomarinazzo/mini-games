@@ -1,9 +1,11 @@
-const CACHE_NAME = "mini-games-cache-v1.93.2026-12-21.1";
+const CACHE_NAME = "mini-games-cache-v1.94.2026-12-22.9";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
 const FORCE_UPDATE_GAMES = [
-    'skyjo'
+    'skyjo',
+    'tied-together',
+    'ping-pong'
 ];
 
 const ASSETS_TO_CACHE = [
@@ -165,6 +167,8 @@ const ASSETS_TO_CACHE = [
     'assets/logos/pup-n-fly.webp',
     'assets/logos/void.webp',
     'assets/logos/undercover.webp',
+    'assets/logos/tied-together.webp',
+    'assets/logos/ping-pong.webp',
 
     // About
     'about/about.html',
@@ -1222,6 +1226,46 @@ const ASSETS_TO_CACHE = [
     'games/undercover/js/core/setup-ui.js',
     'games/undercover/js/core/local.js',
     'games/undercover/js/core/online.js',
+
+    // Game: Tied Together
+    'games/tied-together/index.html',
+    'games/tied-together/game.html',
+    'games/tied-together/css/game.css',
+    'games/tied-together/css/menu.css',
+    'games/tied-together/js/game.js',
+    'games/tied-together/js/menu.js',
+    'games/tied-together/js/net.js',
+    'games/tied-together/js/core/art.js',
+    'games/tied-together/js/core/audio.js',
+    'games/tied-together/js/core/input.js',
+    'games/tied-together/js/core/kit.js',
+    'games/tied-together/js/core/render.js',
+    'games/tied-together/js/core/sim.js',
+    'games/tied-together/js/core/store.js',
+    'games/tied-together/js/levels/manifest.js',
+    'games/tied-together/js/levels/world1.js',
+    'games/tied-together/js/levels/world2.js',
+    'games/tied-together/js/levels/world3.js',
+    'games/tied-together/js/levels/world4.js',
+    'games/tied-together/js/levels/world5.js',
+
+    // Game: Ping Pong 3D
+    'games/ping-pong/index.html',
+    'games/ping-pong/game.html',
+    'games/ping-pong/css/game.css',
+    'games/ping-pong/css/menu.css',
+    'games/ping-pong/js/game.js',
+    'games/ping-pong/js/menu.js',
+    'games/ping-pong/js/net.js',
+    'games/ping-pong/js/core/ai.js',
+    'games/ping-pong/js/core/audio.js',
+    'games/ping-pong/js/core/career.js',
+    'games/ping-pong/js/core/gl.js',
+    'games/ping-pong/js/core/physics.js',
+    'games/ping-pong/js/core/play.js',
+    'games/ping-pong/js/core/rules.js',
+    'games/ping-pong/js/core/scene.js',
+    'games/ping-pong/js/core/store.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

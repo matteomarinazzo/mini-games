@@ -483,6 +483,14 @@
             "undercover": {
                 "name": "Undercover",
                 "description": "Chacun reçoit un mot secret, sauf les intrus. Donnez des indices, débattez et votez pour démasquer les Undercover et Mr White. Sur un téléphone ou en ligne jusqu'à 20 joueurs."
+            },
+            "tied-together": {
+                "name": "Tied Together",
+                "description": "Attachés par une corde, avancez ensemble : sauts, balancements, boutons et caisses. 100 niveaux de coopération pour 2 à 8 joueurs, sur le même écran ou en ligne."
+            },
+            "ping-pong": {
+                "name": "Ping Pong 3D",
+                "description": "Tennis de table en 3D avec de vrais effets : lifté, coupé, latéral. Gagne cinq tournois en solo, joue contre l'IA ou défie un ami en ligne."
             }
         },
         "badges": {

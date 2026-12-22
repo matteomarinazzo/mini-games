@@ -3,9 +3,9 @@
 //   made     : niveaux déjà créés (si absent = tous) ; les suivants restent bloqués dans le menu
 //   released : false = tout est bloqué + « Coming soon » ; true = le 1er niveau se débloque quand le monde précédent est fini
 // Pour ajouter un monde : une ligne ici + son fichier worldN.js + sa palette dans themes.js. Rien d'autre à modifier.
-// MODE TEST : true = chaque scène d'un niveau à plusieurs scènes (niveaux 40 et 60) devient un point de reprise.
+// MODE TEST : true = tous les niveaux créés s'ouvrent avec game.html?level=N, et chaque scène d'un niveau à plusieurs scènes (niveaux 40 et 60) devient un point de reprise.
 //   « Recommencer » repart de la scène où on est mort ; le bouton ↻ en haut repart du début du niveau.
-//   Sans effet en ligne : ne marche qu'en local (localhost, 192.168..., 10...). Mettre false pour jouer comme un vrai joueur.
+//   Sans effet en ligne : ne marche qu'en local (localhost, 192.168..., 10...). false = comme un vrai joueur, niveaux verrouillés compris.
 export const TEST = false;
 
 const CONFIG = [

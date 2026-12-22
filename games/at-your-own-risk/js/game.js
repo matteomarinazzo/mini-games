@@ -8,11 +8,11 @@ const cv = $('cv'), ctx = cv.getContext('2d'), W = 800, H = 600, PW = 26, PH = 3
 // Écran net (téléphone, Retina, grande fenêtre) : dessin en double résolution. Facteur entier = aucun joint visible entre les blocs
 const RES = devicePixelRatio * Math.min(Math.max(innerWidth, innerHeight) / W, Math.min(innerWidth, innerHeight) / H) > 1.15 ? 2 : 1;
 cv.width = W * RES; cv.height = H * RES;
-let n = Math.max(1, Math.min(COUNT, +new URLSearchParams(location.search).get('level') || 1));
+let n = Math.max(1, Math.min(COUNT, parseInt(new URLSearchParams(location.search).get('level')) || 1));
 
-// Niveau verrouillé, pas encore créé ou monde non publié : retour au menu.
-// En local (localhost, réseau 192.168 / 10.), tous les niveaux créés restent ouverts pour tester avec ?level=N.
-const DEV = /^(localhost$|127\.|192\.168\.|10\.)/.test(location.hostname);
+// Anti-triche : niveau verrouillé, pas encore créé ou monde non publié dans l'URL = retour au menu.
+// Seule exception : le mode test (TEST dans manifest.js), et uniquement en local. Il ouvre tous les niveaux créés.
+const DEV = TEST && /^(localhost$|127\.|192\.168\.|10\.)/.test(location.hostname);
 if (n > WORLDS[worldOf(n)].lastMade || (!DEV && !unlocked(n))) {
     location.replace('index.html');
     await new Promise(() => { });
@@ -142,9 +142,11 @@ function turn(q) {
 // s.enter(room, i) : change de salle sans quitter le niveau. room = { start, ents, portal, rules, bounds, f, onPortal } comme un petit niveau.
 function enter(room, i) {
     const s = S, p = s.p;
-    if (TEST && DEV) { save = { n, i, room }; room = copy(room); title(i); }
-    Object.assign(s, { ents: room.ents, E: Object.fromEntries(room.ents.map(e => [e.id, e])), SL: room.ents.find(e => e.k === 'slope'), rules: room.rules, portal: room.portal, onPortal: room.onPortal,
-        f: { ...room.f }, b: [...(room.bounds || L.bounds)], clip: room.clip ?? room.portal.y + room.portal.h, room: i, flash: 22, t0: s.t, blasts: [] });
+    if (DEV) { save = { n, i, room }; room = copy(room); title(i); }
+    Object.assign(s, {
+        ents: room.ents, E: Object.fromEntries(room.ents.map(e => [e.id, e])), SL: room.ents.find(e => e.k === 'slope'), rules: room.rules, portal: room.portal, onPortal: room.onPortal,
+        f: { ...room.f }, b: [...(room.bounds || L.bounds)], clip: room.clip ?? room.portal.y + room.portal.h, room: i, flash: 22, t0: s.t, blasts: []
+    });
     Object.assign(p, { x: room.start.x, y: room.start.y, vy: 0, g: false, fall: false, f: 1, coy: 0, jCharge: 0 });
     prep([...s.ents, s.portal]);
 }
@@ -480,7 +482,7 @@ function step() {
             e.x += e.vx || 0; e.a = (e.a || 0) + ((e.v ?? e.vx) < 0 ? -.35 : .35);
             if (e.gy) e.vy = (e.vy || 0) + e.gy;
             if (e.vy) e.y += e.vy;
-            if (e.path) { e.d += e.v; [e.x, e.y] = onPath(e.path, e.d); }
+            if (e.path) { e.d += e.v;[e.x, e.y] = onPath(e.path, e.d); }
         }
         if (e.out >= .5) {
             // Seule la partie visible blesse : ce qui est encore derrière la surface (mur, sol, plafond) ne compte pas

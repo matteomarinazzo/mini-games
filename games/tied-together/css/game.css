@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ─── Fenêtres ─── */
 .modal { position: absolute; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(13, 9, 24, .74); }
-.card { width: 100%; max-width: 400px; max-height: 92%; overflow-y: auto; touch-action: pan-y; padding: 24px; text-align: center; background: linear-gradient(160deg, #2e2547, #191329); border: 1px solid var(--ui-border); border-radius: 22px; box-shadow: 0 24px 64px rgba(0, 0, 0, .7); }
+.card { width: 100%; max-width: 400px; max-height: 92%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; padding: 24px; text-align: center; background: linear-gradient(160deg, #2e2547, #191329); border: 1px solid var(--ui-border); border-radius: 22px; box-shadow: 0 24px 64px rgba(0, 0, 0, .7); }
 .card h2 { font-size: 24px; color: var(--ui-accent); margin-bottom: 14px; }
 .card h3 { font-size: 15px; color: var(--ui-accent); margin: 12px 0 6px; text-align: left; }
 .card ul { padding-left: 18px; text-align: left; }
@@ -67,6 +67,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card p { font-size: 15px; line-height: 1.5; color: var(--ui-pale); margin: 6px 0; }
 .card button { display: block; width: 100%; margin: 12px 0 0; min-height: 48px; padding: 12px; border-radius: 14px; border: none; font-size: 17px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #e0526b, #a02f52); box-shadow: 0 6px 18px rgba(60, 14, 34, .55); transition: var(--transition); }
 .card button:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.card .modal-close { position: sticky; top: -14px; z-index: 1; width: 44px; height: 44px; min-height: 0; margin: -14px -14px -30px auto; padding: 0; border-radius: 12px; background: #2a2142; box-shadow: none; color: var(--ui-pale); font-size: 20px; }
+.card .modal-close:hover { transform: none; }
 .card button.secondary { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); box-shadow: none; }
 
 /* ─── Mobile tenu en portrait : tout pivote en paysage, comme les autres jeux ─── */

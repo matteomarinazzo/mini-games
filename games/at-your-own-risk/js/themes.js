@@ -13,7 +13,11 @@ export function applyTheme(wi) {
     const T = themeOf(wi), r = document.documentElement;
     r.style.setProperty('--bg', T.bg);
     r.style.setProperty('--accent', T.room);
+    r.style.setProperty('--ink', T.portal[0]);
     r.style.setProperty('--done', T.done);
+    let m = document.querySelector('meta[name=theme-color]'); // barre du navigateur mobile assortie au monde
+    if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); }
+    m.content = T.bg;
     r.dataset.world = document.body.dataset.world = wi + 1;
     return T;
 }

@@ -24,6 +24,7 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"VideoGame","name":"At Your Own Risk","url":"https://mini-games.ch","description":"Jeu de plateforme piégé : atteignez le portail en évitant les pièges.","applicationCategory":"Game","operatingSystem":"Any","genre":["Platformer","Puzzle","Singleplayer"],"inLanguage":"fr","publisher":{"@type":"Organization","name":"Replay Games"}}
     </script>
+    <link rel="stylesheet" href="css/game.css" />
     <link rel="stylesheet" href="css/menu.css" />
     <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
 
@@ -43,26 +44,38 @@
 </head>
 
 <body class="studio-body menu-body">
-    <a href="../../index.html" class="home-button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        <span>Accueil</span>
-    </a>
-    <div class="container main-menu" id="mainMenu">
-        <header class="header">
-            <h1>At Your Own Risk</h1>
-            <p class="subtitle">Atteins le portail, simplement.</p>
-        </header>
-        <nav class="worlds" id="worlds" hidden>
-            <button class="arrow" id="prevWorld" type="button" aria-label="Monde précédent">&#8249;</button>
-            <h2 id="worldName">Monde 1</h2>
-            <button class="arrow" id="nextWorld" type="button" aria-label="Monde suivant">&#8250;</button>
-        </nav>
-        <p class="world-note" id="worldNote" hidden></p>
-        <div id="levels"></div>
-        <a class="btn" id="playBtn" href="game.html?level=1">Jouer</a>
+    <div id="app" class="menu">
+        <a href="../../index.html" class="home-button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Accueil</span>
+        </a>
+        <div class="wrap">
+            <div class="side">
+                <header class="room">
+                    <div>
+                        <h1>At Your<br>Own Risk</h1>
+                        <p class="subtitle">Atteins le portail, simplement.</p>
+                    </div>
+                    <svg id="scene" viewBox="0 0 420 84" aria-hidden="true"></svg>
+                </header>
+                <a class="key play" id="playBtn" href="game.html?level=1">Jouer</a>
+            </div>
+            <div class="main">
+                <nav class="worlds" id="worlds" hidden>
+                    <button class="key arrow" id="prevWorld" type="button" aria-label="Monde précédent"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+                    <div class="world">
+                        <h2 id="worldName">Monde 1</h2>
+                        <div class="bar"><i id="worldBar"></i></div>
+                    </div>
+                    <button class="key arrow" id="nextWorld" type="button" aria-label="Monde suivant"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+                </nav>
+                <p class="world-note" id="worldNote" hidden></p>
+                <div id="levels"></div>
+            </div>
+        </div>
     </div>
     <script type="module" src="js/menu.js"></script>
     <script type="module" src="../../js/countPlayedTime.js"></script>

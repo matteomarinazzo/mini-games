@@ -1155,6 +1155,8 @@ input[type="text"]:focus {
 .tt-keys button.wait { border-color: var(--neon-guess); background: rgba(95, 168, 255, .16); } .tt-keys button.bad { border-color: var(--rose); color: #ff9aa8; }
 .tt-warn { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--rose); background: rgba(245, 66, 90, .12); font-size: 13px; color: var(--chalk) !important; }
 .tt-opts { width: 100%; padding-bottom: 8px; border-bottom: 1px solid var(--ink-muted); } .tt-opts .pub-check { justify-content: space-between; }
+/* téléphone en paysage : c'est toute la fenêtre qui défile */
+@media (max-height: 560px) { .gs-waiting-popup { overflow-y: auto; overscroll-behavior: contain; } .gs-waiting-popup > .tt-scroll { flex: none; overflow: visible; } }
 @media (max-width: 640px) {
     .gs-tab { padding: 12px 18px; }
     .tt-levels { grid-template-columns: repeat(5, 1fr); }

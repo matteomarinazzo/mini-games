@@ -25,19 +25,25 @@
 </head>
 
 <body class="studio-body gs-game-body">
-  <div id="stage"><canvas id="cv" width="800" height="600"></canvas></div>
-  <div class="hud">
-    <a href="./index.html" title="Menu">☰ Menu</a>
-    <b id="hudLevel">Niveau 1</b><span id="hudFails">Échec N°0</span>
-    <span class="sp"></span><button id="again" title="Recommencer">↻</button>
+  <div id="app">
+    <canvas id="cv" width="800" height="600"></canvas>
+    <div class="hud">
+      <a class="key" id="back" href="./index.html" title="Menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></a>
+      <div class="info"><b id="hudLevel">Niveau 1</b><span id="hudFails">Échec N°0</span></div>
+      <button class="key" id="again" title="Recommencer" aria-label="Recommencer"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 5v5h-5M19.5 10A8 8 0 1 0 20 14" /></svg></button>
+    </div>
+    <button class="ctl" id="btnL" aria-label="Gauche"></button>
+    <button class="ctl" id="btnR" aria-label="Droite"></button>
+    <button class="ctl" id="btnJ" aria-label="Saut"></button>
+    <div id="dead" hidden>
+      <b>Raté !</b>
+      <p id="taunt"></p>
+      <div class="row"><button class="key" id="retry">Recommencer</button><a class="key dark" id="quit" href="./index.html">Menu</a></div>
+    </div>
   </div>
-  <div id="dead" hidden><b style="font-size:24px">Raté !</b><button id="retry">↻ Recommencer</button></div>
-  <button class="ctl" id="btnL" aria-label="Gauche"></button>
-  <button class="ctl" id="btnR" aria-label="Droite"></button>
-  <button class="ctl" id="btnJ" aria-label="Saut"></button>
 
   <script type="module" src="js/game.js"></script>
   <script type="module" src="../../js/countPlayedTime.js"></script>
 </body>
 
-</html>
+</html>

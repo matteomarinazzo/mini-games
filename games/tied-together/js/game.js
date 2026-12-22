@@ -74,7 +74,7 @@ function rules(v) { $('mRules').hidden = !v; if (!online && !over) { paused = v;
 const restart = async () => { if (online) { if (net.host) launch(lv); return; } paused = false; $('mPause').hidden = true; await start(lv); };
 async function menu() { if (busy) return; busy = true; saveRun(); if (online) { stopAll(); try { await N.leave(cfg.code, true); } catch (e) { console.warn(e); } } location.href = 'index.html'; }
 $('bPause').onclick = () => pause(true); $('bResume').onclick = () => pause(false); $('bRestart').onclick = () => { $('mPause').hidden = true; paused = false; restart(); }; $('bCheck').onclick = () => { pause(false); if (!online) { sim.kill(-1); } else net.forceReset = 60; };
-$('bMenu').onclick = $('bBack').onclick = menu; $('bRules').onclick = () => rules(true); $('bRulesClose').onclick = () => rules(false);
+$('bMenu').onclick = $('bBack').onclick = menu; $('bRules').onclick = () => rules(true); $('bRulesClose').onclick = () => rules(false); $('mRules').onclick = (e) => { if (e.target === e.currentTarget) rules(false); };
 const snd = () => { $('bSound').textContent = 'Son : ' + (D.opt.sound === false ? 'coupé' : 'activé'); }; $('bSound').onclick = () => { D.opt.sound = D.opt.sound === false; ST.patch((d) => { d.opt.sound = D.opt.sound; }); SND.setSound(D.opt.sound); snd(); }; snd();
 addEventListener('resize', () => view?.fit()); addEventListener('orientationchange', () => setTimeout(() => view?.fit(), 200));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { saveRun(); if (!online && sim && !over && !paused) pause(true); } else last = 0; }); addEventListener('pagehide', saveRun);

@@ -5,6 +5,9 @@ import { applyTheme } from './themes.js';
 
 const $ = id => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d'), W = 800, H = 600, PW = 26, PH = 32;
+// Écran net (téléphone, Retina, grande fenêtre) : dessin en double résolution. Facteur entier = aucun joint visible entre les blocs
+const RES = devicePixelRatio * Math.min(Math.max(innerWidth, innerHeight) / W, Math.min(innerWidth, innerHeight) / H) > 1.15 ? 2 : 1;
+cv.width = W * RES; cv.height = H * RES;
 let n = Math.max(1, Math.min(COUNT, +new URLSearchParams(location.search).get('level') || 1));
 
 // Niveau verrouillé, pas encore créé ou monde non publié : retour au menu.
@@ -27,6 +30,7 @@ async function loadLevel(num) {
     fails = getTries(n);
     title();
     $('hudFails').textContent = 'Échec N°' + fails;
+    $('back').href = $('quit').href = 'index.html?world=' + (wi + 1); // le menu s'ouvre sur ce monde
     history.replaceState(null, '', 'game.html?level=' + n); // l'URL suit le niveau (F5 reste cohérent)
 }
 await loadLevel(n);
@@ -96,6 +100,7 @@ function reset(full) {
     prep([...S.ents, S.portal]);
     if (save) enter(save.room, save.i);
     $('dead').hidden = true;
+    $('hudFails').classList.remove('bump');
 }
 // Place de départ des scies sur trajet (e.path) et des éléments écrits pour un autre côté de la salle (e.sd = 1, 2, 3 quarts de tour)
 function prep(ents) {
@@ -144,9 +149,13 @@ function enter(room, i) {
     prep([...s.ents, s.portal]);
 }
 const hit = e => { const p = S.p; return p.x + 4 < e.x + e.w && p.x + 22 > e.x && p.y + 2 < e.y + e.h && p.y + PH > e.y; };
+// Petite pique affichée après chaque échec
+const TAUNTS = ["Le titre t'avait prévenu.", "C'était pourtant simple.", 'Tu y étais presque.', "Ça avait l'air sûr, hein ?", 'Encore une fois ?', 'Le portail, lui, va bien.', 'Maintenant, tu sais.'];
 function die() {
     if (S.mode !== 'play') return;
     S.mode = 'dead'; S.t = 0; fails = addTry(n); $('hudFails').textContent = 'Échec N°' + fails;
+    $('hudFails').classList.add('bump');
+    $('taunt').textContent = TAUNTS[fails % TAUNTS.length];
     const p = S.p; p.jCharge = 0;
     for (let i = 0; i < 20; i++) S.parts.push({ x: p.x + 13, y: p.y + 16, vx: (Math.random() - .5) * 8, vy: -Math.random() * 7, l: 70 });
 }
@@ -614,6 +623,7 @@ function drawBlock(e) {
 }
 function draw() {
     const s = S, p = s.p, k = zoomK(s), o = s.portal;
+    ctx.setTransform(RES, 0, 0, RES, 0, 0);
     ctx.fillStyle = col(L.bg); ctx.fillRect(0, 0, W, H); // [NEW] col()
     ctx.save();
     if (s.shake && !CALM) ctx.translate(Math.round((Math.random() - .5) * s.shake), Math.round((Math.random() - .5) * s.shake)); // secousse d'explosion
@@ -704,22 +714,3 @@ addEventListener('blur', () => { keys.l = keys.r = keys.j = 0; for (const b of d
 document.addEventListener('contextmenu', e => e.preventDefault());
 $('retry').onclick = () => reset();
 $('again').onclick = () => reset(true); // ↻ : toujours depuis le début du niveau
-
-// Rotation forcée en paysage : dimensions exactes en pixels
-(() => {
-    const mq = matchMedia('(orientation: portrait) and (pointer: coarse) and (hover: none)');
-    const root = document.documentElement;
-    function fit() {
-        const vv = window.visualViewport;
-        const w = Math.round(vv ? vv.width : innerWidth);
-        const h = Math.round(vv ? vv.height : innerHeight);
-        root.style.setProperty('--rw', w + 'px');  // largeur réelle
-        root.style.setProperty('--rh', h + 'px');  // hauteur réelle
-        root.classList.toggle('force-land', mq.matches);
-    }
-    fit();
-    addEventListener('resize', fit);
-    addEventListener('orientationchange', fit);
-    window.visualViewport?.addEventListener('resize', fit);
-    mq.addEventListener?.('change', fit);
-})();

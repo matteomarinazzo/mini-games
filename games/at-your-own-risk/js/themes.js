@@ -1,10 +1,12 @@
-// [NEW] Palettes par monde. Source unique : menu + jeu. Monde 1 = couleurs d'origine.
-// portal = couleurs du portail [[origine, thème]...] (null = SVG d'origine). Origine : contour #1a1208, dégradé #fff6dc / #ffc864 / #e07a00.
-// c = jetons utilisables dans les niveaux (c:'room', bg:'bg'...). spike:null = images SVG d'origine ; sinon piques dessinés en canvas {d: foncé, l: clair}.
-const mk = (bg, room, spike, portal = null) => ({ bg, room, done: '#8fd18f', flash: bg, spike, portal, c: { bg, room, dark: bg, light: room } });
+// Palettes par monde. Source unique : menu + jeu (fond, pièce, piques, portail, personnage, boutons mobiles).
+// c = jetons utilisables dans les niveaux (c:'room', bg:'bg'...). spike : d = foncé (sur la pièce), l = clair (camouflé).
+// portal = [contour, centre, milieu, bord] du dégradé.
+const mk = (bg, room, portal) => ({ bg, room, done: '#8fd18f', flash: bg, hero: '#111', spike: { d: bg, l: room }, portal, c: { bg, room, dark: bg, light: room } });
 export const THEMES = [
-    mk('#996b07', '#feb854', null),
-    mk('#6b1038', '#f9a8c9', { d: '#6b1038', l: '#f9a8c9' }, [['#1a1208', '#2a0816'], ['#fff6dc', '#fff0f6'], ['#ffc864', '#f9a8c9'], ['#e07a00', '#c2477c']])
+    mk('#996b07', '#feb854', ['#1a1208', '#fff6dc', '#ffc864', '#e07a00']),
+    mk('#6b1038', '#f9a8c9', ['#2a0816', '#fff0f6', '#f9a8c9', '#c2477c']),
+    mk('#0d1b3e', '#7fd6e8', ['#070f26', '#f2fdff', '#8ff0ff', '#2a6fe0']),
+    mk('#24242c', '#c9c6bf', ['#0d0d12', '#fffaf0', '#ffd08a', '#ff7a1f'])
 ];
 export const themeOf = wi => THEMES[wi] || THEMES[0];
 export function applyTheme(wi) {

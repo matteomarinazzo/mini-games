@@ -12,7 +12,7 @@ const $ = (id) => document.getElementById(id), D = ST.read(), DT = 1000 / 60;
 const cfg = ST.config.read() || (D.run ? { mode: 'local', n: D.run.n, lv: D.run.lv, resume: true } : { mode: 'local', n: D.n, lv: ST.nextLevel(D) });
 const online = cfg.mode === 'online', coarse = matchMedia('(pointer: coarse)').matches;
 let sim = null, view = null, input = null, net = null, room = null, lv = cfg.lv, n = cfg.n || 2, off = [], paused = false, over = false, acc = 0, last = 0, names = null, faces = [], stopFns = [], hb = null, busy = false, lead = 0, leadT = 0, nextAt = 0;
-SND.setSound(D.opt.sound !== false);
+SND.setSound(ST.soundOn(D));
 
 // ── HUD ──
 const toast = (t, ms = 2600) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), ms); };
@@ -75,7 +75,7 @@ const restart = async () => { if (online) { if (net.host) launch(lv); return; } 
 async function menu() { if (busy) return; busy = true; saveRun(); if (online) { stopAll(); try { await N.leave(cfg.code, true); } catch (e) { console.warn(e); } } location.href = 'index.html'; }
 $('bPause').onclick = () => pause(true); $('bResume').onclick = () => pause(false); $('bRestart').onclick = () => { $('mPause').hidden = true; paused = false; restart(); }; $('bCheck').onclick = () => { pause(false); if (!online) { sim.kill(-1); } else net.forceReset = 60; };
 $('bMenu').onclick = $('bBack').onclick = menu; $('bRules').onclick = () => rules(true); $('bRulesClose').onclick = () => rules(false); $('mRules').onclick = (e) => { if (e.target === e.currentTarget) rules(false); };
-const snd = () => { $('bSound').textContent = 'Son : ' + (D.opt.sound === false ? 'coupé' : 'activé'); }; $('bSound').onclick = () => { D.opt.sound = D.opt.sound === false; ST.patch((d) => { d.opt.sound = D.opt.sound; }); SND.setSound(D.opt.sound); snd(); }; snd();
+const snd = () => { $('bSound').textContent = 'Son : ' + (ST.soundOn(D) ? 'activé' : 'coupé'); }; $('bSound').onclick = () => { D.opt.sound = !ST.soundOn(D); ST.setSound(D.opt.sound); SND.setSound(D.opt.sound); snd(); }; snd();
 addEventListener('resize', () => view?.fit()); addEventListener('orientationchange', () => setTimeout(() => view?.fit(), 200));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { saveRun(); if (!online && sim && !over && !paused) pause(true); } else last = 0; }); addEventListener('pagehide', saveRun);
 

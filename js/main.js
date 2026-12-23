@@ -7,6 +7,11 @@ import { reportGamePlayed, reportRandomUsed, checkAndUnlockBadges, checkPendingB
 import { initAds, handleSmartLink, checkPendingGameLaunch, showRewardedAd } from './utils/ads.js';
 import { initDailyChallenge } from './utils/dailyChallenge.js';
 import { getLevel, getXPInLevel, getLevelProgress, addXP } from './utils/xpSystem.js';
+import { createStage, readLogo, logoStyle } from './stage.js';
+
+// Les libellés des fichiers de langue contiennent des emojis : l'accueil les affiche sans.
+const plain = (str) => String(str ?? '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s{2,}/g, ' ').trim();
+const gameName = (id) => t('menu.games.' + id + '.name');
 
 var games = {};
 let categoriesData = {};
@@ -121,6 +126,7 @@ Promise.all([
     // Détection automatique STRICTEMENT des 5 derniers jeux ajoutés
     newGameIds = extractNewGameIds(versionsData, games, 5);
 
+    document.documentElement.lang = I18N.lang.toLowerCase();
     const langDisplay = document.getElementById('currentLangDisplay');
     if (langDisplay) langDisplay.textContent = I18N.lang;
 
@@ -135,10 +141,11 @@ Promise.all([
     initHeaderXpWidget();
     initSearchControls();
     initSortControls();
-    initDailyBoostGame();
+    initPlainTexts();
+    initStage();
     renderRecentGames();
     initArcadeRoulette();
-    addScrollAnimations();
+    renderRandomLine();
     displayAppVersion();
 
     initCategoryFilters();
@@ -170,27 +177,33 @@ function initLangSelector() {
 
   if (!langBtn || !langMenu) return;
 
+  const setOpen = (open) => {
+    langMenu.classList.toggle('hidden', !open);
+    langBtn.setAttribute('aria-expanded', String(open));
+  };
+
   langBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    langMenu.classList.toggle('hidden');
+    setOpen(langMenu.classList.contains('hidden'));
   });
 
-  document.addEventListener('click', () => {
-    if (!langMenu.classList.contains('hidden')) {
-      langMenu.classList.add('hidden');
-    }
-  });
+  document.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
   const options = document.querySelectorAll('.lang-option');
   options.forEach(opt => {
     opt.addEventListener('click', async (e) => {
       const lang = e.target.dataset.lang;
       await setLang(lang);
+      document.documentElement.lang = lang.toLowerCase();
       if (currentLangDisplay) currentLangDisplay.textContent = lang;
 
       // Mettre à jour l'interface avec la nouvelle langue
       initCategoryFilters();
       generateGameCards();
+      renderRecentGames();
+      refreshStage();
+      refreshHeaderXp();
       updateProfileLanguage();
       if (typeof window.updateChatLanguage === 'function') {
         window.updateChatLanguage();
@@ -200,28 +213,37 @@ function initLangSelector() {
   });
 }
 
+// ─── TEXTES SANS EMOJI ────────────────────────────────────────────────────────
+// refreshTexts() réécrit les textes à chaque changement de langue : on repasse derrière.
+function initPlainTexts() {
+  const base = window.refreshTexts;
+  const clean = () => document.querySelectorAll('[data-plain]').forEach((el) => { el.textContent = plain(el.textContent); });
+  window.refreshTexts = function (...args) {
+    base.apply(this, args);
+    clean();
+  };
+  clean();
+}
+
 // ─── MINI-WIDGET XP DANS LE HEADER ───────────────────────────────────────────
+function refreshHeaderXp() {
+  const short = { EN: 'Lv.', DE: 'Lvl.' }[window.I18N?.lang] || 'Niv.';
+  const lvlEl = document.getElementById('headerXpLevel');
+  const fillEl = document.getElementById('headerXpBarFill');
+  const valEl = document.getElementById('headerXpVal');
+
+  if (lvlEl) lvlEl.textContent = `${short} ${getLevel()}`;
+  if (fillEl) fillEl.style.width = `${Math.min(100, Math.round(getLevelProgress() * 100))}%`;
+  if (valEl) valEl.textContent = `${getXPInLevel()}/250`;
+  document.getElementById('profileBtn')?.setAttribute('data-level', getLevel());
+}
+
 function initHeaderXpWidget() {
   const widget = document.getElementById('headerXpWidget');
   if (!widget) return;
 
-  const updateWidget = () => {
-    const lvl = getLevel();
-    const progress = Math.min(100, Math.round(getLevelProgress() * 100));
-    const xpInLvl = getXPInLevel();
-
-    const lvlEl = document.getElementById('headerXpLevel');
-    const fillEl = document.getElementById('headerXpBarFill');
-    const valEl = document.getElementById('headerXpVal');
-
-    if (lvlEl) lvlEl.textContent = `⭐ Niv. ${lvl}`;
-    if (fillEl) fillEl.style.width = `${progress}%`;
-    if (valEl) valEl.textContent = `${xpInLvl}/250`;
-  };
-
-  updateWidget();
-  window.addEventListener('mg:xp_updated', updateWidget);
-
+  refreshHeaderXp();
+  window.addEventListener('mg:xp_updated', refreshHeaderXp);
   widget.addEventListener('click', (e) => {
     e.stopPropagation();
     openPanel('stats');
@@ -235,6 +257,17 @@ function initSearchControls() {
   const resetBtn = document.getElementById("emptyResetBtn");
 
   if (!searchInput) return;
+
+  // « / » place le curseur dans la recherche, Échap la vide
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !e.target.closest("input, textarea")) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && searchInput.value) clearBtn?.click();
+  });
 
   searchInput.addEventListener("input", () => {
     if (clearBtn) {
@@ -269,15 +302,15 @@ function initSortControls() {
   if (!box) return;
 
   const sortOptions = [
-    { value: 'default', i18nKey: 'menu.sort_default', icon: '⚡' },
-    { value: 'rating', i18nKey: 'menu.sort_rating', icon: '⭐' },
-    { value: 'popular', i18nKey: 'menu.sort_popular', icon: '🎮' },
-    { value: 'new', i18nKey: 'menu.sort_new', icon: '🚀' },
+    { value: 'default', i18nKey: 'menu.sort_default' },
+    { value: 'rating', i18nKey: 'menu.sort_rating' },
+    { value: 'popular', i18nKey: 'menu.sort_popular' },
+    { value: 'new', i18nKey: 'menu.sort_new' },
   ];
 
   // ── Construit le HTML du custom dropdown
   function getLabel(opt) {
-    return (window.t ? window.t(opt.i18nKey) : null) || opt.i18nKey.split('.').pop();
+    return plain(window.t ? window.t(opt.i18nKey) : opt.i18nKey.split('.').pop());
   }
 
   function buildDropdown() {
@@ -287,7 +320,6 @@ function initSortControls() {
       <div class="sort-custom-dropdown" id="sortCustomDropdown" role="combobox"
            aria-haspopup="listbox" aria-expanded="false" tabindex="0"
            aria-label="${getLabel(current)}">
-        <span class="sort-dropdown-icon">${current.icon}</span>
         <span class="sort-dropdown-value" id="sortDropdownValue">${getLabel(current)}</span>
         <svg class="sort-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24"
              fill="none" stroke="currentColor" stroke-width="2.5"
@@ -299,7 +331,6 @@ function initSortControls() {
             <li class="sort-dropdown-option ${opt.value === currentSortOrder ? 'is-selected' : ''}"
                 data-value="${opt.value}" role="option"
                 aria-selected="${opt.value === currentSortOrder}">
-              <span class="sdo-icon">${opt.icon}</span>
               <span class="sdo-label">${getLabel(opt)}</span>
               ${opt.value === currentSortOrder ? '<span class="sdo-check">✓</span>' : ''}
             </li>`).join('')}
@@ -309,7 +340,6 @@ function initSortControls() {
     const trigger = box.querySelector('#sortCustomDropdown');
     const panel = box.querySelector('#sortDropdownPanel');
     const valEl = box.querySelector('#sortDropdownValue');
-    const iconEl = box.querySelector('.sort-dropdown-icon');
 
     // Ouvrir / fermer
     function openDropdown() {
@@ -331,6 +361,7 @@ function initSortControls() {
 
     // Sélection d'une option
     panel.addEventListener('click', (e) => {
+      e.stopPropagation(); // sinon le clic remonte au bouton, qui rouvre le menu
       const item = e.target.closest('.sort-dropdown-option');
       if (!item) return;
       const val = item.dataset.value;
@@ -338,7 +369,6 @@ function initSortControls() {
       const chosen = sortOptions.find(o => o.value === val);
       // Met à jour l'affichage du trigger
       valEl.textContent = getLabel(chosen);
-      iconEl.textContent = chosen.icon;
       trigger.setAttribute('aria-label', getLabel(chosen));
       // Mettre à jour l'état is-selected
       panel.querySelectorAll('.sort-dropdown-option').forEach(li => {
@@ -398,8 +428,8 @@ function sortGamesList(entriesList) {
   const getAvgRating = (gameId, game) => {
     const data = gameRatings[gameId];
     if (data && data.count > 0) return data.total / data.count;
-    // Fallback : champ statique du JSON
-    return parseFloat(game.rating) || 0;
+    // Jeu sans aucun vote : en fin de liste. Notes pas encore chargées : champ statique du JSON
+    return Object.keys(gameRatings).length ? 0 : parseFloat(game.rating) || 0;
   };
 
   return [...entriesList].sort(([idA, gameA], [idB, gameB]) => {
@@ -424,119 +454,92 @@ function sortGamesList(entriesList) {
   });
 }
 
-// ─── JEU VEDETTE DU JOUR (DAILY BOOST) ────────────────────────────────────────
-// Récompense du jour : 2 paliers de 50 XP (max 100 XP / jour).
+// ─── LA SALLE : VEDETTE DU JOUR PUIS NOUVEAUTÉS ───────────────────────────────
+// Récompense du jour (vedette uniquement) : 2 paliers de 50 XP, max 100 XP / jour.
 //  - « Jouer » donne 50 XP (une seule fois) puis lance le jeu.
-//  - « Vidéo » donne 50 XP, sans lancer le jeu. On peut la regarder jusqu'à 2 fois,
-//    tant que le total du jour n'a pas atteint 100 XP
-//    (ex : jouer = 50 XP, puis revenir au menu et regarder une vidéo = +50 XP).
-function initDailyBoostGame() {
-  const boostCard = document.getElementById("dailyBoostCard");
-  if (!boostCard) return;
+//  - « Vidéo » donne 50 XP, sans lancer le jeu, jusqu'à 2 fois tant que le total
+//    du jour n'a pas atteint 100 XP.
+const STEP_XP = 50;
+const MAX_STEPS = 2;
+let stage = null;
+let featuredId = null;
 
-  const gameIds = Object.keys(games);
-  if (gameIds.length === 0) return;
+const boostDay = () => new Date().toISOString().slice(0, 10);
+const playKey = () => `mg_daily_boost_${boostDay()}`;      // 'true' si les 50 XP ont été pris en jouant
+const adsKey = () => `mg_daily_boost_ads_${boostDay()}`;   // nombre de vidéos validées (0..2)
+const playClaimed = () => localStorage.getItem(playKey()) === 'true';
+const adsCount = () => Math.min(MAX_STEPS, parseInt(localStorage.getItem(adsKey()) || '0', 10) || 0);
+const stepsDone = () => Math.min(MAX_STEPS, (playClaimed() ? 1 : 0) + adsCount());
 
-  // Calcul déterministe basé sur le jour actuel
-  const todayStr = new Date().toISOString().slice(0, 10);
+function pickFeaturedGame() {
+  const ids = Object.keys(games);
   let hash = 0;
-  for (let i = 0; i < todayStr.length; i++) {
-    hash = (hash * 31 + todayStr.charCodeAt(i)) & 0xffffffff;
+  for (const c of boostDay()) hash = (hash * 31 + c.charCodeAt(0)) & 0xffffffff;
+  return ids[Math.abs(hash) % ids.length];
+}
+
+function initStage() {
+  const root = document.getElementById('stage');
+  if (!root || !Object.keys(games).length) return;
+
+  featuredId = pickFeaturedGame();
+  stage = createStage({ root, onChange: renderStageCopy, onLaunch: playFromStage });
+  stage.setItems([featuredId, ...getNewGamesList().filter((id) => id !== featuredId)], gameName);
+
+  document.getElementById('boostPlayBtn').addEventListener('click', () => playFromStage(stage.current));
+  document.getElementById('boostAdBtn').addEventListener('click', watchBoostAd);
+}
+
+function playFromStage(id) {
+  if (id === featuredId && !playClaimed() && stepsDone() < MAX_STEPS) {
+    addXP(STEP_XP);
+    localStorage.setItem(playKey(), 'true');
+    renderStageCopy(id);
   }
-  const chosenIndex = Math.abs(hash) % gameIds.length;
-  const featuredId = gameIds[chosenIndex];
-  const featuredGame = games[featuredId];
+  launchGame(id);
+}
 
-  const thumbEl = document.getElementById("boostThumb");
-  const titleEl = document.getElementById("boostGameTitle");
-  const playBtn = document.getElementById("boostPlayBtn");
-  const adBtn = document.getElementById("boostAdBtn");
-  const orEl = document.getElementById("boostOr");
-  const rewardEl = boostCard.querySelector('.boost-reward');
+function watchBoostAd() {
+  if (stepsDone() >= MAX_STEPS) return;
+  showRewardedAd({
+    title: t('menu.daily_boost_ad_title'),
+    rewardText: t('menu.daily_boost_ad_text').replace('{xp}', STEP_XP),
+    onReward: () => {
+      if (stepsDone() >= MAX_STEPS) return; // jamais plus de 100 XP / jour
+      addXP(STEP_XP);
+      localStorage.setItem(adsKey(), String(adsCount() + 1));
+      renderStageCopy(stage.current);
+    },
+  });
+}
 
-  if (thumbEl) {
-    thumbEl.innerHTML = `<img src="assets/logos/${featuredId}.webp" alt="${featuredGame.name}" width="54" height="54" />`;
-  }
-  if (titleEl) {
-    titleEl.textContent = `${featuredGame.emoji} ${t("menu.games." + featuredId + ".name")}`;
-  }
+function renderStageCopy(id) {
+  const isFeatured = id === featuredId;
+  const steps = stepsDone();
+  const flag = document.getElementById('stageFlag');
+  const reward = document.querySelector('#stage .boost-reward');
+  const adBtn = document.getElementById('boostAdBtn');
 
-  // ── État du jour (relu à chaque fois : il change après une partie ou une vidéo)
-  const STEP_XP = 50;
-  const MAX_STEPS = 2;
-  const playKey = `mg_daily_boost_${todayStr}`;       // 'true' si les 50 XP ont été pris en jouant
-  const adsKey = `mg_daily_boost_ads_${todayStr}`;    // nombre de vidéos validées (0..2)
-  const playClaimed = () => localStorage.getItem(playKey) === 'true';
-  const adsCount = () => Math.min(MAX_STEPS, parseInt(localStorage.getItem(adsKey) || '0', 10) || 0);
-  const stepsDone = () => Math.min(MAX_STEPS, (playClaimed() ? 1 : 0) + adsCount());
+  document.getElementById('boostGameTitle').textContent = gameName(id);
+  document.getElementById('stageDesc').textContent = t('menu.games.' + id + '.description');
 
-  const tr = (key, fallback) => {
-    try {
-      const v = t(key);
-      return (!v || v === key) ? fallback : v;
-    } catch { return fallback; }
-  };
+  // data-i18n suit l'état pour que le texte reste juste après un changement de langue
+  flag.dataset.i18n = isFeatured ? 'menu.daily_boost_title' : 'menu.badges.new';
+  flag.textContent = plain(t(flag.dataset.i18n));
 
-  // Met à jour le badge de récompense, le bouton vidéo et le « ou » selon l'état.
-  // data-i18n est mis à jour pour que le texte suive un changement de langue.
-  const refreshBoostUI = () => {
-    const steps = stepsDone();
+  reward.dataset.i18n = steps >= 2 ? 'menu.daily_boost_doubled' : steps === 1 ? 'menu.daily_boost_claimed' : 'menu.daily_boost_bonus';
+  reward.textContent = plain(t(reward.dataset.i18n));
+  reward.hidden = !isFeatured;
 
-    if (rewardEl) {
-      const key = steps >= 2 ? 'menu.daily_boost_doubled'
-        : steps === 1 ? 'menu.daily_boost_claimed'
-          : 'menu.daily_boost_bonus';
-      const fallback = steps >= 2 ? '✨ 100 XP gagnés aujourd’hui !'
-        : steps === 1 ? '✓ 50 XP gagnés' : '+50 XP Bonus';
-      rewardEl.dataset.i18n = key;
-      rewardEl.textContent = tr(key, fallback);
-    }
+  adBtn.dataset.i18n = steps === 0 ? 'menu.daily_boost_ad_first' : 'menu.daily_boost_ad_double';
+  adBtn.textContent = plain(t(adBtn.dataset.i18n));
+  adBtn.hidden = !isFeatured || steps >= MAX_STEPS;
+}
 
-    const showAd = steps < MAX_STEPS;
-    adBtn?.classList.toggle('hidden', !showAd);
-    orEl?.classList.toggle('hidden', !showAd);
-    if (adBtn && showAd) {
-      const key = steps === 0 ? 'menu.daily_boost_ad_first' : 'menu.daily_boost_ad_double';
-      const fallback = steps === 0 ? '🎬 Regarder une vidéo (+50 XP)' : '🎬 Vidéo : doubler (+50 XP)';
-      adBtn.dataset.i18n = key;
-      adBtn.textContent = tr(key, fallback);
-    }
-  };
-  refreshBoostUI();
-
-  // Jouer : +50 XP si le palier « jouer » n'a pas encore été pris, puis lancement du jeu
-  if (playBtn) {
-    playBtn.addEventListener("click", () => {
-      if (!playClaimed() && stepsDone() < MAX_STEPS) {
-        addXP(STEP_XP);
-        localStorage.setItem(playKey, 'true');
-        refreshBoostUI();
-      }
-      launchGame(featuredId);
-    });
-  }
-
-  // Vidéo : +50 XP, SANS lancer le jeu (le joueur reste sur le menu)
-  if (adBtn) {
-    adBtn.addEventListener("click", () => {
-      if (stepsDone() >= MAX_STEPS) return;
-
-      showRewardedAd({
-        title: tr('menu.daily_boost_ad_title', 'Gagner 50 XP'),
-        rewardText: tr('menu.daily_boost_ad_text', 'Regarde la vidéo jusqu’à la fin pour gagner +{xp} XP.')
-          .replace('{xp}', STEP_XP),
-        onReward: () => {
-          // Vérifié au moment de la récompense (jamais plus de 100 XP / jour)
-          if (stepsDone() >= MAX_STEPS) return;
-          addXP(STEP_XP);
-          localStorage.setItem(adsKey, String(adsCount() + 1));
-          refreshBoostUI();
-        },
-      });
-    });
-  }
-
-  boostCard.classList.remove("hidden");
+function refreshStage() {
+  if (!stage) return;
+  stage.relabel(gameName);
+  renderStageCopy(stage.current);
 }
 
 // ─── RÉCEMMENT JOUÉS (TOP 3) ──────────────────────────────────────────────────
@@ -557,21 +560,17 @@ function renderRecentGames() {
   }
 
   listEl.innerHTML = sorted.map(([id]) => {
-    const game = games[id];
     return `
-      <div class="recent-game-chip" data-game="${id}" title="${game.emoji} ${t("menu.games." + id + ".name")}">
-        <img src="assets/logos/${id}.webp" alt="${game.name}" loading="lazy" width="32" height="32" />
-        <div class="recent-game-info">
-          <span class="recent-game-name">${game.emoji} ${t("menu.games." + id + ".name")}</span>
-          <span class="recent-game-action">▶ ${t("menu.recent_games_resume")}</span>
-        </div>
-      </div>
+      <button type="button" class="recent-game-chip" data-resume="${id}" style="${logoStyle(id)}">
+        <img src="assets/logos/${id}.webp" alt="" width="256" height="256" />
+        <span class="recent-game-name">${gameName(id)}</span>
+      </button>
     `;
   }).join('');
 
   listEl.querySelectorAll('.recent-game-chip').forEach(chip => {
     chip.addEventListener('click', () => {
-      const gId = chip.dataset.game;
+      const gId = chip.dataset.resume;
       if (gId) launchGame(gId);
     });
   });
@@ -581,7 +580,6 @@ function renderRecentGames() {
 
 // ─── MODALE ROULETTE ARCADE ───────────────────────────────────────────────────
 function initArcadeRoulette() {
-  const randomBtn = document.querySelector(".btn-random");
   const modal = document.getElementById("arcadeRouletteModal");
   const wheel = document.getElementById("rouletteWheel");
   const closeBtn = document.getElementById("rouletteCloseBtn");
@@ -622,22 +620,21 @@ function initArcadeRoulette() {
     let itemsHtml = '';
     for (let i = 0; i < itemCount; i++) {
       const gId = (i === targetIndex) ? chosenGameId : gameIds[Math.floor(Math.random() * gameIds.length)];
-      const g = games[gId];
       itemsHtml += `
         <div class="roulette-item" data-index="${i}">
-          <img src="assets/logos/${gId}.webp" alt="${g.name}" />
-          <span>${g.emoji} ${t("menu.games." + gId + ".name")}</span>
+          <img src="assets/logos/${gId}.webp" alt="" width="256" height="256" />
         </div>
       `;
     }
     wheel.innerHTML = itemsHtml;
+    modal.style.removeProperty("--g");
 
     // Reset position
     wheel.style.transition = 'none';
     wheel.style.transform = 'translateX(0px)';
     void wheel.offsetWidth; // Forcer reflow
 
-    const itemWidth = 100;
+    const itemWidth = 132;
     const offset = -(targetIndex * itemWidth) - (itemWidth / 2);
 
     modal.classList.remove("hidden");
@@ -649,14 +646,16 @@ function initArcadeRoulette() {
 
     setTimeout(() => {
       isSpinning = false;
-      const chosenGame = games[chosenGameId];
+      wheel.querySelector(`[data-index="${targetIndex}"]`)?.classList.add("active");
+      const winImg = wheel.querySelector(`[data-index="${targetIndex}"] img`);
+      if (winImg?.naturalWidth) modal.style.setProperty("--g", readLogo(chosenGameId, winImg)[0]);
 
       const thumb = document.getElementById("winnerThumb");
       const name = document.getElementById("winnerName");
       const desc = document.getElementById("winnerDesc");
 
-      if (thumb) thumb.innerHTML = `<img src="assets/logos/${chosenGameId}.webp" alt="${chosenGame.name}" />`;
-      if (name) name.textContent = `${chosenGame.emoji} ${t("menu.games." + chosenGameId + ".name")}`;
+      if (thumb) thumb.innerHTML = `<img src="assets/logos/${chosenGameId}.webp" alt="" width="256" height="256" />`;
+      if (name) name.textContent = gameName(chosenGameId);
       if (desc) desc.textContent = t("menu.games." + chosenGameId + ".description");
 
       winnerCard.classList.remove("hidden");
@@ -667,12 +666,8 @@ function initArcadeRoulette() {
     }, 3400);
   };
 
-  if (randomBtn) {
-    randomBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      startSpin();
-    });
-  }
+  document.querySelectorAll(".btn-random").forEach((btn) => btn.addEventListener("click", startSpin));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
   playBtn?.addEventListener("click", () => {
     if (chosenGameId) {
@@ -686,77 +681,78 @@ function initArcadeRoulette() {
   });
 }
 
+// Rangée de logos derrière « Jeu aléatoire »
+function renderRandomLine() {
+  const line = document.getElementById("randomLine");
+  if (!line) return;
+  const ids = Object.keys(games).sort(() => Math.random() - 0.5).slice(0, 14);
+  line.innerHTML = ids.map((id) => `<img src="assets/logos/${id}.webp" alt="" loading="lazy" width="256" height="256" />`).join("");
+}
+
 // ─── FILTRES PAR CATÉGORIE AVEC COMPTEURS ──────────────────────────────────────
 function initCategoryFilters() {
-  const searchControls = document.querySelector('.search-controls-wrapper') || document.querySelector('.search-bar');
-  if (!searchControls) return;
+  const container = document.getElementById('categoryFilters');
+  if (!container) return;
 
-  let filterContainer = document.querySelector('.category-filters');
-  if (!filterContainer) {
-    filterContainer = document.createElement('div');
-    filterContainer.className = 'category-filters';
-    filterContainer.style.display = 'flex';
-    filterContainer.style.flexWrap = 'wrap';
-    filterContainer.style.gap = '10px';
-    filterContainer.style.justifyContent = 'center';
-    filterContainer.style.marginBottom = '30px';
-    searchControls.insertAdjacentElement('afterend', filterContainer);
+  const liked = getLikedGames().filter((id) => games[id]).length;
+  const news = getNewGamesList().length;
+  const filters = [['Tout', t('menu.all'), Object.keys(games).length]];
+  if (liked > 0) filters.push(['Favoris', t('menu.favorites'), liked]);
+  if (news > 0) filters.push(['Nouveautes', t('menu.new_games'), news]);
+  for (const [cat, catGames] of Object.entries(categoriesData)) {
+    filters.push([cat, t('menu.categories.' + cat), Object.keys(catGames).length]);
   }
+  if (!filters.some(([value]) => value === currentFilter)) currentFilter = 'Tout';
 
-  filterContainer.innerHTML = '';
+  const scroll = container.scrollLeft;
+  container.innerHTML = filters.map(([value, label, count]) => `
+    <label class="cat-filter-label">
+      <input type="radio" name="catFilter" value="${value}" />
+      <span>${plain(label)}</span><small>${count}</small>
+    </label>`).join('');
+  container.scrollLeft = scroll;
+  markActiveFilter(false);
 
-  const createFilterButton = (labelTxt, count, value) => {
-    const label = document.createElement('label');
-    label.className = 'cat-filter-label';
-    label.style.cursor = 'pointer';
-    label.style.padding = '8px 16px';
-    label.style.borderRadius = '20px';
-    label.style.background = value === currentFilter ? 'var(--primary, #667eea)' : 'rgba(255, 255, 255, 0.1)';
-    label.style.color = '#fff';
-    label.style.fontWeight = 'bold';
-    label.style.border = value === currentFilter ? '2px solid rgba(255, 255, 255, 0.5)' : '2px solid transparent';
-    label.style.transition = 'all 0.3s';
+  if (container.dataset.bound) return;
+  container.dataset.bound = 'true';
 
-    const radio = document.createElement('input');
-    radio.type = 'radio';
-    radio.name = 'catFilter';
-    radio.value = value;
-    radio.checked = (value === currentFilter);
-    radio.style.display = 'none';
+  // Fondu sur le bord tant qu'il reste des onglets à droite
+  const edge = () => container.classList.toggle('has-more', container.scrollLeft + container.clientWidth < container.scrollWidth - 8);
+  container.addEventListener('scroll', edge, { passive: true });
+  new ResizeObserver(edge).observe(container);
 
-    radio.addEventListener('change', (e) => {
-      currentFilter = e.target.value;
-      document.querySelectorAll('.cat-filter-label').forEach(lbl => {
-        lbl.style.background = 'rgba(255, 255, 255, 0.1)';
-        lbl.style.border = '2px solid transparent';
-      });
-      label.style.background = 'var(--primary, #667eea)';
-      label.style.border = '2px solid rgba(255, 255, 255, 0.5)';
-      generateGameCards();
-    });
+  container.addEventListener('change', (e) => {
+    currentFilter = e.target.value;
+    markActiveFilter();
+    generateGameCards();
+    scrollToGrid();
+  });
+}
 
-    label.appendChild(radio);
-    const displayText = count !== null ? `${labelTxt} (${count})` : labelTxt;
-    label.appendChild(document.createTextNode(displayText));
-    filterContainer.appendChild(label);
-  };
+// Allume l'onglet actif et le ramène dans la zone visible
+function markActiveFilter(center = true) {
+  const container = document.getElementById('categoryFilters');
+  container?.querySelectorAll('.cat-filter-label').forEach((label) => {
+    const radio = label.querySelector('input');
+    const active = radio.value === currentFilter;
+    radio.checked = active;
+    label.classList.toggle('is-active', active);
+    if (active && center) {
+      container.scrollTo({ left: label.offsetLeft - (container.clientWidth - label.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  });
+}
 
-  const totalCount = Object.keys(games).length;
-  createFilterButton(t('menu.all'), totalCount, 'Tout');
-
-  const likedCount = getLikedGames().filter(id => games[id]).length;
-  if (likedCount > 0) {
-    createFilterButton(t('menu.favorites'), likedCount, 'Favoris');
-  }
-
-  const newGamesCount = getNewGamesList().length;
-  if (newGamesCount > 0) {
-    createFilterButton(t('menu.new_games') || '✨ Nouveautés', newGamesCount, 'Nouveautes');
-  }
-
-  for (const [catName, catGames] of Object.entries(categoriesData)) {
-    const count = Object.keys(catGames).length;
-    createFilterButton(t('menu.categories.' + catName), count, catName);
+// Amène le début de la grille sous les onglets : toujours pour une recherche,
+// seulement si on l'avait dépassé pour un changement de catégorie
+function scrollToGrid(always = false) {
+  const intro = document.querySelector('.intro');
+  const topbar = document.getElementById('topbar');
+  if (!intro || !topbar) return;
+  const stuck = topbar.offsetHeight + Math.min(0, parseFloat(getComputedStyle(topbar).top) || 0);
+  const y = Math.max(0, Math.round(intro.getBoundingClientRect().bottom + window.scrollY - stuck));
+  if (window.scrollY > y || (always && window.scrollY < y - 4)) {
+    window.scrollTo({ top: y, behavior: window.scrollY > y ? 'instant' : 'smooth' });
   }
 }
 
@@ -778,29 +774,9 @@ function generateGameCards() {
     gamesGrid.appendChild(card);
   };
 
-  const addHeader = (title) => {
-    const headerHTML = `
-    <div class="category-header"
-      style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-      <div
-        style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-      </div>
-      <span
-        style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">${title}</span>
-      <div
-        style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-      </div>
-    </div>`;
-
-    gamesGrid.insertAdjacentHTML('beforeend', headerHTML);
-  };
-
-  const addSpacer = () => {
-    const spacer = document.createElement('div');
-    spacer.className = 'game-card hidden-spacer';
-    spacer.style.visibility = 'hidden';
-    spacer.style.pointerEvents = 'none';
-    gamesGrid.appendChild(spacer);
+  const addHeader = (title, count) => {
+    gamesGrid.insertAdjacentHTML('beforeend', `
+      <div class="category-header"><h2>${plain(title)}</h2><span class="category-count">${count}</span></div>`);
   };
 
   // Liste plate des éléments à rendre
@@ -810,15 +786,11 @@ function generateGameCards() {
   if (currentFilter === 'Tout' || currentFilter === 'Favoris') {
     const myLikedGames = likedList.filter(id => games[id]);
     if (myLikedGames.length > 0) {
-      allItems.push({ type: 'header', title: t('menu.favorites') });
-      let count = 0;
+      allItems.push({ type: 'header', title: t('menu.favorites'), count: myLikedGames.length });
       const sortedFavorites = sortGamesList(myLikedGames.map(id => [id, games[id]]));
       sortedFavorites.forEach(([gameId, gameData]) => {
         allItems.push({ type: 'card', id: gameId, data: gameData });
-        count++;
       });
-      const isMobile = window.matchMedia("(max-width: 768px)").matches;
-      if (!isMobile && count % 2 !== 0 && currentFilter === 'Tout') allItems.push({ type: 'spacer' });
     }
   }
 
@@ -826,14 +798,10 @@ function generateGameCards() {
   if (currentFilter === 'Nouveautes' || (currentFilter === 'Tout' && currentSortOrder === 'default')) {
     const newGamesEntries = getNewGamesEntries();
     if (newGamesEntries.length > 0) {
-      allItems.push({ type: 'header', title: t('menu.new_games') || '✨ Nouveautés' });
-      let count = 0;
+      allItems.push({ type: 'header', title: t('menu.new_games'), count: newGamesEntries.length });
       newGamesEntries.forEach(([gameId, gameData]) => {
         allItems.push({ type: 'card', id: gameId, data: gameData });
-        count++;
       });
-      const isMobile = window.matchMedia("(max-width: 768px)").matches;
-      if (!isMobile && count % 2 !== 0 && currentFilter === 'Tout') allItems.push({ type: 'spacer' });
     }
   }
 
@@ -850,6 +818,7 @@ function generateGameCards() {
       }
       // Trier globalement
       const globalSorted = sortGamesList(allGameEntries);
+      allItems.push({ type: 'header', title: t('menu.sort_' + currentSortOrder), count: globalSorted.length });
       globalSorted.forEach(([gameId, game]) => {
         allItems.push({ type: 'card', id: gameId, data: game });
       });
@@ -858,14 +827,10 @@ function generateGameCards() {
       for (const [catName, catGames] of Object.entries(categoriesData)) {
         if (currentFilter !== 'Tout' && currentFilter !== catName) continue;
 
-        allItems.push({ type: 'header', title: t('menu.categories.' + catName) || catName });
-        let count = 0;
+        allItems.push({ type: 'header', title: t('menu.categories.' + catName), count: Object.keys(catGames).length });
         Object.entries(catGames).forEach(([gameId, game]) => {
           allItems.push({ type: 'card', id: gameId, data: game });
-          count++;
         });
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
-        if (!isMobile && count % 2 !== 0 && currentFilter === 'Tout') allItems.push({ type: 'spacer' });
       }
     }
   }
@@ -877,9 +842,8 @@ function generateGameCards() {
 
   for (let i = 0; i < firstBatch; i++) {
     const item = allItems[currentIndex];
-    if (item.type === 'header') addHeader(item.title);
+    if (item.type === 'header') addHeader(item.title, item.count);
     else if (item.type === 'card') addCardToGrid(createGameCard(item.id, item.data, true)); // Priority for LCP
-    else if (item.type === 'spacer') addSpacer();
     currentIndex++;
   }
 
@@ -889,9 +853,8 @@ function generateGameCards() {
 
     for (let i = currentIndex; i < end; i++) {
       const item = allItems[currentIndex];
-      if (item.type === 'header') addHeader(item.title);
+      if (item.type === 'header') addHeader(item.title, item.count);
       else if (item.type === 'card') addCardToGrid(createGameCard(item.id, item.data));
-      else if (item.type === 'spacer') addSpacer();
       currentIndex++;
     }
 
@@ -947,88 +910,85 @@ globalIframeObserver.observe(document.body, { childList: true, subtree: true });
 setInterval(fixIframes, 2000);
 fixIframes();
 
-// Créer une carte de jeu avec la structure HTML exacte
+// Dernière moyenne connue (évite d'afficher la note du JSON pendant le chargement)
+function knownRating(gameId) {
+  try {
+    const { total, count } = JSON.parse(localStorage.getItem("gameRatings") || "{}")[gameId] || {};
+    return count > 0 ? (total / count).toFixed(1) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Créer une carte de jeu
 function createGameCard(gameId, game, isPriority = false) {
-  // Créer l'élément principal de la carte
-  const card = document.createElement("div");
+  const card = document.createElement("article");
+  const isNew = isNewGame(gameId);
+  const isLiked = getLikedGames().includes(gameId);
+  const name = gameName(gameId);
+
   card.className = "game-card";
   card.dataset.game = gameId;
   card.dataset.category = t("menu.categories." + game.category).toLowerCase();
-  card.dataset.badge = t("menu.badges." + game.badge).toLowerCase();
-  card.dataset.tags = game.tags
-    .map(tag => t("menu.tags." + tag).toLowerCase())
-    .join(" ");
+  card.dataset.badge = [t("menu.badges." + game.badge), isNew ? t("menu.badges.new") : ""].join(" ").toLowerCase();
+  card.dataset.tags = game.tags.map((tag) => t("menu.tags." + tag).toLowerCase()).join(" ");
+  card.style.cssText = logoStyle(gameId);
 
-  // Déterminer la couleur du bouton play en fonction du badge
-  let playButtonColor = "#667eea"; // Défaut pour "new"
-  if (game.badge === "classic") {
-    playButtonColor = "#f093fb";
-  }
+  // Badges contextuels (3D, F1...)
+  const context = [];
+  if (gameId === "maze" || game.tags.some((tag) => tag.includes("3d"))) context.push("3D");
+  if (gameId === "race-manager") context.push("F1");
 
-  const isLiked = getLikedGames().includes(gameId);
-  const isNew = isNewGame(gameId);
-
-  if (isNew) {
-    card.dataset.badge += " " + t("menu.badges.new").toLowerCase();
-  }
-
-  // Badges contextuels dynamiques (Multijoueur, 3D, Stratégie...)
-  const contextBadges = [];
-  if (gameId === 'maze' || (game.tags && game.tags.some(tg => tg.includes('3d')))) {
-    contextBadges.push(`<span class="badge-context is-3d">🌀 3D</span>`);
-  }
-  if (gameId === 'race-manager') {
-    contextBadges.push(`<span class="badge-context">🏎️ F1</span>`);
-  }
-  const contextBadgesHtml = contextBadges.length > 0
-    ? `<div class="card-context-badges">${contextBadges.join('')}</div>`
-    : '';
-
-  // Construire le HTML de la carte
   card.innerHTML = `
     <div class="card-header">
-      <span class="badge badge-${game.badge}">${t("menu.badges." + game.badge)}</span>
-      ${isNew ? `<span class="badge badge-new">${t("menu.badges.new")}</span>` : ''}
+      ${isNew ? `<span class="badge badge-new">${t("menu.badges.new")}</span>` : ""}
+      <span class="badge">${t("menu.badges." + game.badge)}</span>
+      ${context.map((label) => `<span class="badge">${label}</span>`).join("")}
     </div>
-    ${contextBadgesHtml}
     <div class="card-image">
-      <img src="assets/logos/${gameId}.webp" 
-           alt="${t("menu.games." + gameId + ".name")}" 
-           ${isPriority ? 'fetchpriority="high"' : 'loading="lazy"'} 
-           width="130" height="130" />
-      <div class="card-overlay">
-        <div class="play-button">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <circle cx="24" cy="24" r="24" fill="white" />
-            <path d="M18 14L34 24L18 34V14Z" fill="${playButtonColor}" />
-          </svg>
-        </div>
-      </div>
+      <img src="assets/logos/${gameId}.webp" alt="${name}" ${isPriority ? 'fetchpriority="high"' : 'loading="lazy"'} width="256" height="256" />
     </div>
     <div class="card-content">
       <div class="card-title-row">
-        <h3 class="card-title">${game.emoji} ${t("menu.games." + gameId + ".name")}</h3>
-        <button class="heart-btn ${isLiked ? 'liked' : ''}" title="${t('menu.favorites')}">
-          <svg viewBox="0 0 24 24">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
+        <h3 class="card-title">${name}</h3>
+        <button type="button" class="heart-btn ${isLiked ? "liked" : ""}" title="${plain(t("menu.favorites"))}" aria-label="${plain(t("menu.favorites"))}" aria-pressed="${isLiked}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
         </button>
       </div>
       <p class="card-description">${t("menu.games." + gameId + ".description")}</p>
-      <div class="card-tags">
-        ${game.tags.map((tag) => `<span class="tag">${t("menu.tags." + tag)}</span>`).join("")}
-      </div>
+      <div class="card-tags">${game.tags.map((tag) => `<span class="tag">${plain(t("menu.tags." + tag))}</span>`).join("")}</div>
     </div>
     <div class="card-footer">
       <div class="rating">
         <span class="stars">${game.stars}</span>
-        <span class="rating-text">${game.rating}</span>
+        <span class="rating-text">${knownRating(gameId) ?? game.rating}</span>
       </div>
-      <button class="btn-play">${t('menu.play')}</button>
+      <button type="button" class="btn-play">${t("menu.play")}</button>
     </div>
   `;
 
   return card;
+}
+
+// Dépliage au toucher : la carte prend toute la largeur. Ses voisines de gauche passent
+// juste après elle pour ne pas laisser de trou, puis reprennent leur place au repli.
+let touchCard = null;
+let touchCardLeft = [];
+function expandTouchCard(card) {
+  if (touchCard) {
+    touchCard.classList.remove("is-expanded-mobile");
+    touchCard.before(...touchCardLeft);
+  }
+  touchCard = card;
+  touchCardLeft = [];
+  if (!card) return;
+
+  const top = card.offsetTop;
+  for (let el = card.previousElementSibling; el?.classList.contains("game-card") && el.offsetTop === top; el = el.previousElementSibling) {
+    touchCardLeft.unshift(el);
+  }
+  card.after(...touchCardLeft);
+  card.classList.add("is-expanded-mobile");
 }
 
 // Délégation d'événements sur la grille : chaque carte est cliquable dès son insertion dans le DOM
@@ -1039,8 +999,16 @@ function initGameGridDelegation() {
   if (!gamesGrid) return;
   _gridDelegationInited = true;
 
+  // « load » ne remonte pas : on l'écoute en capture pour éclairer chaque carte avec la couleur de son logo
+  gamesGrid.addEventListener("load", (e) => {
+    const card = e.target.closest?.(".game-card");
+    if (!card?.dataset.game || card.style.getPropertyValue("--g")) return;
+    readLogo(card.dataset.game, e.target);
+    card.style.cssText += `;${logoStyle(card.dataset.game)}`;
+  }, true);
+
   gamesGrid.addEventListener("click", (e) => {
-    const card = e.target.closest(".game-card:not(.random-game)");
+    const card = e.target.closest(".game-card");
     if (!card) return;
     const gameId = card.dataset.game;
     if (!gameId) return;
@@ -1049,7 +1017,10 @@ function initGameGridDelegation() {
     if (heartBtn) {
       e.stopPropagation();
       const liked = toggleLikeGame(gameId);
-      heartBtn.classList.toggle("liked", liked);
+      gamesGrid.querySelectorAll(`.game-card[data-game="${gameId}"] .heart-btn`).forEach((btn) => {
+        btn.classList.toggle("liked", liked);
+        btn.setAttribute("aria-pressed", String(liked));
+      });
       initCategoryFilters();
       checkAndUnlockBadges();
       return;
@@ -1061,7 +1032,7 @@ function initGameGridDelegation() {
 
     if (
       e.target.closest(".btn-play") ||
-      e.target.closest(".card-overlay") ||
+      e.target.closest(".card-image") ||
       card.classList.contains("is-expanded-hover")
     ) {
       e.stopPropagation();
@@ -1071,23 +1042,13 @@ function initGameGridDelegation() {
 
     // Sur mobile/tactile : tap sur le corps de la carte -> déplier / replier
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const wasExpanded = card.classList.contains("is-expanded-mobile");
-      gamesGrid.querySelectorAll(".game-card.is-expanded-mobile").forEach((c) => {
-        c.classList.remove("is-expanded-mobile");
-      });
-      if (!wasExpanded) {
-        card.classList.add("is-expanded-mobile");
-      }
+      expandTouchCard(card === touchCard ? null : card);
     }
   });
 
   // Refermer une carte dépliée sur mobile si l'utilisateur tape en dehors
   document.addEventListener("click", (e) => {
-    if (!e.target.closest("#mainGamesGrid .game-card")) {
-      gamesGrid.querySelectorAll(".game-card.is-expanded-mobile").forEach((c) => {
-        c.classList.remove("is-expanded-mobile");
-      });
-    }
+    if (!e.target.closest("#mainGamesGrid .game-card")) expandTouchCard(null);
   });
 }
 
@@ -1185,9 +1146,7 @@ function initGameCardExpansion() {
   function collapseAllExpandedCards() {
     clearPendingHover();
     clearRowImmediate();
-    gamesGrid.querySelectorAll(".game-card.is-expanded-mobile").forEach((c) => {
-      c.classList.remove("is-expanded-mobile");
-    });
+    expandTouchCard(null);
   }
 
   window._collapseExpandedGameCards = collapseAllExpandedCards;
@@ -1246,7 +1205,7 @@ function initGameCardExpansion() {
 
     // Récupérer toutes les cartes visibles sur la même ligne horizontale
     const allCards = Array.from(
-      gamesGrid.querySelectorAll(".game-card:not(.random-game):not(.hidden-spacer)")
+      gamesGrid.querySelectorAll(".game-card")
     ).filter((el) => el.offsetParent !== null && !el.classList.contains("is-hidden") && !el.classList.contains("is-hidden-desktop"));
 
     const row = allCards
@@ -1259,27 +1218,18 @@ function initGameCardExpansion() {
 
     const colGap = parseFloat(getComputedStyle(gamesGrid).columnGap) || 14;
 
-    // Inclure un éventuel espace vide à droite (ex. dernière ligne incomplète ou .hidden-spacer)
+    // La dernière ligne d'une section peut être incomplète : on profite de la place libre à droite
     const rowLeft = row[0].rect.left;
-    let rowRight = row[row.length - 1].rect.right;
-    if (mode !== "list") {
-      const hiddenSpacers = Array.from(gamesGrid.querySelectorAll(".game-card.hidden-spacer"));
-      hiddenSpacers.forEach((sp) => {
-        const sr = sp.getBoundingClientRect();
-        if (sr.width > 0 && Math.abs(sr.top - cardRect.top) < 8 && sr.right > rowRight) {
-          rowRight = sr.right;
-        }
-      });
-    }
+    const rowRight = Math.max(gridRect.right, row[row.length - 1].rect.right);
 
     // Config par mode d'affichage (même hauteur, extension latérale)
     let desiredW = cardRect.width;
     let minNeighborW = 190;
     let tightThreshold = 225;
     if (mode === "grid") {
-      desiredW = Math.min(Math.max(cardRect.width + 190, 500), 620);
-      minNeighborW = 185;
-      tightThreshold = 245;
+      desiredW = Math.min(Math.max(cardRect.width + 210, 480), 580);
+      minNeighborW = 172;
+      tightThreshold = 215;
     } else if (mode === "compact") {
       desiredW = Math.min(Math.max(cardRect.width + 260, 440), 540);
       minNeighborW = 105;
@@ -1340,7 +1290,6 @@ function initGameCardExpansion() {
       spacer.style.width = `${item.rect.width}px`;
       spacer.style.height = `${item.rect.height}px`;
       spacer.style.maxWidth = "100%";
-      spacer.style.margin = mode === "grid" ? "0 auto" : "0";
       spacer.style.flexShrink = "0";
       spacer.style.pointerEvents = "none";
       spacer.style.visibility = "hidden";
@@ -1422,7 +1371,7 @@ function initGameCardExpansion() {
     lastPointerY = e.clientY;
     if (Date.now() - lastScrollAt < SCROLL_COOLDOWN_MS) return;
 
-    const card = e.target.closest(".game-card:not(.random-game):not(.hidden-spacer)");
+    const card = e.target.closest(".game-card");
     if (!card || !gamesGrid.contains(card)) return;
     if (card === activeHoverCard) return;
     if (isInteractiveControl(e.target)) {
@@ -1440,7 +1389,7 @@ function initGameCardExpansion() {
     lastPointerX = e.clientX;
     lastPointerY = e.clientY;
 
-    const card = e.target.closest(".game-card:not(.random-game):not(.hidden-spacer)");
+    const card = e.target.closest(".game-card");
     if (!card || !gamesGrid.contains(card)) return;
     if (card === activeHoverCard) return;
 
@@ -1461,7 +1410,7 @@ function initGameCardExpansion() {
   gamesGrid.addEventListener("pointerout", (e) => {
     if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
 
-    const card = e.target.closest(".game-card:not(.random-game):not(.hidden-spacer)");
+    const card = e.target.closest(".game-card");
     if (!card) return;
     if (e.relatedTarget && card.contains(e.relatedTarget)) return;
 
@@ -1546,28 +1495,6 @@ function saveGameLaunch(gameId) {
   renderRecentGames();
 }
 
-// Animations au scroll
-function addScrollAnimations() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "translateY(0)";
-        }
-      });
-    },
-    {
-      threshold: 0.1,
-    },
-  );
-
-  document.querySelectorAll(".game-card").forEach((card) => {
-    observer.observe(card);
-  });
-}
-
-
 // Statistiques de jeu (à afficher si souhaité)
 function getGamesStats() {
   const history = JSON.parse(localStorage.getItem("gameHistory") || "{}");
@@ -1592,7 +1519,6 @@ function filterGames() {
     .value.toLowerCase()
     .trim();
 
-  const isMobile = window.matchMedia("(max-aspect-ratio: 1/1)").matches;
   const gamesGrid = document.querySelector("#mainGamesGrid");
   if (!gamesGrid) return;
 
@@ -1607,7 +1533,7 @@ function filterGames() {
       }
       currentHeader = el;
       currentCategoryHasVisibleCards = false;
-    } else if (el.classList.contains('game-card') && !el.classList.contains('random-game') && !el.classList.contains('hidden-spacer')) {
+    } else if (el.classList.contains('game-card')) {
       const card = el;
       const title = card.querySelector(".card-title")?.textContent.toLowerCase() || "";
       const desc = card.querySelector(".card-description")?.textContent.toLowerCase() || "";
@@ -1626,8 +1552,6 @@ function filterGames() {
         card.classList.add("is-hidden", "is-hidden-desktop");
         card.style.setProperty("display", "none", "important");
       }
-    } else if (el.classList.contains('hidden-spacer')) {
-      el.style.display = (query === "") ? '' : 'none';
     }
   });
 
@@ -1664,27 +1588,16 @@ let _dailyChallengeInited = false;
 
 async function refreshStatus() {
   const isOnline = await checkRealConnection();
-  const statusBadge = document.querySelector(".status-badge");
+  const statusBadge = document.getElementById("status-container");
   const statusText = document.getElementById("status-text");
 
-  if (isOnline) {
-    console.log("🌐 Passage en ligne");
-    showBMC();
+  if (isOnline) showBMC(); else hideBMC();
 
-    if (statusBadge && statusText) {
-      statusBadge.style.backgroundColor = "rgba(81, 207, 102, 0.95)";
-      statusBadge.style.boxShadow = "0 0 10px rgba(81, 207, 102, 0.95)";
-      statusText.innerText = t('menu.online');
-    }
-  } else {
-    console.log("📡 Passage hors ligne");
-    hideBMC();
-
-    if (statusBadge && statusText) {
-      statusBadge.style.backgroundColor = "rgba(207, 81, 102, 0.95)";
-      statusBadge.style.boxShadow = "0 0 10px rgba(207, 81, 102, 0.95)";
-      statusText.innerText = t('menu.offline');
-    }
+  if (statusBadge && statusText) {
+    statusBadge.classList.toggle("is-online", isOnline);
+    statusText.dataset.i18n = isOnline ? "menu.online" : "menu.offline";
+    statusText.textContent = t(statusText.dataset.i18n);
+    statusBadge.title = statusText.textContent;
   }
 
   // Toujours initialiser le bouton défi (gère lui-même le offline)
@@ -1708,22 +1621,10 @@ document.addEventListener("input", (e) => {
     const query = e.target.value.trim();
     if (query !== "" && currentFilter !== 'Tout') {
       currentFilter = 'Tout';
-      // Mettre à jour l'UI des boutons
-      document.querySelectorAll('.cat-filter-label').forEach(lbl => {
-        lbl.style.background = 'rgba(255, 255, 255, 0.1)';
-        lbl.style.border = '2px solid transparent';
-      });
-      const toutLabel = Array.from(document.querySelectorAll('.cat-filter-label')).find(lbl => lbl.textContent.includes('Tout'));
-      if (toutLabel) {
-        toutLabel.style.background = 'var(--primary, #667eea)';
-        toutLabel.style.border = '2px solid rgba(255, 255, 255, 0.5)';
-        const radio = toutLabel.querySelector('input');
-        if (radio) radio.checked = true;
-      }
-      generateGameCards(); // Va rappeler filterGames() à la fin
-    } else {
-      filterGames();
+      markActiveFilter();
+      generateGameCards(); // rappelle filterGames() à la fin
     }
+    if (query !== "") scrollToGrid(true);
   }
 });
 
@@ -1771,13 +1672,17 @@ function toggleLikeGame(gameId) {
 // ─── SWIPE HORIZONTAL (MOBILE) ──────────────────────────────────────────────────
 let touchStartX = 0;
 let touchStartY = 0;
+let touchIgnored = false;
 
 document.addEventListener('touchstart', (e) => {
+  // La salle, les onglets et les panneaux ont leur propre défilement horizontal
+  touchIgnored = !!e.target.closest('[data-no-swipe], .profile-panel, .chat-panel, .arcade-roulette-modal, .rating-modal, .dc-overlay');
   touchStartX = e.changedTouches[0].screenX;
   touchStartY = e.changedTouches[0].screenY;
 }, { passive: true });
 
 document.addEventListener('touchend', (e) => {
+  if (touchIgnored) return;
   const touchEndX = e.changedTouches[0].screenX;
   const touchEndY = e.changedTouches[0].screenY;
 
@@ -1823,17 +1728,7 @@ document.addEventListener('touchend', (e) => {
 function changeCategoryWithAnim(newFilter, direction) {
   currentFilter = newFilter;
 
-  // Mise à jour visuelle des labels (même s'ils sont cachés sur mobile, ça garde l'état propre)
-  document.querySelectorAll('.cat-filter-label').forEach(lbl => {
-    lbl.style.background = 'rgba(255, 255, 255, 0.1)';
-    lbl.style.border = '2px solid transparent';
-    const radio = lbl.querySelector('input');
-    if (radio && radio.value === currentFilter) {
-      lbl.style.background = 'var(--primary, #667eea)';
-      lbl.style.border = '2px solid rgba(255, 255, 255, 0.5)';
-      radio.checked = true;
-    }
-  });
+  markActiveFilter();
 
   const grid = document.querySelector("#mainGamesGrid");
   if (!grid) return;
@@ -1846,6 +1741,7 @@ function changeCategoryWithAnim(newFilter, direction) {
   setTimeout(() => {
     // Régénérer les cartes
     generateGameCards();
+    scrollToGrid();
 
     // Préparation pour l'entrée
     grid.style.transition = 'none';

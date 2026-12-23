@@ -6,8 +6,6 @@
   <title>Replay Games – Jeux gratuits en ligne | Mini‑jeux fun sur navigateur</title>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color">
-
   <meta name="description"
     content="Replay Games : collection de mini‑jeux gratuits en ligne. Jouez sur mobile ou PC, sans téléchargement : Snow Digger, Casino, Roue de la Fortune, Pong, Morpion et bien plus !">
 
@@ -32,7 +30,7 @@
 
   <!-- PWA -->
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#7259b5">
+  <meta name="theme-color" content="#1c1d21">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="mini-games">
@@ -65,31 +63,21 @@
   }
   </script>
 
-  <link rel="stylesheet" href="./css/style.css" />
-  <link rel="stylesheet" href="./css/fonts.css" />
-  <link rel="stylesheet" href="./css/rating-modal.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./css/profile-panel.css" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./css/chat-panel.css" media="print" onload="this.media='all'" />
-  <noscript>
-    <link rel="stylesheet" href="./css/rating-modal.css" />
-    <link rel="stylesheet" href="./css/profile-panel.css" />
-    <link rel="stylesheet" href="./css/chat-panel.css" />
-  </noscript>
+  <link rel="preload" href="./assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/anybody-expanded.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./css/home.css" />
+  <script>
+    // Pose le thème enregistré avant l'affichage ; profilePanel.js le revérifie ensuite
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('mg_auto_theme') === 'true'
+        ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'default' : 'day')
+        : localStorage.getItem('mg_theme') || 'default';
+    } catch { /* stockage bloqué : thème par défaut */ }
+  </script>
   <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
   <meta name="monetag" content="e0ef3a14662af27c3cb4ad0ca53eec07">
   <meta name="02f1de76da1e4270a6cebfe9d965aa7991f16c2f" content="02f1de76da1e4270a6cebfe9d965aa7991f16c2f" />
   <meta name="referrer" content="no-referrer-when-downgrade" />
-
-  <!-- Preconnect to improve performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
-    media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap">
-  </noscript>
 
   <!-- Script Google Adsense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
@@ -110,2019 +98,570 @@
 </head>
 
 <body>
-  <!-- Animated Background -->
-  <div class="bg-animation">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-  <!-- Ambient FX Container for custom themes (Fire, Cyberpunk, Forest, Midnight...) -->
-  <div class="theme-ambient-fx" id="themeAmbientFx" aria-hidden="true"></div>
+  <a class="skip-link" href="#mainGamesGrid" data-i18n="menu.games_available" data-plain>Jeux disponibles</a>
 
-  <!-- Header -->
-  <header class="header" style="position: relative;">
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./" aria-label="Replay Games">
+        <span class="brand-mark"><img src="./assets/logos/favicon.png" alt="" width="64" height="64" /></span>
+        <h1>Replay Games</h1>
+      </a>
 
-    <!-- Profile & XP Area (top-left) -->
-    <div class="profile-btn-wrapper">
-      <button id="profileBtn" class="profile-btn" title="Mon Profil">
-        <span class="profile-avatar" id="profileAvatar">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-        </span>
-        <span class="profile-badge-count" id="profileBadgeCount" style="display:none">0</span>
-      </button>
-
-      <!-- Mini-widget XP & Niveau dans le Header -->
-      <button id="headerXpWidget" class="header-xp-widget" title="Progression du niveau - Ouvrir le profil">
-        <span class="header-xp-level" id="headerXpLevel">⭐ Niv. 1</span>
-        <div class="header-xp-bar" aria-hidden="true">
-          <div class="header-xp-bar-fill" id="headerXpBarFill" style="width: 0%;"></div>
-        </div>
-        <span class="header-xp-val" id="headerXpVal">0/250</span>
-      </button>
-    </div>
-
-    <!-- Défi du jour -->
-    <div class="daily-challenge-wrapper">
-      <button id="dailyChallengeBtn" class="daily-challenge-btn" title="Défi du jour">
-        <span class="challenge-btn-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-            <path d="M4 22h16" />
-            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-            <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" />
-          </svg>
-        </span>
-        <span class="challenge-btn-label" data-i18n="menu.daily_challenge.btn_label">Défi du jour</span>
-      </button>
-    </div>
-
-    <!-- Language Selector -->
-    <div class="lang-selector">
-      <button id="langBtn" class="lang-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="feather feather-globe">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="2" y1="12" x2="22" y2="12"></line>
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-        </svg>
-        <span id="currentLangDisplay">FR</span>
-      </button>
-      <div id="langMenu" class="lang-menu hidden">
-        <div class="lang-option" data-lang="FR">FR</div>
-        <div class="lang-option" data-lang="EN">EN</div>
-        <div class="lang-option" data-lang="DE">DE</div>
+      <div class="status-badge" id="status-container" role="status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text" data-i18n="menu.offline">Hors ligne</span>
       </div>
-    </div>
 
-    <div class="container">
-      <div class="logo">
-        <div style="position: relative; display: inline-flex;"> <!-- Conteneur relatif pour le badge -->
-          <span class="logo-icon">🎮</span>
+      <div class="search-bar" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="Rechercher un jeu..." data-i18n="menu.search_placeholder"
+          autocomplete="off" enterkeyhint="search" />
+        <button id="searchClearBtn" class="search-clear-btn hidden" type="button" title="Effacer la recherche"
+          aria-label="Effacer" data-i18n-title="menu.search_clear">✕</button>
+      </div>
 
-          <!-- Le badge se place par rapport à la manette -->
-          <div class="status-badge" id="status-container">
-            <span class="status-dot" id="status-dot"></span>
-            <span id="status-text" data-i18n="menu.offline">Hors ligne</span>
+      <div class="topbar-actions">
+        <button id="dailyChallengeBtn" class="daily-challenge-btn" type="button" title="Défi du jour"
+          data-i18n-title="menu.daily_challenge.btn_label">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z" />
+          </svg>
+          <span class="challenge-btn-label" data-i18n="menu.daily_challenge.btn_label">Défi du jour</span>
+        </button>
+
+        <div class="lang-selector">
+          <button id="langBtn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span id="currentLangDisplay">FR</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div id="langMenu" class="lang-menu hidden">
+            <button type="button" class="lang-option" data-lang="FR">Français</button>
+            <button type="button" class="lang-option" data-lang="EN">English</button>
+            <button type="button" class="lang-option" data-lang="DE">Deutsch</button>
           </div>
         </div>
 
-        <h1>Replay Games</h1>
+        <div class="profile-btn-wrapper">
+          <button id="headerXpWidget" class="header-xp-widget" type="button" title="Progression du niveau">
+            <span class="header-xp-level" id="headerXpLevel">Niv. 1</span>
+            <span class="header-xp-bar" aria-hidden="true"><span class="header-xp-bar-fill" id="headerXpBarFill"></span></span>
+            <span class="header-xp-val" id="headerXpVal">0/250</span>
+          </button>
+          <button id="profileBtn" class="profile-btn" type="button" title="Mon profil" aria-label="Mon profil">
+            <span class="profile-avatar" id="profileAvatar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="profile-badge-count" id="profileBadgeCount" style="display:none">0</span>
+          </button>
+        </div>
       </div>
-      <p class="subtitle" data-i18n="menu.subtitle">Une collection de jeux addictifs pour tous !</p>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="container">
-    <!-- Stats Bar -->
-    <div class="stats-bar">
-      <div class="stat-item">
-        <span class="stat-number" id="gamesNumber">97</span>
-        <span class="stat-label" data-i18n="menu.games_available">Jeux disponibles</span>
+  <!-- La salle : vedette du jour puis nouveautés -->
+  <section class="stage" id="stage" data-no-swipe aria-roledescription="carousel" aria-label="Jeux à la une">
+    <canvas class="stage-room" aria-hidden="true"></canvas>
+    <div class="stage-line"></div>
+    <div class="wrap stage-panel">
+      <div class="stage-copy" id="dailyBoostCard">
+        <p class="stage-flags">
+          <span class="badge badge-new" id="stageFlag" data-plain></span>
+          <span class="boost-reward" data-i18n="menu.daily_boost_bonus" data-plain>+50 XP Bonus</span>
+        </p>
+        <h2 class="stage-title" id="boostGameTitle"></h2>
+        <p class="stage-desc" id="stageDesc"></p>
+        <div class="boost-buttons">
+          <button class="btn-lit" id="boostPlayBtn" type="button" data-i18n="menu.play">Jouer</button>
+          <button class="btn-dim" id="boostAdBtn" type="button" data-i18n="menu.daily_boost_ad_first" data-plain>Regarder une vidéo (+50 XP)</button>
+        </div>
       </div>
-      <div class="stat-item">
-        <span class="stat-number">∞</span>
-        <span class="stat-label" data-i18n="menu.hours_fun">Heures de fun</span>
+      <div class="stage-nav">
+        <button type="button" class="stage-prev" aria-label="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+        <div class="stage-dots"></div>
+        <button type="button" class="stage-next" aria-label="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
       </div>
-      <div class="stat-item">
-        <span class="stat-number">100%</span>
-        <span class="stat-label" data-i18n="menu.free">Gratuit</span>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap intro">
+      <div class="intro-lead">
+        <p class="subtitle" data-i18n="menu.subtitle">Une collection de jeux addictifs pour tous !</p>
+        <ul class="stats-bar">
+          <li><b id="gamesNumber">98</b> <span data-i18n="menu.games_available">Jeux disponibles</span></li>
+          <li><b>∞</b> <span data-i18n="menu.hours_fun">Heures de fun</span></li>
+          <li><b>100%</b> <span data-i18n="menu.free">Gratuit</span></li>
+        </ul>
+      </div>
+      <div class="recent-games-wrapper hidden" id="recentGamesWrapper" data-no-swipe>
+        <h2 class="recent-title" data-i18n="menu.recent_games_title" data-plain>Reprendre la partie</h2>
+        <div class="recent-games-list" id="recentGamesList"></div>
       </div>
     </div>
 
-    <!-- Search & Sort Bar Controls -->
-    <div class="search-controls-wrapper">
-      <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Rechercher un jeu..." data-i18n="menu.search_placeholder"
-          autocomplete="off" />
-        <button id="searchClearBtn" class="search-clear-btn hidden" type="button" title="Effacer la recherche"
-          aria-label="Effacer">✕</button>
+    <!-- Catégories (injectées par main.js) -->
+    <nav class="tabs" id="categoryTabs" data-no-swipe aria-label="Catégories">
+      <div class="wrap category-filters" id="categoryFilters"></div>
+    </nav>
+
+    <div class="wrap">
+      <div class="tools">
+        <button class="btn-dim btn-random" type="button" data-i18n="menu.random_title">Jeu Aléatoire</button>
+        <div class="view-switch" role="group" aria-label="Affichage des jeux">
+          <button class="display-mode-btn" type="button" data-mode="grid" title="Grille" data-i18n-title="profile.display_grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg></button>
+          <button class="display-mode-btn" type="button" data-mode="compact" title="Compact" data-i18n-title="profile.display_compact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z" /></svg></button>
+          <button class="display-mode-btn" type="button" data-mode="list" title="Liste" data-i18n-title="profile.display_list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v3H4zM9 5.5h11v2H9zM4 10.5h3v3H4zM9 11h11v2H9zM4 16h3v3H4zM9 16.5h11v2H9z" /></svg></button>
+          <button class="display-mode-btn" type="button" data-mode="showcase" title="Vitrine" data-i18n-title="profile.display_showcase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 13h16v7H4z" /></svg></button>
+        </div>
+        <div class="sort-selector-wrapper">
+          <span class="sort-label" data-i18n="menu.sort_label">Trier par :</span>
+          <div class="sort-select-box" id="sortSelectorBox"></div>
+        </div>
       </div>
 
-      <div class="sort-selector-wrapper">
-        <span class="sort-label">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <polyline points="19 12 12 19 5 12"></polyline>
-          </svg>
-          <span data-i18n="menu.sort_label">Trier par :</span>
-        </span>
-        <div class="sort-select-box" id="sortSelectorBox">
-          <!-- Dropdown custom injecté dynamiquement par initSortControls() -->
-        </div>
+      <div id="searchEmptyState" class="search-empty-state hidden">
+        <h3 class="empty-title" data-i18n="menu.empty_search_title" data-plain>Aucun jeu ne correspond à ta recherche</h3>
+        <p class="empty-desc" data-i18n="menu.empty_search_desc">Essaie un autre mot-clé ou réinitialise les filtres.</p>
+        <button id="emptyResetBtn" class="btn-lit" type="button" data-i18n="menu.empty_search_reset">Réinitialiser les filtres</button>
+      </div>
+
+      <!-- Cartes statiques pour le référencement et le premier affichage, remplacées par main.js -->
+      <div class="games-grid display-grid" id="mainGamesGrid">
+        <div class="category-header"><h2>Action &amp; Réflexes</h2><span class="category-count">13</span></div>
+        <article class="game-card" data-game="little-turismo">
+          <div class="card-header"><span class="badge">Simulation</span></div>
+          <div class="card-image"><img src="assets/logos/little-turismo.webp" alt="Little Turismo" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Little Turismo</h3></div>
+            <p class="card-description">Course 3D : 44 circuits, 26 voitures, qualifications, contre-la-montre et multijoueur en ligne jusqu&#x27;à 20 pilotes. Crée aussi tes propres voitures et circuits.</p>
+            <div class="card-tags"><span class="tag">Course</span><span class="tag">Physique</span><span class="tag">Temps réel</span><span class="tag">Créativité</span><span class="tag">Solo</span><span class="tag">Multijoueur</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/little-turismo/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="rush-highway">
+          <div class="card-header"><span class="badge">Action</span></div>
+          <div class="card-image"><img src="assets/logos/rush-highway.webp" alt="Rush Highway" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Rush Highway</h3></div>
+            <p class="card-description">Évite les véhicules et les obstacles sur une autoroute sans fin, ramasse des bonus et gagne des pièces pour débloquer de nouvelles voitures !</p>
+            <div class="card-tags"><span class="tag">Arcade</span><span class="tag">Réflexes</span><span class="tag">Course</span><span class="tag">Survie</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/rush-highway/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="ball-rush">
+          <div class="card-header"><span class="badge">Action</span></div>
+          <div class="card-image"><img src="assets/logos/ball-rush.webp" alt="Ball Rush" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Ball Rush</h3></div>
+            <p class="card-description">Guide ta bille de plateforme en plateforme, évite les chutes et tiens le plus longtemps possible !</p>
+            <div class="card-tags"><span class="tag">Arcade</span><span class="tag">Réflexes</span><span class="tag">Précision</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/ball-rush/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="at-your-own-risk">
+          <div class="card-header"><span class="badge">Action</span></div>
+          <div class="card-image"><img src="assets/logos/at-your-own-risk.webp" alt="At your own risk" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">At your own risk</h3></div>
+            <p class="card-description">Un jeu de plateforme simple et accessible : traverse chaque niveau et atteins le portail pour continuer l’aventure.</p>
+            <div class="card-tags"><span class="tag">Arcade</span><span class="tag">Plateforme</span><span class="tag">Réflexes</span><span class="tag">Pièges</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/at-your-own-risk/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="fruit-cutter">
+          <div class="card-header"><span class="badge">Action</span></div>
+          <div class="card-image"><img src="assets/logos/fruit-cutter.webp" alt="Coupe-Fruits" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Coupe-Fruits</h3></div>
+            <p class="card-description">Coupe les fruits d&#x27;un trait, enchaîne les combos et évite les bombes. Trois vies, puis c&#x27;est fini !</p>
+            <div class="card-tags"><span class="tag">Arcade</span><span class="tag">Réflexes</span><span class="tag">Précision</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/fruit-cutter/index.html">Jouer</a></div>
+        </article>
+        <div class="category-header"><h2>Aventure &amp; Exploration</h2><span class="category-count">6</span></div>
+        <article class="game-card" data-game="maze">
+          <div class="card-header"><span class="badge">Aventure</span></div>
+          <div class="card-image"><img src="assets/logos/maze.webp" alt="Labyrinthe 3D" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Labyrinthe 3D</h3></div>
+            <p class="card-description">Explore un labyrinthe en 3D et trouve la sortie avant de te perdre !</p>
+            <div class="card-tags"><span class="tag">Survie</span><span class="tag">Exploration</span><span class="tag">Réflexion</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/maze/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="endless-hall">
+          <div class="card-header"><span class="badge">Aventure</span></div>
+          <div class="card-image"><img src="assets/logos/endless-hall.webp" alt="Couloir Sans Fin" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Couloir Sans Fin</h3></div>
+            <p class="card-description">Avance dans un couloir d&#x27;hôtel et repère ce qui cloche. Si tout est normal, passe la ligne. Sinon, reviens en arrière. Huit couloirs sans erreur.</p>
+            <div class="card-tags"><span class="tag">Exploration</span><span class="tag">Observation</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/endless-hall/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="escape-game">
+          <div class="card-header"><span class="badge">Aventure</span></div>
+          <div class="card-image"><img src="assets/logos/escape-game.webp" alt="Escape Game" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Escape Game</h3></div>
+            <p class="card-description">Enfermé dans une salle sombre, fouille chaque recoin, déchiffre les indices et trouve le code de la porte avant d&#x27;épuiser tes essais. Les salles s&#x27;enchaînent : jusqu&#x27;où iras-tu ?</p>
+            <div class="card-tags"><span class="tag">Exploration</span><span class="tag">Puzzle</span><span class="tag">Réflexion</span><span class="tag">Observation</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/escape-game/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="lostBelow">
+          <div class="card-header"><span class="badge">Aventure</span></div>
+          <div class="card-image"><img src="assets/logos/lostBelow.webp" alt="Lost Below" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Lost Below</h3></div>
+            <p class="card-description">Survis aux profondeurs : explore la grotte et trouve la sortie avant qu&#x27;il ne soit trop tard.</p>
+            <div class="card-tags"><span class="tag">Survie</span><span class="tag">Exploration</span><span class="tag">Stratégie</span><span class="tag">Multijoueur</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/lostBelow/index.html">Jouer</a></div>
+        </article>
+        <div class="category-header"><h2>Casse-tête &amp; Logique</h2><span class="category-count">22</span></div>
+        <article class="game-card" data-game="2048">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/2048.webp" alt="2048" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">2048</h3></div>
+            <p class="card-description">Fais glisser les tuiles, fusionne les puissances de 2 et vise la plus haute valeur avant que la grille se bloque.</p>
+            <div class="card-tags"><span class="tag">Logique</span><span class="tag">Puzzle</span><span class="tag">Réflexion</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/2048/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="code-builder">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/code-builder.webp" alt="Code Builder" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Code Builder</h3></div>
+            <p class="card-description">150 énigmes visuelles, 150 mécanismes différents : manipule les objets, observe et trouve le code secret de 3 ou 4 chiffres.</p>
+            <div class="card-tags"><span class="tag">Puzzle</span><span class="tag">Logique</span><span class="tag">Observation</span><span class="tag">Réflexion</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/code-builder/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="anagram">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/anagram.webp" alt="Anagramme" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Anagramme</h3></div>
+            <p class="card-description">Réordonne les tuiles pour retrouver le mot caché, en français, allemand ou anglais. Mot suivant à l&#x27;infini, même hors ligne.</p>
+            <div class="card-tags"><span class="tag">Vocabulaire</span><span class="tag">Puzzle</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/anagram/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="traffic-jam">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/traffic-jam.webp" alt="Embouteillage" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Embouteillage</h3></div>
+            <p class="card-description">Fais glisser les véhicules pour libérer la voiture rouge, niveau après niveau.</p>
+            <div class="card-tags"><span class="tag">Logique</span><span class="tag">Puzzle</span><span class="tag">Réflexion</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/traffic-jam/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="block-puzzle">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/block-puzzle.webp" alt="Block Puzzle" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Block Puzzle</h3></div>
+            <p class="card-description">Assemblez les blocs pour compléter des lignes et éviter de bloquer la grille. Un puzzle stratégique et addictif !</p>
+            <div class="card-tags"><span class="tag">Logique</span><span class="tag">Puzzle</span><span class="tag">Réflexion</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/block-puzzle/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="connected">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/connected.webp" alt="Relié" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Relié</h3></div>
+            <p class="card-description">Relie chaque paire de points sans croiser les chemins et remplis toute la grille. Plus c’est grand, plus c’est serré.</p>
+            <div class="card-tags"><span class="tag">Logique</span><span class="tag">Puzzle</span><span class="tag">Réflexion</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/connected/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="sudoku">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/sudoku.webp" alt="Sudoku" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Sudoku</h3></div>
+            <p class="card-description">Remplis la grille sans répéter de chiffres dans une ligne, une colonne ou un bloc. Quatre niveaux de difficulté t’attendent !</p>
+            <div class="card-tags"><span class="tag">Logique</span><span class="tag">Puzzle</span><span class="tag">Réflexion</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/sudoku/index.html">Jouer</a></div>
+        </article>
+        <div class="category-header"><h2>Mémoire</h2><span class="category-count">9</span></div>
+        <article class="game-card" data-game="mindplay-lights">
+          <div class="card-header"><span class="badge">Mémoire</span></div>
+          <div class="card-image"><img src="assets/logos/mindplay-lights.webp" alt="Mindplay : Lumière" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Mindplay : Lumière</h3></div>
+            <p class="card-description">Mémorise les cases qui s’allument. Jusqu’où ira ta mémoire ?</p>
+            <div class="card-tags"><span class="tag">Mémoire</span><span class="tag">Puzzle</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/mindplay-lights/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="mindplay-sequence">
+          <div class="card-header"><span class="badge">Mémoire</span></div>
+          <div class="card-image"><img src="assets/logos/mindplay-sequence.webp" alt="Mindplay : Séquence" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Mindplay : Séquence</h3></div>
+            <p class="card-description">Mémorise la séquence de couleurs et reproduis-la dans le bon ordre. Jusqu’où ira ta mémoire ?</p>
+            <div class="card-tags"><span class="tag">Mémoire</span><span class="tag">Couleurs</span><span class="tag">Puzzle</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/mindplay-sequence/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="mindplay-words">
+          <div class="card-header"><span class="badge">Mémoire</span></div>
+          <div class="card-image"><img src="assets/logos/mindplay-words.webp" alt="Mindplay : Mots" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Mindplay : Mots</h3></div>
+            <p class="card-description">Mémorise une liste de mots et retrouve-les parmi les intrus. Jusqu’où ira ta mémoire ?</p>
+            <div class="card-tags"><span class="tag">Mémoire</span><span class="tag">Vocabulaire</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/mindplay-words/index.html">Jouer</a></div>
+        </article>
+        <div class="category-header"><h2>Multijoueur &amp; Duel</h2><span class="category-count">24</span></div>
+        <article class="game-card" data-game="billard">
+          <div class="card-header"><span class="badge">Classique</span></div>
+          <div class="card-image"><img src="assets/logos/billard.webp" alt="Billard" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Billard</h3></div>
+            <p class="card-description">Joue au billard 8-ball, 9-ball ou 10-ball contre l&#x27;IA ou un ami !</p>
+            <div class="card-tags"><span class="tag">Sports</span><span class="tag">Stratégie</span><span class="tag">Physique</span><span class="tag">2D</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/billard/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="minigolf">
+          <div class="card-header"><span class="badge">Fun !</span></div>
+          <div class="card-image"><img src="assets/logos/minigolf.webp" alt="Minigolf 3D" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Minigolf 3D</h3></div>
+            <p class="card-description">Minigolf en 3D : 14 maps variées. Seul, contre des IA ou en ligne jusqu&#x27;à 8 joueurs.</p>
+            <div class="card-tags"><span class="tag">Sports</span><span class="tag">Physique</span><span class="tag">Précision</span><span class="tag">Solo</span><span class="tag">Multijoueur</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/minigolf/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="ping-pong">
+          <div class="card-header"><span class="badge">Fun !</span></div>
+          <div class="card-image"><img src="assets/logos/ping-pong.webp" alt="Ping Pong 3D" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Ping Pong 3D</h3></div>
+            <p class="card-description">Tennis de table en 3D avec de vrais effets : lifté, coupé, latéral. Gagne cinq tournois en solo, joue contre l&#x27;IA ou défie un ami en ligne.</p>
+            <div class="card-tags"><span class="tag">Sports</span><span class="tag">Physique</span><span class="tag">Précision</span><span class="tag">Solo</span><span class="tag">Multijoueur</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/ping-pong/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="tied-together">
+          <div class="card-header"><span class="badge">Fun !</span></div>
+          <div class="card-image"><img src="assets/logos/tied-together.webp" alt="Tied Together" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Tied Together</h3></div>
+            <p class="card-description">Attachés par une corde, avancez ensemble : sauts, balancements, boutons et caisses. 100 niveaux de coopération pour 2 à 8 joueurs, sur le même écran ou en ligne.</p>
+            <div class="card-tags"><span class="tag">Plateforme</span><span class="tag">Physique</span><span class="tag">Puzzle</span><span class="tag">Multijoueur</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/tied-together/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="undercover">
+          <div class="card-header"><span class="badge">Fun !</span></div>
+          <div class="card-image"><img src="assets/logos/undercover.webp" alt="Undercover" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Undercover</h3></div>
+            <p class="card-description">Chacun reçoit un mot secret, sauf les intrus. Donnez des indices, débattez et votez pour démasquer les Undercover et Mr White. Sur un téléphone ou en ligne jusqu&#x27;à 20 joueurs.</p>
+            <div class="card-tags"><span class="tag">Soirée</span><span class="tag">Social</span><span class="tag">Vocabulaire</span><span class="tag">Multijoueur</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/undercover/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="draw-guess">
+          <div class="card-header"><span class="badge">Fun !</span></div>
+          <div class="card-image"><img src="assets/logos/draw-guess.webp" alt="Draw and Guess" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Draw and Guess</h3></div>
+            <p class="card-description">Exprimez votre talent artistique (ou pas) et faites deviner des mots en temps réel !</p>
+            <div class="card-tags"><span class="tag">Créativité</span><span class="tag">Réflexion</span><span class="tag">Multijoueur</span><span class="tag">Temps réel</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/draw-guess/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="morpion">
+          <div class="card-header"><span class="badge">Classique</span></div>
+          <div class="card-image"><img src="assets/logos/morpion.webp" alt="Morpion" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Morpion</h3></div>
+            <p class="card-description">Le jeu classique revisité ! Affronte l&#x27;IA ou un ami.</p>
+            <div class="card-tags"><span class="tag">Stratégie</span><span class="tag">Multijoueur</span><span class="tag">Rapide</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/morpion/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="battleship">
+          <div class="card-header"><span class="badge">Stratégie</span></div>
+          <div class="card-image"><img src="assets/logos/battleship.webp" alt="Bataille navale" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Bataille navale</h3></div>
+            <p class="card-description">Localisez et coulez la flotte adverse avant que la vôtre ne sombre. Stratégie et intuition en multijoueur !</p>
+            <div class="card-tags"><span class="tag">Temps réel</span><span class="tag">Stratégie</span><span class="tag">Multijoueur</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/battleship/index.html">Jouer</a></div>
+        </article>
+        <div class="category-header"><h2>Stratégie &amp; Gestion</h2><span class="category-count">7</span></div>
+        <article class="game-card" data-game="race-manager">
+          <div class="card-header"><span class="badge">Stratégie</span></div>
+          <div class="card-image"><img src="assets/logos/race-manager.webp" alt="Race Manager" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Race Manager</h3></div>
+            <p class="card-description">Dirige ta propre écurie de course. Embauche tes pilotes, développe ta voiture et gagne les championnats !</p>
+            <div class="card-tags"><span class="tag">Course</span><span class="tag">Temps réel</span><span class="tag">Stratégie</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/race-manager/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="minesweeper">
+          <div class="card-header"><span class="badge">Classique</span></div>
+          <div class="card-image"><img src="assets/logos/minesweeper.webp" alt="Démineur" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Démineur</h3></div>
+            <p class="card-description">Révélez les cases, évitez les mines et affrontez un adversaire en temps réel sur la même grille.</p>
+            <div class="card-tags"><span class="tag">Stratégie</span><span class="tag">Solo</span><span class="tag">Multijoueur</span><span class="tag">Rapide</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/minesweeper/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="snow-digger">
+          <div class="card-header"><span class="badge">Populaire</span></div>
+          <div class="card-image"><img src="assets/logos/snow-digger.webp" alt="Snow Digger" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Snow Digger</h3></div>
+            <p class="card-description">Déblaye la neige, gagne de l&#x27;argent, et déblaye plus vite. Simple, rapide, addictif.</p>
+            <div class="card-tags"><span class="tag">Neige</span><span class="tag">Pelle</span><span class="tag">Clicker</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/snow-digger/index.html">Jouer</a></div>
+        </article>
+        <div class="category-header"><h2>Quiz &amp; Culture</h2><span class="category-count">6</span></div>
+        <article class="game-card" data-game="geoquiz">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/geoquiz.webp" alt="GeoQuiz" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">GeoQuiz</h3></div>
+            <p class="card-description">Devine les drapeaux ou les contours des pays du monde. Deux modes, plusieurs difficultés, continents et langues.</p>
+            <div class="card-tags"><span class="tag">Quiz</span><span class="tag">Géographie</span><span class="tag">Culture</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/geoquiz/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="culturequiz">
+          <div class="card-header"><span class="badge">Casse-tête</span></div>
+          <div class="card-image"><img src="assets/logos/culturequiz.webp" alt="CultureQuiz" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">CultureQuiz</h3></div>
+            <p class="card-description">Teste ta culture générale avec des questions variées. Choisis tes catégories, cumule des points et bats tes records !</p>
+            <div class="card-tags"><span class="tag">Quiz</span><span class="tag">Réflexion</span><span class="tag">Culture</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/culturequiz/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="where-am-i">
+          <div class="card-header"><span class="badge">Exploration</span></div>
+          <div class="card-image"><img src="assets/logos/where-am-i.webp" alt="Where Am I" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Where Am I</h3></div>
+            <p class="card-description">Devine où la photo a été prise sur la carte du monde. En multijoueur ou en solo.</p>
+            <div class="card-tags"><span class="tag">Géographie</span><span class="tag">Culture</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/where-am-i/index.html">Jouer</a></div>
+        </article>
+        <div class="category-header"><h2>Rétro &amp; Arcade</h2><span class="category-count">11</span></div>
+        <article class="game-card" data-game="snake">
+          <div class="card-header"><span class="badge">Classique</span></div>
+          <div class="card-image"><img src="assets/logos/snake.webp" alt="Snake" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Snake</h3></div>
+            <p class="card-description">Fais grandir ton serpent en mangeant des fruits, mais attention à ne pas te mordre la queue !</p>
+            <div class="card-tags"><span class="tag">Arcade</span><span class="tag">Réflexes</span><span class="tag">Classiques</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/snake/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="falling-blocks">
+          <div class="card-header"><span class="badge">Classique</span></div>
+          <div class="card-image"><img src="assets/logos/falling-blocks.webp" alt="Falling Blocks" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Falling Blocks</h3></div>
+            <p class="card-description">Empile les pièces, complète les lignes et explose le score !</p>
+            <div class="card-tags"><span class="tag">Arcade</span><span class="tag">Réflexes</span><span class="tag">Classiques</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/falling-blocks/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="viper">
+          <div class="card-header"><span class="badge">Classique</span></div>
+          <div class="card-image"><img src="assets/logos/viper.webp" alt="Viper" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Viper</h3></div>
+            <p class="card-description">Guide ta vipère dans l&#x27;arène, dévore les orbes, booste et deviens la plus longue !</p>
+            <div class="card-tags"><span class="tag">Arcade</span><span class="tag">Réflexes</span><span class="tag">Survie</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/viper/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="void">
+          <div class="card-header"><span class="badge">Action</span></div>
+          <div class="card-image"><img src="assets/logos/void.webp" alt="Void" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Void</h3></div>
+            <p class="card-description">Dirige un trou noir, avale la ville objet par objet et deviens le plus grand face à 12 adversaires ! Deux modes : Classique (2 minutes) et Battle Royale, dans 6 villes en 3D.</p>
+            <div class="card-tags"><span class="tag">Arcade</span><span class="tag">Réflexes</span><span class="tag">Survie</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/void/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="casse-briques">
+          <div class="card-header"><span class="badge">Classique</span></div>
+          <div class="card-image"><img src="assets/logos/casse-briques.webp" alt="Casse-Briques" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Casse-Briques</h3></div>
+            <p class="card-description">Casse toutes les briques et garde la balle en jeu. Simple et efficace.</p>
+            <div class="card-tags"><span class="tag">Réflexes</span><span class="tag">Précision</span><span class="tag">Rapide</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/casse-briques/index.html">Jouer</a></div>
+        </article>
+        <article class="game-card" data-game="casino">
+          <div class="card-header"><span class="badge">Fun !</span></div>
+          <div class="card-image"><img src="assets/logos/casino.webp" alt="Casino" loading="lazy" width="256" height="256" /></div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">Casino</h3></div>
+            <p class="card-description">Joue aux jeux de hasard. Gagne de l&#x27;argent, mais attention aux pertes.</p>
+            <div class="card-tags"><span class="tag">Argent</span><span class="tag">Hasard</span><span class="tag">Jeux</span><span class="tag">Solo</span></div>
+          </div>
+          <div class="card-footer"><a class="btn-play" href="./games/casino/index.html">Jouer</a></div>
+        </article>
       </div>
     </div>
 
-    <!-- Featured & Recently Played Section -->
-    <div class="featured-recent-container" id="featuredRecentContainer">
-      <!-- Jeu vedette du jour -->
-      <div class="daily-boost-card hidden" id="dailyBoostCard">
-        <div class="boost-badge">
-          <span data-i18n="menu.daily_boost_badge">VEDETTE DU JOUR</span>
-        </div>
-        <div class="boost-main">
-          <div class="boost-thumb" id="boostThumb">
-            <!-- Icone ou logo -->
-          </div>
-          <div class="boost-info">
-            <h4 class="boost-title" id="boostGameTitle">—</h4>
-            <p class="boost-desc" data-i18n="menu.daily_boost_desc">Joue à ce jeu aujourd'hui pour remporter un bonus
-              exclusif !</p>
-          </div>
-        </div>
-        <div class="boost-action">
-          <div class="boost-reward" data-i18n="menu.daily_boost_bonus">+50 XP Bonus</div>
-          <div class="boost-buttons">
-            <button class="btn-boost-play" id="boostPlayBtn" data-i18n="menu.play">Jouer</button>
-            <span class="boost-or" id="boostOr" data-i18n="menu.daily_boost_or">ou</span>
-            <!-- Vidéo récompensée : +50 XP, sans lancer le jeu -->
-            <button class="btn-boost-ad" id="boostAdBtn" type="button" data-i18n="menu.daily_boost_ad_first">🎬 Regarder
-              une vidéo (+50 XP)</button>
-          </div>
-        </div>
+    <!-- Jeu aléatoire -->
+    <section class="random-band">
+      <div class="random-line" id="randomLine" aria-hidden="true"></div>
+      <div class="wrap random-in">
+        <h2 data-i18n="menu.random_title">Jeu Aléatoire</h2>
+        <p data-i18n="menu.random_desc">Laisse le hasard choisir ton prochain défi parmi tous nos jeux !</p>
+        <button class="btn-lit btn-random" type="button" data-i18n="menu.random_btn">Lancer un défi !</button>
       </div>
-
-      <!-- Bandeau Récemment Joués -->
-      <div class="recent-games-wrapper hidden" id="recentGamesWrapper">
-        <div class="recent-header">
-          <span class="recent-title" data-i18n="menu.recent_games_title">🕹️ Reprendre la partie</span>
-        </div>
-        <div class="recent-games-list" id="recentGamesList">
-          <!-- Injecté par JS -->
-        </div>
-      </div>
-    </div>
-
-    <!-- Empty State for Search / Filters -->
-    <div id="searchEmptyState" class="search-empty-state hidden">
-      <div class="empty-icon-wrap">
-        <span class="empty-icon">🔍</span>
-      </div>
-      <h3 class="empty-title" data-i18n="menu.empty_search_title">Aucun jeu ne correspond à ta recherche 🔍</h3>
-      <p class="empty-desc" data-i18n="menu.empty_search_desc">Essaie un autre mot-clé ou réinitialise les filtres.</p>
-      <button id="emptyResetBtn" class="btn-empty-reset" type="button" data-i18n="menu.empty_search_reset">Réinitialiser
-        les filtres</button>
-    </div>
-
-    <!-- Games Grid -->
-    <div class="games-grid" id="mainGamesGrid">
-      <!-- Catégorie : action -->
-      <div class="category-header"
-        style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-        <span
-          style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">⚡
-          Action & Réflexes</span>
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-      </div>
-      <div class="game-card" data-game="little-turismo" data-category="⚡ action & réflexes" data-badge="simulation"
-        data-tags="🚗 course 🧪 physique ⚡ temps réel ✏️ créativité 👤 solo 👥 multijoueur">
-        <div class="card-header">
-          <span class="badge badge-simulation">Simulation</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/little-turismo.webp" alt="Little Turismo" loading="lazy" width="130" height="130" />
-          <a href="./games/little-turismo/index.html" class="card-overlay" aria-label="Jouer à Little Turismo">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🏁 Little Turismo</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Course 3D : 44 circuits, 26 voitures, qualifications, contre-la-montre et
-            multijoueur en ligne jusqu'à 20 pilotes. Crée aussi tes propres voitures et circuits.</p>
-          <div class="card-tags">
-            <span class="tag">🚗 Course</span>
-            <span class="tag">🧪 Physique</span>
-            <span class="tag">⚡ Temps réel</span>
-            <span class="tag">✏️ Créativité</span>
-            <span class="tag">👤 Solo</span>
-            <span class="tag">👥 Multijoueur</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/little-turismo/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="rush-highway" data-category="⚡ action & réflexes" data-badge="action"
-        data-tags="🕹️ arcade ⚡ réflexes 🚗 course 🔦 survie 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-action">Action</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/rush-highway.webp" alt="Rush Highway" loading="lazy" width="130" height="130" />
-          <a href="./games/rush-highway/index.html" class="card-overlay" aria-label="Jouer à Rush Highway">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🚗 Rush Highway</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Évite les véhicules et les obstacles sur une autoroute sans fin, ramasse des bonus
-            et gagne des pièces pour débloquer de nouvelles voitures !</p>
-          <div class="card-tags">
-            <span class="tag">🕹️ Arcade</span>
-            <span class="tag">⚡ Réflexes</span>
-            <span class="tag">🚗 Course</span>
-            <span class="tag">🔦 Survie</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/rush-highway/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="ball-rush" data-category="⚡ action & réflexes" data-badge="action"
-        data-tags="🕹️ arcade ⚡ réflexes 🎯 précision 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-action">Action</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/ball-rush.webp" alt="Ball Rush" loading="lazy" width="130" height="130" />
-          <a href="./games/ball-rush/index.html" class="card-overlay" aria-label="Jouer à Ball Rush">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🔮 Ball Rush</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Guide ta bille de plateforme en plateforme, évite les chutes et tiens le plus
-            longtemps possible !</p>
-          <div class="card-tags">
-            <span class="tag">🕹️ Arcade</span>
-            <span class="tag">⚡ Réflexes</span>
-            <span class="tag">🎯 Précision</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/ball-rush/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="at-your-own-risk" data-category="⚡ action & réflexes" data-badge="action"
-        data-tags="🕹️ arcade 🏃 plateforme ⚡ réflexes 🎯 pièges 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-action">Action</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/at-your-own-risk.webp" alt="At your own risk" loading="lazy" width="130"
-            height="130" />
-          <a href="./games/at-your-own-risk/index.html" class="card-overlay" aria-label="Jouer à At your own risk">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">😈 At your own risk</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Un jeu de plateforme simple et accessible : traverse chaque niveau et atteins le
-            portail pour continuer l’aventure.</p>
-          <div class="card-tags">
-            <span class="tag">🕹️ Arcade</span>
-            <span class="tag">🏃 Plateforme</span>
-            <span class="tag">⚡ Réflexes</span>
-            <span class="tag">🎯 Pièges</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/at-your-own-risk/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="fruit-cutter" data-category="⚡ action & réflexes" data-badge="action"
-        data-tags="🕹️ arcade ⚡ réflexes 🎯 précision 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-action">Action</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/fruit-cutter.webp" alt="Coupe-Fruits" loading="lazy" width="130" height="130" />
-          <a href="./games/fruit-cutter/index.html" class="card-overlay" aria-label="Jouer à Coupe-Fruits">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🍉 Coupe-Fruits</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Coupe les fruits d'un trait, enchaîne les combos et évite les bombes. Trois vies,
-            puis c'est fini !</p>
-          <div class="card-tags">
-            <span class="tag">🕹️ Arcade</span>
-            <span class="tag">⚡ Réflexes</span>
-            <span class="tag">🎯 Précision</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/fruit-cutter/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <!-- Catégorie : adventure -->
-      <div class="category-header"
-        style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-        <span
-          style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">🧭
-          Aventure & Exploration</span>
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-      </div>
-      <div class="game-card" data-game="maze" data-category="🧭 aventure & exploration" data-badge="aventure"
-        data-tags="🔦 survie 🧗 exploration 🧩 réflexion 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-adventure">Aventure</span>
-        </div>
-        <div class="card-context-badges"><span class="badge-context is-3d">🌀 3D</span></div>
-        <div class="card-image">
-          <img src="assets/logos/maze.webp" alt="Labyrinthe 3D" loading="lazy" width="130" height="130" />
-          <a href="./games/maze/index.html" class="card-overlay" aria-label="Jouer à Labyrinthe 3D">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🌀 Labyrinthe 3D</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Explore un labyrinthe en 3D et trouve la sortie avant de te perdre !</p>
-          <div class="card-tags">
-            <span class="tag">🔦 Survie</span>
-            <span class="tag">🧗 Exploration</span>
-            <span class="tag">🧩 Réflexion</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/maze/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="endless-hall" data-category="🧭 aventure & exploration" data-badge="aventure"
-        data-tags="🧗 exploration 🔍 observation 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-adventure">Aventure</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/endless-hall.webp" alt="Couloir Sans Fin" loading="lazy" width="130" height="130" />
-          <a href="./games/endless-hall/index.html" class="card-overlay" aria-label="Jouer à Couloir Sans Fin">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🚪 Couloir Sans Fin</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Avance dans un couloir d'hôtel et repère ce qui cloche. Si tout est normal, passe
-            la ligne. Sinon, reviens en arrière. Huit couloirs sans erreur.</p>
-          <div class="card-tags">
-            <span class="tag">🧗 Exploration</span>
-            <span class="tag">🔍 Observation</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/endless-hall/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="escape-game" data-category="🧭 aventure & exploration" data-badge="aventure"
-        data-tags="🧗 exploration 🧪 puzzle 🧩 réflexion 🔍 observation 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-adventure">Aventure</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/escape-game.webp" alt="Escape Game" loading="lazy" width="130" height="130" />
-          <a href="./games/escape-game/index.html" class="card-overlay" aria-label="Jouer à Escape Game">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🗝️ Escape Game</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Enfermé dans une salle sombre, fouille chaque recoin, déchiffre les indices et
-            trouve le code de la porte avant d'épuiser tes essais. Les salles s'enchaînent : jusqu'où iras-tu ?</p>
-          <div class="card-tags">
-            <span class="tag">🧗 Exploration</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">🧩 Réflexion</span>
-            <span class="tag">🔍 Observation</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/escape-game/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="lostBelow" data-category="🧭 aventure & exploration" data-badge="aventure"
-        data-tags="🔦 survie 🧗 exploration 🧠 stratégie 👥 multijoueur">
-        <div class="card-header">
-          <span class="badge badge-adventure">Aventure</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/lostBelow.webp" alt="Lost Below" loading="lazy" width="130" height="130" />
-          <a href="./games/lostBelow/index.html" class="card-overlay" aria-label="Jouer à Lost Below">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🔦 Lost Below</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Survis aux profondeurs : explore la grotte et trouve la sortie avant qu'il ne soit
-            trop tard.</p>
-          <div class="card-tags">
-            <span class="tag">🔦 Survie</span>
-            <span class="tag">🧗 Exploration</span>
-            <span class="tag">🧠 Stratégie</span>
-            <span class="tag">👥 Multijoueur</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/lostBelow/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <!-- Catégorie : puzzle -->
-      <div class="category-header"
-        style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-        <span
-          style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">🧩
-          Casse-tête & Logique</span>
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-      </div>
-      <div class="game-card" data-game="2048" data-category="🧩 casse-tête & logique" data-badge="casse-tête"
-        data-tags="🧠 logique 🧪 puzzle 🧩 réflexion 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-brain">Casse-tête</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/2048.webp" alt="2048" loading="lazy" width="130" height="130" />
-          <a href="./games/2048/index.html" class="card-overlay" aria-label="Jouer à 2048">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">2️⃣ 2048</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Fais glisser les tuiles, fusionne les puissances de 2 et vise la plus haute valeur
-            avant que la grille se bloque.</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Logique</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">🧩 Réflexion</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/2048/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="anagram" data-category="🧩 casse-tête & logique" data-badge="casse-tête"
-        data-tags="📖 vocabulaire 🧪 puzzle 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-brain">Casse-tête</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/anagram.webp" alt="Anagramme" loading="lazy" width="130" height="130" />
-          <a href="./games/anagram/index.html" class="card-overlay" aria-label="Jouer à Anagramme">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🔀 Anagramme</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Réordonne les tuiles pour retrouver le mot caché, en français, allemand ou
-            anglais. Mot suivant à l'infini, même hors ligne.</p>
-          <div class="card-tags">
-            <span class="tag">📖 Vocabulaire</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/anagram/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="traffic-jam" data-category="🧩 casse-tête & logique" data-badge="casse-tête"
-        data-tags="🧠 logique 🧪 puzzle 🧩 réflexion 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-brain">Casse-tête</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/traffic-jam.webp" alt="Embouteillage" loading="lazy" width="130" height="130" />
-          <a href="./games/traffic-jam/index.html" class="card-overlay" aria-label="Jouer à Embouteillage">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🚗 Embouteillage</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Fais glisser les véhicules pour libérer la voiture rouge, niveau après niveau.</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Logique</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">🧩 Réflexion</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/traffic-jam/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="block-puzzle" data-category="🧩 casse-tête & logique" data-badge="casse-tête"
-        data-tags="🧠 logique 🧪 puzzle 🧩 réflexion">
-        <div class="card-header">
-          <span class="badge badge-brain">Casse-tête</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/block-puzzle.webp" alt="Block Puzzle" loading="lazy" width="130" height="130" />
-          <a href="./games/block-puzzle/index.html" class="card-overlay" aria-label="Jouer à Block Puzzle">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🧱 Block Puzzle</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Assemblez les blocs pour compléter des lignes et éviter de bloquer la grille. Un
-            puzzle stratégique et addictif !</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Logique</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">🧩 Réflexion</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/block-puzzle/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="connected" data-category="🧩 casse-tête & logique" data-badge="casse-tête"
-        data-tags="🧠 logique 🧪 puzzle 🧩 réflexion 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-brain">Casse-tête</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/connected.webp" alt="Relié" loading="lazy" width="130" height="130" />
-          <a href="./games/connected/index.html" class="card-overlay" aria-label="Jouer à Relié">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🔗 Relié</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Relie chaque paire de points sans croiser les chemins et remplis toute la grille.
-            Plus c’est grand, plus c’est serré.</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Logique</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">🧩 Réflexion</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/connected/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="sudoku" data-category="🧩 casse-tête & logique" data-badge="casse-tête"
-        data-tags="🧠 logique 🧪 puzzle 🧩 réflexion 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-brain">Casse-tête</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/sudoku.webp" alt="Sudoku" loading="lazy" width="130" height="130" />
-          <a href="./games/sudoku/index.html" class="card-overlay" aria-label="Jouer à Sudoku">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🔢 Sudoku</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Remplis la grille sans répéter de chiffres dans une ligne, une colonne ou un bloc.
-            Quatre niveaux de difficulté t’attendent !</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Logique</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">🧩 Réflexion</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/sudoku/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <!-- Catégorie : memory -->
-      <div class="category-header"
-        style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-        <span
-          style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">🧠
-          Mémoire</span>
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-      </div>
-      <div class="game-card" data-game="mindplay-lights" data-category="🧠 mémoire" data-badge="mémoire"
-        data-tags="🧠 mémoire 🧪 puzzle 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-memory">Mémoire</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/mindplay-lights.webp" alt="Mindplay : Lumière" loading="lazy" width="130"
-            height="130" />
-          <a href="./games/mindplay-lights/index.html" class="card-overlay" aria-label="Jouer à Mindplay : Lumière">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">💡 Mindplay : Lumière</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Mémorise les cases qui s’allument. Jusqu’où ira ta mémoire ?</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Mémoire</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/mindplay-lights/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="mindplay-sequence" data-category="🧠 mémoire" data-badge="mémoire"
-        data-tags="🧠 mémoire 🎨 couleurs 🧪 puzzle 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-memory">Mémoire</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/mindplay-sequence.webp" alt="Mindplay : Séquence" loading="lazy" width="130"
-            height="130" />
-          <a href="./games/mindplay-sequence/index.html" class="card-overlay" aria-label="Jouer à Mindplay : Séquence">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🌈 Mindplay : Séquence</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Mémorise la séquence de couleurs et reproduis-la dans le bon ordre. Jusqu’où ira
-            ta mémoire ?</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Mémoire</span>
-            <span class="tag">🎨 Couleurs</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/mindplay-sequence/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="mindplay-words" data-category="🧠 mémoire" data-badge="mémoire"
-        data-tags="🧠 mémoire 📖 vocabulaire 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-memory">Mémoire</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/mindplay-words.webp" alt="Mindplay : Mots" loading="lazy" width="130" height="130" />
-          <a href="./games/mindplay-words/index.html" class="card-overlay" aria-label="Jouer à Mindplay : Mots">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">📝 Mindplay : Mots</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Mémorise une liste de mots et retrouve-les parmi les intrus. Jusqu’où ira ta
-            mémoire ?</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Mémoire</span>
-            <span class="tag">📖 Vocabulaire</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/mindplay-words/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <!-- Catégorie : multiplayer -->
-      <div class="category-header"
-        style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-        <span
-          style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">👥
-          Multijoueur & Duel</span>
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-      </div>
-      <div class="game-card" data-game="draw-guess" data-category="👥 multijoueur & duel" data-badge="fun !"
-        data-tags="✏️ créativité 🧩 réflexion 👥 multijoueur ⚡ temps réel">
-        <div class="card-header">
-          <span class="badge badge-fun">Fun !</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/draw-guess.webp" alt="Draw and Guess" loading="lazy" width="130" height="130" />
-          <a href="./games/draw-guess/index.html" class="card-overlay" aria-label="Jouer à Draw and Guess">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">✏️ Draw and Guess</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Exprimez votre talent artistique (ou pas) et faites deviner des mots en temps réel
-            !</p>
-          <div class="card-tags">
-            <span class="tag">✏️ Créativité</span>
-            <span class="tag">🧩 Réflexion</span>
-            <span class="tag">👥 Multijoueur</span>
-            <span class="tag">⚡ Temps réel</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/draw-guess/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="undercover" data-category="👥 multijoueur & duel" data-badge="fun !"
-        data-tags="🎉 soirée 💬 social 📖 vocabulaire 👥 multijoueur">
-        <div class="card-header">
-          <span class="badge badge-fun">Fun !</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/undercover.webp" alt="Undercover" loading="lazy" width="130" height="130" />
-          <a href="./games/undercover/index.html" class="card-overlay" aria-label="Jouer à Undercover">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🕵️ Undercover</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Chacun reçoit un mot secret, sauf les intrus. Indices, débat et vote pour
-            démasquer
-            les Undercover et Mr White !</p>
-          <div class="card-tags">
-            <span class="tag">🎉 Soirée</span>
-            <span class="tag">💬 Social</span>
-            <span class="tag">📖 Vocabulaire</span>
-            <span class="tag">👥 Multijoueur</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/undercover/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="ping-pong" data-category="👥 multijoueur & duel" data-badge="fun !"
-        data-tags="🏆 sports 🧪 physique 🎯 précision 👤 solo 👥 multijoueur">
-        <div class="card-header">
-          <span class="badge badge-fun">Fun !</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/ping-pong.webp" alt="Ping Pong 3D" loading="lazy" width="130" height="130" />
-          <a href="./games/ping-pong/index.html" class="card-overlay" aria-label="Jouer à Ping Pong 3D">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🏓 Ping Pong 3D</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Tennis de table en 3D avec de vrais effets : lifté, coupé, latéral. Gagne cinq tournois en solo,
-            joue contre l'IA ou défie un ami en ligne.</p>
-          <div class="card-tags">
-            <span class="tag">🏆 Sports</span>
-            <span class="tag">🧪 Physique</span>
-            <span class="tag">🎯 Précision</span>
-            <span class="tag">👤 Solo</span>
-            <span class="tag">👥 Multijoueur</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/ping-pong/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="tied-together" data-category="👥 multijoueur & duel" data-badge="fun !"
-        data-tags="🏃 plateforme 🧪 physique 🧪 puzzle 👥 multijoueur">
-        <div class="card-header">
-          <span class="badge badge-fun">Fun !</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/tied-together.webp" alt="Tied Together" loading="lazy" width="130" height="130" />
-          <a href="./games/tied-together/index.html" class="card-overlay" aria-label="Jouer à Tied Together">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🧶 Tied Together</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Attachés par une corde, avancez ensemble : sauts, balancements, boutons et caisses. 100 niveaux de
-            coopération pour 2 à 8 joueurs, sur le même écran ou en ligne.</p>
-          <div class="card-tags">
-            <span class="tag">🏃 Plateforme</span>
-            <span class="tag">🧪 Physique</span>
-            <span class="tag">🧪 Puzzle</span>
-            <span class="tag">👥 Multijoueur</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/tied-together/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="battleship" data-category="👥 multijoueur & duel" data-badge="stratégie"
-        data-tags="⚡ temps réel 🧠 stratégie 👥 multijoueur">
-        <div class="card-header">
-          <span class="badge badge-strategy">Stratégie</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/battleship.webp" alt="Bataille navale" loading="lazy" width="130" height="130" />
-          <a href="./games/battleship/index.html" class="card-overlay" aria-label="Jouer à Bataille navale">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🚢 Bataille navale</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Localisez et coulez la flotte adverse avant que la vôtre ne sombre. Stratégie et
-            intuition en multijoueur !</p>
-          <div class="card-tags">
-            <span class="tag">⚡ Temps réel</span>
-            <span class="tag">🧠 Stratégie</span>
-            <span class="tag">👥 Multijoueur</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/battleship/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="billard" data-category="👥 multijoueur & duel" data-badge="classique"
-        data-tags="🏆 sports 🧠 stratégie 🧪 physique 📏 2d">
-        <div class="card-header">
-          <span class="badge badge-classic">Classique</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/billard.webp" alt="Billard" loading="lazy" width="130" height="130" />
-          <a href="./games/billard/index.html" class="card-overlay" aria-label="Jouer à Billard">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#f093fb" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🎱 Billard</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Joue au billard 8-ball, 9-ball ou 10-ball contre l'IA ou un ami !</p>
-          <div class="card-tags">
-            <span class="tag">🏆 Sports</span>
-            <span class="tag">🧠 Stratégie</span>
-            <span class="tag">🧪 Physique</span>
-            <span class="tag">📏 2D</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/billard/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="minigolf" data-category="👥 multijoueur & duel" data-badge="fun !"
-        data-tags="🏆 sports 🧪 physique 🎯 précision 👤 solo 👥 multijoueur">
-        <div class="card-header">
-          <span class="badge badge-fun">Fun !</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/minigolf.webp" alt="Minigolf 3D" loading="lazy" width="130" height="130" />
-          <a href="./games/minigolf/index.html" class="card-overlay" aria-label="Jouer à Minigolf 3D">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">⛳ Minigolf 3D</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Minigolf en 3D : 14 maps variées. Seul, contre des IA ou en ligne jusqu'à 8
-            joueurs.</p>
-          <div class="card-tags">
-            <span class="tag">🏆 Sports</span>
-            <span class="tag">🧪 Physique</span>
-            <span class="tag">🎯 Précision</span>
-            <span class="tag">👤 Solo</span>
-            <span class="tag">👥 Multijoueur</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/minigolf/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="morpion" data-category="👥 multijoueur & duel" data-badge="classique"
-        data-tags="🧠 stratégie 👥 multijoueur ⚡ rapide">
-        <div class="card-header">
-          <span class="badge badge-classic">Classique</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/morpion.webp" alt="Morpion" loading="lazy" width="130" height="130" />
-          <a href="./games/morpion/index.html" class="card-overlay" aria-label="Jouer à Morpion">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#f093fb" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">⭕ Morpion</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Le jeu classique revisité ! Affronte l'IA ou un ami.</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Stratégie</span>
-            <span class="tag">👥 Multijoueur</span>
-            <span class="tag">⚡ Rapide</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/morpion/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <!-- Catégorie : strategy -->
-      <div class="category-header"
-        style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-        <span
-          style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">🧠
-          Stratégie & Gestion</span>
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-      </div>
-      <div class="game-card" data-game="race-manager" data-category="🧠 stratégie & gestion" data-badge="stratégie"
-        data-tags="🚗 course ⚡ temps réel 🧠 stratégie 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-strategy">Stratégie</span>
-        </div>
-        <div class="card-context-badges"><span class="badge-context">🏎️ F1</span></div>
-        <div class="card-image">
-          <img src="assets/logos/race-manager.webp" alt="Race Manager" loading="lazy" width="130" height="130" />
-          <a href="./games/race-manager/index.html" class="card-overlay" aria-label="Jouer à Race Manager">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🏎️ Race Manager</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Dirige ta propre écurie de course. Embauche tes pilotes, développe ta voiture et
-            gagne les championnats !</p>
-          <div class="card-tags">
-            <span class="tag">🚗 Course</span>
-            <span class="tag">⚡ Temps réel</span>
-            <span class="tag">🧠 Stratégie</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/race-manager/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="minesweeper" data-category="🧠 stratégie & gestion" data-badge="classique"
-        data-tags="🧠 stratégie 👤 solo 👥 multijoueur ⚡ rapide">
-        <div class="card-header">
-          <span class="badge badge-classic">Classique</span>
-        </div>
-        <div class="card-context-badges"></div>
-        <div class="card-image">
-          <img src="assets/logos/minesweeper.webp" alt="Démineur" loading="lazy" width="130" height="130" />
-          <a href="./games/minesweeper/index.html" class="card-overlay" aria-label="Jouer à Démineur">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#f093fb" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">💣 Démineur</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Révélez les cases, évitez les mines et affrontez un adversaire en temps réel sur
-            la même grille.</p>
-          <div class="card-tags">
-            <span class="tag">🧠 Stratégie</span>
-            <span class="tag">👤 Solo</span>
-            <span class="tag">👥 Multijoueur</span>
-            <span class="tag">⚡ Rapide</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/minesweeper/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="snow-digger" data-category="🧠 stratégie & gestion" data-badge="populaire"
-        data-tags="❄️ neige 🪏 pelle 🎮 clicker 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-popular">Populaire</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/snow-digger.webp" alt="Snow Digger" loading="lazy" width="130" height="130" />
-          <a href="./games/snow-digger/index.html" class="card-overlay" aria-label="Jouer à Snow Digger">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">❄️ Snow Digger</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Déblaye la neige, gagne de l'argent, et déblaye plus vite. Simple, rapide,
-            addictif.</p>
-          <div class="card-tags">
-            <span class="tag">❄️ Neige</span>
-            <span class="tag">🪏 Pelle</span>
-            <span class="tag">🎮 Clicker</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/snow-digger/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <!-- Catégorie : quiz -->
-      <div class="category-header"
-        style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-        <span
-          style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">🌍
-          Quiz & Culture</span>
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-      </div>
-      <div class="game-card" data-game="geoquiz" data-category="🌍 quiz & culture" data-badge="casse-tête"
-        data-tags="📚 quiz 🌍 géographie 🎓 culture 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-brain">Casse-tête</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/geoquiz.webp" alt="GeoQuiz" loading="lazy" width="130" height="130" />
-          <a href="./games/geoquiz/index.html" class="card-overlay" aria-label="Jouer à GeoQuiz">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🌍 GeoQuiz</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Devine les drapeaux ou les contours des pays du monde. Deux modes, plusieurs
-            difficultés, continents et langues.</p>
-          <div class="card-tags">
-            <span class="tag">📚 Quiz</span>
-            <span class="tag">🌍 Géographie</span>
-            <span class="tag">🎓 Culture</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/geoquiz/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="culturequiz" data-category="🌍 quiz & culture" data-badge="casse-tête"
-        data-tags="📚 quiz 🧩 réflexion 🎓 culture 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-brain">Casse-tête</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/culturequiz.webp" alt="CultureQuiz" loading="lazy" width="130" height="130" />
-          <a href="./games/culturequiz/index.html" class="card-overlay" aria-label="Jouer à CultureQuiz">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🧠 CultureQuiz</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Teste ta culture générale avec des questions variées. Choisis tes catégories,
-            cumule des points et bats tes records !</p>
-          <div class="card-tags">
-            <span class="tag">📚 Quiz</span>
-            <span class="tag">🧩 Réflexion</span>
-            <span class="tag">🎓 Culture</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/culturequiz/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="where-am-i" data-category="🌍 quiz & culture" data-badge="exploration"
-        data-tags="🌍 géographie 🎓 culture 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-exploration">Exploration</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/where-am-i.webp" alt="Where Am I" loading="lazy" width="130" height="130" />
-          <a href="./games/where-am-i/index.html" class="card-overlay" aria-label="Jouer à Where Am I">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🌍 Where Am I</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Devine où la photo a été prise sur la carte du monde. En multijoueur ou en solo.
-          </p>
-          <div class="card-tags">
-            <span class="tag">🌍 Géographie</span>
-            <span class="tag">🎓 Culture</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/where-am-i/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <!-- Catégorie : retro -->
-      <div class="category-header"
-        style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-        <span
-          style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;">🕹️
-          Rétro & Arcade</span>
-        <div
-          style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-        </div>
-      </div>
-      <div class="game-card" data-game="snake" data-category="🕹️ rétro & arcade" data-badge="classique"
-        data-tags="🕹️ arcade ⚡ réflexes 🎮 classiques">
-        <div class="card-header">
-          <span class="badge badge-classic">Classique</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/snake.webp" alt="Snake" loading="lazy" width="130" height="130" />
-          <a href="./games/snake/index.html" class="card-overlay" aria-label="Jouer à Snake">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#f093fb" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🐍 Snake</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Fais grandir ton serpent en mangeant des fruits, mais attention à ne pas te mordre
-            la queue !</p>
-          <div class="card-tags">
-            <span class="tag">🕹️ Arcade</span>
-            <span class="tag">⚡ Réflexes</span>
-            <span class="tag">🎮 Classiques</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/snake/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="viper" data-category="🕹️ rétro & arcade" data-badge="retro"
-        data-tags="🕹️ arcade ⚡ réflexes 🎯 survie 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-classic">Rétro</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/viper.webp" alt="Viper" loading="lazy" width="130" height="130" />
-          <a href="./games/viper/index.html" class="card-overlay" aria-label="Jouer à Viper">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#f093fb" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🐍 Viper</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Guide ta vipère dans l'arène, dévore les orbes, booste et deviens la plus longue !
-          </p>
-          <div class="card-tags">
-            <span class="tag">🕹️ Arcade</span>
-            <span class="tag">⚡ Réflexes</span>
-            <span class="tag">🎯 Survie</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/viper/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="void" data-category="🕹️ rétro & arcade" data-badge="action"
-        data-tags="🕹️ arcade 🧊 3d 👑 battle royale 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-action">Action</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/void.webp" alt="Void" loading="lazy" width="130" height="130" />
-          <a href="./games/void/index.html" class="card-overlay" aria-label="Jouer à Void">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#f093fb" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🕳️ Void</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Dirige un trou noir, avale la ville objet par objet et deviens le plus grand face
-            à 12 adversaires !
-          </p>
-          <div class="card-tags">
-            <span class="tag">🕹️ Arcade</span>
-            <span class="tag">🧊 3D</span>
-            <span class="tag">👑 Battle Royale</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/void/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="falling-blocks" data-category="🕹️ rétro & arcade" data-badge="classique"
-        data-tags="🕹️ arcade ⚡ réflexes 🎮 classiques">
-        <div class="card-header">
-          <span class="badge badge-classic">Classique</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/falling-blocks.webp" alt="Falling Blocks" loading="lazy" width="130" height="130" />
-          <a href="./games/falling-blocks/index.html" class="card-overlay" aria-label="Jouer à Falling Blocks">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#f093fb" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🧱 Falling Blocks</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Empile les pièces, complète les lignes et explose le score !</p>
-          <div class="card-tags">
-            <span class="tag">🕹️ Arcade</span>
-            <span class="tag">⚡ Réflexes</span>
-            <span class="tag">🎮 Classiques</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/falling-blocks/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="casse-briques" data-category="🕹️ rétro & arcade" data-badge="classique"
-        data-tags="⚡ réflexes 🎯 précision ⚡ rapide 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-classic">Classique</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/casse-briques.webp" alt="Casse-Briques" loading="lazy" width="130" height="130" />
-          <a href="./games/casse-briques/index.html" class="card-overlay" aria-label="Jouer à Casse-Briques">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#f093fb" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🧱 Casse-Briques</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Casse toutes les briques et garde la balle en jeu. Simple et efficace.</p>
-          <div class="card-tags">
-            <span class="tag">⚡ Réflexes</span>
-            <span class="tag">🎯 Précision</span>
-            <span class="tag">⚡ Rapide</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/casse-briques/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-      <div class="game-card" data-game="casino" data-category="🕹️ rétro & arcade" data-badge="fun !"
-        data-tags="💰 argent 🎲 hasard 🎮 jeux 👤 solo">
-        <div class="card-header">
-          <span class="badge badge-fun">Fun !</span>
-        </div>
-        <div class="card-image">
-          <img src="assets/logos/casino.webp" alt="Casino" loading="lazy" width="130" height="130" />
-          <a href="./games/casino/index.html" class="card-overlay" aria-label="Jouer à Casino">
-            <div class="play-button">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="24" fill="white" />
-                <path d="M18 14L34 24L18 34V14Z" fill="#667eea" />
-              </svg>
-            </div>
-          </a>
-        </div>
-        <div class="card-content">
-          <div class="card-title-row">
-            <h3 class="card-title">🎰 Casino</h3>
-            <button class="heart-btn" title="Favoris" aria-label="Favoris">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                </path>
-              </svg>
-            </button>
-          </div>
-          <p class="card-description">Joue aux jeux de hasard. Gagne de l'argent, mais attention aux pertes.</p>
-          <div class="card-tags">
-            <span class="tag">💰 Argent</span>
-            <span class="tag">🎲 Hasard</span>
-            <span class="tag">🎮 Jeux</span>
-            <span class="tag">👤 Solo</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">0</span>
-          </div>
-          <a href="./games/casino/index.html" class="btn-play">Jouer</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Random Game Section -->
-    <div class="category-header"
-      style="display: flex; align-items: center; justify-content: center; margin: 20px auto 20px; width: 100%; gap: 20px;">
-      <div
-        style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-      </div>
-      <span
-        style="color: #fff; font-size: 1.4em; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); white-space: nowrap;"
-        data-i18n="menu.random_question">🎯
-        Tu me tentes ?</span>
-      <div
-        style="flex-grow: 1; height: 2px; border-radius: 2px; background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.4) 70%, rgba(255, 255, 255, 0.8)); opacity: 0.7; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);">
-      </div>
-    </div>
-
-    <div class="games-grid random-section">
-      <div class="game-card random-game">
-        <div class="card-header">
-          <span class="badge badge-soon" data-i18n="menu.badges.random">DÉFI</span>
-        </div>
-        <div class="card-image">
-          <div class="random-game-content">
-            <div class="random-game-icon">🎲</div>
-            <h4 data-i18n="menu.random_question">Tu ne sais pas à quoi jouer ?</h4>
-          </div>
-        </div>
-        <div class="card-content">
-          <h3 class="card-title" data-i18n="menu.random_title">Jeu Aléatoire</h3>
-          <p class="card-description" data-i18n="menu.random_desc">
-            Laisse le hasard choisir ton prochain défi parmi tous nos jeux !
-          </p>
-          <div class="card-tags">
-            <span class="tag" data-i18n="menu.categories.random">🎲 Hasard</span>
-            <span class="tag" data-i18n="menu.categories.fun">⚡ Fun</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <button class="btn-random" data-i18n="menu.random_btn">Lancer un défi !</button>
-        </div>
-      </div>
-    </div>
+    </section>
   </main>
 
-
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <p class="footer-made">
+        <span data-i18n="about.footer">Made with ❤️ in Switzerland · © 2026 Replay Games · Version :</span>
+        <span id="app-version">1.37.2026-10-15</span>
+      </p>
+      <nav class="footer-links">
+        <a href="./about/about.html" data-i18n="menu.about">À propos</a>
+        <a href="https://mini-games.ch/privacy" target="_blank" rel="noopener noreferrer" data-i18n="privacy.button">Confidentialité</a>
+        <a href="mailto:contact@mini-games.ch" data-i18n="menu.contact">Contact</a>
+        <a href="https://instagram.com/matteo_mzzo" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/matteomarinazzo" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
 
   <div id="profilePanel" class="profile-panel hidden">
     <div class="profile-panel-backdrop" id="profileBackdrop"></div>
@@ -2155,7 +694,7 @@
             <div class="profile-since" id="profileSince">—</div>
           </div>
         </div>
-        <button class="profile-close-btn" id="profileClose">✕</button>
+        <button class="x-btn profile-close-btn" id="profileClose" type="button" aria-label="Fermer">✕</button>
       </div>
 
       <!-- Tabs -->
@@ -2318,57 +857,20 @@
         <div class="settings-section">
           <div class="settings-section-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="vertical-align: sub; margin-right: 8px;">
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M12 18a6 6 0 1 0 0-12v12z" fill="currentColor"></path>
             </svg>
             <span data-i18n="profile.theme">Thème</span>
           </div>
-          <div class="theme-grid" id="themeGrid">
-            <button class="theme-swatch active" data-theme="default" title="Défaut">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#667eea,#764ba2)"></span>
-              <span data-i18n="profile.theme_default">Défaut</span>
-            </button>
-            <button class="theme-swatch" data-theme="sunset" title="Coucher de soleil">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#f093fb,#f5576c)"></span>
-              <span data-i18n="profile.theme_sunset">Sunset</span>
-            </button>
-            <button class="theme-swatch" data-theme="ocean" title="Océan">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#4facfe,#00f2fe)"></span>
-              <span data-i18n="profile.theme_ocean">Océan</span>
-            </button>
-            <button class="theme-swatch" data-theme="forest" title="Forêt">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#43e97b,#38f9d7)"></span>
-              <span data-i18n="profile.theme_forest">Forêt</span>
-            </button>
-            <button class="theme-swatch" data-theme="fire" title="Feu">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#f7971e,#ffd200)"></span>
-              <span data-i18n="profile.theme_fire">Feu</span>
-            </button>
-            <button class="theme-swatch" data-theme="dark" title="Dark">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#232526,#414345)"></span>
-              <span data-i18n="profile.theme_dark">Sombre</span>
-            </button>
-            <button class="theme-swatch" data-theme="cyberpunk" title="Cyberpunk">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#ff00ff,#00ffff)"></span>
-              <span data-i18n="profile.theme_cyberpunk">Cyberpunk</span>
-            </button>
-            <button class="theme-swatch" data-theme="lavender" title="Lavender">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#a18cd1,#fbc2eb)"></span>
-              <span data-i18n="profile.theme_lavender">Lavender</span>
-            </button>
-            <button class="theme-swatch" data-theme="midnight" title="Midnight">
-              <span class="swatch-preview" style="background: linear-gradient(135deg,#000000,#434343)"></span>
-              <span data-i18n="profile.theme_midnight">Midnight</span>
-            </button>
-          </div>
+          <div class="theme-grid" id="themeGrid"></div>
         </div>
 
         <!-- Mode d'affichage des jeux -->
         <div class="settings-section">
           <div class="settings-section-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="vertical-align: sub; margin-right: 8px;">
+              stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
               <line x1="3" y1="9" x2="21" y2="9"></line>
               <line x1="9" y1="21" x2="9" y2="9"></line>
@@ -2423,7 +925,7 @@
         <div class="settings-section">
           <div class="settings-section-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="vertical-align: sub; margin-right: 8px;">
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M17.5 19A5.5 5.5 0 0 0 18 8h-1.26A8 8 0 1 0 3 16.3"></path>
               <polyline points="8 16 12 12 16 16"></polyline>
               <line x1="12" y1="12" x2="12" y2="21"></line>
@@ -2460,7 +962,7 @@
         <div class="settings-section">
           <div class="settings-section-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="vertical-align: sub; margin-right: 8px;">
+              stroke-linecap="round" stroke-linejoin="round">
               <path
                 d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
             </svg> <span>Performances & Énergie</span>
@@ -2478,7 +980,7 @@
             </label>
           </div>
 
-          <div class="profile-toggle-row" style="margin-top: 14px;">
+          <div class="profile-toggle-row">
             <div class="toggle-info">
               <span class="toggle-label" data-i18n="profile.auto_theme">Thème Système Automatique</span>
               <span class="toggle-desc" data-i18n="profile.auto_theme_desc">S'adapte automatiquement au mode
@@ -2495,18 +997,17 @@
         <div class="settings-section">
           <div class="settings-section-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="vertical-align: sub; margin-right: 8px;">
+              stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
               <polyline points="1 20 1 14 7 14"></polyline>
               <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
             </svg>
             <span data-i18n="profile.refresh_cache_title">Application &amp; Cache</span>
           </div>
-          <p class="toggle-desc" style="margin-bottom: 12px;" data-i18n="profile.refresh_cache_desc">
+          <p class="toggle-desc" data-i18n="profile.refresh_cache_desc">
             Vide le cache et réinstalle la dernière version du site sans supprimer tes sauvegardes ni tes scores.
           </p>
-          <button type="button" id="refreshAppCacheBtn"
-            style="width:100%;padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-weight:700;font-size:0.92rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+          <button type="button" class="btn-dim" id="refreshAppCacheBtn">
             <span data-i18n="profile.refresh_cache">Mettre à jour &amp; vider le cache</span>
           </button>
         </div>
@@ -2515,28 +1016,18 @@
     </div>
   </div>
 
-  <!-- Arcade Roulette Modal -->
-  <div id="arcadeRouletteModal" class="arcade-roulette-modal hidden" aria-hidden="true">
+  <!-- Roulette -->
+  <div id="arcadeRouletteModal" class="arcade-roulette-modal hidden" role="dialog" aria-modal="true" aria-labelledby="rouletteTitle">
     <div class="roulette-backdrop" id="rouletteBackdrop"></div>
     <div class="roulette-dialog">
-      <button class="roulette-close-btn" id="rouletteCloseBtn" aria-label="Fermer">✕</button>
-      <div class="roulette-header">
-        <span class="roulette-pill">🎰 REPLAY GAMES CASINO</span>
-        <h2 data-i18n="menu.roulette_title">Roulette Arcade</h2>
-        <p class="roulette-sub" data-i18n="menu.roulette_desc">Laisse tourner la roulette et découvre ton défi du moment
-          !</p>
-      </div>
-
+      <button class="x-btn roulette-close-btn" id="rouletteCloseBtn" type="button" aria-label="Fermer">✕</button>
+      <h2 id="rouletteTitle" data-i18n="menu.roulette_title" data-plain>Roulette Arcade</h2>
+      <p class="roulette-sub" data-i18n="menu.roulette_desc">Laisse tourner la roulette et découvre ton défi du moment !</p>
       <div class="roulette-viewport">
-        <div class="roulette-needle top">▼</div>
-        <div class="roulette-wheel" id="rouletteWheel">
-          <!-- Injecté par JS : items qui défilent -->
-        </div>
-        <div class="roulette-needle bottom">▲</div>
+        <div class="roulette-wheel" id="rouletteWheel"></div>
+        <span class="roulette-needle" aria-hidden="true"></span>
       </div>
-
       <div class="roulette-winner-card hidden" id="rouletteWinnerCard">
-        <div class="winner-glow"></div>
         <div class="winner-thumb" id="winnerThumb"></div>
         <div class="winner-details">
           <span class="winner-kicker" data-i18n="menu.roulette_result">Ton défi sélectionné :</span>
@@ -2544,88 +1035,12 @@
           <p class="winner-desc" id="winnerDesc">—</p>
         </div>
       </div>
-
       <div class="roulette-actions">
-        <button id="roulettePlayBtn" class="btn-roulette-action play hidden" data-i18n="menu.roulette_play">C'est parti
-          ! 🚀</button>
-        <button id="rouletteRespinBtn" class="btn-roulette-action respin hidden"
-          data-i18n="menu.roulette_respin">Relancer 🎲</button>
+        <button id="roulettePlayBtn" class="btn-lit hidden" type="button" data-i18n="menu.roulette_play" data-plain>C'est parti !</button>
+        <button id="rouletteRespinBtn" class="btn-dim hidden" type="button" data-i18n="menu.roulette_respin" data-plain>Relancer</button>
       </div>
     </div>
   </div>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p>
-        <span data-i18n="about.footer">Made with ❤️ in Switzerland · © 2026 Replay Games · Version :</span>
-        <span id="app-version">1.37.2026-10-15</span>
-      </p>
-      <div class="footer-links">
-
-        <a href="./about/about.html" class="footer-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="16" x2="12" y2="12" />
-            <line x1="12" y1="8" x2="12.01" y2="8" />
-          </svg>
-          <span data-i18n="menu.about">À propos</span>
-        </a>
-
-        <span class="separator">•</span>
-
-        <a href="https://mini-games.ch/privacy" class="footer-link" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-          <span data-i18n="privacy.button">Confidentialité</span>
-        </a>
-
-        <span class="separator">•</span>
-
-        <a href="mailto:contact@mini-games.ch" class="footer-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-          <span data-i18n="menu.contact">Contact</span>
-        </a>
-
-      </div>
-      <div class="social-links">
-        <a href="https://instagram.com/matteo_mzzo" title="Instagram" target="_blank">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-          </svg>
-        </a>
-
-        <a href="https://github.com/matteomarinazzo" title="GitHub" target="_blank">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-        </a>
-
-        <!--
-          <a
-            href="https://discord.gg/ton-serveur"
-            title="Discord"
-            target="_blank"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"
-              />
-            </svg>
-          </a>
-          -->
-      </div>
-    </div>
-  </footer>
 
   <!-- Floating Livechat Bubble (Bottom-Left) -->
   <div class="chat-bubble-wrapper">
@@ -2646,28 +1061,26 @@
       <!-- Header -->
       <div class="chat-panel-header">
         <div class="chat-header-title-wrap">
-          <span class="chat-header-icon">💬</span>
           <h3 class="chat-header-title" data-i18n="chat.title">Livechat</h3>
           <span class="chat-online-badge">
             <span class="chat-online-dot"></span> <span data-i18n="chat.live">En direct</span>
           </span>
         </div>
-        <button class="chat-close-btn" id="chatCloseBtn" title="Fermer le chat" aria-label="Fermer"
+        <button class="x-btn chat-close-btn" type="button" id="chatCloseBtn" title="Fermer le chat" aria-label="Fermer"
           data-i18n-title="chat.close_title">✕</button>
       </div>
 
       <!-- Room Tabs -->
       <div class="chat-tabs-bar">
-        <button class="chat-tab-btn active" id="chatTabGeneral" type="button" data-i18n="chat.tab_general">💬
+        <button class="chat-tab-btn active" id="chatTabGeneral" type="button" data-i18n="chat.tab_general" data-plain>
           Général</button>
-        <button class="chat-tab-btn" id="chatTabLfg" type="button" data-i18n="chat.tab_lfg">👥 Défis &amp;
+        <button class="chat-tab-btn" id="chatTabLfg" type="button" data-i18n="chat.tab_lfg" data-plain> Défis &amp;
           Multi</button>
       </div>
 
       <!-- Messages Container -->
       <div class="chat-messages-container" id="chatMessages">
         <div class="chat-empty-state">
-          <div class="chat-empty-state-icon">💬</div>
           <div class="chat-empty-state-text" data-i18n="chat.empty_welcome_default">Bienvenue dans le Livechat
             !<br>Discute avec les autres joueurs en direct.</div>
         </div>
@@ -2702,13 +1115,13 @@
       </div>
     </div>
   </div>
-</body>
 
-<script src="./js/utils/i18n.js"></script>
-<script type="module" src="./js/main.js"></script>
-<script type="module" src="./js/countPlayedTime.js"></script>
-<script type="module" src="./js/profilePanel.js"></script>
-<script type="module" src="./js/chat.js"></script>
-<script type="module" src="./js/app.js"></script>
+  <script src="./js/utils/i18n.js"></script>
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/countPlayedTime.js"></script>
+  <script type="module" src="./js/profilePanel.js"></script>
+  <script type="module" src="./js/chat.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
 
 </html>

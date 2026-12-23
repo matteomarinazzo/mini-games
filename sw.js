@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-games-cache-v1.95.2026-12-22.2";
+const CACHE_NAME = "mini-games-cache-v1.96.2026-12-23.0";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
@@ -12,9 +12,7 @@ const ASSETS_TO_CACHE = [
     '',
     'index.html',
     'css/style.css',
-    'css/profile-panel.css',
-    'css/chat-panel.css',
-    'css/rating-modal.css',
+    'css/home.css',
     'manifest.json',
     'css/fonts.css',
     'privacy',
@@ -24,6 +22,8 @@ const ASSETS_TO_CACHE = [
     'https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js',
 
     // Fonts locales
+    'assets/fonts/anybody-expanded.woff2',
+    'assets/fonts/onest.woff2',
     'assets/fonts/poppins-v24-latin-regular.woff2',
     'assets/fonts/poppins-v24-latin-600.woff2',
     'assets/fonts/poppins-v24-latin-700.woff2',
@@ -31,6 +31,7 @@ const ASSETS_TO_CACHE = [
 
     // JS racine
     'js/main.js',
+    'js/stage.js',
     'js/chat.js',
     'js/chat-filter.js',
     'js/chat-moderation.js',
@@ -169,6 +170,7 @@ const ASSETS_TO_CACHE = [
     'assets/logos/undercover.webp',
     'assets/logos/tied-together.webp',
     'assets/logos/ping-pong.webp',
+    'assets/logos/code-builder.webp',
 
     // About
     'about/about.html',
@@ -1220,6 +1222,34 @@ const ASSETS_TO_CACHE = [
     'games/ping-pong/js/core/rules.js',
     'games/ping-pong/js/core/scene.js',
     'games/ping-pong/js/core/store.js',
+
+    // Game: Code Builder
+    'games/code-builder/index.html',
+    'games/code-builder/game.html',
+    'games/code-builder/css/game.css',
+    'games/code-builder/css/menu.css',
+    'games/code-builder/js/game.js',
+    'games/code-builder/js/menu.js',
+    'games/code-builder/js/core/kit.js',
+    'games/code-builder/js/core/levels.js',
+    'games/code-builder/js/core/save.js',
+    'games/code-builder/js/core/ui.js',
+    'games/code-builder/js/puzzles/easy.js',
+    'games/code-builder/js/puzzles/easy2.js',
+    'games/code-builder/js/puzzles/easy3.js',
+    'games/code-builder/js/puzzles/easy4.js',
+    'games/code-builder/js/puzzles/medium.js',
+    'games/code-builder/js/puzzles/medium2.js',
+    'games/code-builder/js/puzzles/medium3.js',
+    'games/code-builder/js/puzzles/medium4.js',
+    'games/code-builder/js/puzzles/hard.js',
+    'games/code-builder/js/puzzles/hard2.js',
+    'games/code-builder/js/puzzles/hard3.js',
+    'games/code-builder/js/puzzles/hard4.js',
+    'games/code-builder/js/puzzles/expert.js',
+    'games/code-builder/js/puzzles/expert2.js',
+    'games/code-builder/js/puzzles/expert3.js',
+    'games/code-builder/js/puzzles/expert4.js',
 ];
 
 // ─── Helpers de mise à jour différentielle (Delta Cache) ────────────────────────

@@ -3,7 +3,7 @@ import { World, CLASSIC_T, progressOf, canEat, ZONE } from './core/world.js';
 import { Renderer, FX } from './core/gl.js';
 import { ITEMS, ITEM, CATS, RARITY, priceOf, look, randomLook, fxBorder, fxTrail, fxAbsorb, fxLevel, fxVictory, swatch } from './core/shop.js';
 import * as META from './core/meta.js';
-import { sfx, unlock, setVolumes, playMusic, stopMusic, suspend } from './core/audio.js';
+import { sfx, unlock, setVolumes, playMusic, stopMusic, suspend, siteMuted, siteOn } from './core/audio.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -544,14 +544,16 @@ $('missionBtn').onclick = openMissions; $('missionClose').onclick = () => close(
 
 /* ---------- Paramètres ---------- */
 function openSettings() {
-    $('setName').value = pname(); $('setMusic').value = Math.round(S.set.music * 100); $('setSfx').value = Math.round(S.set.sfx * 100);
+    $('setName').value = pname(); volUI();
     $('setQuality').value = S.set.quality; $('setShadows').checked = S.set.shadows; $('setMouse').checked = S.set.mouse; $('setNames').checked = S.set.names; $('setShake').checked = S.set.shake;
     $('setNote').textContent = ''; open('settingsOverlay');
 }
+function volUI() { const off = siteMuted(); $('setMusic').value = off ? 0 : Math.round(S.set.music * 100); $('setSfx').value = off ? 0 : Math.round(S.set.sfx * 100); }
+function setVol(k, v) { S.set[k] = v; if (v > 0 && siteMuted()) { siteOn(); volUI(); } setVolumes(S.set.sfx, S.set.music); saved(); }
 const saved = () => { META.save(S); $('setNote').textContent = 'Enregistré'; };
 $('setName').addEventListener('input', () => { const v = $('setName').value.trim().slice(0, 12); try { localStorage.setItem('mg_player_name', v); } catch { /* */ } if (W && W.player) W.player.name = v || 'Toi'; $('setNote').textContent = 'Enregistré'; });
-$('setMusic').addEventListener('input', () => { S.set.music = $('setMusic').value / 100; setVolumes(S.set.sfx, S.set.music); saved(); });
-$('setSfx').addEventListener('input', () => { S.set.sfx = $('setSfx').value / 100; setVolumes(S.set.sfx, S.set.music); saved(); });
+$('setMusic').addEventListener('input', () => setVol('music', $('setMusic').value / 100));
+$('setSfx').addEventListener('input', () => setVol('sfx', $('setSfx').value / 100));
 $('setSfx').addEventListener('change', () => sfx('pop'));
 $('setQuality').addEventListener('change', () => { S.set.quality = $('setQuality').value; autoK = 1; if (Rd) Rd.shadows = S.set.shadows && S.set.quality !== 'low'; saved(); });
 $('setShadows').addEventListener('change', () => { S.set.shadows = $('setShadows').checked; if (Rd) Rd.shadows = S.set.shadows && S.set.quality !== 'low'; saved(); });
@@ -575,7 +577,7 @@ $('royaleBtn').onclick = () => { firstGesture(); start('royale'); };
 
 let gestured = false;
 function firstGesture() { unlock(); if (!gestured) { gestured = true; playMusic(view === 'play' ? 'game' : 'menu'); } }
-addEventListener('pointerdown', firstGesture, { passive: true });
+for (const e of ['pointerdown', 'touchend', 'click']) addEventListener(e, firstGesture, { passive: true, capture: true });
 
 let lastSize = '';
 function resize() {

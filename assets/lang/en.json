@@ -492,6 +492,10 @@
             "ping-pong": {
                 "name": "Ping Pong 3D",
                 "description": "3D table tennis with real spin: topspin, backspin and sidespin. Win five solo tournaments, play against the AI or challenge a friend online."
+            },
+            "code-builder": {
+                "name": "Code Builder",
+                "description": "150 visual puzzles, 150 different mechanisms: handle the objects, look closely and find the secret 3- or 4-digit code."
             }
         },
         "badges": {
@@ -944,14 +948,17 @@
         "badges_unlocked": "Badges unlocked",
         "theme": "Theme",
         "theme_default": "Default",
+        "theme_day": "Daylight",
+        "theme_ice": "Ice rink",
+        "theme_velvet": "Cinema",
         "theme_sunset": "Sunset",
-        "theme_ocean": "Ocean",
-        "theme_forest": "Forest",
-        "theme_fire": "Fire",
-        "theme_dark": "Dark",
-        "theme_cyberpunk": "Cyberpunk",
-        "theme_lavender": "Lavender",
-        "theme_midnight": "Midnight",
+        "theme_ocean": "Aquarium",
+        "theme_forest": "Greenhouse",
+        "theme_fire": "Furnace",
+        "theme_dark": "Lights out",
+        "theme_cyberpunk": "Neon",
+        "theme_lavender": "Black light",
+        "theme_midnight": "Rainbow",
         "display_mode": "Game display",
         "display_grid": "Grid",
         "display_compact": "Compact",

@@ -1,0 +1,100 @@
+/* Menu : la salle des coffres. Une case par niveau, éclairée aux couleurs de son univers une fois ouverte. */
+.menu-body { background: #0f1419 radial-gradient(90% 60% at 20% 20%, #24303b, transparent); }
+.menu { position: fixed; inset: 0; overflow: hidden auto; -webkit-overflow-scrolling: touch; padding: 20px clamp(14px, 4vw, 44px) calc(24px + env(safe-area-inset-bottom)); display: flex; }
+.wrap { display: grid; grid-template-columns: minmax(250px, 340px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); width: 100%; max-width: 1120px; margin: 0 auto; align-items: center; align-self: flex-start; }
+.menu .overlay { touch-action: none; }
+
+/* Bouton Accueil : identique aux autres jeux */
+.home-button { position: absolute; top: 24px; left: 24px; z-index: 10; display: flex; align-items: center; gap: 8px; color: #f5f2ec; font-weight: 700; font-size: 13px; letter-spacing: .05em; text-decoration: none; text-transform: uppercase; opacity: .65; transition: all .35s cubic-bezier(.16, 1, .3, 1); }
+.home-button::before { content: ''; position: absolute; inset: -14px; }
+.home-button:hover { opacity: 1; transform: translateX(-5px); }
+
+.side { display: flex; flex-direction: column; align-items: stretch; text-align: center; }
+h1 { font-size: clamp(34px, 9.5vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -.03em; margin-top: 18px; white-space: nowrap; }
+.subtitle { margin: 10px auto 20px; max-width: 30ch; font-size: 15px; line-height: 1.45; color: var(--pale); text-wrap: balance; }
+.play-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 66px; margin-bottom: 11px; font-size: 20px; line-height: 1.2; box-shadow: 0 4px 0 var(--brand-d); }
+.play-btn small { font-size: 13px; font-weight: 600; opacity: .85; }
+
+/* Cadenas à molettes */
+.lock { position: relative; width: 216px; margin: 0 auto; }
+.shackle { display: block; width: 150px; margin: 0 auto -6px; }
+.case { padding: 20px 16px; border-radius: 22px; background: linear-gradient(#ff8a6b, #e2502f 60%, #b93c20); box-shadow: inset 0 3px 0 #ffffff66, inset 0 -5px 0 #0003, 0 16px 34px #0009; }
+.rolls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; border-radius: 12px; background: #0a0d11; box-shadow: inset 0 3px 8px #000; }
+.rolls i { position: relative; height: 54px; overflow: hidden; border-radius: 6px; background: #e9edf1; }
+.rolls i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#000b, transparent 32%, transparent 68%, #000b); }
+.rolls b { display: block; transition: transform .7s cubic-bezier(.3, 1.3, .5, 1); }
+.rolls u { display: block; height: 54px; font: 800 32px/54px var(--font); color: #151b20; text-decoration: none; }
+
+/* Progression */
+.main { min-width: 0; }
+.score { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; }
+.score b { font-size: 26px; font-weight: 800; line-height: 1; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.score span { font-size: 12px; color: var(--pale); white-space: nowrap; }
+.tot b { color: var(--star); }
+.bar { height: 8px; border-radius: 9px; background: #ffffff1a; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 9px; background: var(--brand); }
+
+/* Cases : rangées de cinq dans chaque palier */
+.levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+.tier { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin: 16px 0 0; }
+.tier h2 { font-size: 16px; font-weight: 700; }
+.tier span { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--pale); font-variant-numeric: tabular-nums; }
+.tier .star { width: 15px; color: var(--star); }
+.box {
+    position: relative;
+    display: grid;
+    grid-template: auto 1fr auto / 1fr auto;
+    gap: 4px;
+    min-height: 100px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #3b4854, #27313a);
+    box-shadow: inset 0 0 0 1px #ffffff1f, inset 0 2px 0 #ffffff26, 0 3px 0 #0008;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform .15s, filter .15s;
+    -webkit-user-drag: none;
+}
+.box .num { font-size: 20px; font-weight: 800; line-height: 1; }
+.box .ic { width: 27px; fill: none; stroke: var(--a, #ffffff80); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.box .nm { grid-column: 1 / -1; align-self: end; font-size: 11.5px; font-weight: 600; line-height: 1.2; }
+.box .stars { grid-column: 1 / -1; gap: 1px; }
+.box .stars i { width: 16px; }
+.box.done { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 72%, #fff 12%), var(--c)); }
+.box.done .num { color: var(--a); }
+.box.next { background: linear-gradient(160deg, #4b5a68, #323e49); box-shadow: inset 0 0 0 2px var(--brand), 0 3px 0 #0008; animation: beat 1.8s ease-in-out infinite; }
+@keyframes beat { 50% { box-shadow: inset 0 0 0 2px var(--brand), 0 3px 0 #0008, 0 0 0 5px #ff6b4a40; } }
+.box.locked { background: #1a2128; box-shadow: inset 0 0 0 1px #ffffff12; color: #ffffff73; }
+.box.locked .num { font-size: 16px; font-weight: 600; }
+.pad { grid-column: 1 / -1; width: 17px; place-self: center; fill: #ffffff40; margin-bottom: 14px; }
+.box:not(.locked):active { transform: translateY(2px); }
+@media (hover: hover) { .box:not(.locked):hover { filter: brightness(1.15); transform: translateY(-2px); } }
+
+/* Grand écran : le panneau de gauche reste visible pendant le défilement */
+@media (min-width: 821px) {
+    .wrap { align-items: start; padding-top: 34px; }
+    .side { position: sticky; top: max(34px, calc(50vh - 260px)); }
+}
+@media (max-width: 820px) {
+    .menu { padding-top: 66px; }
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 26px; max-width: 600px; }
+    .lock { width: 184px; }
+    .shackle { width: 122px; }
+    .case { padding: 15px 13px; }
+}
+/* Téléphone : numéro, symbole et étoiles ; le nom du niveau à jouer est sur le bouton */
+@media (max-width: 520px), (min-width: 821px) and (max-width: 1040px) {
+    .levels { gap: 7px; }
+    .box { grid-template: auto 1fr auto / 1fr; justify-items: center; min-height: 86px; padding: 7px 4px 8px; }
+    .box .num { justify-self: start; padding-left: 3px; font-size: 13px; }
+    .box .nm { display: none; }
+    .box .ic { width: 31px; align-self: center; }
+    .box .stars i { width: 15px; }
+    .box.locked .num { font-size: 13px; }
+    .pad { margin-bottom: 22px; }
+    .score { gap: 10px 14px; grid-template-columns: 1fr auto; }
+    .bar { grid-row: 2; grid-column: 1 / -1; }
+}
+/* Téléphone couché : le bouton Jouer reste visible sans défiler */
+@media (min-width: 821px) and (max-height: 620px) { .side { position: static; } }
+@media (orientation: landscape) and (max-height: 480px) { .lock { display: none; } h1 { margin-top: 30px; } }

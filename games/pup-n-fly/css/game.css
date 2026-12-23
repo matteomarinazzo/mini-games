@@ -102,7 +102,6 @@ button { color: inherit; }
 .home-row .btn-sky { font-size: 15px; padding: 10px 4px; white-space: nowrap; }
 .dot { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--ui-accent); color: #4a2a00; font-size: 12px; font-weight: 700; vertical-align: 1px; }
 .sound { position: absolute; top: 10px; left: 12px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-size: 17px; cursor: pointer; }
-.sound:disabled { opacity: .5; cursor: default; }
 .home-panel { position: relative; }
 .home-panel .start-text { padding: 0 34px; text-wrap: balance; }
 .menu-msg { margin-top: 10px; min-height: 18px; font-size: 13px; color: var(--ui-pale); }

@@ -22,176 +22,21 @@ const DEFAULT_THEME = 'default';
 const PREMIUM_PACK_KEY = 'premium_pack';
 const DEFAULT_PREMIUM_PAYMENT_URL = 'https://buymeacoffee.com/minigames/e/536732';
 
-// Theme order follows the estimated perceived value:
-// starter badge themes first, prestige unlocks next, premium themes last.
+// Nom et déblocage de chaque thème, dans l'ordre d'affichage. Ses couleurs sont dans home.css (« THÈMES »).
+// Les clés sont enregistrées chez les joueurs (mg_theme, mg_ad_unlocked_themes) : ne pas les renommer.
 const THEMES = {
-  default: {
-    labelKey: 'profile.theme_default',
-    sortOrder: 0,
-    '--primary': '#667eea',
-    '--secondary': '#764ba2',
-    '--accent': '#f093fb',
-    '--bg-from': '#1a1a2e',
-    '--bg-to': '#16213e',
-    '--blob1': '#667eea',
-    '--blob2': '#764ba2',
-    '--blob3': '#f093fb',
-    '--card-bg': 'rgba(255,255,255,0.05)',
-    '--card-border': 'rgba(255,255,255,0.1)',
-    '--meta-color': '#6c6ed4',
-  },
-  forest: {
-    labelKey: 'profile.theme_forest',
-    sortOrder: 10,
-    locked: true,
-    unlockType: 'badges',
-    unlockValue: 5,
-    unlockLabel: '5 badges débloqués',
-    '--primary': '#43e97b',
-    '--secondary': '#38f9d7',
-    '--accent': '#4facfe',
-    '--bg-from': '#0a1a0e',
-    '--bg-to': '#0a2414',
-    '--blob1': '#43e97b',
-    '--blob2': '#38f9d7',
-    '--blob3': '#1a9e4e',
-    '--card-bg': 'rgba(67,233,123,0.08)',
-    '--card-border': 'rgba(67,233,123,0.2)',
-    '--meta-color': '#4dce91',
-  },
-  ocean: {
-    labelKey: 'profile.theme_ocean',
-    sortOrder: 20,
-    locked: true,
-    unlockType: 'badges',
-    unlockValue: 10,
-    unlockLabel: '10 badges débloqués',
-    '--primary': '#4facfe',
-    '--secondary': '#00f2fe',
-    '--accent': '#43e97b',
-    '--bg-from': '#0a1628',
-    '--bg-to': '#0a2040',
-    '--blob1': '#4facfe',
-    '--blob2': '#00f2fe',
-    '--blob3': '#0652DD',
-    '--card-bg': 'rgba(79,172,254,0.08)',
-    '--card-border': 'rgba(79,172,254,0.2)',
-    '--meta-color': '#549fea',
-  },
-  sunset: {
-    labelKey: 'profile.theme_sunset',
-    sortOrder: 30,
-    locked: true,
-    unlockType: 'badges',
-    unlockValue: 15,
-    unlockLabel: '15 badges débloqués',
-    '--primary': '#f5576c',
-    '--secondary': '#f093fb',
-    '--accent': '#fda085',
-    '--bg-from': '#1a0a0e',
-    '--bg-to': '#2d0a1a',
-    '--blob1': '#f5576c',
-    '--blob2': '#f093fb',
-    '--blob3': '#fda085',
-    '--card-bg': 'rgba(245,87,108,0.08)',
-    '--card-border': 'rgba(245,87,108,0.2)',
-    '--meta-color': '#cf5f90',
-  },
-  dark: {
-    labelKey: 'profile.theme_dark',
-    sortOrder: 40,
-    locked: true,
-    unlockType: 'badges',
-    unlockValue: 20,
-    unlockLabel: '20 badges débloqués',
-    '--primary': '#8a8a9a',
-    '--secondary': '#4a4a5a',
-    '--accent': '#bbb',
-    '--bg-from': '#0a0a0a',
-    '--bg-to': '#111111',
-    '--blob1': '#2a2a3a',
-    '--blob2': '#1a1a2a',
-    '--blob3': '#3a3a4a',
-    '--card-bg': 'rgba(255,255,255,0.03)',
-    '--card-border': 'rgba(255,255,255,0.07)',
-    '--meta-color': '#7e7697',
-  },
-  fire: {
-    labelKey: 'profile.theme_fire',
-    sortOrder: 50,
-    locked: true,
-    unlockType: 'badges',
-    unlockValue: 25,
-    unlockLabel: '25 badges débloqués',
-    '--primary': '#ffd200',
-    '--secondary': '#f7971e',
-    '--accent': '#ff416c',
-    '--bg-from': '#1a0e00',
-    '--bg-to': '#2d1500',
-    '--blob1': '#f7971e',
-    '--blob2': '#ffd200',
-    '--blob3': '#ff416c',
-    '--card-bg': 'rgba(247,151,30,0.08)',
-    '--card-border': 'rgba(247,151,30,0.2)',
-    '--meta-color': '#dcac30',
-  },
-  midnight: {
-    labelKey: 'profile.theme_midnight',
-    sortOrder: 60,
-    locked: true,
-    unlockType: 'badges',
-    unlockValue: 50,
-    unlockLabel: '50 badges débloqués',
-    '--primary': '#232526',
-    '--secondary': '#414345',
-    '--accent': '#00d2ff',
-    '--bg-from': '#000000',
-    '--bg-to': '#0c0c0c',
-    '--blob1': '#2c3e50',
-    '--blob2': '#000000',
-    '--blob3': '#34495e',
-    '--card-bg': 'rgba(255,255,255,0.02)',
-    '--card-border': 'rgba(255,255,255,0.05)',
-    '--meta-color': '#353338',
-  },
-  lavender: {
-    labelKey: 'profile.theme_lavender',
-    sortOrder: 55,
-    locked: true,
-    unlockType: 'level',
-    unlockValue: 5,
-    unlockLabel: 'Niveau 5',
-    '--primary': '#a18cd1',
-    '--secondary': '#fbc2eb',
-    '--accent': '#e0c3fc',
-    '--bg-from': '#0f0c1d',
-    '--bg-to': '#1b1429',
-    '--blob1': '#a18cd1',
-    '--blob2': '#fbc2eb',
-    '--blob3': '#8e44ad',
-    '--card-bg': 'rgba(161,140,209,0.1)',
-    '--card-border': 'rgba(161,140,209,0.2)',
-    '--meta-color': '#b898d4',
-  },
-  cyberpunk: {
-    labelKey: 'profile.theme_cyberpunk',
-    sortOrder: 90,
-    locked: true,
-    unlockType: 'level',
-    unlockValue: 10,
-    unlockLabel: 'Niveau 10',
-    '--primary': '#ff00ff',
-    '--secondary': '#00ffff',
-    '--accent': '#ffff00',
-    '--bg-from': '#050505',
-    '--bg-to': '#100010',
-    '--blob1': '#ff00ff',
-    '--blob2': '#00ffff',
-    '--blob3': '#ff0055',
-    '--card-bg': 'rgba(255,0,255,0.06)',
-    '--card-border': 'rgba(255,0,255,0.2)',
-    '--meta-color': '#9855f6',
-  },
+  default: { labelKey: 'profile.theme_default' },
+  day: { labelKey: 'profile.theme_day' },
+  ice: { labelKey: 'profile.theme_ice', locked: true, unlockType: 'level', unlockValue: 3 },
+  forest: { labelKey: 'profile.theme_forest', locked: true, unlockType: 'badges', unlockValue: 5 },
+  ocean: { labelKey: 'profile.theme_ocean', locked: true, unlockType: 'badges', unlockValue: 10 },
+  lavender: { labelKey: 'profile.theme_lavender', locked: true, unlockType: 'level', unlockValue: 5 },
+  sunset: { labelKey: 'profile.theme_sunset', locked: true, unlockType: 'badges', unlockValue: 15 },
+  velvet: { labelKey: 'profile.theme_velvet', locked: true, unlockType: 'level', unlockValue: 8 },
+  dark: { labelKey: 'profile.theme_dark', locked: true, unlockType: 'badges', unlockValue: 20 },
+  fire: { labelKey: 'profile.theme_fire', locked: true, unlockType: 'badges', unlockValue: 25 },
+  cyberpunk: { labelKey: 'profile.theme_cyberpunk', locked: true, unlockType: 'level', unlockValue: 10 },
+  midnight: { labelKey: 'profile.theme_midnight', locked: true, unlockType: 'badges', unlockValue: 30 },
 };
 
 const THEME_UI_TEXT = {
@@ -343,6 +188,13 @@ const THEME_UI_TEXT = {
   },
 };
 
+// Aperçu d'un thème : la salle en miniature, colorée par les variables du data-theme parent
+const ROOM_SVG = `<svg class="swatch-preview" viewBox="0 0 120 62" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="sw-side" d="M0 0h120v62H0z"/><path class="sw-top" d="M0 0h120L76 22H44z"/><path class="sw-back" d="M44 22h32v18H44z"/>
+  <path class="sw-floor" d="M44 40h32l44 22H0z"/><path class="sw-line" d="M0 62l44-22h32l44 22"/>
+  <path class="sw-tube is-left" d="M15 0h9l29 20h-2z"/><path class="sw-tube is-mid" d="M56 0h8l-3 20h-2z"/><path class="sw-tube is-right" d="M105 0h-9L67 20h2z"/>
+</svg>`;
+
 let _themeUnlockFeedback = { type: '', message: '' };
 
 function getCurrentLang() {
@@ -372,7 +224,7 @@ function escapeHtml(value) {
 }
 
 function getThemeEntries() {
-  return Object.entries(THEMES).sort(([, left], [, right]) => (left.sortOrder ?? 0) - (right.sortOrder ?? 0));
+  return Object.entries(THEMES);
 }
 
 function getStoredPurchases() {
@@ -397,10 +249,6 @@ function getThemeLabel(themeName) {
   return theme ? t(theme.labelKey || themeName) : themeName;
 }
 
-function getThemePreview(theme) {
-  return `linear-gradient(135deg, ${theme['--primary']}, ${theme['--secondary']})`;
-}
-
 function getAdUnlockedThemes() {
   try {
     const raw = JSON.parse(localStorage.getItem(AD_UNLOCKED_THEMES_KEY) || '[]');
@@ -423,7 +271,8 @@ function unlockThemeViaAd(themeName) {
 
 function isThemeUnlocked(themeName) {
   const theme = THEMES[themeName];
-  if (!theme || !theme.locked) return true;
+  if (!theme) return false;
+  if (!theme.locked) return true;
   if (hasPremiumPack()) return true;
   if (getAdUnlockedThemes().includes(themeName)) return true;
 
@@ -607,7 +456,6 @@ function _renderThemeGrid(themeGrid) {
   themeGrid.innerHTML = getThemeEntries().map(([themeName, theme]) => {
     const unlocked = isThemeUnlocked(themeName);
     const active = activeTheme === themeName;
-    const preview = getThemePreview(theme);
     const chipLabel = getThemeChipLabel(themeName);
     const stateLabel = getThemeStateLabel(themeName, active);
     const conditionLabel = getThemeConditionLabel(themeName);
@@ -623,7 +471,7 @@ function _renderThemeGrid(themeGrid) {
         >
           <span class="theme-swatch-chip">${escapeHtml(chipLabel)}</span>
           <span class="swatch-preview-frame">
-            <span class="swatch-preview" style="background:${preview}"></span>
+            ${ROOM_SVG}
             ${unlocked ? '' : '<span class="swatch-lock">🔒</span>'}
           </span>
           <span class="theme-swatch-name">${escapeHtml(getThemeLabel(themeName))}</span>
@@ -633,7 +481,7 @@ function _renderThemeGrid(themeGrid) {
         </button>
         ${unlocked ? '' : `
           <button type="button" class="theme-ad-unlock-btn theme-ad-unlock-btn--video" data-ad-unlock-theme="${themeName}">
-            🎬 Débloquer (pub)
+            Débloquer (pub)
           </button>
         `}
       </div>
@@ -711,13 +559,13 @@ function _closeThemeDialog(dialog) {
   if (!dialog) return;
   dialog.classList.remove('open');
   setTimeout(() => dialog.remove(), 220);
+  _restoreTheme(); // au doigt, l'aperçu du thème verrouillé resterait affiché
 }
 
 function _showThemeLockedDialog(themeName) {
   const theme = THEMES[themeName];
   if (!theme) return;
 
-  const preview = getThemePreview(theme);
   const dialog = document.createElement('div');
   dialog.className = 'theme-dialog-overlay';
 
@@ -764,7 +612,7 @@ function _showThemeLockedDialog(themeName) {
   const actions = `
     <div class="theme-dialog-actions">
       <button type="button" class="theme-dialog-btn primary theme-dialog-btn--video" id="dialog-watch-ad">
-        🎬 Débloquer avec une pub
+        Débloquer avec une pub
       </button>
       <button type="button" class="theme-dialog-btn primary" id="dialog-buy">
         ${escapeHtml(themeText('dialog_buy'))}
@@ -779,7 +627,8 @@ function _showThemeLockedDialog(themeName) {
   const html = `
     <div class="theme-dialog">
       <button type="button" class="theme-dialog-close" id="dialog-x" aria-label="Close">×</button>
-      <div class="theme-dialog-preview" style="background: ${preview}">
+      <div class="theme-dialog-preview" data-theme="${themeName}">
+        ${ROOM_SVG}
         <span class="theme-dialog-chip">${escapeHtml(getThemeChipLabel(themeName))}</span>
         <span class="theme-dialog-lock">🔒</span>
       </div>
@@ -930,14 +779,8 @@ function initThemeSettingsUI() {
 }
 
 export function previewTheme(themeName) {
-  const theme = THEMES[themeName];
-  if (!theme) return;
-  const root = document.documentElement;
-  for (const [prop, val] of Object.entries(theme)) {
-    if (prop.startsWith('--')) {
-      root.style.setProperty(prop, val);
-    }
-  }
+  if (!THEMES[themeName]) return;
+  document.documentElement.dataset.theme = themeName;
   document.body.dataset.theme = themeName;
 }
 
@@ -1007,8 +850,6 @@ export function initProfilePanel(totalGamesCount = 0) {
     btn.addEventListener('click', () => {
       const mode = btn.dataset.mode;
       setDisplayMode(mode);
-      document.querySelectorAll('.display-mode-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
     });
   });
 
@@ -1461,23 +1302,13 @@ export function refreshBadgeNotif() {
 
 // ─── THÈME ────────────────────────────────────────────────────────────────────
 export function applyTheme(name) {
-  const resolvedThemeName = isThemeUnlocked(name) ? name : DEFAULT_THEME;
-  const theme = THEMES[resolvedThemeName] || THEMES.default;
-  const root = document.documentElement;
-  for (const [prop, val] of Object.entries(theme)) {
-    if (prop.startsWith('--')) {
-      root.style.setProperty(prop, val);
-    }
-  }
+  const themeName = isThemeUnlocked(name) ? name : DEFAULT_THEME;
+  previewTheme(themeName);
 
-  // Appliquer le dataset theme sur le body pour les effets CSS d'ambiance
-  document.body.dataset.theme = resolvedThemeName;
+  const wall = getComputedStyle(document.documentElement).getPropertyValue('--wall').trim();
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', wall);
 
-  // meta theme-color = coin haut = --primary
-  const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', theme['--meta-color'] || theme['--primary']);
-
-  updateBMCTheme(resolvedThemeName); // BMC = coin bas-droit = --secondary
+  updateBMCTheme(themeName);
 }
 
 function _restoreTheme() {
@@ -1486,7 +1317,7 @@ function _restoreTheme() {
 
   if (isAuto) {
     const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    targetTheme = isDark && isThemeUnlocked('dark') ? 'dark' : DEFAULT_THEME;
+    targetTheme = isDark ? (isThemeUnlocked('dark') ? 'dark' : DEFAULT_THEME) : 'day';
   } else {
     targetTheme = getSavedThemeName();
   }

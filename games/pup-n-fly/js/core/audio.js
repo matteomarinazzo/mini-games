@@ -3,14 +3,14 @@ let ctx = null, out = null, wind = null, muted = false, hiss = null;
 const last = {};
 const siteOff = () => { try { return localStorage.getItem('mg_sound') === 'false'; } catch { return false; } };
 export const isMuted = () => muted || siteOff();
-export const siteMuted = siteOff;
+export const siteOn = () => { try { localStorage.setItem('mg_sound', 'true'); } catch { /* indisponible */ } };
 
 export function setMuted(v) {
     muted = v;
     if (v) windLevel(0);
 }
 
-// À appeler depuis un geste du joueur : les navigateurs bloquent le son avant.
+// À appeler depuis un geste du joueur (au doigt : touchend ou click, pas pointerdown) : les navigateurs bloquent le son avant.
 export function unlock() {
     if (isMuted()) return;
     if (!ctx) {
@@ -26,7 +26,7 @@ export function unlock() {
         const b = hiss.getChannelData(0);
         for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1;
     }
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
 }
 
 function env(node, t, dur, vol, hit = .004) {

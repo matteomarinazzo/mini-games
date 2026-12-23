@@ -81,17 +81,20 @@ function getRandomMessage() {
     return _currentMessage;
 }
 
-// Couleurs BMC par thème (correspondent aux --primary de chaque thème)
+// Couleur du widget par thème (= --lamp dans home.css)
 const BMC_COLORS = {
-    default: '#7259b5', // --secondary default
-    sunset: '#f093fb', // --secondary sunset  
-    ocean: '#00f2fe', // --secondary ocean
-    forest: '#38f9d7', // --secondary forest
-    fire: '#f7971e', // --secondary fire (orange, coin bas-droit)
-    dark: '#4a4a5a', // --secondary dark (très sombre)
-    cyberpunk: '#00ffff',
-    lavender: '#fbc2eb',
-    midnight: '#414345',
+    default: '#7259b5',
+    day: '#4a5fd0',
+    ice: '#7cc7f2',
+    forest: '#46c486',
+    ocean: '#2fc4e8',
+    lavender: '#b6ff3c',
+    sunset: '#ff9a62',
+    velvet: '#f0c987',
+    dark: '#e8e8ea',
+    fire: '#ff5b2e',
+    cyberpunk: '#ff3fa8',
+    midnight: '#b49bff',
 };
 
 export function updateBMCTheme(themeName) {

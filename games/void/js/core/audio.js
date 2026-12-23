@@ -3,6 +3,7 @@ let ctx = null, out = null, sfxG = null, musG = null, noise = null, vol = { sfx:
 const last = {};
 const siteOff = () => { try { return localStorage.getItem('mg_sound') === 'false'; } catch { return false; } };
 
+export const siteMuted = siteOff, siteOn = () => { try { localStorage.setItem('mg_sound', 'true'); } catch { /* indisponible */ } };
 export function setVolumes(s, m) { vol = { sfx: s, music: m }; if (sfxG) sfxG.gain.value = siteOff() ? 0 : s; if (musG) musG.gain.value = siteOff() ? 0 : m * .55; }
 export function unlock() {
     if (!ctx) {
@@ -11,7 +12,7 @@ export function unlock() {
         sfxG = ctx.createGain(); sfxG.connect(out); musG = ctx.createGain(); musG.connect(out); setVolumes(vol.sfx, vol.music);
         noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const b = noise.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1;
     }
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
 }
 function env(node, t, dur, v, dest, a = .005) { const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, v), t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dur); node.connect(g); g.connect(dest || sfxG); return g; }
 function tone(type, f0, f1, dur, v, at = 0, dest) { const t = ctx.currentTime + at, o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); env(o, t, dur, v, dest); o.start(t); o.stop(t + dur + .03); }

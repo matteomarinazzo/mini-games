@@ -19,6 +19,9 @@ export function patch(o) {
   const d = read(), old = d.done, p = typeof o === 'function' ? o(d) || {} : o; Object.assign(d, p); d.done = { ...old, ...d.done };   // la progression ne peut que grandir
   try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch { return false; }
 }
+/** Son : réglage du jeu et réglage commun du site (mg_sound). L'activer ici réactive aussi celui du site. */
+export const soundOn = (d = read()) => { try { return d.opt.sound !== false && localStorage.getItem('mg_sound') !== 'false'; } catch { return d.opt.sound !== false; } };
+export const setSound = (v) => { if (v) try { localStorage.setItem('mg_sound', 'true'); } catch { /* indisponible */ } patch((d) => { d.opt.sound = v; }); };
 export const isDone = (g, d = read()) => !!d.done[g];
 export const worldDone = (w, d = read()) => { for (let g = WORLDS[w].first; g <= WORLDS[w].last; g++) if (!d.done[g]) return false; return true; };
 /** 1er niveau d'un monde : monde précédent fini. Sinon : niveau précédent réussi. */

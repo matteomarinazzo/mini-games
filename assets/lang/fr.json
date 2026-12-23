@@ -491,6 +491,10 @@
             "ping-pong": {
                 "name": "Ping Pong 3D",
                 "description": "Tennis de table en 3D avec de vrais effets : lifté, coupé, latéral. Gagne cinq tournois en solo, joue contre l'IA ou défie un ami en ligne."
+            },
+            "code-builder": {
+                "name": "Code Builder",
+                "description": "150 énigmes visuelles, 150 mécanismes différents : manipule les objets, observe et trouve le code secret de 3 ou 4 chiffres."
             }
         },
         "badges": {
@@ -943,14 +947,17 @@
         "badges_unlocked": "Badges débloqués",
         "theme": "Thème",
         "theme_default": "Défaut",
-        "theme_sunset": "Coucher de Soleil",
-        "theme_ocean": "Océan",
-        "theme_forest": "Forêt",
-        "theme_fire": "Feu",
-        "theme_dark": "Sombre",
-        "theme_cyberpunk": "Cyberpunk",
-        "theme_lavender": "Lavande",
-        "theme_midnight": "Minuit",
+        "theme_day": "Plein jour",
+        "theme_ice": "Patinoire",
+        "theme_velvet": "Cinéma",
+        "theme_sunset": "Coucher de soleil",
+        "theme_ocean": "Aquarium",
+        "theme_forest": "Serre",
+        "theme_fire": "Fournaise",
+        "theme_dark": "Lumières éteintes",
+        "theme_cyberpunk": "Néons",
+        "theme_lavender": "Lumière noire",
+        "theme_midnight": "Arc-en-ciel",
         "display_mode": "Affichage des jeux",
         "display_grid": "Grille",
         "display_compact": "Compact",

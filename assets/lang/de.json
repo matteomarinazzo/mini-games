@@ -492,6 +492,10 @@
             "ping-pong": {
                 "name": "Ping Pong 3D",
                 "description": "Tischtennis in 3D mit echtem Spin: Topspin, Unterschnitt und Seitenschnitt. Gewinne fünf Solo-Turniere, spiele gegen die KI oder fordere Freunde online heraus."
+            },
+            "code-builder": {
+                "name": "Code Builder",
+                "description": "150 visuelle Rätsel, 150 verschiedene Mechanismen: Bewege die Objekte, schau genau hin und finde den geheimen Code aus 3 oder 4 Ziffern."
             }
         },
         "badges": {
@@ -944,14 +948,17 @@
         "badges_unlocked": "Freigeschaltete Abzeichen",
         "theme": "Thema",
         "theme_default": "Standard",
+        "theme_day": "Tageslicht",
+        "theme_ice": "Eisbahn",
+        "theme_velvet": "Kino",
         "theme_sunset": "Sonnenuntergang",
-        "theme_ocean": "Ozean",
-        "theme_forest": "Wald",
-        "theme_fire": "Feuer",
-        "theme_dark": "Dunkel",
-        "theme_cyberpunk": "Cyberpunk",
-        "theme_lavender": "Lavendel",
-        "theme_midnight": "Mitternacht",
+        "theme_ocean": "Aquarium",
+        "theme_forest": "Gewächshaus",
+        "theme_fire": "Schmelzofen",
+        "theme_dark": "Licht aus",
+        "theme_cyberpunk": "Neon",
+        "theme_lavender": "Schwarzlicht",
+        "theme_midnight": "Regenbogen",
         "display_mode": "Spielansicht",
         "display_grid": "Gitter",
         "display_compact": "Kompakt",

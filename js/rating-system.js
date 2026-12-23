@@ -4,27 +4,30 @@ const subscribedRatings = new Set();
 
 // Initialiser le système de notation
 export async function initRatingSystem() {
-  await loadAndDisplayRatings();
   setupRatingListeners();
+  await loadAndDisplayRatings();
 }
 
 async function loadAndDisplayRatings() {
-  const gameCards = document.querySelectorAll(
-    ".game-card[data-game]:not(.coming-soon)",
-  );
+  const cards = document.querySelectorAll(".game-card[data-game]:not(.coming-soon)");
+  const ids = [...new Set([...cards].map((card) => card.dataset.game))];
+  const fresh = {};
 
-  for (const card of gameCards) {
-    const gameId = card.dataset.game;
-    if (!gameId) continue;
-
-    const ratingData = await getRating(gameId);
-    updateRatingDisplay(gameId, ratingData);
+  await Promise.all(ids.map(async (gameId) => {
+    fresh[gameId] = await getRating(gameId);
+    updateRatingDisplay(gameId, fresh[gameId]);
 
     if (!subscribedRatings.has(gameId)) {
       const isSubscribed = await listenToRatingChanges(gameId);
       if (isSubscribed) subscribedRatings.add(gameId);
     }
-  }
+  }));
+
+  // Gardées en local : le tri « Mieux notés » et l'affichage immédiat des cartes s'appuient dessus
+  try {
+    const known = JSON.parse(localStorage.getItem("gameRatings") || "{}");
+    localStorage.setItem("gameRatings", JSON.stringify({ ...known, ...fresh }));
+  } catch { /* stockage plein ou bloqué */ }
 }
 
 // Configurer les listeners sur les cartes

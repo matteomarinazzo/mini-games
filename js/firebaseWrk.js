@@ -139,19 +139,20 @@ export function calculateAverage(total, count) {
 
 // Mettre Ã  jour l'affichage
 export function updateRatingDisplay(gameId, ratingData) {
-    const card = document.querySelector(`[data-game="${gameId}"]`);
-    if (!card) return;
-
     const average = calculateAverage(ratingData.total, ratingData.count);
-    const starsContainer = card.querySelector(".stars");
-    const ratingText = card.querySelector(".rating-text");
-    const ratingCount = card.querySelector(".rating-count");
 
-    if (starsContainer) starsContainer.textContent = generateStars(average);
-    if (ratingText) ratingText.textContent = average;
-    if (ratingCount) {
-        ratingCount.textContent = `(${ratingData.count} ${ratingData.count > 1 ? "votes" : "vote"})`;
-    }
+    // Un jeu peut avoir plusieurs cartes (Favoris, Nouveautés, catégorie)
+    document.querySelectorAll(`.game-card[data-game="${gameId}"]`).forEach((card) => {
+        const starsContainer = card.querySelector(".stars");
+        const ratingText = card.querySelector(".rating-text");
+        const ratingCount = card.querySelector(".rating-count");
+
+        if (starsContainer) starsContainer.textContent = generateStars(average);
+        if (ratingText) ratingText.textContent = average;
+        if (ratingCount) {
+            ratingCount.textContent = `(${ratingData.count} ${ratingData.count > 1 ? "votes" : "vote"})`;
+        }
+    });
 }
 
 // GÃ©nÃ©rer les Ã©toiles

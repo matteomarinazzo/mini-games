@@ -363,6 +363,23 @@
       "rating": "5.0",
       "stars": "★★★★★"
     },
+    "code-builder": {
+      "path": "./games/code-builder/index.html",
+      "name": "Code Builder",
+      "emoji": "🔐",
+      "description": "150 énigmes visuelles, 150 mécanismes différents : manipule les objets, observe et trouve le code secret de 3 ou 4 chiffres.",
+      "tags": [
+        "puzzle",
+        "logic",
+        "observation",
+        "reflexion",
+        "solo"
+      ],
+      "badge": "brain",
+      "badgeText": "Casse-tête",
+      "rating": "5.0",
+      "stars": "★★★★★"
+    },
     "anagram": {
       "path": "./games/anagram/index.html",
       "name": "Anagramme",

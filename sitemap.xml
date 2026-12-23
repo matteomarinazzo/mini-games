@@ -808,4 +808,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+   <!-- Code Builder -->
+  <url>
+    <loc>https://mini-games.ch/games/code-builder/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

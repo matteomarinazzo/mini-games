@@ -1,7 +1,7 @@
 import { World, PPM, GRAVITY, BIOMES, BIOME_W, scorch } from './core/world.js';
 import { SLOTS, DEFAULTS, TABS, TIERS, CATALOG, getItem, isOwned, isEquipped, buy, equip, unequip, stats, chips, tier, cleanOwned, cleanEquip } from './core/shop.js';
 import { TROPHIES, THINGS, WORD, WORD_PRIZE, rank, refill, cleanQuests, progress, questInfo } from './core/quests.js';
-import { sfx, unlock, setMuted, isMuted, siteMuted, windLevel } from './core/audio.js';
+import { sfx, unlock, setMuted, isMuted, siteOn, windLevel } from './core/audio.js';
 import {
     TAU, clamp, lerp, smooth, FONT, g, clock, setCtx, setClock, INK, fill, line, paint, at, ell, rr, poly, seg, star, glyph, hh, mixCol, alpha, tone, grad, vol, cyl, orb, text, sprites,
     FXSET, TRAIL, STAND, drawDog, drawChute, STRIKE, STRIKE_HALF, DRAW, SHADOW, PATCH_DRAW, drawCoin, PAL, palette, sprite, put2, glow, TREES, PROPS, FAR, LAND, cloud, mini, front, scene,
@@ -1724,12 +1724,12 @@ function soundUI() {
     for (const b of document.querySelectorAll('.sound')) {
         b.textContent = isMuted() ? '🔇' : '🔊';
         b.setAttribute('aria-pressed', !isMuted());
-        b.title = b.ariaLabel = siteMuted() ? 'Son coupé dans les réglages du site' : isMuted() ? 'Activer le son' : 'Couper le son';
-        b.disabled = siteMuted();
+        b.title = b.ariaLabel = isMuted() ? 'Activer le son' : 'Couper le son';
     }
 }
 function toggleSound() {
-    S.mute = !S.mute;
+    S.mute = !isMuted();
+    if (!S.mute) siteOn();
     setMuted(S.mute);
     save();
     unlock();
@@ -1764,7 +1764,7 @@ on('resumeBtn', () => { lastTap = performance.now(); close('pauseOverlay'); });
 on('adBtn', watchAd);
 for (const id of ['shopOverlay', 'questOverlay', 'recordsOverlay', 'rulesOverlay']) $(id).addEventListener('click', (e) => { if (e.target === $(id)) close(id); });
 
-document.addEventListener('pointerdown', unlock, { passive: true });
+for (const e of ['pointerdown', 'touchend', 'click']) document.addEventListener(e, unlock, { passive: true, capture: true });
 document.addEventListener('click', (e) => { if (e.target.closest('.btn-sky, .icon-btn, .modal-close')) sfx('ui'); });
 canvas.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button) return;

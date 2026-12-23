@@ -40,7 +40,7 @@
     let c = null, nb = null, out = null, pull = null, amb = null; const ok = () => { let s = true; try { s = localStorage.getItem('mg_sound') !== 'false'; } catch (e) { } return soundOn && s; };
     function ctx() {
       if (!c) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; c = new C(); out = c.createGain(); out.gain.value = .8; out.connect(c.destination); nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-      if (c.state === 'suspended') c.resume(); return c;
+      if (c.state !== 'running') c.resume().catch(() => { }); return c;
     }
     const env = (g, t, a, v, d) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
     function noise(t, f0, f1, q, v, a, d, type = 'bandpass') { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = nb; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + a + d); env(g, t, a, v, d); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + a + d + .05); }
@@ -55,6 +55,7 @@
       hit(on) { if (!ok() || !ctx()) return; const t = c.currentTime; if (on === TARGET || on === 'part') { tone(t, 165, 62, .6, .002, .16); noise(t, 900, 240, .9, .5, .002, .1, 'lowpass'); noise(t + .015, 3200, 1900, 6, .05, .004, .16); } else if (on === 'disc') { [523, 1290, 2210].forEach((f, i) => tone(t, f, f * .985, .2 / (i + 1), .002, .7 - i * .15, 'triangle')); noise(t, 4200, 2600, 3, .2, .001, .05); } else if (on === 'water') { noise(t, 900, 260, 1.1, .4, .006, .3); noise(t + .05, 2600, 900, 1.6, .14, .02, .4); tone(t + .03, 520, 180, .1, .01, .16); } else if (on === 'solid') { tone(t, 300, 120, .35, .002, .1, 'triangle'); noise(t, 2200, 600, 1.5, .35, .002, .08); } else if (on === 'ground') noise(t, 520, 130, .8, .42, .003, .15, 'lowpass'); },
       score(p) { if (!ok() || !ctx()) return; const t = c.currentTime + .16; if (!p) { tone(t, 196, 147, .12, .02, .3, 'triangle'); return; } const n = p >= 9 ? [659, 880, p === 10 ? 1319 : 1047] : p >= 7 ? [587, 784] : [494]; n.forEach((f, i) => { tone(t + i * .085, f, f, .13, .008, .34, 'triangle'); tone(t + i * .085, f * 2, f * 2, .035, .006, .22); }); },
       end(win) { if (!ok() || !ctx()) return; (win ? [523, 659, 784, 1047] : [523, 494, 440]).forEach((f, i) => tone(c.currentTime + i * .13, f, f, .13, .01, .5, 'triangle')); },
+      unlock() { if (ok()) ctx(); }, on(v) { soundOn = v; if (v) try { localStorage.setItem('mg_sound', 'true'); } catch (e) { } },
       sleep(h) { if (c) { if (h) c.suspend(); else c.resume(); } },
       ambient() { if (!ok()) { if (amb) { amb.s.stop(); amb = null; } return; } if (amb || !ctx()) return; const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain(); s.buffer = nb; s.loop = true; s.playbackRate.value = .6; f.type = 'lowpass'; f.frequency.value = 330; g.gain.value = .035; l.frequency.value = .13; lg.gain.value = .018; l.connect(lg); lg.connect(g.gain); l.start(); s.connect(f); f.connect(g); g.connect(out); s.start(); amb = { s }; },
     };
@@ -297,8 +298,8 @@
   stage.addEventListener('contextmenu', (e) => e.preventDefault()); document.addEventListener('touchmove', (e) => { if (gs && e.cancelable) e.preventDefault(); }, { passive: false });
   addEventListener('blur', cancel); document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); SFX.sleep(document.hidden); });
   addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.key !== 'Escape') return; if (gs) cancel(); else if (modal === 'mPause' || modal === 'mRules') closeModal(); else if (!modal) openModal('mPause'); });
-  const snd = () => { $('bSound').textContent = 'Son : ' + (soundOn ? 'activé' : 'coupé'); }; snd();
-  $('bSound').onclick = () => { soundOn = !soundOn; M.store.patch({ sound: soundOn }); snd(); SFX.ambient(); };
+  const snd = () => { $('bSound').textContent = 'Son : ' + (SFX.ok() ? 'activé' : 'coupé'); }; snd(); for (const e of ['touchend', 'click']) addEventListener(e, SFX.unlock, { passive: true, capture: true });
+  $('bSound').onclick = () => { SFX.on(!SFX.ok()); M.store.patch({ sound: soundOn }); snd(); SFX.ambient(); };
   $('bPause').onclick = () => openModal('mPause'); $('bRules').onclick = () => openModal('mRules'); $('bRulesClose').onclick = closeModal; $('bResume').onclick = closeModal;
   $('bRestart').onclick = restart; $('bAgain').onclick = restart; $('bRank').onclick = restart;
   $('bMenu').onclick = $('bMenu2').onclick = $('bMenu4').onclick = () => { if (ON) return leave(); location.href = 'index.html'; };   // la partie locale reste sauvegardée : le menu propose de la reprendre

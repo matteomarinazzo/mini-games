@@ -13,7 +13,7 @@ export const kit = {
   lift: (x, y, w, to, per, on, o = {}) => ({ k: 'mover', x, y, w, h: .5, to, per, on, sig: 1, way: 1, ...o }), // va au bout si le signal est actif, revient sinon
   wheel: (x, y, w, circ, per, o = {}) => ({ k: 'mover', x, y, w, h: .5, circ, per, way: 1, ...o }),        // plateforme en cercle
   block: (x, y, w, h, to, per, o = {}) => ({ k: 'mover', x, y, w, h, to, per, ...o }),       // bloc plein mobile : pousse et écrase
-  fall: (x, y, w = 2, wait = 32) => ({ k: 'fall', x, y, w, h: .5, way: 1, wait }),
+  fall: (x, y, w = 2, wait = 60) => ({ k: 'fall', x, y, w, h: .5, way: 1, wait }),
   blink: (x, y, w, per, ph = 0, o = {}) => ({ k: 'blink', x, y, w, h: .5, per, ph, way: 1, ...o }),
   crate: (x, y, o = {}) => { const s = o.s || 1; return { k: 'crate', x, y, w: s, h: s, need: 1, m: 1, ...o }; },
   spring: (x, y, v = 13, vx = 0) => ({ k: 'spring', x, y, w: 1, h: 1, v, vx }),

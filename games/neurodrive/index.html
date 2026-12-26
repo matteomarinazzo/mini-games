@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NeuroDrive – Simulation d'IA et de course automobile | Replay Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#10161a">
+
+    <meta name="description"
+        content="Joue à NeuroDrive gratuitement : tu ne conduis pas, tu enseignes. Entraîne des pilotes IA dotés d'un vrai réseau neuronal, sur cinq circuits et avec six voitures. Mobile et ordinateur.">
+    <link rel="canonical" href="https://mini-games.ch/games/neurodrive/index.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="NeuroDrive – Simulation d'IA et de course automobile | Replay Games">
+    <meta property="og:description"
+        content="Tu ne conduis pas, tu enseignes : entraîne des voitures autonomes, génération après génération.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mini-games.ch/games/neurodrive/index.html">
+    <meta property="og:image" content="https://mini-games.ch/assets/logos/neurodrive.webp">
+    <meta property="og:site_name" content="Replay Games">
+    <meta property="og:locale" content="fr_CH">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NeuroDrive – Simulation d'IA et de course automobile | Replay Games">
+    <meta name="twitter:description"
+        content="Entraîne des pilotes IA dotés d'un vrai réseau neuronal et bats le chrono.">
+    <meta name="twitter:image" content="https://mini-games.ch/assets/logos/neurodrive.webp">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "NeuroDrive",
+      "url": "https://mini-games.ch/games/neurodrive/index.html",
+      "description": "Jeu de simulation automobile : entraîne des pilotes IA par évolution génétique sur cinq circuits, améliore six voitures et bats le chrono.",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "genre": ["Simulation Game", "Racing Game", "Singleplayer"],
+      "inLanguage": ["fr", "en"],
+      "publisher": { "@type": "Organization", "name": "Replay Games" }
+    }
+    </script>
+
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="modulepreload" href="js/common.js">
+    <link rel="modulepreload" href="js/lang.js">
+    <link rel="modulepreload" href="js/storage.js">
+    <link rel="modulepreload" href="js/progress.js">
+    <link rel="modulepreload" href="js/lab.js">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body class="menu" data-view="home">
+    <header class="hud">
+        <div class="hud-left">
+            <a href="../../index.html" class="icon-btn" id="backBtn" title="Retour à l'accueil" aria-label="Retour à l'accueil">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </a>
+            <button class="icon-btn" id="rulesBtn" title="Règles du jeu" aria-label="Règles du jeu" data-i18n-title="rules">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+            </button>
+        </div>
+        <div class="hud-center"><strong class="hud-title" id="hudTitle">NeuroDrive</strong></div>
+        <div class="hud-right">
+            <div class="wallet" id="wallet" data-i18n-title="credits"><b id="credits">0</b> NC</div>
+        </div>
+    </header>
+
+    <main id="app">
+        <section class="home" id="home">
+            <div class="home-side">
+                <h1>NeuroDrive</h1>
+                <p class="lead" data-i18n="slogan">Tu ne conduis pas. Tu enseignes.</p>
+                <a class="btn primary big" id="playBtn" href="#train" data-i18n="mTrain">Entraîner</a>
+                <nav class="links" id="links" aria-label="NeuroDrive">
+                    <a href="#tracks"><span data-i18n="mTracks">Circuits</span><em id="nTracks"></em></a>
+                    <a href="#watch"><span data-i18n="mWatch">Observer mon IA</span><em></em></a>
+                    <a href="#pilots"><span data-i18n="mPilots">Mes pilotes</span><em id="nPilots"></em></a>
+                    <a href="#garage"><span data-i18n="mGarage">Garage</span><em id="nGarage"></em></a>
+                    <a href="#lab"><span data-i18n="mLab">Banc d'essai</span><em></em></a>
+                    <a href="#stats"><span data-i18n="mStats">Statistiques</span><em id="nStats"></em></a>
+                    <a href="#ranking"><span data-i18n="mRanking">Classement</span><em id="nRank"></em></a>
+                    <a href="#goals"><span data-i18n="mGoals">Objectifs et succès</span><em id="nGoals"></em></a>
+                    <button type="button" id="rulesLink"><span data-i18n="rules">Règles du jeu</span><em></em></button>
+                    <a href="#settings"><span data-i18n="mSettings">Paramètres</span><em></em></a>
+                </nav>
+            </div>
+            <div class="home-live">
+                <canvas id="hero" aria-hidden="true"></canvas>
+                <div class="live">
+                    <p id="liveText"></p>
+                    <div class="trace" id="trace"></div>
+                </div>
+            </div>
+        </section>
+        <section class="page" id="page" hidden></section>
+    </main>
+
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

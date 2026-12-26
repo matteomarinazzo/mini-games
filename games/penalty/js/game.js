@@ -51,7 +51,7 @@
 
   const K = M.render.kit, B = K.B, face = K.face, fin = K.fin;
   const cv = $('gl'), stage = $('stage');
-  let RD = null; try { RD = M.render.create(cv); } catch (e) { RD = null; }
+  let RD = null; try { RD = M.render.create(cv, MAP); } catch (e) { RD = null; }
   if (!RD) { document.body.innerHTML = '<p style="color:#d8f4ee;padding:2em;font:16px sans-serif">' + tx.gone + '</p>'; return; }
 
   const DEFZ = 8.6, KZ = 10.45, R = .11, ZG = 11, GW = MAP === '8' ? 1.4 : 3.66, GH = MAP === '8' ? 2.326 : 2.44, PT = .12, ZN = ZG + 1.8, G = 9.81, NS = 5;
@@ -71,7 +71,7 @@
     for (const sd of [-1, 1]) { const wx = sd > 0 ? WXP : WXN; WALLS.push([Math.min(sd * (wx + d), sd * (wx + e)), Math.max(sd * (wx + d), sd * (wx + e)), 0, y, MAP === '10' ? ZS - d : ZS, WZ + d, 'wall', c]); }
     if (MAP === '10') WALLS.push([-WXN - e, WXP + e, 0, y, ZS - e, ZS - d, 'wall', c]);
   }
-  const tag = (b, m) => { for (let i = 9; i < b.v.length; i += 10) b.v[i] = m; return RD.mesh(fin(b)); };
+  const tag = (b, m) => { for (let i = 9; i < b.v.length; i += 10) b.v[i] = m; return RD.mesh(fin(b), m === 7 ? 'ground' : m === 5 ? 'goal' : 'around'); };
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
@@ -409,7 +409,7 @@
       const f = [n[1] * e[2] - n[2] * e[1], n[2] * e[0] - n[0] * e[2], n[0] * e[1] - n[1] * e[0]], ang = (p) => Math.atan2((p[0] - a[0]) * f[0] + (p[1] - a[1]) * f[1] + (p[2] - a[2]) * f[2], (p[0] - a[0]) * e[0] + (p[1] - a[1]) * e[1] + (p[2] - a[2]) * e[2]);
       panel(pts.sort((p, q) => ang(p) - ang(q)), [.04, .045, .06]);
     });
-    return RD.mesh(fin(b));
+    return RD.mesh(fin(b), 'ball');
   })();
   const NET = (() => {
     const CELL = .14, W = .006, DT = 1 / 120, b = B();
@@ -425,7 +425,7 @@
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { if (i < nu) edge(i, j, i + 1, j, P.ev); if (j < nv) edge(i, j, i, j + 1, P.eu); }
       return P;
     });
-    const mesh = RD.mesh(fin(b)), gl = cv.getContext('webgl');
+    const mesh = RD.mesh(fin(b), 'net');
     let live = 0, acc = 0;
     function draw() {
       const v = mesh.v;
@@ -433,7 +433,7 @@
         const d = P.d, glow = Math.min(.4, 1.5 * Math.hypot(d[a], d[a + 1], d[a + 2]));
         q.forEach((p, n) => { const k = n === 0 || n === 3 ? a : c, o = at + n * 10; for (let x = 0; x < 3; x++) v[o + x] = p[x] + d[k + x]; v[o + 6] = .6 + glow; v[o + 7] = .68 + glow; v[o + 8] = .7 + glow; });
       }
-      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, v);
+      RD.sync(mesh);
     }
     function step() {
       for (const P of panels) {
@@ -477,7 +477,7 @@
   const RING = (() => {
     const b = B();
     for (let k = 0; k < 24; k++) { const a0 = k / 24 * 6.2832, a1 = (k + 1) / 24 * 6.2832, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1); face(b, [0, 0, -1], [[.1 * c0, .1 * s0, 0], [.14 * c0, .14 * s0, 0], [.14 * c1, .14 * s1, 0], [.1 * c1, .1 * s1, 0]], ACC); }
-    return RD.mesh(fin(b));
+    return RD.mesh(fin(b), 'ring');
   })();
 
   let ball, hist = [], total = 0, st = 'aim', timer = 0, modal = null, tt = 0, act = null, gs = null, done = false, rec = false;

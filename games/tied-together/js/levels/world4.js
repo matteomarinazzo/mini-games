@@ -6,10 +6,10 @@ export default [
     hint: "Le tapis vous emporte : marchez contre, ou laissez-vous porter.",
     size: [64, 17], start: [4, 12],
     build: ({ solid, belt, spike, exit }) => [
-      solid(0, 13, 26, 4), belt(10, 13, 12, -1.6),
+      solid(0, 13, 26, 4), belt(10, 13, 12, -1.2),
       spike(8, 12, 1),
       solid(29, 13, 12, 4), belt(29, 13, 12, 1.8),
-      solid(45, 11, 8, 6), belt(45, 11, 8, -1.4),
+      solid(44, 11, 9, 6), belt(46, 11, 7, -1.2),
       solid(53, 8, 3, 9),
       solid(56, 13, 8, 4),
       exit(59, 11),
@@ -130,7 +130,7 @@ export default [
   // ─── Niveau 8 ───
   {
     name: "Ascenseur à contrepoids",
-    hint: "Chargez un plateau pour soulever l'autre.",
+    hint: "Poussez la caisse sur le plateau de gauche, puis montez sur celui de droite.",
     size: [54, 24], start: [4, 17],
     build: ({ solid, crate, scale, cp, button, door, exit }) => [
       solid(0, 18, 11, 6),
@@ -187,7 +187,7 @@ export default [
   // ─── Niveau 11 ───
   {
     name: "Chaîne de montage",
-    hint: "Les crochets défilent : attrapez le bon.",
+    hint: "Sautez sur le crochet qui passe en gardant Action, puis ressautez au bout.",
     size: [66, 20], start: [4, 10],
     build: ({ solid, hook, cp, laser, door, plate, exit }) => [
       solid(0, 11, 11, 9),
@@ -315,11 +315,11 @@ export default [
     build: ({ solid, spike, fall, mover, cp, hook, saw, blink, exit }) => [
       solid(0, 12, 10, 10),
       solid(10, 20, 50, 2), spike(10, 19, 50),
-      fall(12, 12, 3, 45), mover(16, 11, 3, [4, 0], 240),
+      fall(12, 12, 3, 70), mover(16, 11, 3, [4, 0], 240),
       solid(24, 11, 5, 9), cp(26, 10),
       hook(32, 7),
-      solid(37, 11, 4, 9), saw(38, 7, .9, [0, 3], 170),
-      blink(43, 10, 3, 240, 0, { duty: .6 }), blink(48, 9, 3, 240, 120, { duty: .6 }),
+      solid(37, 11, 5, 9), saw(38, 6, .9, [0, 2], 170),
+      blink(43, 10, 3, 240, 0, { duty: .7 }), blink(48, 9, 3, 240, 120, { duty: .7 }),
       solid(53, 7, 5, 13),
       solid(60, 11, 14, 11),
       exit(68, 9),
@@ -367,14 +367,14 @@ export default [
       solid(22, 34, 8, 2), cp(25, 33), solid(19, 32, 3, 4), solid(14, 24, 25, 1), spike(14, 23, 25),
       block(13, 30, 2, 2, [4, 0], 200),
       plat(9, 30, 4), solid(4, 27, 5, 2),
-      spring(4, 26, 16),
-      solid(8, 20, 5, 2), cp(9, 19), lever(11, 19, 'e'),
-      mover(14, 20, 3, [7, -2], 320, { on: 'e' }),
+      spring(4, 26, 16), spring(5, 26, 16),
+      solid(8, 22, 5, 2), cp(9, 21), lever(11, 21, 'e'),
+      mover(14, 20, 5, [5, -2], 320, { on: 'e' }),
       solid(26, 17, 6, 2), cp(28, 16),
-      belt(26, 17, 3, -1), crate(30, 16, { m: 3 }),
-      scale(32, 17, 4, 37, 15, 4),
+      belt(28, 17, 2, .6), crate(30, 16, { m: 3 }),
+      scale(32, 17, 4, 37, 16, 5),
       solid(41, 11, 11, 2), cp(45, 10),
-      plat(37, 8, 3), solid(20, 6, 16, 2),
+      plat(37, 8.5, 3), solid(20, 6, 16, 2),
       laser(30, 0, 1, 6, { per: 130, duty: .45 }),
       exit(22, 4),
     ],

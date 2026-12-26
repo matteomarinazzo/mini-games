@@ -10,6 +10,8 @@ export const TK = 0, CP = 1, FL = 2, DEAD = 3, DONE = 4, RST = 5, TIME = 6;
 export const X = 0, Y = 1, VX = 2, VY = 3, GR = 4, COY = 5, BUF = 6, FC = 7, HK = 8, BR = 9, PV = 10, JH = 11, ON = 12, RID = 13, INX = 14, CD = 15, LX = 16, LY = 17, SQ = 18, RUNT = 19;
 const DX = PW / 2, DY = PH / 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const FR = 1.1, WALK = .72, HOLD = 2.6, AIR = .3;
+const LATE = 9, EDGE = 12, REACH = 48;                                // tolérances : saut un peu trop tard ou trop tôt (images), rebord manqué de peu sans et avec corde tendue (pixels)
+export const HOOKR = 44;                                            // portée des crochets (pixels)
 const TIGHT = [26, 26, 26, 26, 26, 24, 22, 21, 20];                    // largeur de contact selon le nombre de joueurs : une grande équipe se serre pour tenir sur les plateformes
 const HEAVY = .4, SHOVE = .2, DEEP = 13;                             // part de la vitesse gardée en entraînant un joueur (baisser = plus lent) ; frottement d'un joueur entraîné ; recouvrement au-delà duquel deux joueurs ne se repoussent pas (même crochet)
 
@@ -79,7 +81,7 @@ export class Sim {
   }
   spawnPoint() { const c = this.S[CP]; return c >= 0 ? [this.cps[c].x, this.cps[c].y] : this.level.start; }
   /** Sol disponible autour du point de départ, en pixels. */
-  ground(sx, sy) { const ok = (c) => !this.solidCell(c, sy) && !this.crates.some((e) => this.e(e.i) < (c + 1) * T && this.e(e.i) + this.bw[e.i] > c * T && this.e(e.i, 1) < (sy + 1) * T - 1 && this.e(e.i, 1) + this.bh[e.i] > sy * T) && (this.solidCell(c, sy + 1) || this.dyn.some((e) => e.k !== 'crate' && c >= e.x && c < e.x + (e.w || 1) && e.y === sy + 1)); let a = sx, b = sx; while (sx - a < 5 && a > 0 && ok(a - 1)) a--; while (b - sx < 5 && b < this.W - 1 && ok(b + 1)) b++; return [a * T, (b + 1) * T]; }
+  ground(sx, sy) { const ok = (c) => !this.solidCell(c, sy) && !this.crates.some((e) => this.e(e.i) < (c + 1) * T && this.e(e.i) + this.bw[e.i] > c * T && this.e(e.i, 1) < (sy + 1) * T - 1 && this.e(e.i, 1) + this.bh[e.i] > sy * T) && (this.solidCell(c, sy + 1) || this.dyn.some((e) => e.k === 'plat' && c >= e.x && c < e.x + (e.w || 1) && e.y === sy + 1)); let a = sx, b = sx; while (sx - a < 5 && a > 0 && ok(a - 1)) a--; while (b - sx < 5 && b < this.W - 1 && ok(b + 1)) b++; return [a * T, (b + 1) * T]; }
   /** Départ côte à côte ; quand la place manque, les suivants se tiennent sur la tête des premiers. */
   spawn() {
     const [sx, sy] = this.spawnPoint(), on = this.onList(), n = on.length, [a, b] = this.ground(sx, sy), row = clamp(Math.floor((b - a - 4 - PW) / (TIGHT[n] + .5)) + 1, 1, n), gap = row > 1 ? Math.min(30, (b - a - 4 - PW) / (row - 1)) : 0, x0 = clamp(sx * T + 3 + (row - 1) / 2 * gap, a + 2 + (row - 1) * gap, b - 2 - PW);
@@ -235,7 +237,7 @@ export class Sim {
         for (let q = 0; q < m; q++) { const { a, b, up, gap } = K[q]; if (up || gap > 1.5 || (a !== o && b !== o)) continue; add(id(a === o ? b : a), d, (a === o) === (d > 0), d); }
         for (let q = 0; q < mr; q++) { const t = R[q]; if (t.sl > 1.5 || (t.a !== o && t.b !== o)) continue; const f = t.a === o, u = f ? t.ux : t.wx, v = f ? t.wx : t.ux; add(id(f ? t.b : t.a), d, u * d < -.2, Math.abs(v) > .2 ? Math.sign(v) : d); }
       }
-      if (!load.length) continue; C[i].tv = C[i].dir * RUN * Math.min(.7, HEAVY / Math.sqrt(load.length / crew)); for (const j of load) if (C[j].gr) C[j].f = Math.min(C[j].f, SHOVE, .5 * crew / load.length);
+      if (!load.length) continue; C[i].f = Math.max(C[i].f, WALK); C[i].tv = C[i].dir * RUN * Math.min(.7, HEAVY / Math.sqrt(load.length / crew)); for (const j of load) if (C[j].gr) C[j].f = Math.min(C[j].f, SHOVE, .5 * crew / load.length);
     }
   }
   /** Après le déplacement : écarte doucement ceux qui se recouvrent encore (arrivée en diagonale, plateforme, sortie du crochet). */
@@ -279,12 +281,12 @@ export class Sim {
     for (const i of on) {
       const o = GF + i * PF, b = inp[i] | 0, pv = S[o + PV], c = C[i], dir = (b & R_ ? 1 : 0) - (b & L_ ? 1 : 0); S[o + PV] = b; if (b & X_) rst++;
       if (dir) S[o + FC] = dir; if (S[o + CD] > 0) S[o + CD]--; if (S[o + SQ]) S[o + SQ] *= .8;
-      const jp = (b & J_) && !(pv & J_), ap = (b & A_) && !(pv & A_); if (jp) S[o + BUF] = 7; else if (S[o + BUF] > 0) S[o + BUF]--;
-      let gr = S[o + GR]; if (gr) S[o + COY] = 7; else if (S[o + COY] > 0) S[o + COY]--;
+      const jp = (b & J_) && !(pv & J_), ap = (b & A_) && !(pv & A_); if (jp) S[o + BUF] = LATE; else if (S[o + BUF] > 0) S[o + BUF]--;
+      let gr = S[o + GR]; if (gr) S[o + COY] = LATE; else if (S[o + COY] > 0) S[o + COY]--;
       if (ap) for (const e of this.trig) if (e.k === 'lever' && this.over(e.i, S[o + X] - 8, S[o + Y] - 8, PW + 16, PH + 16)) { this.setE(e.i, 0, this.e(e.i) ? 0 : 1); this.emit('lever', e.i); S[o + CD] = 12; }
       // crochet
-      if (S[o + HK]) { if (S[o + BUF] > 0 || (ap && S[o + CD] <= 0)) { if (S[o + BUF] > 0) { S[o + VY] = -7.6; S[o + VX] = dir * 2.4; this.emit('jump', i); } S[o + HK] = 0; S[o + BUF] = 0; S[o + CD] = 18; S[o + JH] = 1; } }
-      else if ((b & A_) && S[o + CD] <= 0 && !gr) for (const e of this.hooks) { const hx = this.bx[e.i] + T / 2, hy = this.by_[e.i] + T / 2, dx = hx - S[o + X] - DX, dy = hy - S[o + Y] - DY; if (dx * dx + dy * dy < 30 * 30) { S[o + HK] = e.i + 1; S[o + CD] = 10; S[o + VX] = S[o + VY] = 0; gr = S[o + GR] = 0; this.emit('hook', i); break; } }
+      if (S[o + HK]) { if (S[o + BUF] > 0 || (ap && S[o + CD] <= 0)) { if (S[o + BUF] > 0) { S[o + VY] = -8.6; S[o + VX] = dir * RUN; this.emit('jump', i); } S[o + HK] = 0; S[o + BUF] = 0; S[o + CD] = 18; S[o + JH] = 1; } }
+      else if ((b & A_) && S[o + CD] <= 0 && !gr) for (const e of this.hooks) { const hx = this.bx[e.i] + T / 2, hy = this.by_[e.i] + T / 2, dx = hx - S[o + X] - DX, dy = hy - S[o + Y] - DY; if (dx * dx + dy * dy < HOOKR * HOOKR) { S[o + HK] = e.i + 1; S[o + CD] = 10; S[o + VX] = S[o + VY] = 0; gr = S[o + GR] = 0; this.emit('hook', i); break; } }
       c.w = S[o + HK] ? 0 : 1; c.o = o; c.dir = dir; c.tn = 0; c.pc = null;
       if (!S[o + HK]) {
         if (S[o + BUF] > 0 && (gr || S[o + COY] > 0)) {
@@ -299,7 +301,7 @@ export class Sim {
       const br = !!gr && !!(b & A_) && !S[o + RID]; if (br && !S[o + BR]) this.emit('brace', i); S[o + BR] = br ? 1 : 0;
       // moteur au sol = contrainte bornée (frottement) ; en l'air = petite poussée
       c.gr = gr; c.br = br; c.tv = br ? 0 : dir * RUN; c.f = br ? HOLD : dir && S[o + VX] * dir >= -.05 ? WALK : FR; c.m = 0; c.nn = 0; c.cv = -1; c.sv = 0;
-      if (gr) { const f = this.surface(o); if (f) { if (f.k === 'ice') c.f = br ? .9 : dir ? .12 : .035; else c.sv = f.v * (this.test(f.cond) ? 1 : f.alt || 0); } if (S[o + RID]) c.cv = S[o + RID] - 1; }
+      if (gr) { const f = this.surface(o); if (f) { if (f.k === 'ice') c.f = br ? 1.6 : dir ? .12 : .035; else c.sv = f.v * (this.test(f.cond) ? 1 : f.alt || 0); } if (S[o + RID]) c.cv = S[o + RID] - 1; }
       else if (dir && !S[o + HK]) { const v = S[o + VX]; if (v * dir < RUN) S[o + VX] = dir > 0 ? Math.min(RUN, v + AIR) : Math.max(-RUN, v - AIR); }
       c.wl = S[o + X] <= .01 || !this.free(S[o + X] - 1, S[o + Y] + 1, PW, PH - 3) ? 1 : 0; c.wr = S[o + X] >= this.W * T - PW - .01 || !this.free(S[o + X] + 1, S[o + Y] + 1, PW, PH - 3) ? 1 : 0; if (c.wl && c.wr) c.wl = c.wr = 0; c.wu = n > 1 && !this.free(S[o + X] + 7, S[o + Y] - 1, PW - 14, 4) ? 1 : 0;
     }
@@ -348,11 +350,17 @@ export class Sim {
     }
     this.pushCrates(on); this.stepCrates(on); this.separate(on); this.wrapRopes(on); this.stepTriggers(on);
   }
-  /** Rebord : quand la corde tire, un joueur qui pousse vers la paroi se hisse sur le bord. */
+  /** Rebord : un joueur qui pousse vers un bord manqué de peu se hisse dessus ; quand la corde tire, il monte de plus bas. */
   mantle(o, c) {
-    const S = this.S, x = S[o + X], y = S[o + Y], col = c.dir > 0 ? Math.floor((x + PW + 2) / T) : Math.floor((x - 2) / T), row = Math.floor((y + PH - 1) / T), d = y + PH - row * T;
-    if (d > (c.tn ? 24 : 5) || S[o + VY] < -4 || !this.solidCell(col, row) || this.solidCell(col, row - 1) || !this.free(x + c.dir * 5, row * T - PH - 1, PW, PH)) return;
-    S[o + VY] = Math.min(S[o + VY], -Math.sqrt(2 * G * (d + 5)));
+    const S = this.S, x = S[o + X], y = S[o + Y], feet = y + PH, max = c.tn ? REACH : EDGE; if (S[o + VY] < -4) return;
+    const up = (d) => { S[o + VY] = Math.min(S[o + VY], -Math.sqrt(2 * G * (d + 5))); };
+    const col = c.dir > 0 ? Math.floor((x + PW + 2) / T) : Math.floor((x - 2) / T), low = Math.floor((feet - 1) / T);
+    for (let row = low, d; (d = feet - row * T) <= max; row--) if (this.solidCell(col, row) && !this.solidCell(col, row - 1)) { if (this.free(x + c.dir * 5, row * T - PH - 1, PW, PH) && this.free(x, row * T - PH - 1, PW, PH)) up(d); return; }
+    if (S[o + VY] < -1) return;
+    for (const e of this.dyn) {
+      const i = e.i, k = feet - this.by_[i], x0 = this.bx[i], x1 = x0 + this.bw[i]; if (!this.act[i] || k <= 0 || k > (e.way ? max : EDGE) || e.k === 'door') continue;
+      if (e.way ? x + PW > x0 - 3 && x < x1 + 3 : c.dir > 0 ? Math.abs(x + PW - x0) < 3 : Math.abs(x - x1) < 3) if (this.free(x + c.dir * 5, this.by_[i] - PH - 1, PW, PH, i)) { up(k); return; }
+    }
   }
   surface(o) { const S = this.S, x = S[o + X] + DX, y = S[o + Y] + PH; for (const e of this.surf) if (x >= this.bx[e.i] && x <= this.bx[e.i] + this.bw[e.i] && Math.abs(y - this.by_[e.i]) < 3) return e; return null; }
 
@@ -360,7 +368,7 @@ export class Sim {
     const S = this.S; this.signals();
     for (const e of this.ents) {
       const i = e.i;
-      if (e.k === 'fall') e.w8 = (e.wait || 32) * (1 + .3 * (on.length - 2));                   // plus de monde à passer = plus de temps
+      if (e.k === 'fall') e.w8 = e.wait * (1 + .3 * (on.length - 2));                   // plus de monde à passer = plus de temps
       if (e.k === 'door') { const o = this.e(i), open = this.test(e.cond); let v = clamp(o + (open ? .08 : -.12), 0, 1); if (!open && v < o) { const h = e.h * T * (1 - v), y = e.up === false ? (e.y + e.h) * T - h : e.y * T; for (const j of on) if (this.rect(j, e.x * T, y, e.w * T, h)) v = o; for (const c of this.crates) if (this.over(c.i, e.x * T, y, e.w * T, h)) v = o; } if (open && !o) this.emit('door', i); if (v !== o) this.setE(i, 0, v); }
       else if (e.k === 'mover' && e.cond) { const u = this.e(i); let v = u; if (e.sig) v = clamp(u + (this.test(e.cond) ? 1 : -1) / e.per, 0, 1); else if (this.test(e.cond)) v = (u + 1) % e.per; this.setE(i, 0, v); }
       else if (e.k === 'fall') {
@@ -369,7 +377,7 @@ export class Sim {
       } else if (e.k === 'blink') { e.d8 = 1 - (1 - (e.duty || .5)) * (1.2 - .1 * on.length); const w = (S[TK] + (e.ph || 0)) % e.per < e.per * e.d8 && this.test(e.cond); let v = w ? 1 : 0; if (v && !this.e(i)) for (const j of on) if (this.rect(j, e.x * T, e.y * T, e.w * T, e.h * T)) v = 0; this.setE(i, 0, v); }
       else if (e.k === 'scale' && e.b !== undefined) {                                        // balance : deux plateaux liés
         const q = this.ents.find((k) => k.k === 'scale' && k.pair === e.pair && k !== e); let w = 0; for (const j of on) { let g = this.p(j, GR), r = j; for (let k = 0; k < 8 && this.p(r, RID); k++) { r = this.p(r, RID) - 1; g = this.p(r, GR); } if (g === i + 2) w++; else if (g === q.i + 2) w--; } for (const c of this.crates) { const g = this.e(c.i, 3); const m = this.mass(c, on.length); if (g === i + 2) w += m; else if (g === q.i + 2) w -= m; }
-        const v = clamp(this.e(i, 1) * .9 + clamp(w, -3, 3) * .0011, -.016, .016); let s = clamp(this.e(i) + v, -1, 1); this.setE(i, 1, s === 1 || s === -1 ? 0 : v); this.setE(i, 0, s); this.setE(q.i, 0, -s);
+        const v = clamp(this.e(i, 1) * .9 + clamp(w, -3, 3) * .0009, -.011, .011); let s = clamp(this.e(i) + v, -1, 1); this.setE(i, 1, s === 1 || s === -1 ? 0 : v); this.setE(i, 0, s); this.setE(q.i, 0, -s);
       } else if (e.k === 'spring' && this.e(i) > 0) this.setE(i, 0, this.e(i) - 1);
       else if (e.k === 'plate' && this.e(i) > 0 && !e.latch) this.setE(i, 0, this.e(i) - 1);
     }
@@ -390,7 +398,7 @@ export class Sim {
   rect(i, x, y, w, h, e = 0) { const a = this.p(i, X), b = this.p(i, Y); return a + e < x + w && a + PW - e > x && b + e < y + h && b + PH - e > y; }
 
   /** Une caisse lestée pèse plus lourd quand l'équipe est nombreuse, sinon personne ne pourrait monter sur l'autre plateau. */
-  mass(c, n) { return c.m > 1 ? c.m + Math.floor((n - 2) * .75) : 1; }
+  mass(c, n) { return c.m > 1 ? c.m + n - 2 : 1; }
 
   stepCrates(on) {
     for (const e of this.crates) {

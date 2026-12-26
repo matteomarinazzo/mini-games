@@ -88,10 +88,10 @@
   function sceneMesh() {
     let b = B(); const WZ = ZB + .02;
     for (let k = -24; k < 24; k++) face(b, NW, [[k * .25, 0, WZ], [(k + 1) * .25, 0, WZ], [(k + 1) * .25, 6, WZ], [k * .25, 6, WZ]], k & 1 ? WALL1 : WALL2);
-    const back = RD.mesh(fin(b)); b = B();
+    const back = RD.mesh(fin(b), 'back'); b = B();
     for (let k = -15; k < 15; k++) face(b, NF, [[k * .2, 0, -1], [(k + 1) * .2, 0, -1], [(k + 1) * .2, 0, WZ + .5], [k * .2, 0, WZ + .5]], k & 1 ? WOOD : WOODD);
     face(b, NF, [[-1.5, .002, -.03], [1.5, .002, -.03], [1.5, .002, 0], [-1.5, .002, 0]], BRASS);
-    const wall = RD.mesh(fin(b));
+    const wall = RD.mesh(fin(b), 'floor');
     return [wall, boardMesh(false), back];
   }
   /** Face de la cible ; local = centrée sur l’origine (elle tourne autour de son centre). */
@@ -123,7 +123,7 @@
       number(b, NR[i], 1.17 * BR * Math.sin(a), 1.17 * BR * Math.cos(a), .19 * BR, .0045, .0003);
     }
     if (local) for (let i = 3; i < b.v.length; i += 10) { b.v[i] = 0; b.v[i + 1] = 0; b.v[i + 2] = -1; }   // normales fixes : la face ne change pas de teinte en tournant
-    OY = YC; OZ = ZB; return RD.mesh(fin(b));
+    OY = YC; OZ = ZB; return RD.mesh(fin(b), 'board');
   }
   function cylX(b, x0, x1, r0, r1, col, n, m) {
     for (let k = 0; k < n; k++) {
@@ -145,12 +145,12 @@
       const a0 = k / 24 * 6.2832, a1 = (k + 1) / 24 * 6.2832;
       face(br, NB, [[.01 * Math.cos(a0), .01 * Math.sin(a0), 0], [.0125 * Math.cos(a0), .0125 * Math.sin(a0), 0], [.0125 * Math.cos(a1), .0125 * Math.sin(a1), 0], [.01 * Math.cos(a1), .01 * Math.sin(a1), 0]], [1, .92, .55]);
     }
-    return { body: RD.mesh(fin(bb)), flight: RD.mesh(fin(bf)), ret: RD.mesh(fin(br)) };
+    return { body: RD.mesh(fin(bb), 'body'), flight: RD.mesh(fin(bf), 'flight'), ret: RD.mesh(fin(br), 'ret') };
   }
   const SCN = sceneMesh(), DM = dartMeshes();
   let BL = null; const boardLocal = () => BL || (BL = boardMesh(true));
-  const BMUL = (.5 + .62 * Math.max(0, (NB[1] * .8 + NB[2] * .3) / Math.hypot(.4, .8, .3))) / .5, HX = .2, HY = .1, RP = (() => { const b = B(); face(b, NB, [[-.004, 0, 0], [.004, 0, 0], [.004, 1, 0], [-.004, 1, 0]], ROPE); return RD.mesh(fin(b)); })();
-  const HK = (() => { const b = B(); for (let k = 0; k < 16; k++) { const a0 = k / 16 * 6.2832, a1 = (k + 1) / 16 * 6.2832; face(b, NB, [[0, 0, 0], [.014 * Math.cos(a0), .014 * Math.sin(a0), 0], [.014 * Math.cos(a1), .014 * Math.sin(a1), 0], [.014 * Math.cos(a1), .014 * Math.sin(a1), 0]], BRASS); } return RD.mesh(fin(b)); })();
+  const BMUL = (.5 + .62 * Math.max(0, (NB[1] * .8 + NB[2] * .3) / Math.hypot(.4, .8, .3))) / .5, HX = .2, HY = .1, RP = (() => { const b = B(); face(b, NB, [[-.004, 0, 0], [.004, 0, 0], [.004, 1, 0], [-.004, 1, 0]], ROPE); return RD.mesh(fin(b), 'rope'); })();
+  const HK = (() => { const b = B(); for (let k = 0; k < 16; k++) { const a0 = k / 16 * 6.2832, a1 = (k + 1) / 16 * 6.2832; face(b, NB, [[0, 0, 0], [.014 * Math.cos(a0), .014 * Math.sin(a0), 0], [.014 * Math.cos(a1), .014 * Math.sin(a1), 0], [.014 * Math.cos(a1), .014 * Math.sin(a1), 0]], BRASS); } return RD.mesh(fin(b), 'hook'); })();
   const spinXY = (x, y, a) => [Math.cos(a) * x - Math.sin(a) * y, Math.sin(a) * x + Math.cos(a) * y];
 
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -448,11 +448,11 @@
       add({ p: P0, s: 'ready', yaw: q[0], pitch: q[1], c: darts.length }, IA ? PT[cur % 8] : TINT[darts.length % 3]);
       if (gs || far) { if (swg) { const h = doorHit(a[0], a[1], V0, tn, true); items.push({ m: DM.ret, off: [h.x, YC + h.w, h.z - .0007], yaw: sw }); } else items.push({ m: DM.ret, off: ((h) => [-h.u, YC + h.w, ZB + o0[2] - .0007])(hitAt(a[0], a[1], ZB + o0[2], V0)) }); }
     }
-    RD.scene({ eye: EYE, tg: [0, YC + hf * hv / 2, ZB], fov: 2 * Math.atan(th), sky: SKY, items });
+    RD.scene({ eye: EYE, tg: [0, YC + hf * hv / 2, ZB], fov: 2 * Math.atan(th), sky: SKY, items, map: MAP });
   }
   let last = performance.now();
   function frame(now) {
-    requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now;
+    requestAnimationFrame(frame); const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
     if (!modal) clk += dt;
     if ((ON || !modal) && !RD.lost) update(dt);
     render();

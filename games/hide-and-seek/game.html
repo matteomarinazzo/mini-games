@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+    <title>Cache-Cache 3D – Jeu de cache-cache en ligne gratuit, multijoueur jusqu’à 20 joueurs | Replay Games</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0c1a1c">
+
+    <script>(function () { var r = document.documentElement; function f() { r.style.setProperty('--vh', innerHeight + 'px'); r.style.setProperty('--vw', innerWidth + 'px') } f(); addEventListener('resize', f); addEventListener('orientationchange', f) })();</script>
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="icon" type="image/png" href="https://mini-games.ch/assets/logos/favicon.png?v=2">
+
+    <!-- Script Google Adsense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4376256291112381"
+        crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QYX3ZK4KB2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QYX3ZK4KB2');
+    </script>
+</head>
+
+<body>
+    <header id="hud">
+        <div class="hud-l"><button class="icon-btn" id="bBack" type="button" title="Retour au menu" aria-label="Retour au menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg></button><button class="icon-btn" id="bRules" type="button" title="Règles" aria-label="Règles"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg></button></div>
+        <div class="hud-c">
+            <div class="cell opt"><span class="lbl">Manche</span><b id="hRound">–</b></div>
+            <div class="mid"><span id="hTtl">Cache-Cache 3D</span><b id="hTime">00:00</b><small id="hInfo"></small></div>
+            <div class="cell opt"><span class="lbl">Score</span><b id="hScore">0</b></div>
+        </div>
+        <div class="hud-r"><button class="icon-btn" id="bPause" type="button" title="Pause" aria-label="Pause"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg></button></div>
+    </header>
+    <div id="stage">
+        <canvas id="gl"></canvas>
+        <div id="peek"></div>
+        <div id="ui">
+            <div id="marks" aria-hidden="true"></div>
+            <div id="ret" hidden><i></i></div>
+            <div id="status"><b id="role"></b><span id="goal"></span></div>
+            <p id="propTip" hidden></p>
+            <button id="act" type="button" hidden><kbd>E</kbd><span id="actTxt"></span></button>
+            <div id="exit" hidden><i></i><span>Évasion…</span></div>
+            <div id="click" hidden>Clique pour prendre le contrôle</div>
+            <div id="joyZone" hidden></div>
+            <div id="joy"><i></i></div>
+            <div id="pads" hidden>
+                <button type="button" id="bEmote">Emotes</button><button type="button" id="bTorch">Lampe</button><button type="button" id="bHuman" hidden>Forme humaine</button>
+                <button type="button" id="bRun">Sprint</button><button type="button" id="bPost">Posture</button><button type="button" id="bJump">Saut</button><button type="button" id="bScan">Détecter</button>
+            </div>
+            <div id="spec" hidden><span>Tu observes</span><div><button type="button" id="bPrev" aria-label="Joueur précédent">‹</button><b id="specName"></b><button type="button" id="bNext" aria-label="Joueur suivant">›</button></div><button type="button" id="bFree">Caméra libre</button></div>
+        </div>
+        <div id="blind" hidden><small>Tu as les yeux bandés</small><b id="blindT">0</b><span>Les cacheurs choisissent leur cachette.</span></div>
+        <div id="card" hidden><small>Nouvelle manche</small><b id="cRole"></b><p id="cGoal"></p><p id="cTeam"></p><span id="cTime"></span></div>
+        <div id="feed" aria-live="polite"></div>
+        <div id="msg" role="status"><b></b><span></span></div>
+        <div id="wheel" hidden><div id="wheelBox"></div></div>
+        <div id="pRes" class="pan" hidden>
+            <h2 id="rTtl"></h2>
+            <p id="rSub"></p>
+            <div class="tb"><table><thead><tr><th>Joueur</th><th>Rôle</th><th>Résultat</th><th class="num">Manche</th><th class="num">Total</th></tr></thead><tbody id="rRows"></tbody></table></div>
+            <div id="vote" hidden><h3>Prochaine map</h3><div id="voteBox"></div></div>
+            <p class="next" id="rNext"></p>
+        </div>
+        <div id="pEnd" class="pan" hidden>
+            <h2 id="eTtl"></h2>
+            <p id="eSub"></p>
+            <div class="tb"><table><thead><tr><th class="num">#</th><th>Joueur</th><th>Manches</th><th class="num">Score</th></tr></thead><tbody id="eRows"></tbody></table></div>
+            <p id="eWait" hidden>L’hôte peut relancer une partie.</p>
+            <div class="acts"><button type="button" id="bAgain" hidden>Rejouer</button><button type="button" class="secondary" id="bLobby">Salle d’attente</button><button type="button" class="secondary" id="bMenu2">Retour au menu</button></div>
+            <p class="next" id="eNext"></p>
+        </div>
+        <div id="net" hidden>Connexion perdue, reconnexion en cours…</div>
+        <div id="local" hidden>Hors ligne, contre des IA</div>
+        <div id="fps" hidden></div>
+        <div id="load"><b id="loadTxt">Connexion…</b><span id="loadMap"></span><i></i></div>
+    </div>
+    <div class="modal" id="mPause" hidden>
+        <div class="card" role="dialog" aria-modal="true" aria-labelledby="pTtl">
+            <h2 id="pTtl">Pause</h2>
+            <p>La partie continue pendant ce temps.</p>
+            <button type="button" id="bResume">Reprendre</button><button type="button" class="secondary" id="bRestart" hidden>Recommencer la partie</button><button type="button" class="secondary" id="bMenu">Retour au menu</button>
+        </div>
+    </div>
+    <div class="modal" id="mRules" hidden>
+        <div class="card" role="dialog" aria-modal="true" aria-labelledby="ruTtl">
+            <button type="button" class="modal-close" id="rulesClose" aria-label="Fermer">✕</button>
+            <h2 id="ruTtl">Règles</h2>
+            <div id="rulesBox"></div>
+        </div>
+    </div>
+    <div class="modal" id="mAsk" hidden>
+        <div class="card" role="alertdialog" aria-modal="true" aria-labelledby="aTtl" aria-describedby="aTxt">
+            <h2 id="aTtl"></h2>
+            <p id="aTxt"></p>
+            <button type="button" id="aYes"></button><button type="button" class="secondary" id="aNo">Annuler</button>
+        </div>
+    </div>
+    <div class="modal" id="mWait" hidden>
+        <div class="card" role="alertdialog" aria-modal="true" aria-labelledby="wTtl">
+            <h2 id="wTtl"></h2>
+            <p id="wTxt"></p>
+            <button type="button" id="bRetry" hidden>Réessayer</button><button type="button" class="secondary" id="bMenu3">Retour au menu</button>
+        </div>
+    </div>
+    <script type="module" src="js/game.js"></script>
+    <script type="module" src="../../js/countPlayedTime.js"></script>
+</body>
+
+</html>

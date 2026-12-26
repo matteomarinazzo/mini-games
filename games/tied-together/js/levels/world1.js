@@ -170,13 +170,13 @@ export default [
   // ─── Niveau 11 ───
   {
     name: "La poulie",
-    hint: "La corde passe sur la poulie : celui qui descend fait monter l'autre.",
+    hint: "Sautez au bord du vide. Le premier passé s'éloigne pour hisser l'autre.",
     size: [48, 20], start: [4, 9],
     build: ({ solid, peg, exit }) => [
       solid(0, 10, 14, 10),
-      solid(14, 17, 8, 3),
-      peg(18, 5),
-      solid(22, 8, 8, 12),
+      solid(14, 17, 4, 3),
+      peg(16, 5),
+      solid(18, 9, 12, 11),
       solid(33, 8, 4, 12),
       solid(37, 10, 11, 10),
       exit(42, 8),
@@ -265,7 +265,7 @@ export default [
   // ─── Niveau 16 ───
   {
     name: "Le pont suspendu",
-    hint: "Une poulie, un vide : traversez en vous équilibrant.",
+    hint: "Crochet : saute en gardant Action pour t'y suspendre, puis ressaute de l'autre côté.",
     size: [60, 20], start: [4, 9],
     build: ({ solid, hook, cp, peg, exit }) => [
       solid(0, 10, 13, 10),
@@ -330,8 +330,8 @@ export default [
     build: ({ solid, button, door, cp, crate, plate, hook, exit }) => [
       solid(0, 13, 14, 7),
       solid(14, 10, 8, 10),
-      solid(22, 16, 4, 4),
-      button(24, 15, 'p'),
+      solid(22, 15, 4, 5),
+      button(24, 14, 'p'),
       solid(26, 10, 8, 10),
       solid(33, 0, 1, 6),
       door(33, 6, 4, 'p'),

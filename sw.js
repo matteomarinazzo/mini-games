@@ -1,11 +1,15 @@
-const CACHE_NAME = "mini-games-cache-v1.96.2026-12-23.0";
+const CACHE_NAME = "mini-games-cache-v1.97.2026-12-26.1";
 
 // Jeux existants modifiés dans cette mise à jour (ex: ['minigolf', 'petanque'], ou ['all'] pour tout forcer).
 // Les nouveaux jeux et les fichiers du menu/cœur sont TOUJOURS mis à jour automatiquement.
 const FORCE_UPDATE_GAMES = [
-    'ping-pong',
-    'tied-together',
-    'at-your-own-risk',
+    'bowling',
+    'petanque',
+    'darts',
+    'penalty',
+    'minigolf',
+    'dont-touch-red'
+
 ];
 
 const ASSETS_TO_CACHE = [
@@ -1029,7 +1033,7 @@ const ASSETS_TO_CACHE = [
     'games/quiz-poursuit/js/core/board.js',
     'games/quiz-poursuit/js/core/storage.js',
     'games/quiz-poursuit/js/core/text.js',
-    'games/quiz-poursuit/js/data/words.json',
+    'games/quiz-poursuit/js/data/questions.json',
 
     // Game: Hook it Up
     'games/hook-it-up/index.html',

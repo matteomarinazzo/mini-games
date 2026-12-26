@@ -1,7 +1,15 @@
 {
-    "currentVersion": "1.96.2026-12-23",
-    "lastUpdate": "2026-12-23",
+    "currentVersion": "1.97.2026-12-26",
+    "lastUpdate": "2026-12-26",
     "history": [
+        {
+            "version": "1.97.2026-12-26",
+            "date": "2026-12-26",
+            "changes": [
+                "Refonte graphique de tous les jeux sports 3D + Don't touch Red",
+                "NeuroDrive et cache-cache 3D en v1 (non publiés)"
+            ]
+        },
         {
             "version": "1.96.2026-12-23",
             "date": "2026-12-23",
